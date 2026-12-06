@@ -274,6 +274,9 @@ body { font-size: 1rem; line-height: 1.65; }
 }
 @media (max-width: 760px) {
   .shell { width: calc(100% - 2rem); }
+  .search-field input, .filter-select, .community-search input, .search-page-input input { min-height: 44px; font-size: 16px; }
+  .community-search button { min-height: 44px; }
+  .button-small { min-height: 44px; }
   .header-inner { min-height: 64px; }
   .header-actions > .header-github, .header-actions > .header-cta { display: none; }
   .mobile-menu-panel .nav-link { min-height: 42px; font-size: .9375rem; }
@@ -299,7 +302,7 @@ body { font-size: 1rem; line-height: 1.65; }
   .community-hero h1 { font-size: 2.65rem; }
   .community-search { gap: .45rem; }
   .community-search svg { margin-left: .3rem; }
-  .community-search input { font-size: .8125rem; }
+  .community-search input { min-height: 44px; font-size: 16px; }
   .community-search button { padding-inline: .8rem; }
   .preview-file-name { display: none; }
   .community-hero-foot { display: grid; }
