@@ -160,7 +160,9 @@ function setupAccount(root: HTMLElement, signal: AbortSignal) {
           },
         });
         let renderedWidth = 0;
+        let renderedSize: "medium" | "large" | null = null;
         let renderFrame = 0;
+        const mobileViewport = window.matchMedia("(max-width: 760px)");
         const renderButton = () => {
           if (renderFrame) window.cancelAnimationFrame(renderFrame);
           renderFrame = window.requestAnimationFrame(() => {
@@ -174,20 +176,22 @@ function setupAccount(root: HTMLElement, signal: AbortSignal) {
             const availableWidth = button.clientWidth;
             if (availableWidth < 200) return;
             const width = Math.min(400, availableWidth);
-            if (width === renderedWidth) return;
+            const size = mobileViewport.matches ? "large" : "medium";
+            if (width === renderedWidth && size === renderedSize) return;
 
             try {
               button.replaceChildren();
               window.google.accounts.id.renderButton(button, {
                 type: "standard",
                 theme: "outline",
-                size: "medium",
+                size,
                 text: "continue_with",
                 shape: "rectangular",
                 logo_alignment: "center",
                 width,
               });
               renderedWidth = width;
+              renderedSize = size;
             } catch {
               googleAvailable = false;
               render();
@@ -196,6 +200,8 @@ function setupAccount(root: HTMLElement, signal: AbortSignal) {
           });
         };
         renderButton();
+        mobileViewport.addEventListener("change", renderButton);
+        signal.addEventListener("abort", () => mobileViewport.removeEventListener("change", renderButton), { once: true });
         if (typeof ResizeObserver !== "undefined") {
           const observer = new ResizeObserver(renderButton);
           observer.observe(button);

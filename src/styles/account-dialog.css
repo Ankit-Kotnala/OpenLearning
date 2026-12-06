@@ -257,7 +257,9 @@
 }
 
 @media (max-width: 760px) {
-  .account-dialog { width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border-radius: 18px; }
+  .account-dialog { width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; border-radius: 18px; }
+  .account-dialog-google, .account-dialog-google-loading, .account-dialog-google-placeholder, .account-dialog-github { height: 40px; min-height: 40px; }
+  .account-dialog-close { width: 44px; height: 44px; }
   .account-dialog-content { padding: 14px 22px 22px; }
   .account-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 18px 4px 4px; }
   .account-dialog-main { grid-row: 1; }
@@ -266,6 +268,9 @@
   .account-dialog-context h3 { max-width: none; margin-bottom: 6px; font-size: 1.2rem; }
   .account-dialog-context > p:not(.account-dialog-context-label):not(.account-dialog-context-foot) { max-width: 58ch; font-size: .86rem; }
   .account-dialog-context-foot { margin-top: 10px; padding-top: 0; }
+  .account-dialog-mode button { min-height: 44px; padding-block: 9px; }
+  .account-dialog-password-toggle { flex-basis: 40px; min-height: 40px; }
+  .account-dialog-input input { font-size: 16px; }
 }
 
 @media (max-width: 420px) {

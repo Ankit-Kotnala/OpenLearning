@@ -35,7 +35,8 @@ const isActive = (href: string) => pathname.startsWith(siteUrl(href)) || (href =
       <details class="mobile-menu">
         <summary aria-label="Open navigation menu">Menu</summary>
         <nav class="mobile-menu-panel" aria-label="Mobile navigation">
-          {navItems.map((item) => <a href={siteUrl(item.href)} class:list={["nav-link", { active: isActive(item.href) }]}>{item.label}</a>)}
+          {navItems.map((item) => <a href={siteUrl(item.href)} class:list={["nav-link", { active: isActive(item.href) }]} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>)}
+          <a href={siteUrl("/search/")} class="nav-link" aria-current={pathname.startsWith(siteUrl("/search/")) ? "page" : undefined}>Search</a>
           <a href={siteUrl("/dashboard/")} class="nav-link" data-open-learning hidden>My learning</a>
           <button class="mobile-notification-link" type="button" data-mobile-notifications>Course updates <span data-mobile-notification-count hidden>0</span></button>
           <a href={siteUrl("/sign-in/")} class="nav-link" data-account-link>Sign in</a>
