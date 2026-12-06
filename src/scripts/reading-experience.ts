@@ -46,7 +46,7 @@ onPageLoad(signal => {
       const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
       if (!visible) return;
       links.forEach(link => { if (link.hash === '#' + visible.target.id) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current'); });
-    }, { rootMargin: '-100px 0px -55% 0px', threshold: 0 });
+    }, { root: root.closest<HTMLElement>('.workspace-surface'), rootMargin: '-24px 0px -55% 0px', threshold: 0 });
     sections.forEach(section => observer.observe(section));
     signal.addEventListener('abort', () => observer.disconnect(), { once: true });
   }
