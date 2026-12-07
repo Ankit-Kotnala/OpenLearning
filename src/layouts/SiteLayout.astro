@@ -9,6 +9,7 @@ import "../styles/workspace.css";
 import "../styles/transitions.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import MobileBottomNav from "../components/MobileBottomNav.astro";
 import AccountDialog from "../components/AccountDialog.astro";
 
 interface Props {
@@ -71,6 +72,7 @@ const serializedBreadcrumbData = breadcrumbData ? JSON.stringify(breadcrumbData)
       <main id="main-content"><slot /></main>
       <SiteFooter />
     </div>
+    <MobileBottomNav />
     {!Astro.url.pathname.startsWith(siteUrl("/sign-in/")) && <AccountDialog />}
   </body>
 </html>
