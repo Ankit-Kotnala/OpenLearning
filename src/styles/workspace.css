@@ -129,7 +129,7 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 .topic-result-end > span:last-child { color: inherit; font-size: inherit; }
 .topic-result-counts span + span:not(.topic-result-count-period)::before { color: #929ba4; content: " · "; }
 .topic-result-mobile-status { display: none; }
-.topics-mobile-nav { display: none; }
+.mobile-bottom-nav { display: none; }
 
 .workspace-surface .page-hero,
 .workspace-surface .path-detail-hero { padding-block: 48px 36px; }
@@ -287,7 +287,7 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 
 /* Topics use a compact, scan-friendly list on phones. Desktop keeps the library layout above. */
 @media (max-width: 760px) {
-  .workspace-surface .topics-library.library-page { padding-block: 26px 88px; }
+  .workspace-surface .topics-library.library-page { padding-block: 26px 40px; }
 
   .topics-library .library-heading { max-width: none; }
   .topics-library .library-kicker,
@@ -460,7 +460,7 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
   .topics-library .topic-result-end > span:first-child { display: none; }
   .topics-library .topic-result-mobile-status { display: inline; }
 
-  .topics-mobile-nav {
+  .mobile-bottom-nav {
     position: fixed;
     z-index: 20;
     right: 12px;
@@ -474,7 +474,7 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
     border-top: 1px solid #e0e5e9;
     border-radius: 0 0 22px 22px;
   }
-  .topics-mobile-nav a {
+  .mobile-bottom-nav a {
     display: grid;
     align-content: center;
     justify-items: center;
@@ -488,15 +488,16 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
     text-decoration: none;
     border-radius: 7px;
   }
-  .topics-mobile-nav a[aria-current="page"] { color: #344e66; font-weight: 650; }
-  .topics-mobile-nav a:focus-visible { outline: 2px solid #7890a6; outline-offset: -2px; }
-  .topics-mobile-nav svg { width: 19px; height: 19px; }
+  .mobile-bottom-nav a[aria-current="page"] { color: #344e66; font-weight: 650; }
+  .mobile-bottom-nav a:focus-visible { outline: 2px solid #7890a6; outline-offset: -2px; }
+  .mobile-bottom-nav svg { width: 19px; height: 19px; }
+  .workspace-surface::after { flex: 0 0 calc(72px + env(safe-area-inset-bottom)); content: ""; }
 }
 
 @media (max-width: 480px) {
   .topics-library .library-filters { gap: 7px; }
   .topics-library .library-filters > span { width: auto; margin: 0; }
-  .topics-mobile-nav {
+  .mobile-bottom-nav {
     right: 8px;
     bottom: 8px;
     left: 8px;
