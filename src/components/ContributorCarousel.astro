@@ -1,0 +1,38 @@
+---
+import { siteUrl } from "../utils/paths";
+
+interface Props { courseId: string; courseTitle: string }
+const { courseId, courseTitle } = Astro.props;
+---
+
+<aside
+  class="course-contributors"
+  data-contributor-carousel
+  data-carousel-loading="true"
+  data-course-id={courseId}
+  aria-label={`People who contributed to ${courseTitle}`}
+>
+  <div class="course-contributors-heading">
+    <div>
+      <p class="course-section-kicker">WITH THANKS</p>
+      <h2>Course contributors</h2>
+    </div>
+    <button class="contributor-motion-toggle" type="button" data-carousel-toggle aria-pressed="false" hidden>Pause motion</button>
+  </div>
+  <p class="course-contributors-status" data-carousel-status aria-live="polite">Loading course contributors…</p>
+  <div class="course-contributor-window" data-carousel-window>
+    <div class="course-contributor-track" data-carousel-track data-motion="playing" hidden>
+      <ul class="course-contributor-set" data-carousel-set data-carousel-primary></ul>
+      <ul class="course-contributor-set" data-carousel-clone aria-hidden="true"></ul>
+    </div>
+    <div class="course-contributors-empty" data-carousel-empty hidden>
+      <p>Be the first to contribute to this course.</p>
+      <a href={siteUrl("/contribute/")}>Get involved <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <a class="course-contributors-all" href={siteUrl(`/contributors/?courseId=${encodeURIComponent(courseId)}`)}>See all contributors <span aria-hidden="true">→</span></a>
+</aside>
+
+<script>
+  import "../scripts/contributors";
+</script>

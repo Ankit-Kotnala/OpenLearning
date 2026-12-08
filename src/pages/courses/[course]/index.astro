@@ -2,6 +2,7 @@
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import StudyGuideCard from '../../../components/StudyGuideCard.astro';
+import ContributorCarousel from '../../../components/ContributorCarousel.astro';
 import { curriculumCourses, courseChapters, courseResources, courseGuides, courseQuestions, plannedLessonCount, type CurriculumCourse } from '../../../data/library';
 import { siteUrl } from '../../../utils/paths';
 import { courseTopicLabel } from '../../../utils/seo';
@@ -15,13 +16,16 @@ const startHref = firstTopic ? siteUrl(`/courses/${course.id}/${firstTopic.id}/`
 <SiteLayout title={`${courseTopicLabel(course.id, course.title)} course | OpenLearning`} description={course.description} breadcrumbs={[{ label: 'Courses', href: '/paths/' }, { label: course.title }]}>
   <div class="shell course-overview research-course" data-library-course={course.id}>
     <Breadcrumbs items={[{ label: 'Courses', href: '/paths/' }, { label: course.title }]} />
-    <header class="course-intro">
+    <header class="course-intro research-course-intro">
+      <div class="research-course-intro-copy">
       <div class="course-intro-kicker"><span>{course.category}</span><span class="research-status">Learning library</span></div>
       <h1>{course.title}</h1><p class="course-description">{course.description}</p>
       <div class="course-details"><span>{course.level}</span><span>{chapterCount} chapters</span><span>{questions.length} practice questions</span><span>{resources.length} references</span></div>
       <div class="path-action-row"><a class="button button-lime" data-library-continue href={startHref}>Start course</a><button class="button button-outline course-follow-button" type="button" data-follow-course={course.id} aria-pressed="false">Notify me about updates</button><a class="button button-outline" href={siteUrl(`/practice/?course=${course.id}`)}>Practise questions</a>{course.id === 'python' && <a class="button button-outline" href={siteUrl('/paths/python-and-data-foundations/')}>Python guided lessons</a>}</div>
       <p class="course-follow-note" data-follow-note={course.id} aria-live="polite">Get an in-app notice when new lessons or practice are added.</p>
       <p class="library-reading-progress" data-library-progress data-default-text={`${chapterCount} chapters across ${course.modules.length} modules`} aria-live="polite">{chapterCount} chapters across {course.modules.length} modules</p>
+      </div>
+      <ContributorCarousel courseId={course.id} courseTitle={course.title} />
     </header>
     <div class="research-layout">
       <nav class="research-nav" aria-label="Course sections"><strong>In this library</strong><a href="#read">Course chapters</a><a href="#practice">Practise & review</a>{guides.length > 0 && <a href="#guides">Download study guide</a>}<a href="#references">Books & references</a></nav>
