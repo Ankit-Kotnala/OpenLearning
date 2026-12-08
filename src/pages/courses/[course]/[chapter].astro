@@ -2,6 +2,7 @@
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ReadingNavigation from '../../../components/ReadingNavigation.astro';
+import ContributionCredits from '../../../components/ContributionCredits.astro';
 import { starterChapters, curriculumCourses, courseQuestions, type CurriculumCourse, type CurriculumLesson, type StarterChapter } from '../../../data/library';
 import { siteUrl } from '../../../utils/paths';
 import { repositoryUrl } from '../../../data/community';
@@ -67,6 +68,7 @@ const guideStatus = chapter ? 'Expanded reading' : 'Lesson guide';
         <div class="reading-completion"><button class="button button-lime" type="button" data-reading-complete>Mark lesson as read</button><p>Saved in this browser. Signed-in progress syncs to your account.</p></div>
         <nav class="reading-next" aria-label="Continue reading">{previous ? <a href={siteUrl(`/courses/${course.id}/${previous.id}/`)}><small>Previous lesson</small><strong>{previous.title}</strong></a> : <a href={siteUrl(`/courses/${course.id}/`)}><small>Course overview</small><strong>{course.title}</strong></a>}{next ? <a href={siteUrl(`/courses/${course.id}/${next.id}/`)}><small>Next lesson</small><strong>{next.title}</strong></a> : <a href={siteUrl(`/practice/?course=${course.id}`)}><small>Keep learning</small><strong>Practise this subject</strong></a>}</nav>
         <footer class="research-credits"><p>{chapter ? 'Original learning material · CC BY-SA 4.0. This community draft is open for review.' : 'Course lesson guide · Start with the goals, practice prompt, and primary source.'}</p><a href={`${repositoryUrl}/edit/main/content-library/lesson-drafts.json`} target="_blank" rel="noreferrer">Improve this lesson on GitHub</a></footer>
+        <ContributionCredits courseId={course.id} entityId={topicId} heading="Contributors to this chapter" />
       </article>
     </div>
   </div>

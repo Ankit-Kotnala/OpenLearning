@@ -67,3 +67,36 @@ The frontend is a static site and can run on GitHub Pages or Cloudflare Pages. T
 For Cloudflare Pages, build from the repository root with `npm run build` and publish `dist/`. Set `PUBLIC_API_URL` to the separate API origin (for this setup, `https://openlearning-api.vercel.app`), `PUBLIC_GOOGLE_CLIENT_ID` to the public Web client ID, and `SITE_URL` to the Cloudflare frontend origin. Leave `DISHASTACK_BASE` unset when serving at the domain root. Redeploy Pages after changing build variables. The static Pages host does not provide `/api/auth`; the frontend calls the separate API through `PUBLIC_API_URL`. Never put the MongoDB URI, OAuth client secret, or session secret in Pages variables or frontend files.
 
 For GitHub Pages, add `PUBLIC_API_URL` (the deployed API origin) and `PUBLIC_GOOGLE_CLIENT_ID` (the public client ID) in **Settings → Secrets and variables → Actions → Variables**. Set `SITE_URL` to `https://ankit-kotnala.github.io` and `DISHASTACK_BASE` to `/OpenLearning` for the project site. A new Pages build is needed after changing these variables.
+
+## 5. Import and display GitHub contributor credits
+
+Contributor records are read from the API by the static site. GitHub usernames and public profile details are stored in MongoDB using GitHub's numeric account ID; each credit links the contributor to a merged pull request or default-branch commit and to the course item or platform area touched. Email addresses are never imported. Changes whose diff does not identify a course item are kept as platform credits with an `unmapped` confidence marker rather than attributed to every course.
+
+Configure these private variables on the API host (the matching names are in `server/.env.example`):
+
+- `CONTRIBUTOR_REPOSITORY_URL`: the repository being credited.
+- `GITHUB_CONTRIBUTOR_TOKEN`: a fine-grained GitHub token with read-only repository metadata, contents, and pull request access. Keep it only on the backend; it is used for API rate limits and to read merged PRs and commits.
+- `GITHUB_WEBHOOK_SECRET`: a long random secret shared with the repository webhook.
+- `CRON_SECRET`: a long random secret for Vercel's scheduled request. The sync endpoint also accepts `CONTRIBUTOR_CRON_SECRET` if a separate scheduler is used.
+- `ALLOWED_ORIGINS`: include the production Cloudflare Pages origin so the static frontend can read credits.
+
+In the `server/` project on Vercel, set these values and redeploy. The scheduled function in `server/vercel.json` runs an incremental sync each night. The backend must have MongoDB access; run the existing database initializer if its collections and indexes have not been created:
+
+```sh
+npm run init-db --prefix server
+```
+
+Before importing history, review the planned scan without writing to MongoDB, then apply it:
+
+```sh
+npm run contributors:backfill --prefix server
+npm run contributors:backfill --prefix server -- --apply
+```
+
+The first command is a read-only dry run. The `--apply` run saves merged PR and default-branch commit records and marks the initial backfill complete. The nightly sync will not run until that full backfill has succeeded. The initial scan can take time for a repository with a long history; run it from a trusted local machine with the API environment configured if it exceeds the function's time limit.
+
+For legacy or otherwise verified credits that GitHub's diff cannot map, add an entry to `server/data/contributor-credits.json`. Use a stable unique `id`, the contributor's GitHub `github` login, `entityType`, `entityId`, `courseIds`, a clear `label`, a `role` (`manual-author`, `manual-editor`, or `manual-reviewer`), `sourceTitle`, `sourceUrl` pointing to a PR or commit in the configured repository, and an ISO `occurredAt` date. The importer resolves the login to GitHub's numeric ID and validates the entry before saving it. Redeploy the API after editing this manifest; run the backfill with `--apply` to publish the new credits right away, or let the next scheduled sync pick them up.
+
+Create a repository webhook under **Settings → Webhooks** with payload URL `https://openlearning-api.vercel.app/api/contributors/webhook`, content type `application/json`, and the same `GITHUB_WEBHOOK_SECRET`. Select **Pull requests** and **Pushes**. The handler accepts merged PRs and pushes to the repository's default branch, verifies GitHub's HMAC signature, checks the repository name, and deduplicates delivery IDs. It does not grant the browser a GitHub token.
+
+Finally, set Cloudflare Pages `PUBLIC_API_URL` to the API origin and rebuild the static site. The `/contributors/` directory and course, chapter, and lesson pages will load sanitized public credits from `/api/contributors`; if the API is unavailable, existing hand-authored lesson credits remain visible.

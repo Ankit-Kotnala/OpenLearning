@@ -5,6 +5,7 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import StatusBadge from "../../components/StatusBadge.astro";
 import PathActions from "../../components/PathActions.astro";
 import PathLessonList from "../../components/PathLessonList.astro";
+import ContributionCredits from "../../components/ContributionCredits.astro";
 import { getProject, lessons, paths, type LearningPath } from "../../data/learning";
 
 export function getStaticPaths() {
@@ -42,5 +43,6 @@ const pathLessons = path.lessonSlugs.map((slug) => lessons.find((lesson) => less
         <section><h2>Learn together</h2><p>Found something unclear? Help improve this course for everyone.</p><a href={siteUrl("/contribute/")}>Contribute <span aria-hidden="true">→</span></a></section>
       </aside>
     </div>
+    <ContributionCredits courseId={path.slug} heading="People who helped shape this course" />
   </div>
 </SiteLayout>

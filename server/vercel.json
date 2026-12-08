@@ -4,6 +4,12 @@
     "api/auth.mjs": { "maxDuration": 30 },
     "api/auth/[...path].mjs": { "maxDuration": 30 },
     "api/auth/github/start.mjs": { "maxDuration": 30 },
-    "api/auth/github/callback.mjs": { "maxDuration": 30 }
-  }
+    "api/auth/github/callback.mjs": { "maxDuration": 30 },
+    "api/contributors.mjs": { "maxDuration": 30 },
+    "api/contributors/webhook.mjs": { "maxDuration": 60 },
+    "api/contributors/sync.mjs": { "maxDuration": 60 }
+  },
+  "crons": [
+    { "path": "/api/contributors/sync", "schedule": "17 4 * * *" }
+  ]
 }

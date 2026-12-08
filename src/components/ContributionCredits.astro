@@ -1,0 +1,26 @@
+---
+import { siteUrl } from "../utils/paths";
+import { githubProfileUrl } from "../data/community";
+
+interface Props {
+  courseId?: string;
+  entityId?: string;
+  heading?: string;
+  manualContributors?: { name: string; github: string }[];
+}
+
+const { courseId, entityId, heading = "Contributors", manualContributors = [] } = Astro.props;
+---
+
+<section class="lesson-credits contribution-credits" data-contributor-credits data-course-id={courseId} data-entity-id={entityId}>
+  <strong>{heading}</strong>
+  <p data-contributor-status aria-live="polite">{manualContributors.length ? "Published contributor credits" : "Credits from merged GitHub work appear here when available."}</p>
+  <ul data-contributor-list>
+    {manualContributors.map((person) => <li><a href={githubProfileUrl(person.github)} target="_blank" rel="noreferrer">{person.name}</a><span>@{person.github.replace(/^@/, "")}</span></li>)}
+  </ul>
+  <a href={siteUrl("/contribute/")}>How to get credited</a>
+</section>
+
+<script>
+  import "../scripts/contributors";
+</script>
