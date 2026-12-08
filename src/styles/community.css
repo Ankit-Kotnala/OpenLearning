@@ -182,6 +182,25 @@ body { font-size: 1rem; line-height: 1.65; }
 .lesson-credits li { display: inline-flex; flex-wrap: wrap; gap: .4rem; font-size: .875rem; }
 .lesson-credits li a { color: var(--accent); font-weight: 700; }
 .lesson-credits li span { color: #708096; font-size: .8125rem; }
+.contribution-credits { margin-top: 1.75rem; }
+.contribution-credits > strong { display: block; margin-bottom: .35rem; }
+.contribution-credits .contributor-credit-list { display: grid; gap: .8rem; padding: 0; margin: .8rem 0 1rem; list-style: none; }
+.contributor-directory-item { display: block; padding: .9rem 1rem; background: #f7f9fb; border: 1px solid #e0e6ec; border-radius: 8px; }
+.contributor-entry-person { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+.contributor-entry-person img { flex: 0 0 40px; width: 40px; height: 40px; object-fit: cover; border-radius: 50%; background: #e8edf2; }
+.contributor-entry-person > div { display: grid; min-width: 0; }
+.contributor-entry-person .contributor-name { width: fit-content; color: #293b4d; font-weight: 700; }
+.contributor-entry-person .contributor-handle { color: #718096; font-size: .8125rem; }
+.contributor-work-list { display: grid; gap: .35rem; padding: 0; margin: .65rem 0 0; list-style: none; }
+.contributor-work-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .45rem; color: #647386; font-size: .8125rem; line-height: 1.5; }
+.contributor-work-list li > span:first-child { color: #526174; }
+.contributor-work-list a { color: #385b78; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.contributor-work-list .contributor-content-link { color: #315d48; }
+.contributor-work-list .contributor-date { color: #8793a0; font-size: .75rem; font-weight: 400; }
+.contributor-directory-status { margin: -.8rem 0 1.25rem; color: #718096; font-size: .875rem; }
+.people-list .contributor-entry { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); align-items: start; gap: 1.2rem; padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
+.people-list .contributor-work-list { margin-top: 0; }
+.people-list .contributor-work-list li { font-size: .875rem; }
 .lesson-next-link { font-size: .875rem; }
 
 /* Contribution guide and directory */
@@ -228,6 +247,10 @@ body { font-size: 1rem; line-height: 1.65; }
 .people-empty p { margin: .45rem 0 1rem; color: var(--muted); }
 .people-repo-note { margin-top: 1.5rem; color: #6c7d91; font-size: .875rem; }
 .people-repo-note a { color: var(--accent); font-weight: 650; }
+
+@media (max-width: 620px) {
+  .people-list .contributor-entry { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+}
 
 /* Search */
 .search-page-controls { display: flex; align-items: center; gap: 1.25rem; max-width: 900px; margin: 1.5rem 0; }
