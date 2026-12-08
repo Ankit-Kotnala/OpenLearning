@@ -11,7 +11,7 @@ let connection;
 let authIndexes;
 const google = new OAuth2Client();
 
-async function database() {
+export async function getDatabase() {
   if (!process.env.MONGODB_URI) throw new Error("Missing database configuration");
   if (!connection) {
     const client = new MongoClient(process.env.MONGODB_URI, { maxPoolSize: 5, serverSelectionTimeoutMS: 10000 });
@@ -23,6 +23,8 @@ async function database() {
   }
   return connection;
 }
+
+const database = getDatabase;
 
 async function authDatabase() {
   const db = await database();

@@ -1,4 +1,5 @@
 import { MongoClient } from "mongodb";
+import { ensureContributorIndexes } from "../lib/contributors.mjs";
 
 if (!process.env.MONGODB_URI) {
   console.error("Set MONGODB_URI in the server environment before initializing the database.");
@@ -9,10 +10,11 @@ const client = new MongoClient(process.env.MONGODB_URI, { serverSelectionTimeout
 try {
   await client.connect();
   const db = client.db("openlearning");
-  for (const name of ["users", "progress"]) {
+  for (const name of ["users", "progress", "contributors", "contributions", "contributor_sync_state", "github_deliveries"]) {
     const existing = await db.listCollections({ name }, { nameOnly: true }).toArray();
     if (!existing.length) await db.createCollection(name);
   }
+  await ensureContributorIndexes(db);
   console.log("OpenLearning database is ready.");
 } catch (error) {
   console.error("Database setup failed:", error?.name ?? "Error");

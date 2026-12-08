@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "node --env-file-if-exists=.env dev.mjs",
     "init-db": "node --env-file-if-exists=.env scripts/init-db.mjs",
+    "contributors:backfill": "node --env-file-if-exists=.env scripts/sync-contributors.mjs",
     "cleanup-content-mirrors": "node --env-file-if-exists=.env scripts/cleanup-content-mirrors.mjs",
     "test": "node --test"
   },
