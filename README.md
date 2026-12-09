@@ -1,14 +1,40 @@
-# OpenLearning
+<div align="center">
+  <img src="public/favicon.svg" width="72" height="72" alt="OpenLearning logo" />
+  <h1>OpenLearning</h1>
+  <p><strong>Learn deeply. Help the next person.</strong></p>
+  <p>A free, open-source technology library built one useful explanation at a time.</p>
+  <p>
+    <a href="https://github.com/Ankit-Kotnala/OpenLearning/stargazers"><img src="https://img.shields.io/github/stars/Ankit-Kotnala/OpenLearning?style=flat&label=Stars" alt="GitHub stars" /></a>
+    <a href="https://github.com/Ankit-Kotnala/OpenLearning/graphs/contributors"><img src="https://img.shields.io/github/contributors/Ankit-Kotnala/OpenLearning?style=flat&label=Contributors" alt="GitHub contributors" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/Ankit-Kotnala/OpenLearning?style=flat&label=Code%20license" alt="MIT license" /></a>
+  </p>
+  <p>
+    <a href="https://github.com/Ankit-Kotnala/OpenLearning/issues">Suggest an improvement</a> ·
+    <a href="CONTRIBUTING.md">How to contribute</a> ·
+    <a href="https://github.com/Ankit-Kotnala/OpenLearning/graphs/contributors">Meet the contributors</a>
+  </p>
+</div>
 
-**A free, open-source library for learning technology together.** Read at your own pace, practise what you learn, and help make explanations clearer for the next person.
+## Built together
 
-## Learn
+Every clearer explanation, corrected example, thoughtful review, and new lesson makes learning a little easier for someone else. Thank you for helping make OpenLearning more useful.
 
-- Self-paced courses and focused lessons
-- Practice questions, projects, and downloadable study guides
-- Learning progress saved in your browser; account sync is optional
+<div align="center">
+  <a href="https://github.com/Ankit-Kotnala/OpenLearning/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=Ankit-Kotnala/OpenLearning" alt="OpenLearning contributor avatars. Select to see everyone in GitHub's contributor history." />
+  </a>
+  <p><a href="https://github.com/Ankit-Kotnala/OpenLearning/graphs/contributors">See everyone who has contributed →</a></p>
+</div>
 
-Course coverage is growing. Pages identify preview content, and linked external resources retain their own terms.
+GitHub’s contributor gallery reflects repository history. For lesson-by-lesson credit in the learning library, contributors can add their name and GitHub handle to the lesson they improve; see the [contribution guide](CONTRIBUTING.md).
+
+## Explore OpenLearning
+
+- Self-paced technology courses and focused lessons
+- Practice questions, project briefs, and downloadable study guides
+- Browser-saved learning progress, with optional account sync
+
+Course coverage is growing. Pages identify preview content, and external resources retain their own terms.
 
 ## Run locally
 
@@ -25,9 +51,11 @@ Sign-in and cross-device progress sync need the optional API and its local envir
 
 ## Contribute
 
-Found an unclear explanation, a mistake, or a missing topic? [Open an issue](https://github.com/Ankit-Kotnala/OpenLearning/issues) or send a pull request. Contributors can add their name and GitHub handle to lesson files to receive credit after their changes are merged.
+You do not need to be an expert or write code to help. Point out an unclear sentence, report a mistake, suggest a topic, improve an example, or add a lesson.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and lesson format.
+- [Open an issue](https://github.com/Ankit-Kotnala/OpenLearning/issues) with a question or suggestion.
+- [Read the contribution guide](CONTRIBUTING.md) for lesson edits, local setup, and pull requests.
+- Add your name and GitHub handle to a lesson’s `contributors` array if you would like course credit.
 
 ## Project map
 
@@ -38,7 +66,7 @@ content-library/      Curriculum, questions, resources, and study guides
 server/               Optional account and progress API
 ```
 
-The frontend is built with Astro and TypeScript and published to GitHub Pages. The optional Node.js API stores account progress in MongoDB.
+The frontend uses Astro and TypeScript. The optional Node.js API stores account progress in MongoDB.
 
 ## Licenses
 
