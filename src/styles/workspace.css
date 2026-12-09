@@ -792,9 +792,12 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 .research-main h3 { margin: 0 0 8px; color: #334251; font-size: 1rem; }
 .research-note, .research-main p { color: #505b66; line-height: 1.75; }
 .research-status, .research-planned { color: #566370; font-size: .75rem; }
-.research-reading-list { margin: 15px 0 0; padding: 0; list-style: none; border-top: 1px solid #d6dbe0; }
-.research-reading-list > li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; padding-block: 11px; border-bottom: 1px solid #d6dbe0; }
-.research-resource-link { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: baseline; gap: 0 6px; min-width: 0; line-height: 1.5; text-decoration: none; }
+.research-reading-heading, .research-reading-list > li { display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: baseline; gap: 12px; }
+.research-reading-heading { margin-top: 15px; padding: 0 0 8px; color: #697581; border-bottom: 1px solid #d6dbe0; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.research-reading-list { margin: 0; padding: 0; list-style: none; counter-reset: reference; }
+.research-reading-list > li { counter-increment: reference; padding-block: 11px; border-bottom: 1px solid #d6dbe0; }
+.research-reading-list > li::before { content: counter(reference, decimal-leading-zero); color: #697581; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.research-resource-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; min-width: 0; line-height: 1.5; text-decoration: none; }
 .research-reading-list strong { color: #304153; font-size: .9375rem; font-weight: 650; }
 .research-reading-list span, .research-reading-list small { color: #5a6672; font-size: .8125rem; }
 .research-resource-link:hover strong { text-decoration: underline; text-underline-offset: 3px; }
@@ -807,10 +810,6 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 .research-module li p { font-size: .875rem; }
 .research-module li > a { color: #2b425a; font-size: .875rem; font-weight: 600; }
 .research-planned { margin-left: 12px; }
-.resource-rights { flex: 0 0 auto; margin: 0; font-size: .75rem; }
-.resource-rights summary { color: #5c6874; cursor: pointer; }
-.resource-rights[open] { flex: 1 0 100%; }
-.resource-rights p { max-width: 70ch; margin: 8px 0; }
 .research-article { max-width: 72ch; }
 .research-article .course-intro h1 { font-size: clamp(2rem, 3.4vw, 2.8rem); }
 .research-article .course-intro { margin-bottom: 24px; }
