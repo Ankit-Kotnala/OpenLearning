@@ -242,10 +242,11 @@ onPageLoad((signal) => {
         return;
       }
       primary.replaceChildren(...people.map(createCourseContributor));
-      clone.replaceChildren(...people.map(createCourseContributor));
+      clone.replaceChildren(...(people.length > 1 ? people.map(createCourseContributor) : []));
       clone.querySelectorAll<HTMLElement>("a").forEach((link) => { link.tabIndex = -1; });
       track.hidden = false;
       empty.hidden = true;
+      track.dataset.single = String(people.length === 1);
       track.style.setProperty("--contributor-cycle", `${Math.max(18, people.length * 3.2)}s`);
       let manuallyPaused = false;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
