@@ -2394,6 +2394,159 @@
         }
       ],
       "status": "draft"
+    },
+    {
+      "id": "python-run-your-first-program",
+      "courseId": "python",
+      "title": "Run your first program",
+      "summary": "Install Python, run a script, and read the result.",
+      "objectives": [
+        "Distinguish the interpreter, terminal, and source file",
+        "Run a small script and identify errors"
+      ],
+      "sections": [
+        {
+          "heading": "Three pieces working together",
+          "paragraphs": [
+            "A terminal accepts commands from your operating system. The Python interpreter executes Python code. A source file is plain text, usually ending in .py; it is the input to the interpreter, not the interpreter itself."
+          ]
+        },
+        {
+          "heading": "Check your installation",
+          "paragraphs": [
+            "Install Python from python.org or your operating system’s trusted package manager. In a terminal, try python3 --version; on Windows, py --version is a common alternative. If a command is not found, consult the installer instructions for your operating system. Python 3.15 is the current stable series; these initial examples work on earlier Python 3 releases too."
+          ]
+        },
+        {
+          "heading": "Create and run a file",
+          "paragraphs": [
+            "Save the example as hello.py. Change the terminal’s working directory to the folder containing the file, then run python3 hello.py, or py hello.py on Windows. The output is Hello, learner!; the file itself does not execute merely because it has been saved."
+          ],
+          "code": {
+            "language": "python",
+            "source": "print(\"Hello, learner!\")"
+          }
+        },
+        {
+          "heading": "Read an error as a clue",
+          "paragraphs": [
+            "A SyntaxError points to code Python could not parse. A file-not-found message from the operating system often means the command is running in a different directory. Read the full message, check the filename and working directory, and change one thing at a time."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Create a file that prints your name and then prints one goal on a new line. How do you run it?",
+        "solution": "For example, save print(\"Asha\") and print(\"Learn Python\") on separate lines in hello.py, then run python3 hello.py from its directory (or py hello.py on Windows)."
+      },
+      "references": [
+        {
+          "label": "Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-strings-and-user-input",
+      "courseId": "python",
+      "title": "Strings and user input",
+      "summary": "Read text, convert it deliberately, and format useful messages.",
+      "objectives": [
+        "Explain that input returns text",
+        "Convert and validate a whole-number response"
+      ],
+      "sections": [
+        {
+          "heading": "Text is data",
+          "paragraphs": [
+            "A string is a sequence of Unicode characters. Quotes mark a string literal in source code; they are not part of its value. Strings are immutable: methods such as strip() return a new string, so save the result if you need it later."
+          ]
+        },
+        {
+          "heading": "Read and convert",
+          "paragraphs": [
+            "input() returns a string even when someone types digits. Convert the text with int() when you need a whole number. A failed conversion raises ValueError, so treat it as an expected input error rather than assuming every response is valid."
+          ],
+          "code": {
+            "language": "python",
+            "source": "raw = input(\"Pages read: \").strip()\ntry:\n    pages = int(raw)\nexcept ValueError:\n    print(\"Enter a whole number.\")\nelse:\n    print(f\"You read {pages} pages.\")"
+          }
+        },
+        {
+          "heading": "Separate valid syntax from valid meaning",
+          "paragraphs": [
+            "The text -3 converts successfully to an integer, but a negative page count may not make sense. Check the range after conversion. Decide explicitly whether zero is allowed; do not rely on truthiness, because zero is false even when it is a valid value."
+          ]
+        },
+        {
+          "heading": "Format without losing information",
+          "paragraphs": [
+            "An f-string evaluates expressions inside braces and builds text. For example, f\"{pages} pages\" converts the integer for display without changing the original integer. Avoid joining strings to construct commands or SQL statements from untrusted input; those interfaces need their own safe argument or parameter handling."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Read a count and accept zero or a positive integer. Explain what happens for hello and -1.",
+        "solution": "Strip the input and use int() inside try/except ValueError. After conversion, reject counts below zero. hello fails conversion; -1 converts but fails the range check; 0 is accepted."
+      },
+      "references": [
+        {
+          "label": "Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-decisions-and-comparisons",
+      "courseId": "python",
+      "title": "Decisions and comparisons",
+      "summary": "Make decisions with clear conditions and check the boundaries.",
+      "objectives": [
+        "Trace if, elif, and else",
+        "Distinguish equality from identity and test boundaries"
+      ],
+      "sections": [
+        {
+          "heading": "Choose one branch",
+          "paragraphs": [
+            "Python evaluates an if condition and runs its indented block when the condition is truthy. If it is false, it checks each elif in order; else runs only when none matched. Indentation determines which statements belong to the block."
+          ],
+          "code": {
+            "language": "python",
+            "source": "temperature = 20\nif temperature < 10:\n    print(\"cold\")\nelif temperature < 25:\n    print(\"mild\")\nelse:\n    print(\"warm\")  # 25 and above"
+          }
+        },
+        {
+          "heading": "Trace the boundaries",
+          "paragraphs": [
+            "In this example 9 is cold, 10 and 24 are mild, and 25 is warm. The second condition does not need to repeat temperature >= 10 because that branch is reached only after the first condition was false. Check values just below, at, and just above every threshold."
+          ]
+        },
+        {
+          "heading": "Compare values carefully",
+          "paragraphs": [
+            "Use == to compare values and != for inequality. Use is None to check for the None singleton; is checks object identity, not general value equality. Chained comparisons such as 0 <= count <= 10 express an inclusive range without repeating count."
+          ]
+        },
+        {
+          "heading": "Combine and simplify conditions",
+          "paragraphs": [
+            "and and or evaluate from left to right and can stop early. Parentheses make a mixed condition easier to read. Empty strings and zero are false in a boolean context, but neither is the same thing as a missing value; choose an explicit comparison when that distinction matters."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Classify scores below 50 as retry, 50 through 79 as pass, and 80 or more as distinction. What are the results at 49, 50, 79, and 80?",
+        "solution": "Use if score < 50, elif score < 80, and else. The results are retry, pass, pass, and distinction respectively."
+      },
+      "references": [
+        {
+          "label": "Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ],
+      "status": "draft"
     }
   ]
 }
