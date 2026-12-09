@@ -5,7 +5,7 @@ import { lessons } from "../data/learning";
 import { lessonEditUrl, lessonIssueUrl, lessonSourceUrl } from "../data/community";
 import Breadcrumbs from "./Breadcrumbs.astro";
 import CodeExample from "./CodeExample.astro";
-import ContributionCredits from "./ContributionCredits.astro";
+import ContributorCarousel from "./ContributorCarousel.astro";
 
 interface Props { lesson: Lesson; path: LearningPath }
 const { lesson, path } = Astro.props;
@@ -56,6 +56,7 @@ const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.s
       </div>
       <p class="lesson-summary">{lesson.summary}</p>
       <div class="lesson-meta"><span>{lesson.duration}</span><span>Progress saves on this device</span></div>
+      <ContributorCarousel placement="inline" courseId={path.slug} entityId={lesson.slug} scopeTitle={lesson.title} />
 
       {lesson.objectives && lesson.objectives.length > 0 && <div class="objectives-card"><strong>In this lesson</strong><ul>{lesson.objectives.map((objective) => <li><span class="check-mark" aria-hidden="true">✓</span>{objective}</li>)}</ul></div>}
       {lesson.prerequisite && <p class="detail-note lesson-prerequisite"><strong>Helpful background:</strong> {lesson.prerequisite}</p>}
@@ -83,7 +84,6 @@ const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.s
           <div class="lesson-community-heading"><div><p class="community-kicker">BUILT TOGETHER</p><h2 id="lesson-community-heading">Help make this explanation better.</h2></div><span aria-hidden="true">&#123; + &#125;</span></div>
           <p>Have a clearer explanation, a useful example, or a correction? Share it with the community.</p>
           <div class="lesson-community-actions"><a class="button button-dark" href={lessonEditUrl(lesson.slug)} target="_blank" rel="noreferrer">Edit this lesson</a><a class="button button-outline" href={lessonIssueUrl(lesson.slug, lesson.title)} target="_blank" rel="noreferrer">Suggest an improvement</a><a class="community-link" href={lessonSourceUrl(lesson.slug)} target="_blank" rel="noreferrer">View source</a></div>
-          <ContributionCredits courseId={path.slug} entityId={lesson.slug} manualContributors={lesson.contributors ?? []} />
         </section>
         <div class="lesson-actions">
           {previous ? <a href={siteUrl(`/learn/${previous}/`)} class="button button-outline">Previous lesson</a> : <a href={siteUrl(`/paths/${path.slug}/`)} class="button button-outline">Course overview</a>}

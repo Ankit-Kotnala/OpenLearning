@@ -172,8 +172,9 @@ function contributorDirectoryUrl(carousel: HTMLElement): string {
   const params = new URLSearchParams();
   if (carousel.dataset.courseId) params.set("courseId", carousel.dataset.courseId);
   if (carousel.dataset.entityId) params.set("entityId", carousel.dataset.entityId);
-  if (carousel.dataset.scopeTitle) params.set("scopeTitle", carousel.dataset.scopeTitle);
-  return `${siteUrl("/contributors/")}?${params.toString()}`;
+  if ((carousel.dataset.courseId || carousel.dataset.entityId) && carousel.dataset.scopeTitle) params.set("scopeTitle", carousel.dataset.scopeTitle);
+  const query = params.toString();
+  return `${siteUrl("/contributors/")}${query ? `?${query}` : ""}`;
 }
 
 function titleFromCourseId(courseId: string): string {
@@ -189,7 +190,10 @@ async function load(url: string, signal: AbortSignal): Promise<ContributorRespon
 
 onPageLoad((signal) => {
   document.querySelectorAll<HTMLElement>("[data-contributor-carousel]").forEach((carousel) => {
-    const courseId = carousel.dataset.courseId ?? "";
+    const requestedCourse = carousel.dataset.courseParam ? new URLSearchParams(window.location.search).get(carousel.dataset.courseParam) ?? "" : "";
+    const queryCourse = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(requestedCourse) ? requestedCourse : "";
+    const courseId = carousel.dataset.courseId || queryCourse;
+    if (courseId) carousel.dataset.courseId = courseId;
     const entityId = carousel.dataset.entityId ?? "";
     const url = requestUrl(courseId || undefined, entityId || undefined);
     const track = carousel.querySelector<HTMLElement>("[data-carousel-track]");

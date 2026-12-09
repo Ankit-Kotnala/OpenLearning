@@ -1,16 +1,17 @@
 ---
 import { siteUrl } from "../utils/paths";
 
-interface Props { courseId?: string; entityId?: string; scopeTitle: string }
-const { courseId, entityId, scopeTitle } = Astro.props;
+interface Props { courseId?: string; entityId?: string; courseParam?: string; scopeTitle: string; placement?: "hero" | "inline" }
+const { courseId, entityId, courseParam, scopeTitle, placement = "hero" } = Astro.props;
 ---
 
 <aside
-  class="course-contributors"
+  class:list={["course-contributors", { "contributor-carousel-inline": placement === "inline" }]}
   data-contributor-carousel
   data-carousel-loading="true"
   data-course-id={courseId || undefined}
   data-entity-id={entityId || undefined}
+  data-course-param={courseParam || undefined}
   data-scope-title={scopeTitle}
   aria-label={`People who contributed to ${scopeTitle}`}
 >

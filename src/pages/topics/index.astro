@@ -2,6 +2,7 @@
 import { siteUrl } from "../../utils/paths";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import TopicCard from "../../components/TopicCard.astro";
+import ContributorCarousel from "../../components/ContributorCarousel.astro";
 import { topics as existingTopics, type Level, type ContentStatus } from "../../data/learning";
 import { curriculumCourses, courseQuestions, plannedLessonCount } from '../../data/library';
 const topics = [
@@ -13,10 +14,13 @@ const categories = [...new Set(topics.map((topic) => topic.category))];
 
 <SiteLayout title="Technology Topics: Python, Cloud, AI & More | OpenLearning" description="Explore free technology topics including Python, Java, C++, web development, databases, cloud computing, AI, computer science, and DevOps.">
   <section class="library-page shell topics-library" data-filter-page data-filter-match="words" data-filter-sort="relevance">
-    <div class="library-heading">
-      <p class="library-kicker">The library <span aria-hidden="true">/</span> Topics</p>
-      <h1><span class="topics-title-desktop">Explore topics</span><span class="topics-title-mobile">Topics</span></h1>
-      <p>Find a subject, follow your curiosity, and start wherever you like.</p>
+    <div class="library-header-with-contributors">
+      <div class="library-heading">
+        <p class="library-kicker">The library <span aria-hidden="true">/</span> Topics</p>
+        <h1><span class="topics-title-desktop">Explore topics</span><span class="topics-title-mobile">Topics</span></h1>
+        <p>Find a subject, follow your curiosity, and start wherever you like.</p>
+      </div>
+      <ContributorCarousel placement="inline" scopeTitle="OpenLearning" />
     </div>
     <form class="library-search-line" role="search" action={siteUrl("/topics/")} method="get">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.7" cy="10.7" r="6.7" stroke="currentColor" stroke-width="1.5"/><path d="m15.7 15.7 4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>

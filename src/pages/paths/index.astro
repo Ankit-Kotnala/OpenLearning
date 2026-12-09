@@ -1,6 +1,7 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import PathCard from "../../components/PathCard.astro";
+import ContributorCarousel from "../../components/ContributorCarousel.astro";
 import { paths } from "../../data/learning";
 import { siteUrl } from "../../utils/paths";
 import { curriculumCourses, questionBank, courseChapters, courseResources, courseQuestions, plannedLessonCount } from "../../data/library";
@@ -11,11 +12,14 @@ const totalCourseChapters = curriculumCourses.reduce((total, course) => total + 
 
 <SiteLayout title="Free Programming & Technology Courses | OpenLearning" description="Browse free programming and technology course outlines, chapter guides, practice questions, and references. Learn Python, Java, C++, AWS, networking, and more.">
   <section class="library-page shell" data-filter-page data-filter-match="words" data-filter-sort="relevance">
-    <div class="library-heading">
-      <p class="library-kicker">The library <span aria-hidden="true">/</span> Courses</p>
-      <h1>Explore courses</h1>
-      <p>Start with a chapter, practise a concept, or follow a subject from the beginning.</p>
-      <div class="library-stat-line"><span>{curriculumCourses.length} subject libraries</span><span>{totalCourseChapters} course chapters</span><span>{questionBank.length} practice questions</span></div>
+    <div class="library-header-with-contributors">
+      <div class="library-heading">
+        <p class="library-kicker">The library <span aria-hidden="true">/</span> Courses</p>
+        <h1>Explore courses</h1>
+        <p>Start with a chapter, practise a concept, or follow a subject from the beginning.</p>
+        <div class="library-stat-line"><span>{curriculumCourses.length} subject libraries</span><span>{totalCourseChapters} course chapters</span><span>{questionBank.length} practice questions</span></div>
+      </div>
+      <ContributorCarousel placement="inline" scopeTitle="OpenLearning" />
     </div>
     <form class="library-search-line" role="search" action={siteUrl("/paths/")} method="get">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.7" cy="10.7" r="6.7" stroke="currentColor" stroke-width="1.5"/><path d="m15.7 15.7 4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
