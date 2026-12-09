@@ -25,7 +25,7 @@ const startHref = firstTopic ? siteUrl(`/courses/${course.id}/${firstTopic.id}/`
       <p class="course-follow-note" data-follow-note={course.id} aria-live="polite">Get an in-app notice when new lessons or practice are added.</p>
       <p class="library-reading-progress" data-library-progress data-default-text={`${chapterCount} chapters across ${course.modules.length} modules`} aria-live="polite">{chapterCount} chapters across {course.modules.length} modules</p>
       </div>
-      <ContributorCarousel courseId={course.id} courseTitle={course.title} />
+      <ContributorCarousel courseId={course.id} scopeTitle={course.title} />
     </header>
     <div class="research-layout">
       <nav class="research-nav" aria-label="Course sections"><strong>In this library</strong><a href="#read">Course chapters</a><a href="#practice">Practise & review</a>{guides.length > 0 && <a href="#guides">Download study guide</a>}<a href="#references">Books & references</a></nav>
