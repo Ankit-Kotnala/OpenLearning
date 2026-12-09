@@ -251,7 +251,7 @@ onPageLoad((signal) => {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const smallScreen = window.matchMedia("(max-width: 900px)");
       const syncMotion = () => {
-        const staticMode = reducedMotion.matches || smallScreen.matches || people.length < 4;
+        const staticMode = reducedMotion.matches || smallScreen.matches || people.length < 3;
         carousel.dataset.static = String(staticMode);
         toggle.hidden = staticMode;
         track.dataset.motion = staticMode || manuallyPaused ? "paused" : "playing";

@@ -612,7 +612,7 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 .course-contributors-heading .course-section-kicker { margin-bottom: 5px; }
 .course-contributors-heading h2 { margin: 0; color: #2c3c4c; font-size: 1.05rem; font-weight: 650; letter-spacing: -.02em; }
 .course-contributors-status { min-height: 1.4em; margin: 10px 0 4px; color: #667381; font-size: .75rem; line-height: 1.5; }
-.course-contributor-window { position: relative; height: 322px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 7%, #000 93%, transparent 100%); }
+.course-contributor-window { position: relative; height: 176px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 16%, #000 84%, transparent 100%); }
 .course-contributors[data-carousel-loading="true"] .course-contributor-window { height: 0; overflow: hidden; -webkit-mask-image: none; mask-image: none; }
 .course-contributor-track { display: flex; flex-direction: column; animation: contributor-scroll var(--contributor-cycle, 32s) linear infinite; }
 .course-contributors[data-static="true"] .course-contributor-window { height: auto; overflow: visible; -webkit-mask-image: none; mask-image: none; }
