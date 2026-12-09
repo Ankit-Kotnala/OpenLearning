@@ -136,9 +136,12 @@ function createPerson(person: Person, compact = false): HTMLElement {
   return article;
 }
 
-function createCourseContributor(person: Person): HTMLLIElement {
+function createCourseContributor(person: Person, directoryUrl: string): HTMLLIElement {
   const card = document.createElement("li");
   card.className = "course-contributor-card";
+  const link = document.createElement("a");
+  link.className = "course-contributor-card-link";
+  link.href = directoryUrl;
   const header = document.createElement("div");
   header.className = "course-contributor-card-heading";
   const avatar = trustedUrl(person.avatarUrl, ["avatars.githubusercontent.com", "githubusercontent.com"]);
@@ -147,51 +150,30 @@ function createCourseContributor(person: Person): HTMLLIElement {
     image.src = avatar;
     image.alt = "";
     image.loading = "lazy";
-    image.width = 42;
-    image.height = 42;
+    image.width = 48;
+    image.height = 48;
     header.append(image);
   }
   const identity = document.createElement("div");
-  const profile = document.createElement("a");
-  profile.className = "course-contributor-name";
-  profile.href = trustedUrl(person.profileUrl, ["github.com"]) ?? "https://github.com/";
-  profile.target = "_blank";
-  profile.rel = "noreferrer";
-  profile.textContent = person.name || person.login;
+  const name = document.createElement("span");
+  name.className = "course-contributor-name";
+  name.textContent = person.name || person.login;
   const handle = document.createElement("span");
+  handle.className = "course-contributor-handle";
   handle.textContent = `@${person.login}`;
-  identity.append(profile, handle);
+  identity.append(name, handle);
   header.append(identity);
-  card.append(header);
-
-  const work = person.contributions[0];
-  if (work) {
-    const detail = document.createElement("p");
-    detail.className = "course-contributor-work";
-    detail.append(document.createTextNode(`${roleText(work.role)} `));
-    const itemUrl = entityHref(work);
-    if (itemUrl) {
-      const item = document.createElement("a");
-      item.href = itemUrl;
-      item.textContent = work.label;
-      detail.append(item);
-    } else {
-      detail.append(document.createTextNode(work.label));
-    }
-    card.append(detail);
-
-    const sourceUrl = trustedUrl(work.sourceUrl, ["github.com"]);
-    if (sourceUrl) {
-      const source = document.createElement("a");
-      source.className = "course-contributor-source";
-      source.href = sourceUrl;
-      source.target = "_blank";
-      source.rel = "noreferrer";
-      source.textContent = work.sourceTitle || "View contribution";
-      card.append(source);
-    }
-  }
+  link.append(header);
+  card.append(link);
   return card;
+}
+
+function contributorDirectoryUrl(carousel: HTMLElement): string {
+  const params = new URLSearchParams();
+  if (carousel.dataset.courseId) params.set("courseId", carousel.dataset.courseId);
+  if (carousel.dataset.entityId) params.set("entityId", carousel.dataset.entityId);
+  if (carousel.dataset.scopeTitle) params.set("scopeTitle", carousel.dataset.scopeTitle);
+  return `${siteUrl("/contributors/")}?${params.toString()}`;
 }
 
 function titleFromCourseId(courseId: string): string {
@@ -208,18 +190,17 @@ async function load(url: string, signal: AbortSignal): Promise<ContributorRespon
 onPageLoad((signal) => {
   document.querySelectorAll<HTMLElement>("[data-contributor-carousel]").forEach((carousel) => {
     const courseId = carousel.dataset.courseId ?? "";
-    const url = requestUrl(courseId);
+    const entityId = carousel.dataset.entityId ?? "";
+    const url = requestUrl(courseId || undefined, entityId || undefined);
     const track = carousel.querySelector<HTMLElement>("[data-carousel-track]");
     const primary = carousel.querySelector<HTMLUListElement>("[data-carousel-set]");
     const clone = carousel.querySelector<HTMLUListElement>("[data-carousel-clone]");
-    const status = carousel.querySelector<HTMLElement>("[data-carousel-status]");
     const empty = carousel.querySelector<HTMLElement>("[data-carousel-empty]");
-    const toggle = carousel.querySelector<HTMLButtonElement>("[data-carousel-toggle]");
-    if (!url || !track || !primary || !clone || !status || !empty || !toggle) {
+    const scopeTitle = carousel.dataset.scopeTitle || "this learning resource";
+    if (!url || !track || !primary || !clone || !empty) {
       carousel.dataset.carouselLoading = "false";
       const emptyMessage = empty?.querySelector("p");
       if (emptyMessage) emptyMessage.textContent = "Contributor history is not connected on this deployment yet.";
-      if (status) status.textContent = "Contributor history is not connected on this deployment yet.";
       if (track) track.hidden = true;
       if (empty) empty.hidden = false;
       return;
@@ -237,42 +218,35 @@ onPageLoad((signal) => {
       if (!people.length) {
         track.hidden = true;
         empty.hidden = false;
-        status.textContent = "There are no course credits to show yet.";
-        toggle.hidden = true;
+        const emptyMessage = empty.querySelector("p");
+        if (emptyMessage) emptyMessage.textContent = `Be the first to contribute to ${scopeTitle}.`;
         return;
       }
-      primary.replaceChildren(...people.map(createCourseContributor));
-      clone.replaceChildren(...(people.length > 1 ? people.map(createCourseContributor) : []));
+      const directoryUrl = contributorDirectoryUrl(carousel);
+      primary.replaceChildren(...people.map((person) => createCourseContributor(person, directoryUrl)));
+      clone.replaceChildren(...(people.length > 1 ? people.map((person) => createCourseContributor(person, directoryUrl)) : []));
       clone.querySelectorAll<HTMLElement>("a").forEach((link) => { link.tabIndex = -1; });
       track.hidden = false;
       empty.hidden = true;
       track.dataset.single = String(people.length === 1);
       track.style.setProperty("--contributor-cycle", `${Math.max(18, people.length * 3.2)}s`);
-      let manuallyPaused = false;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const smallScreen = window.matchMedia("(max-width: 900px)");
       const syncMotion = () => {
         const staticMode = reducedMotion.matches || smallScreen.matches;
         carousel.dataset.static = String(staticMode);
-        toggle.hidden = staticMode;
-        track.dataset.motion = staticMode || manuallyPaused ? "paused" : "playing";
-        toggle.setAttribute("aria-pressed", String(manuallyPaused));
-        toggle.textContent = manuallyPaused ? "Resume motion" : "Pause motion";
+        track.dataset.motion = staticMode ? "paused" : "playing";
       };
       syncMotion();
       reducedMotion.addEventListener("change", syncMotion, { signal });
       smallScreen.addEventListener("change", syncMotion, { signal });
-      toggle.addEventListener("click", () => { manuallyPaused = !manuallyPaused; syncMotion(); }, { signal });
-      status.textContent = `${people.length} ${people.length === 1 ? "contributor" : "contributors"} helped shape this course.`;
     }).catch(() => {
       if (!signal.aborted) {
         carousel.dataset.carouselLoading = "false";
         const emptyMessage = empty.querySelector("p");
-        if (emptyMessage) emptyMessage.textContent = "Course contributor credits are temporarily unavailable.";
+        if (emptyMessage) emptyMessage.textContent = `Contributor credits for ${scopeTitle} are temporarily unavailable.`;
         track.hidden = true;
         empty.hidden = false;
-        toggle.hidden = true;
-        status.textContent = "Course contributor history is temporarily unavailable.";
       }
     });
   });
@@ -302,27 +276,34 @@ onPageLoad((signal) => {
   document.querySelectorAll<HTMLElement>("[data-contributor-directory]").forEach((directory) => {
     const params = new URLSearchParams(window.location.search);
     const requestedCourse = params.get("courseId") ?? "";
+    const requestedEntity = params.get("entityId") ?? "";
     const courseId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(requestedCourse) ? requestedCourse : "";
-    const url = requestUrl(courseId || undefined);
+    const entityId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(requestedEntity) ? requestedEntity : "";
+    const scopeTitle = (params.get("scopeTitle") ?? "").trim().slice(0, 100)
+      || (courseId ? titleFromCourseId(courseId) : entityId ? titleFromCourseId(entityId) : "");
+    const hasScope = Boolean(courseId || entityId);
+    const url = requestUrl(courseId || undefined, entityId || undefined);
     const status = directory.querySelector<HTMLElement>("[data-contributor-directory-status]");
     const list = directory.querySelector<HTMLElement>("[data-contributor-directory-list]");
     const heading = directory.querySelector<HTMLElement>("[data-contributor-directory-heading]");
     const empty = directory.querySelector<HTMLElement>("[data-contributor-directory-empty]");
     if (!status || !list) return;
-    if (courseId) {
+    if (hasScope) {
       directory.querySelectorAll<HTMLElement>("[data-contributor-directory-fallback]").forEach((fallback) => { fallback.hidden = true; });
-      if (heading) heading.textContent = `Contributors to ${titleFromCourseId(courseId)}`;
+      if (heading) heading.textContent = `Contributors to ${scopeTitle}`;
+      const emptyMessage = empty?.querySelector("p");
+      if (emptyMessage) emptyMessage.textContent = `Help make ${scopeTitle} clearer for the next person who studies it.`;
     }
     if (!url) {
       status.textContent = "GitHub contribution history is not connected on this deployment yet.";
-      if (empty && courseId) empty.hidden = false;
+      if (empty && hasScope) empty.hidden = false;
       return;
     }
     load(url, signal).then((data) => {
       if (signal.aborted) return;
       if (!data.contributors.length) {
-        status.textContent = courseId ? `No merged contributions are recorded for ${titleFromCourseId(courseId)} yet.` : "No merged contributions are recorded yet.";
-        if (empty && courseId) empty.hidden = false;
+        status.textContent = hasScope ? `No merged contributions are recorded for ${scopeTitle} yet.` : "No merged contributions are recorded yet.";
+        if (empty && hasScope) empty.hidden = false;
         return;
       }
       const fragment = document.createDocumentFragment();
@@ -330,13 +311,13 @@ onPageLoad((signal) => {
       list.replaceChildren(fragment);
       directory.querySelectorAll<HTMLElement>("[data-contributor-directory-fallback]").forEach((fallback) => { fallback.hidden = true; });
       if (empty) empty.hidden = true;
-      status.textContent = courseId
-        ? `${data.contributors.length} ${data.contributors.length === 1 ? "person has" : "people have"} contributed to this course.`
+      status.textContent = hasScope
+        ? `${data.contributors.length} ${data.contributors.length === 1 ? "person has" : "people have"} contributed to ${scopeTitle}.`
         : data.syncedAt ? `Showing GitHub contributions synced ${dateText(data.syncedAt)}.` : "Showing merged contributions from GitHub.";
     }).catch(() => {
       if (!signal.aborted) {
         status.textContent = "The automatic contribution history is temporarily unavailable.";
-        if (empty && courseId) empty.hidden = false;
+        if (empty && hasScope) empty.hidden = false;
       }
     });
   });
