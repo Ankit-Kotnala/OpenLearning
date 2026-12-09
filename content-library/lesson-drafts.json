@@ -101,6 +101,16 @@
           "paragraphs": [
             "Try the function with a normal rectangle, a square, a zero dimension, and an invalid negative value if your contract rejects it. Predict each answer before running the code. Keeping calculation separate from input() and print() makes these checks easier because the function can be called with values directly. If a result is wrong, reduce the example until you can explain every step. Only then connect the function to a terminal prompt, file reader, or web interface."
           ]
+        },
+        {
+          "heading": "A reusable calculation",
+          "paragraphs": [
+            "This function returns a number rather than printing inside its calculation. The first call prints 15; the empty input prints 0. Add tests for negative or non-numeric inputs if those values are forbidden by your contract."
+          ],
+          "code": {
+            "language": "python",
+            "source": "def total_pages(counts):\n    return sum(counts)\n\nprint(total_pages([5, 10]))  # 15\nprint(total_pages([]))  # 0"
+          }
         }
       ],
       "exercise": {
@@ -2778,50 +2788,52 @@
       "id": "python-files-and-context-managers",
       "courseId": "python",
       "title": "Files and context managers",
-      "summary": "Read structured data without confusing successful parsing with valid meaning.",
+      "summary": "Read and write text while managing resource lifetime and failure.",
       "objectives": [
         "Use explicit encodings and explain read, append, and write modes"
       ],
       "sections": [
         {
-          "heading": "Resources and text encoding",
+          "heading": "Paths, text, and encodings",
           "paragraphs": [
-            "A file combines external state with a resource lifecycle. Opening it may fail because it is missing, inaccessible or not a regular readable file; reading can fail later as well. A with block arranges for the file object to close when control leaves the block, including when an exception escapes. Do not assume that eventual garbage collection is a timely resource-management strategy.",
-            "Choose an encoding explicitly when your file format defines one. UTF-8 is a common portable choice for text, but arbitrary bytes are not automatically valid UTF-8. Distinguish a filesystem problem from a decoding problem so the message points to the right repair. A path is a location description, not the file contents. pathlib makes many path operations clearer, while the operating system still decides permissions, naming and actual I/O behavior."
+            "A path identifies a location in a filesystem. A relative path is interpreted from the process’s current working directory, which may differ from the directory containing your script. pathlib.Path makes common operations readable, but a path object does not guarantee that a file exists. Text files store bytes; an encoding translates between bytes and characters. Select UTF-8 explicitly for portable examples, and handle UnicodeDecodeError when input may not use that encoding."
           ]
         },
         {
-          "heading": "Structured formats have schemas",
+          "heading": "Read safely",
           "paragraphs": [
-            "JSON represents objects, arrays, strings, numbers, booleans and null with a defined syntax. json.load handles that syntax; it does not prove that a decoded object matches your application's record rules. A document can be valid JSON yet contain a negative duration or an unexpected top-level string. Validate the overall shape and each field before performing calculations. Treat unknown or missing fields according to an explicit compatibility policy.",
-            "CSV is not reliably parsed by splitting every line on a comma. Quoted fields can contain commas, quotation marks and line breaks. Use the csv module with an agreed dialect, header policy and newline handling. The parser returns text values, so numeric columns still need conversion and validation. File size and row-count limits matter for untrusted input; a correct parser does not by itself prevent a user from supplying more data than your tool can safely process.",
-            "Expected result: Networks, gently\n55"
+            "The with statement acquires a resource and calls its cleanup method when the block exits, including when an exception occurs. The example reads two lines and prints 12. When the block ends the file is closed. This example creates a temporary directory, so it can run without a prepared fixture and does not overwrite a learner’s files. For large files, iterate over the open file rather than reading everything into memory."
           ],
           "code": {
             "language": "python",
-            "source": "import csv\nimport io\n\nsource = io.StringIO('title,minutes\\n\"Networks, gently\",30\\nPython,25\\n')\nrows = list(csv.DictReader(source))\ntotal = sum(int(row[\"minutes\"]) for row in rows)\nprint(rows[0][\"title\"])\nprint(total)"
+            "source": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nwith TemporaryDirectory() as directory:\n    path = Path(directory) / 'pages.txt'\n    path.write_text('5\\n7\\n', encoding='utf-8')\n    with path.open('r', encoding='utf-8') as source:\n        total = sum(int(line) for line in source)\n    print(total)  # 12"
           }
         },
         {
-          "heading": "Avoid partial or destructive writes",
+          "heading": "Choose a mode",
           "paragraphs": [
-            "Writing directly over an important file can leave it truncated if the process fails halfway through. For a small local tool, a common improvement is to write a complete temporary file in the same directory, close it, and then replace the intended destination. This helps avoid readers seeing a partially written document, but exact durability and replacement behavior depend on the filesystem and operating system. Backups and recovery rules remain separate concerns.",
-            "Keep a calculation function independent of file paths so it can be tested with an in-memory collection. Add I/O tests with temporary directories rather than overwriting a real personal document. Include empty files, malformed syntax, missing required fields, Unicode text and invalid numeric values. A useful importer reports which record failed and does not silently label a partially processed dataset as complete."
+            "The r mode reads an existing file and fails if it is missing. The w mode creates a file or truncates an existing file immediately, so confirm the destination and overwrite policy before opening it. The a mode appends; x creates a new file and fails if it already exists. Use binary modes for bytes rather than passing an encoding. A context manager closes resources; it does not automatically validate the content or prevent unwanted overwrites."
+          ]
+        },
+        {
+          "heading": "Handle failures and partial output",
+          "paragraphs": [
+            "Catch an expected OSError near the file operation when the application can provide a useful message; invalid numeric lines raise ValueError separately. Do not silently turn a missing file into an empty report. For important output, write a complete temporary file in the destination directory and replace the destination after success, while accounting for platform and filesystem behavior. Test empty files, malformed lines, missing paths, and output collisions. Always state whether a failed import leaves existing data unchanged. Give users a path and a clear recovery action when possible."
           ]
         }
       ],
       "exercise": {
-        "prompt": "The text {\"minutes\": -7} is valid JSON. Why must the import still reject it for a nonnegative-duration domain?",
-        "solution": "The JSON parser only recognizes the document structure and values. A separate domain validator must enforce minutes >= 0 and the expected field types. Treating parser success as proof of valid data allows syntactically correct but nonsensical records into calculations."
+        "prompt": "How would you avoid replacing an existing report while writing new data?",
+        "solution": "Use x mode to require a new destination, or write a temporary file and replace only after an explicit overwrite decision and successful validation. Handle file-exists and write errors."
       },
       "references": [
         {
-          "label": "Python standard library",
-          "url": "https://docs.python.org/3/library/"
+          "label": "File objects",
+          "url": "https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"
         },
         {
-          "label": "Python tutorial",
-          "url": "https://docs.python.org/3/tutorial/"
+          "label": "pathlib",
+          "url": "https://docs.python.org/3/library/pathlib.html"
         }
       ],
       "status": "draft"
@@ -2986,50 +2998,52 @@
       "id": "python-csv-and-json-data",
       "courseId": "python",
       "title": "CSV and JSON data",
-      "summary": "Read structured data without confusing successful parsing with valid meaning.",
+      "summary": "Parse structured data and validate its fields before using it.",
       "objectives": [
         "Read structured records and validate expected fields"
       ],
       "sections": [
         {
-          "heading": "Resources and text encoding",
+          "heading": "Parsing is not validation",
           "paragraphs": [
-            "A file combines external state with a resource lifecycle. Opening it may fail because it is missing, inaccessible or not a regular readable file; reading can fail later as well. A with block arranges for the file object to close when control leaves the block, including when an exception escapes. Do not assume that eventual garbage collection is a timely resource-management strategy.",
-            "Choose an encoding explicitly when your file format defines one. UTF-8 is a common portable choice for text, but arbitrary bytes are not automatically valid UTF-8. Distinguish a filesystem problem from a decoding problem so the message points to the right repair. A path is a location description, not the file contents. pathlib makes many path operations clearer, while the operating system still decides permissions, naming and actual I/O behavior."
+            "CSV represents tabular records; JSON represents values such as arrays, objects, strings, numbers, booleans, and null. Both parsers can accept values that violate an application’s rules. A valid JSON record with a negative duration still needs rejection if the domain requires nonnegative minutes. Define the expected fields, types, optional values, and behavior for duplicates before aggregating records. Validate every row before using it; report the row number when a file needs correction."
           ]
         },
         {
-          "heading": "Structured formats have schemas",
+          "heading": "Read CSV with a parser",
           "paragraphs": [
-            "JSON represents objects, arrays, strings, numbers, booleans and null with a defined syntax. json.load handles that syntax; it does not prove that a decoded object matches your application's record rules. A document can be valid JSON yet contain a negative duration or an unexpected top-level string. Validate the overall shape and each field before performing calculations. Treat unknown or missing fields according to an explicit compatibility policy.",
-            "CSV is not reliably parsed by splitting every line on a comma. Quoted fields can contain commas, quotation marks and line breaks. Use the csv module with an agreed dialect, header policy and newline handling. The parser returns text values, so numeric columns still need conversion and validation. File size and row-count limits matter for untrusted input; a correct parser does not by itself prevent a user from supplying more data than your tool can safely process.",
-            "Expected result: Networks, gently\n55"
+            "CSV fields can contain commas and quotes, so splitting a line on commas is not a reliable parser. The example reads an in-memory CSV fixture and prints Networks, gently followed by 30. DictReader uses the header to map fields to strings; convert and validate numeric values explicitly. When opening a real CSV file, use encoding='utf-8' and newline='' as recommended by the csv documentation. Check required headers and decide what to do with missing or extra fields."
           ],
           "code": {
             "language": "python",
-            "source": "import csv\nimport io\n\nsource = io.StringIO('title,minutes\\n\"Networks, gently\",30\\nPython,25\\n')\nrows = list(csv.DictReader(source))\ntotal = sum(int(row[\"minutes\"]) for row in rows)\nprint(rows[0][\"title\"])\nprint(total)"
+            "source": "import csv\nimport io\n\ntext = 'title,minutes\\n\"Networks, gently\",30\\n'\nrows = list(csv.DictReader(io.StringIO(text, newline='')))\nprint(rows[0]['title'])  # Networks, gently\nprint(int(rows[0]['minutes']))  # 30"
           }
         },
         {
-          "heading": "Avoid partial or destructive writes",
+          "heading": "Read and write JSON",
           "paragraphs": [
-            "Writing directly over an important file can leave it truncated if the process fails halfway through. For a small local tool, a common improvement is to write a complete temporary file in the same directory, close it, and then replace the intended destination. This helps avoid readers seeing a partially written document, but exact durability and replacement behavior depend on the filesystem and operating system. Backups and recovery rules remain separate concerns.",
-            "Keep a calculation function independent of file paths so it can be tested with an in-memory collection. Add I/O tests with temporary directories rather than overwriting a real personal document. Include empty files, malformed syntax, missing required fields, Unicode text and invalid numeric values. A useful importer reports which record failed and does not silently label a partially processed dataset as complete."
+            "json.loads parses JSON text into Python values; json.dumps returns JSON text. For files, load and dump work with file objects. The result may be a list, dictionary, or another JSON value, so check the top-level shape before accessing fields. JSON object keys are strings. Decide whether duplicate keys and nonstandard numeric values are acceptable for your use case; the default decoder’s behavior is not a substitute for a declared data contract. Avoid deserializing untrusted data without considering size limits."
+          ]
+        },
+        {
+          "heading": "Protect the data",
+          "paragraphs": [
+            "When exporting, build and validate the complete output before replacing an existing file. Preserve Unicode by choosing an encoding and appropriate json options. A CSV field intended for a spreadsheet may be interpreted as a formula by some spreadsheet applications; account for the destination’s rules when exporting untrusted text. Test empty input, quoted commas, missing headers, wrong field types, zero, and negative values. A clear error is better than silently dropping malformed rows from a summary."
           ]
         }
       ],
       "exercise": {
-        "prompt": "The text {\"minutes\": -7} is valid JSON. Why must the import still reject it for a nonnegative-duration domain?",
-        "solution": "The JSON parser only recognizes the document structure and values. A separate domain validator must enforce minutes >= 0 and the expected field types. Treating parser success as proof of valid data allows syntactically correct but nonsensical records into calculations."
+        "prompt": "Why must a valid JSON object with minutes set to -1 be rejected by a nonnegative-duration ledger?",
+        "solution": "The parser checks syntax, not the ledger rule. Validate that minutes is an integer of the intended type and at least zero before storing or aggregating it."
       },
       "references": [
         {
-          "label": "Python standard library",
-          "url": "https://docs.python.org/3/library/"
+          "label": "csv",
+          "url": "https://docs.python.org/3/library/csv.html"
         },
         {
-          "label": "Python tutorial",
-          "url": "https://docs.python.org/3/tutorial/"
+          "label": "json",
+          "url": "https://docs.python.org/3/library/json.html"
         }
       ],
       "status": "draft"
@@ -3038,50 +3052,52 @@
       "id": "python-command-line-tools",
       "courseId": "python",
       "title": "Command-line tools",
-      "summary": "Package small responsibilities without hiding startup or dependency assumptions.",
+      "summary": "Build a command-line interface around reusable application logic.",
       "objectives": [
         "Separate argument parsing from application logic"
       ],
       "sections": [
         {
-          "heading": "Modules keep responsibilities visible",
+          "heading": "The command boundary",
           "paragraphs": [
-            "A module is a Python source unit with its own namespace. Importing it makes its definitions available to another module and normally executes its top-level code on the first import in a process. That is why a utility module should not unexpectedly ask for input, delete a file or launch a long-running report as an import side effect. Put reusable calculations in functions and deliberate application startup behind a main guard.",
-            "An import name can accidentally resolve to your own file instead of the intended standard library. Naming a script json.py, for example, can confuse imports of json from that project. When a library behaves strangely, inspect the module location and interpreter rather than assuming the official module is broken. Organize a small project into a few meaningful responsibilities before adding a deep hierarchy of packages."
+            "A command-line program turns arguments into inputs, calls application logic, displays results, and signals success or failure. Keep argument parsing and printing at the boundary; a function that accepts values and returns a result is easier to reuse and test. Users need help text, predictable defaults, and understandable failures. Avoid assuming the working directory is the script’s directory; document how paths are resolved."
           ]
         },
         {
-          "heading": "Environments and dependencies",
+          "heading": "Parse arguments",
           "paragraphs": [
-            "A virtual environment gives a project its own installed package set built on a chosen Python installation. It is useful for avoiding accidental dependency mixing between projects, not for hiding application source or acting as a security boundary. Keep the environment directory out of version control and record enough configuration to recreate it. Use the environment's interpreter to run pip so installation and execution refer to the same Python.",
-            "This guide's programs need only the standard library. For future third-party dependencies, add a package because the project needs it, read its documentation and license, and record compatible versions. A copied requirements file does not guarantee that every platform receives the same low-level binaries or behavior. Test installation and execution in the environment you intend to support rather than treating a successful installation message as proof of application correctness."
-          ]
-        },
-        {
-          "heading": "A command-line boundary",
-          "paragraphs": [
-            "A command-line interface should explain accepted arguments, reject malformed input and return a meaningful exit status. argparse handles many mechanics, including help text and basic conversion, while your program still checks domain rules. A file argument can be syntactically valid but refer to a missing or malformed dataset. Keep command parsing outside the calculation so the same function remains useful from tests or a future graphical interface.",
-            "Use a small main function that receives arguments, calls the application operation and returns an integer status. A main guard can pass that result to SystemExit. Print normal output to standard output and diagnostics to standard error when composing shell tools. The exact messages and statuses are part of the user's interface: give a repairable reason for failure, and avoid burying it under an enormous traceback for an expected input mistake.",
-            "Expected result: Run: python3 total.py 20 35\nOutput: 55\nRun: python3 total.py --help\nOutput: generated usage and argument descriptions"
+            "argparse generates usage and validates declared argument types. Save this example as total.py and run python3 total.py 20 35: it prints 55. Running python3 total.py --help shows usage. Negative values produce a message and a nonzero exit. The positional argument accepts zero or more numbers, so an empty invocation returns zero; change nargs and the contract if at least one value is required."
           ],
           "code": {
             "language": "python",
-            "source": "import argparse\n\ndef total_minutes(values):\n    if any(value < 0 for value in values):\n        raise ValueError(\"minutes must not be negative\")\n    return sum(values)\n\ndef main(argv=None):\n    parser = argparse.ArgumentParser(description=\"Total study minutes\")\n    parser.add_argument(\"minutes\", nargs=\"*\", type=int)\n    args = parser.parse_args(argv)\n    try:\n        result = total_minutes(args.minutes)\n    except ValueError as error:\n        parser.error(str(error))\n    print(result)\n    return 0\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())"
+            "source": "import argparse\n\ndef total_minutes(values):\n    if any(value < 0 for value in values):\n        raise ValueError('minutes must not be negative')\n    return sum(values)\n\ndef main(argv=None):\n    parser = argparse.ArgumentParser(description='Total study minutes')\n    parser.add_argument('minutes', nargs='*', type=int)\n    args = parser.parse_args(argv)\n    try:\n        result = total_minutes(args.minutes)\n    except ValueError as error:\n        parser.error(str(error))\n    print(result)\n    return 0\n\nif __name__ == '__main__':\n    raise SystemExit(main())"
           }
+        },
+        {
+          "heading": "Output and exit status",
+          "paragraphs": [
+            "A successful command normally exits with status zero; an unsuccessful command uses a nonzero status. Put normal output on standard output and diagnostics on standard error so another program can consume the result without mixing it with error messages. argparse handles its own usage errors. Do not catch every exception and report success: unexpected defects need a traceback during development. Avoid printing credentials or private input as part of diagnostic messages."
+          ]
+        },
+        {
+          "heading": "Exercise the interface",
+          "paragraphs": [
+            "Test the pure function with normal, empty, zero, and negative inputs. Then invoke the script as a subprocess to check its output, help text, and exit status. Include paths with spaces when accepting filenames, and use argument lists instead of constructing a shell command from untrusted strings. Document the Python version and command examples in the README. If a future interface needs international text, confirm that encoding and message display work in its supported environments. Check that invalid input leaves no partially written report, and use a temporary directory for filesystem tests. Run the same command on each supported operating system before promising platform-specific behavior."
+          ]
         }
       ],
       "exercise": {
-        "prompt": "Why should importing a function from total.py not immediately print a report?",
-        "solution": "Top-level code executes during import. Move report execution into main and call it only inside if __name__ == \"__main__\". Tests can then import total_minutes without parsing test-runner arguments or producing unrelated output."
+        "prompt": "What should happen for total.py 10 -1, and where should its diagnostic go?",
+        "solution": "The program rejects the negative value. argparse prints a diagnostic to standard error and exits with a nonzero status; it does not print a successful total."
       },
       "references": [
         {
-          "label": "Python standard library",
-          "url": "https://docs.python.org/3/library/"
+          "label": "argparse",
+          "url": "https://docs.python.org/3/library/argparse.html"
         },
         {
-          "label": "Python tutorial",
-          "url": "https://docs.python.org/3/tutorial/"
+          "label": "sys streams",
+          "url": "https://docs.python.org/3/library/sys.html#sys.stdin"
         }
       ],
       "status": "draft"
@@ -3162,50 +3178,52 @@
       "id": "python-type-hints-and-readable-contracts",
       "courseId": "python",
       "title": "Type hints and readable contracts",
-      "summary": "Build evidence around contracts rather than around implementation details.",
+      "summary": "Use annotations to describe expectations and validate values at runtime.",
       "objectives": [
         "Explain what type annotations document and what they do not enforce automatically"
       ],
       "sections": [
         {
-          "heading": "Tests are executable claims",
+          "heading": "Describe a contract",
           "paragraphs": [
-            "A test arranges inputs, performs an operation and compares the observed behavior with an expected result. It is strongest when the expectation comes from the contract or an independently worked example rather than a copy of the implementation. Testing the sum function by repeating the same buggy sum loop in the expected-value calculation can make both sides agree for the wrong reason. Use small values whose correct answer you can explain manually.",
-            "Cover normal cases, boundary cases and the specified failure cases. For an average calculation, useful examples include several observations, one observation, zero-valued observations and no observations. For a validator, assert the exception type and a useful aspect of its message where appropriate. Avoid tests that depend on the current clock, a personal folder or a remote service unless that dependency is the actual subject of the test."
+            "A function contract states what inputs mean, what output means, and which conditions cause failure. Type hints make part of that contract visible to readers, editors, and static analysis tools. For example, list[int] describes a list of integers on Python 3.9 and later, and int | None expresses a union on Python 3.10 and later. A docstring should also explain rules that a type alone cannot express, such as whether a negative duration is allowed."
           ]
         },
         {
-          "heading": "Test boundaries without coupling internals",
+          "heading": "Annotations do not validate data",
           "paragraphs": [
-            "A unit test usually focuses on a small behavior with controlled dependencies. An integration test checks that cooperating pieces work together, such as parsing a temporary file and feeding the resulting records into a report. Both are useful, but they answer different questions. A thousand isolated tests cannot prove that a command-line argument reaches the intended calculation if no test exercises that connection.",
-            "Do not test private implementation details just because they are easy to inspect. A refactoring that preserves the public contract should not require rewriting every assertion. Make the observable behavior clear: returned values, deliberate state changes and reported failures. Temporary directories isolate file tests, and injected collaborators can avoid unnecessary real network calls. A test suite is also code, so keep its data and names readable.",
-            "Expected result: The runner reports 3 passing tests. Timing and formatting depend on the Python version."
+            "Python normally stores annotations without enforcing them when a function is called. The example prints 3 for the valid input and catches a ValueError for the negative input. Passing a string would fail during the explicit validation. External JSON can also produce booleans, which are instances of int in Python; the exact-type check here deliberately excludes them. This is a domain choice, not a universal rule for every integer API."
           ],
           "code": {
             "language": "python",
-            "source": "import unittest\n\ndef average(values):\n    return None if not values else sum(values) / len(values)\n\nclass AverageTests(unittest.TestCase):\n    def test_two_values(self):\n        self.assertEqual(average([20, 40]), 30)\n\n    def test_empty_is_missing(self):\n        self.assertIsNone(average([]))\n\n    def test_zero_is_observed(self):\n        self.assertEqual(average([0]), 0)\n\nif __name__ == \"__main__\":\n    unittest.main()"
+            "source": "def total_minutes(values: list[int]) -> int:\n    if any(type(value) is not int or value < 0 for value in values):\n        raise ValueError('expected nonnegative integer minutes')\n    return sum(values)\n\nprint(total_minutes([1, 2]))  # 3\ntry:\n    total_minutes([-1])\nexcept ValueError:\n    print('invalid')  # invalid"
           }
         },
         {
-          "heading": "Type hints and feedback layers",
+          "heading": "Use a type checker thoughtfully",
           "paragraphs": [
-            "Type annotations communicate intended shapes to readers and analysis tools. Ordinary Python does not enforce them automatically at runtime. A parameter annotated as int can still receive a string unless the caller or validation prevents it. Use annotations to clarify contracts and a static checker when the project benefits, while retaining runtime validation for external data. A successful type check and a successful test suite provide different kinds of evidence.",
-            "When a test fails, read the smallest relevant difference and repair the underlying behavior rather than loosening the assertion until it passes. Add a regression example for an actual defect, then consider the neighboring boundary. Passing tests do not prove a program has no defects; they show that the specified checked examples currently behave as expected. This honest limit helps you choose additional tests based on risk instead of chasing a decorative coverage number."
+            "A static checker examines annotated code without needing every path to execute. It can reveal a call that passes a string where an integer is expected or a branch that returns an unexpected value. The checker is an additional tool, not proof that a program behaves correctly for all inputs. Configure it for the Python versions and dependencies your project supports, and read its documentation for installation and invocation. Keep annotations accurate as code changes."
+          ]
+        },
+        {
+          "heading": "Test the actual boundary",
+          "paragraphs": [
+            "Validate data where it enters the system: after decoding a file, receiving input, or calling an external service. Tests should cover valid values, empty collections, missing fields, incorrect types, zero, and negative numbers where relevant. Compare expected results calculated independently. An annotation does not replace a test, and a passing test does not describe every possible behavior. Prefer clear error messages and stable documented behavior over exposing incidental implementation details. A small independent check can call the function with [0, 2] and expect 2, then verify that a negative value raises the documented error."
           ]
         }
       ],
       "exercise": {
-        "prompt": "Why should a test for a three-record total use an independently calculated expected number?",
-        "solution": "If the expected value repeats the production loop, the same mistake may occur in both places. Choose tiny records, calculate the total by hand and state that number in the test. Then add a different boundary case rather than duplicating the implementation."
+        "prompt": "Why is a type hint alone insufficient when reading minutes from JSON?",
+        "solution": "The decoder may produce text, null, a boolean, or a negative number. Validate the decoded value’s type and allowed range at runtime before using it."
       },
       "references": [
         {
-          "label": "Python standard library",
-          "url": "https://docs.python.org/3/library/"
+          "label": "typing",
+          "url": "https://docs.python.org/3/library/typing.html"
         },
         {
-          "label": "Python tutorial",
-          "url": "https://docs.python.org/3/tutorial/"
+          "label": "annotations",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#function-annotations"
         }
       ],
       "status": "draft"
@@ -3300,6 +3318,16 @@
           "paragraphs": [
             "Dependencies can change over time. Choose a policy for version constraints and update them deliberately; applications may also use a lock file supported by their chosen tool. Run tests after changing dependencies and include representative empty and invalid inputs. Record a version and maintain a short change history so readers can identify what changed. For public distribution, use a test index first and consult current packaging documentation about trusted publishing and authentication. Never put tokens in source files or examples."
           ]
+        },
+        {
+          "heading": "A minimal project file",
+          "paragraphs": [
+            "This pyproject.toml example declares a build backend and project metadata. Save it beside a README.md and an appropriate source package, then follow the backend’s instructions for building and installing. Change the placeholder name before publishing. The declared minimum version must match the versions you actually support and verify."
+          ],
+          "code": {
+            "language": "toml",
+            "source": "[build-system]\nrequires = [\"setuptools>=77\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"example-reading-ledger\"\nversion = \"0.1.0\"\nrequires-python = \">=3.10\"\nreadme = \"README.md\""
+          }
         }
       ],
       "exercise": {
