@@ -1,7 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import StudyGuideCard from '../../components/StudyGuideCard.astro';
-import ContributorCarousel from '../../components/ContributorCarousel.astro';
 import { studyGuides, curriculumCourses } from '../../data/library';
 import { siteUrl } from '../../utils/paths';
 const titleFor = (courseId: string) => curriculumCourses.find(course => course.id === courseId)?.title ?? courseId;
@@ -9,13 +8,10 @@ const titleFor = (courseId: string) => curriculumCourses.find(course => course.i
 
 <SiteLayout title="Free Programming & Technology Study Guides | OpenLearning" description="Read or download free technology study guides with diagrams, worked examples, code, practice questions, explained solutions, and references.">
   <section class="library-page shell guide-library" data-filter-page data-filter-match="words" data-filter-sort="relevance">
-    <div class="library-header-with-contributors">
-      <div class="library-heading">
-        <p class="library-kicker">The library <span aria-hidden="true">/</span> Study guides</p>
-        <h1>Stay with a subject.</h1>
-        <p>Work through a connected explanation, from the first mental model to a practical application. Read online or keep a PDF for focused, offline study.</p>
-      </div>
-      <ContributorCarousel placement="inline" scopeTitle="OpenLearning" />
+    <div class="library-heading">
+      <p class="library-kicker">The library <span aria-hidden="true">/</span> Study guides</p>
+      <h1>Stay with a subject.</h1>
+      <p>Work through a connected explanation, from the first mental model to a practical application. Read online or keep a PDF for focused, offline study.</p>
     </div>
     <p class="guide-scope">These guides provide a substantial first pass through each subject’s foundations, with diagrams, worked examples, exercises and explained answers. Each guide states its scope and version assumptions; advanced specialisms continue through linked references and the subject library.</p>
     <form class="library-search-line" role="search" action={siteUrl('/study-guides/')} method="get">

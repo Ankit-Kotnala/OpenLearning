@@ -68,10 +68,6 @@ function sameSettings(a: NotificationSettings, b: NotificationSettings): boolean
   return a.followedCourses.join("\n") === b.followedCourses.join("\n") && a.readUpdateIds.join("\n") === b.readUpdateIds.join("\n");
 }
 
-function hasSettings(value: NotificationSettings): boolean {
-  return value.followedCourses.length > 0 || value.readUpdateIds.length > 0;
-}
-
 function visibleUpdates(): typeof updates {
   const followed = new Set(settings.followedCourses);
   return updates.filter((update) => followed.has(update.courseId));
@@ -225,7 +221,6 @@ async function loadAccountSettings(): Promise<void> {
   let local = stored(key);
   let localHasPendingChanges = hasPending(key);
   const revisionAtRequest = stateRevision;
-  if (hasSettings(guest)) markPending(key);
   settings = local;
   activeStorageKey = key;
   saveLocal();
