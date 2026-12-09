@@ -2573,6 +2573,750 @@
         }
       ],
       "status": "draft"
+    },
+    {
+      "id": "python-loops-and-accumulation",
+      "courseId": "python",
+      "title": "Loops and accumulation",
+      "summary": "Repeat work predictably and trace a running total.",
+      "objectives": [
+        "Repeat work predictably and trace a running total."
+      ],
+      "sections": [
+        {
+          "heading": "Iterate over values",
+          "paragraphs": [
+            "A for loop asks an iterable for one item at a time and assigns that item to the loop target. The indented suite runs once for each item. With an empty iterable the suite never runs, so initialize any result that must exist after the loop before entering it. The iterable can be a list, string, range, file, or another object that follows the iteration protocol. A loop variable remains bound after a nonempty loop, but depending on that detail makes empty inputs awkward."
+          ]
+        },
+        {
+          "heading": "Trace a total",
+          "paragraphs": [
+            "An accumulator begins with a value that represents no work done: zero for addition, one for multiplication, or an empty list for collected results. Each pass updates that value using the current item. The example prints 12, then 0. A trace table with columns for item and total can expose whether initialization or the update is in the wrong place. Avoid changing the list you are iterating over; build a separate result or iterate over a deliberate copy when changes are required."
+          ],
+          "code": {
+            "language": "python",
+            "source": "def total_pages(pages):\n    total = 0\n    for count in pages:\n        total += count\n    return total\n\nprint(total_pages([3, 4, 5]))\nprint(total_pages([]))"
+          }
+        },
+        {
+          "heading": "Choose a stopping condition",
+          "paragraphs": [
+            "A while loop repeats while its condition remains true. Unlike for over a finite sequence, the body must make progress toward termination. For example, repeatedly asking for a valid number should either accept a value or allow the user to exit. An accidental unchanged condition can run forever. break exits the nearest loop immediately; continue skips to its next iteration. Use them when they clarify control flow, and remember that code after continue is skipped for that iteration."
+          ]
+        },
+        {
+          "heading": "Boundaries and alternatives",
+          "paragraphs": [
+            "range(3) produces 0, 1, and 2: its stop is excluded. range(1, 4) produces 1, 2, and 3. When both an index and value are useful, enumerate provides them together. For a simple sum, the built-in sum communicates the intention directly, but writing the loop first is useful for understanding accumulation. Check the empty input, a single item, and values that cross zero; these cases reveal assumptions that a typical example may hide."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Write a function that counts positive values in a list. What does it return for an empty list?",
+        "solution": "Set count to zero, loop over the values, and increment count when value > 0. Return count after the loop. An empty list returns 0."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-lists-tuples-and-dictionaries",
+      "courseId": "python",
+      "title": "Lists, tuples, and dictionaries",
+      "summary": "Choose and update collections with an accurate model of references.",
+      "objectives": [
+        "Choose and update collections with an accurate model of references."
+      ],
+      "sections": [
+        {
+          "heading": "Choose a structure",
+          "paragraphs": [
+            "A list stores an ordered sequence and can be changed in place. Use it for a reading log whose entries can be appended or removed. A tuple also stores an ordered sequence, but its elements cannot be reassigned through that tuple. A dictionary associates unique keys with values, making a meaningful identifier useful for lookup. A tuple can still contain a mutable object, so an immutable outer container does not guarantee that everything inside it is immutable."
+          ]
+        },
+        {
+          "heading": "Read and change values",
+          "paragraphs": [
+            "Indexes start at zero and negative indexes count from the end. A slice produces a new list containing selected references; it is a shallow copy, so nested mutable elements are still shared. Assignment of one list to another name does not copy the list at all. In the example both names refer to the same object, so the first print shows [2, 4, 6]. Copying the outer list before appending produces [2, 4, 6, 8] without adding 8 to the original."
+          ],
+          "code": {
+            "language": "python",
+            "source": "pages = [2, 4]\nother = pages\nother.append(6)\nprint(pages)\ncopy = pages.copy()\ncopy.append(8)\nprint(copy)"
+          }
+        },
+        {
+          "heading": "Use meaningful keys",
+          "paragraphs": [
+            "A dictionary lookup with square brackets raises KeyError if the key is absent. Use get when an absent key has a meaningful default, or test membership with in when you must distinguish a missing key from a stored None. Updating an existing key replaces its value; inserting a new key adds an entry. Iterating directly over a dictionary yields keys. Use items() when both key and value are needed, and avoid changing the dictionary size during that iteration."
+          ]
+        },
+        {
+          "heading": "Model a small record",
+          "paragraphs": [
+            "For a small application, a list of dictionaries can represent records such as {'title': 'Python', 'pages': 12}. Validate the fields before relying on them: a missing title and a page count of zero are different situations. If a program needs fast lookup by unique title, a dictionary keyed by title may be clearer. Think about duplicate keys: the later assignment replaces the earlier value, which may be wrong if the data must preserve every session."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Create a dictionary mapping two book names to page counts. How can you safely get a count for a missing book?",
+        "solution": "For example, counts = {\"A\": 12, \"B\": 0}; counts.get(\"C\", 0) returns 0. If missing must be distinguishable from a zero count, check \"C\" in counts first."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-sets-and-comprehensions",
+      "courseId": "python",
+      "title": "Sets and comprehensions",
+      "summary": "Remove duplicates and transform collections while keeping intent clear.",
+      "objectives": [
+        "Remove duplicates and transform collections while keeping intent clear."
+      ],
+      "sections": [
+        {
+          "heading": "Represent uniqueness",
+          "paragraphs": [
+            "A set stores distinct hashable values. It is useful for asking whether a tag has already appeared or which skills two collections share. A set is not a sequence: do not rely on an index or on a stable iteration order. An empty set is written set(), because {} creates an empty dictionary. Mutable lists cannot be set members; a tuple can be used when all its members are hashable and the tuple is an appropriate representation."
+          ]
+        },
+        {
+          "heading": "Normalize deliberately",
+          "paragraphs": [
+            "Different spellings are different strings. The example strips surrounding whitespace and uses casefold for a deliberate case-insensitive comparison before creating a set. It prints ['python', 'sql'] because sorted produces a predictable list. Keep the original labels separately if their original spelling matters. Normalization is a domain decision: converting all text to lowercase is inappropriate for case-sensitive identifiers or data that must be displayed exactly as entered."
+          ],
+          "code": {
+            "language": "python",
+            "source": "tags = [' Python ', 'python', 'SQL']\nnormalized = {tag.strip().casefold() for tag in tags}\nprint(sorted(normalized))"
+          }
+        },
+        {
+          "heading": "Read a comprehension",
+          "paragraphs": [
+            "A list comprehension builds a list from an iterable. In [x * 2 for x in values if x > 0], each input is considered in order, the condition filters it, and the expression builds a result. Set and dictionary comprehensions use similar syntax. Comprehensions are useful for small transformations; an ordinary loop is often easier to debug when several branches, error handling, or side effects are involved. Write for the next reader rather than minimizing lines."
+          ]
+        },
+        {
+          "heading": "Reason about combinations",
+          "paragraphs": [
+            "Set union with | contains values in either set; intersection with & contains values in both; difference with - contains values only in the left set. Duplicate inputs do not change a set’s size. For example, {'python', 'sql'} & {'sql', 'git'} gives {'sql'}. If duplicates carry meaning, such as repeated study sessions, a set loses information; retain the original sequence or count occurrences with a dictionary instead. Try empty sets, duplicate strings, and different capitalization to check assumptions. Document your choice."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Given [\" SQL \", \"sql\", \"Python\"], produce unique normalized tags in sorted order.",
+        "solution": "Use sorted({tag.strip().casefold() for tag in tags}). The result is [\"python\", \"sql\"]."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-exceptions-and-tracebacks",
+      "courseId": "python",
+      "title": "Exceptions and tracebacks",
+      "summary": "Identify failures and handle only errors your program can address.",
+      "objectives": [
+        "Identify failures and handle only errors your program can address."
+      ],
+      "sections": [
+        {
+          "heading": "Follow the traceback",
+          "paragraphs": [
+            "A traceback shows where an exception traveled through calls, ending with the exception type and message. Read the final line to understand the failure, then find the most relevant location in your own code. A SyntaxError occurs while Python parses code; an exception such as ValueError occurs while a program runs. Reproduce the error with a small input and keep the full traceback available during debugging rather than guessing from a single line of output."
+          ]
+        },
+        {
+          "heading": "Handle an expected error",
+          "paragraphs": [
+            "Converting user text with int can raise ValueError. Place the operation that may fail inside try and handle that particular exception. In the example, an invalid value prints a clear message; a valid value prints the doubled result. Catching Exception around a large block can conceal an unrelated programming mistake, making debugging harder. Catch only what the program can handle, and keep the protected block small enough to understand which operation failed."
+          ],
+          "code": {
+            "language": "python",
+            "source": "def show_double(text):\n    try:\n        number = int(text)\n    except ValueError:\n        print('Enter a whole number.')\n    else:\n        print(number * 2)\n\nshow_double('4')\nshow_double('oops')"
+          }
+        },
+        {
+          "heading": "Clean up reliably",
+          "paragraphs": [
+            "The else suite runs only when the try suite completes without an exception. A finally suite runs during normal exit or exception propagation and is useful for cleanup that must occur in either case. For resources such as files, a with statement is normally clearer because the context manager handles cleanup. Do not return from finally to silence an exception: that would hide the original failure from the caller. If a problem cannot be handled here, allow it to propagate or add context and re-raise it."
+          ]
+        },
+        {
+          "heading": "Decide what the caller needs",
+          "paragraphs": [
+            "A function can raise a specific exception when an input violates its contract, allowing the caller to decide how to report it. For example, converting a page count may succeed for -2, but the application can still reject that value with ValueError. Include a useful message without exposing secrets. Test valid input, malformed input, and validly formatted but unacceptable input separately. KeyboardInterrupt and SystemExit are not ordinary input errors; programs should normally let them work as intended."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Explain how to handle a non-numeric page count and reject a negative count.",
+        "solution": "Use int inside try/except ValueError for malformed text. After conversion, check count < 0 and report or raise a separate ValueError. Zero may be accepted if the application allows it."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-files-and-context-managers",
+      "courseId": "python",
+      "title": "Files and context managers",
+      "summary": "Read structured data without confusing successful parsing with valid meaning.",
+      "objectives": [
+        "Use explicit encodings and explain read, append, and write modes"
+      ],
+      "sections": [
+        {
+          "heading": "Resources and text encoding",
+          "paragraphs": [
+            "A file combines external state with a resource lifecycle. Opening it may fail because it is missing, inaccessible or not a regular readable file; reading can fail later as well. A with block arranges for the file object to close when control leaves the block, including when an exception escapes. Do not assume that eventual garbage collection is a timely resource-management strategy.",
+            "Choose an encoding explicitly when your file format defines one. UTF-8 is a common portable choice for text, but arbitrary bytes are not automatically valid UTF-8. Distinguish a filesystem problem from a decoding problem so the message points to the right repair. A path is a location description, not the file contents. pathlib makes many path operations clearer, while the operating system still decides permissions, naming and actual I/O behavior."
+          ]
+        },
+        {
+          "heading": "Structured formats have schemas",
+          "paragraphs": [
+            "JSON represents objects, arrays, strings, numbers, booleans and null with a defined syntax. json.load handles that syntax; it does not prove that a decoded object matches your application's record rules. A document can be valid JSON yet contain a negative duration or an unexpected top-level string. Validate the overall shape and each field before performing calculations. Treat unknown or missing fields according to an explicit compatibility policy.",
+            "CSV is not reliably parsed by splitting every line on a comma. Quoted fields can contain commas, quotation marks and line breaks. Use the csv module with an agreed dialect, header policy and newline handling. The parser returns text values, so numeric columns still need conversion and validation. File size and row-count limits matter for untrusted input; a correct parser does not by itself prevent a user from supplying more data than your tool can safely process.",
+            "Expected result: Networks, gently\n55"
+          ],
+          "code": {
+            "language": "python",
+            "source": "import csv\nimport io\n\nsource = io.StringIO('title,minutes\\n\"Networks, gently\",30\\nPython,25\\n')\nrows = list(csv.DictReader(source))\ntotal = sum(int(row[\"minutes\"]) for row in rows)\nprint(rows[0][\"title\"])\nprint(total)"
+          }
+        },
+        {
+          "heading": "Avoid partial or destructive writes",
+          "paragraphs": [
+            "Writing directly over an important file can leave it truncated if the process fails halfway through. For a small local tool, a common improvement is to write a complete temporary file in the same directory, close it, and then replace the intended destination. This helps avoid readers seeing a partially written document, but exact durability and replacement behavior depend on the filesystem and operating system. Backups and recovery rules remain separate concerns.",
+            "Keep a calculation function independent of file paths so it can be tested with an in-memory collection. Add I/O tests with temporary directories rather than overwriting a real personal document. Include empty files, malformed syntax, missing required fields, Unicode text and invalid numeric values. A useful importer reports which record failed and does not silently label a partially processed dataset as complete."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "The text {\"minutes\": -7} is valid JSON. Why must the import still reject it for a nonnegative-duration domain?",
+        "solution": "The JSON parser only recognizes the document structure and values. A separate domain validator must enforce minutes >= 0 and the expected field types. Treating parser success as proof of valid data allows syntactically correct but nonsensical records into calculations."
+      },
+      "references": [
+        {
+          "label": "Python standard library",
+          "url": "https://docs.python.org/3/library/"
+        },
+        {
+          "label": "Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-modules-and-environments",
+      "courseId": "python",
+      "title": "Modules and environments",
+      "summary": "Package small responsibilities without hiding startup or dependency assumptions.",
+      "objectives": [
+        "Distinguish standard-library imports and third-party dependencies"
+      ],
+      "sections": [
+        {
+          "heading": "Modules keep responsibilities visible",
+          "paragraphs": [
+            "A module is a Python source unit with its own namespace. Importing it makes its definitions available to another module and normally executes its top-level code on the first import in a process. That is why a utility module should not unexpectedly ask for input, delete a file or launch a long-running report as an import side effect. Put reusable calculations in functions and deliberate application startup behind a main guard.",
+            "An import name can accidentally resolve to your own file instead of the intended standard library. Naming a script json.py, for example, can confuse imports of json from that project. When a library behaves strangely, inspect the module location and interpreter rather than assuming the official module is broken. Organize a small project into a few meaningful responsibilities before adding a deep hierarchy of packages."
+          ]
+        },
+        {
+          "heading": "Environments and dependencies",
+          "paragraphs": [
+            "A virtual environment gives a project its own installed package set built on a chosen Python installation. It is useful for avoiding accidental dependency mixing between projects, not for hiding application source or acting as a security boundary. Keep the environment directory out of version control and record enough configuration to recreate it. Use the environment's interpreter to run pip so installation and execution refer to the same Python.",
+            "This guide's programs need only the standard library. For future third-party dependencies, add a package because the project needs it, read its documentation and license, and record compatible versions. A copied requirements file does not guarantee that every platform receives the same low-level binaries or behavior. Test installation and execution in the environment you intend to support rather than treating a successful installation message as proof of application correctness."
+          ]
+        },
+        {
+          "heading": "A command-line boundary",
+          "paragraphs": [
+            "A command-line interface should explain accepted arguments, reject malformed input and return a meaningful exit status. argparse handles many mechanics, including help text and basic conversion, while your program still checks domain rules. A file argument can be syntactically valid but refer to a missing or malformed dataset. Keep command parsing outside the calculation so the same function remains useful from tests or a future graphical interface.",
+            "Use a small main function that receives arguments, calls the application operation and returns an integer status. A main guard can pass that result to SystemExit. Print normal output to standard output and diagnostics to standard error when composing shell tools. The exact messages and statuses are part of the user's interface: give a repairable reason for failure, and avoid burying it under an enormous traceback for an expected input mistake.",
+            "Expected result: Run: python3 total.py 20 35\nOutput: 55\nRun: python3 total.py --help\nOutput: generated usage and argument descriptions"
+          ],
+          "code": {
+            "language": "python",
+            "source": "import argparse\n\ndef total_minutes(values):\n    if any(value < 0 for value in values):\n        raise ValueError(\"minutes must not be negative\")\n    return sum(values)\n\ndef main(argv=None):\n    parser = argparse.ArgumentParser(description=\"Total study minutes\")\n    parser.add_argument(\"minutes\", nargs=\"*\", type=int)\n    args = parser.parse_args(argv)\n    try:\n        result = total_minutes(args.minutes)\n    except ValueError as error:\n        parser.error(str(error))\n    print(result)\n    return 0\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())"
+          }
+        }
+      ],
+      "exercise": {
+        "prompt": "Why should importing a function from total.py not immediately print a report?",
+        "solution": "Top-level code executes during import. Move report execution into main and call it only inside if __name__ == \"__main__\". Tests can then import total_minutes without parsing test-runner arguments or producing unrelated output."
+      },
+      "references": [
+        {
+          "label": "Python standard library",
+          "url": "https://docs.python.org/3/library/"
+        },
+        {
+          "label": "Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-tests-and-debugging",
+      "courseId": "python",
+      "title": "Tests and debugging",
+      "summary": "Build evidence around contracts rather than around implementation details.",
+      "objectives": [
+        "Choose normal, empty, invalid, and boundary examples"
+      ],
+      "sections": [
+        {
+          "heading": "Tests are executable claims",
+          "paragraphs": [
+            "A test arranges inputs, performs an operation and compares the observed behavior with an expected result. It is strongest when the expectation comes from the contract or an independently worked example rather than a copy of the implementation. Testing the sum function by repeating the same buggy sum loop in the expected-value calculation can make both sides agree for the wrong reason. Use small values whose correct answer you can explain manually.",
+            "Cover normal cases, boundary cases and the specified failure cases. For an average calculation, useful examples include several observations, one observation, zero-valued observations and no observations. For a validator, assert the exception type and a useful aspect of its message where appropriate. Avoid tests that depend on the current clock, a personal folder or a remote service unless that dependency is the actual subject of the test."
+          ]
+        },
+        {
+          "heading": "Test boundaries without coupling internals",
+          "paragraphs": [
+            "A unit test usually focuses on a small behavior with controlled dependencies. An integration test checks that cooperating pieces work together, such as parsing a temporary file and feeding the resulting records into a report. Both are useful, but they answer different questions. A thousand isolated tests cannot prove that a command-line argument reaches the intended calculation if no test exercises that connection.",
+            "Do not test private implementation details just because they are easy to inspect. A refactoring that preserves the public contract should not require rewriting every assertion. Make the observable behavior clear: returned values, deliberate state changes and reported failures. Temporary directories isolate file tests, and injected collaborators can avoid unnecessary real network calls. A test suite is also code, so keep its data and names readable.",
+            "Expected result: The runner reports 3 passing tests. Timing and formatting depend on the Python version."
+          ],
+          "code": {
+            "language": "python",
+            "source": "import unittest\n\ndef average(values):\n    return None if not values else sum(values) / len(values)\n\nclass AverageTests(unittest.TestCase):\n    def test_two_values(self):\n        self.assertEqual(average([20, 40]), 30)\n\n    def test_empty_is_missing(self):\n        self.assertIsNone(average([]))\n\n    def test_zero_is_observed(self):\n        self.assertEqual(average([0]), 0)\n\nif __name__ == \"__main__\":\n    unittest.main()"
+          }
+        },
+        {
+          "heading": "Type hints and feedback layers",
+          "paragraphs": [
+            "Type annotations communicate intended shapes to readers and analysis tools. Ordinary Python does not enforce them automatically at runtime. A parameter annotated as int can still receive a string unless the caller or validation prevents it. Use annotations to clarify contracts and a static checker when the project benefits, while retaining runtime validation for external data. A successful type check and a successful test suite provide different kinds of evidence.",
+            "When a test fails, read the smallest relevant difference and repair the underlying behavior rather than loosening the assertion until it passes. Add a regression example for an actual defect, then consider the neighboring boundary. Passing tests do not prove a program has no defects; they show that the specified checked examples currently behave as expected. This honest limit helps you choose additional tests based on risk instead of chasing a decorative coverage number."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why should a test for a three-record total use an independently calculated expected number?",
+        "solution": "If the expected value repeats the production loop, the same mistake may occur in both places. Choose tiny records, calculate the total by hand and state that number in the test. Then add a different boundary case rather than duplicating the implementation."
+      },
+      "references": [
+        {
+          "label": "Python standard library",
+          "url": "https://docs.python.org/3/library/"
+        },
+        {
+          "label": "Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-classes-and-data-models",
+      "courseId": "python",
+      "title": "Classes and data models",
+      "summary": "Use classes when they improve the domain model and keep rules close to state.",
+      "objectives": [
+        "Represent state and behavior with a small class"
+      ],
+      "sections": [
+        {
+          "heading": "When state needs a home",
+          "paragraphs": [
+            "A class defines a type whose instances can keep related state and provide operations over it. Use an object when its identity, invariants or state transitions improve the model. Do not create a class merely because a file contains several functions; a straightforward function and dictionary may be enough for a small stateless transformation. The useful question is whether grouping the data and behavior makes invalid use harder to express.",
+            "The self parameter identifies the current instance in an ordinary method. Instance attributes belong to that object, while class attributes are looked up through the class and can accidentally become shared mutable state. A list placed on the class is not automatically a fresh list for every instance. Initialize per-instance mutable data inside the initializer, and test that changing one instance does not alter another."
+          ]
+        },
+        {
+          "heading": "Invariants and data-oriented helpers",
+          "paragraphs": [
+            "An invariant is a rule that every valid instance must preserve. A reading session may require a nonblank title and a nonnegative whole-number duration. Validate at creation and at every operation that can change the relevant state. Merely naming an attribute with a leading underscore communicates a convention; it does not create a security boundary against other Python code. Design APIs for cooperating programmers and validate external input before constructing domain objects.",
+            "A dataclass can generate common methods for a data-oriented object, reducing repetitive initializer and representation code. It does not infer your domain rules. A frozen dataclass prevents ordinary attribute assignment, but any mutable object referenced by one of its fields can still change. If you want values that are easy to reason about, combine constrained field types, immutable components and explicit validation rather than assuming one decorator guarantees deep immutability.",
+            "Expected result: Python 25"
+          ],
+          "code": {
+            "language": "python",
+            "source": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Session:\n    title: str\n    minutes: int\n\n    def __post_init__(self):\n        if not self.title.strip():\n            raise ValueError(\"title must not be blank\")\n        if type(self.minutes) is not int or self.minutes < 0:\n            raise ValueError(\"minutes must be a nonnegative integer\")\n\nsession = Session(\"Python\", 25)\nprint(session.title, session.minutes)"
+          }
+        },
+        {
+          "heading": "Composition and a careful next step",
+          "paragraphs": [
+            "Composition builds larger behavior by giving an object collaborators with narrower responsibilities. A report service can receive a record source rather than inheriting every possible file reader. This keeps I/O replaceable in tests. Inheritance is useful when one type genuinely satisfies another type's behavioral contract, but a family resemblance in names is not enough. If a subclass rejects inputs the parent promises to accept, callers can be surprised.",
+            "Keep this first model modest. Know how to construct an instance, inspect its state, call a method and explain which rules the method preserves. Then explore protocols, properties, inheritance and resource managers with specific problems. A class diagram is not a substitute for executable examples. Test that invalid construction fails clearly and that a successful operation cannot leave the object in a partially valid state."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why can a class attribute notes = [] make two learner instances share notes?",
+        "solution": "Attribute lookup can find the one list attached to the class. Mutating it affects what both instances observe. Assign self.notes = [] in the initializer to give each instance a distinct list, and test two instances together to detect accidental sharing."
+      },
+      "references": [
+        {
+          "label": "Python standard library",
+          "url": "https://docs.python.org/3/library/"
+        },
+        {
+          "label": "Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-csv-and-json-data",
+      "courseId": "python",
+      "title": "CSV and JSON data",
+      "summary": "Read structured data without confusing successful parsing with valid meaning.",
+      "objectives": [
+        "Read structured records and validate expected fields"
+      ],
+      "sections": [
+        {
+          "heading": "Resources and text encoding",
+          "paragraphs": [
+            "A file combines external state with a resource lifecycle. Opening it may fail because it is missing, inaccessible or not a regular readable file; reading can fail later as well. A with block arranges for the file object to close when control leaves the block, including when an exception escapes. Do not assume that eventual garbage collection is a timely resource-management strategy.",
+            "Choose an encoding explicitly when your file format defines one. UTF-8 is a common portable choice for text, but arbitrary bytes are not automatically valid UTF-8. Distinguish a filesystem problem from a decoding problem so the message points to the right repair. A path is a location description, not the file contents. pathlib makes many path operations clearer, while the operating system still decides permissions, naming and actual I/O behavior."
+          ]
+        },
+        {
+          "heading": "Structured formats have schemas",
+          "paragraphs": [
+            "JSON represents objects, arrays, strings, numbers, booleans and null with a defined syntax. json.load handles that syntax; it does not prove that a decoded object matches your application's record rules. A document can be valid JSON yet contain a negative duration or an unexpected top-level string. Validate the overall shape and each field before performing calculations. Treat unknown or missing fields according to an explicit compatibility policy.",
+            "CSV is not reliably parsed by splitting every line on a comma. Quoted fields can contain commas, quotation marks and line breaks. Use the csv module with an agreed dialect, header policy and newline handling. The parser returns text values, so numeric columns still need conversion and validation. File size and row-count limits matter for untrusted input; a correct parser does not by itself prevent a user from supplying more data than your tool can safely process.",
+            "Expected result: Networks, gently\n55"
+          ],
+          "code": {
+            "language": "python",
+            "source": "import csv\nimport io\n\nsource = io.StringIO('title,minutes\\n\"Networks, gently\",30\\nPython,25\\n')\nrows = list(csv.DictReader(source))\ntotal = sum(int(row[\"minutes\"]) for row in rows)\nprint(rows[0][\"title\"])\nprint(total)"
+          }
+        },
+        {
+          "heading": "Avoid partial or destructive writes",
+          "paragraphs": [
+            "Writing directly over an important file can leave it truncated if the process fails halfway through. For a small local tool, a common improvement is to write a complete temporary file in the same directory, close it, and then replace the intended destination. This helps avoid readers seeing a partially written document, but exact durability and replacement behavior depend on the filesystem and operating system. Backups and recovery rules remain separate concerns.",
+            "Keep a calculation function independent of file paths so it can be tested with an in-memory collection. Add I/O tests with temporary directories rather than overwriting a real personal document. Include empty files, malformed syntax, missing required fields, Unicode text and invalid numeric values. A useful importer reports which record failed and does not silently label a partially processed dataset as complete."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "The text {\"minutes\": -7} is valid JSON. Why must the import still reject it for a nonnegative-duration domain?",
+        "solution": "The JSON parser only recognizes the document structure and values. A separate domain validator must enforce minutes >= 0 and the expected field types. Treating parser success as proof of valid data allows syntactically correct but nonsensical records into calculations."
+      },
+      "references": [
+        {
+          "label": "Python standard library",
+          "url": "https://docs.python.org/3/library/"
+        },
+        {
+          "label": "Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-command-line-tools",
+      "courseId": "python",
+      "title": "Command-line tools",
+      "summary": "Package small responsibilities without hiding startup or dependency assumptions.",
+      "objectives": [
+        "Separate argument parsing from application logic"
+      ],
+      "sections": [
+        {
+          "heading": "Modules keep responsibilities visible",
+          "paragraphs": [
+            "A module is a Python source unit with its own namespace. Importing it makes its definitions available to another module and normally executes its top-level code on the first import in a process. That is why a utility module should not unexpectedly ask for input, delete a file or launch a long-running report as an import side effect. Put reusable calculations in functions and deliberate application startup behind a main guard.",
+            "An import name can accidentally resolve to your own file instead of the intended standard library. Naming a script json.py, for example, can confuse imports of json from that project. When a library behaves strangely, inspect the module location and interpreter rather than assuming the official module is broken. Organize a small project into a few meaningful responsibilities before adding a deep hierarchy of packages."
+          ]
+        },
+        {
+          "heading": "Environments and dependencies",
+          "paragraphs": [
+            "A virtual environment gives a project its own installed package set built on a chosen Python installation. It is useful for avoiding accidental dependency mixing between projects, not for hiding application source or acting as a security boundary. Keep the environment directory out of version control and record enough configuration to recreate it. Use the environment's interpreter to run pip so installation and execution refer to the same Python.",
+            "This guide's programs need only the standard library. For future third-party dependencies, add a package because the project needs it, read its documentation and license, and record compatible versions. A copied requirements file does not guarantee that every platform receives the same low-level binaries or behavior. Test installation and execution in the environment you intend to support rather than treating a successful installation message as proof of application correctness."
+          ]
+        },
+        {
+          "heading": "A command-line boundary",
+          "paragraphs": [
+            "A command-line interface should explain accepted arguments, reject malformed input and return a meaningful exit status. argparse handles many mechanics, including help text and basic conversion, while your program still checks domain rules. A file argument can be syntactically valid but refer to a missing or malformed dataset. Keep command parsing outside the calculation so the same function remains useful from tests or a future graphical interface.",
+            "Use a small main function that receives arguments, calls the application operation and returns an integer status. A main guard can pass that result to SystemExit. Print normal output to standard output and diagnostics to standard error when composing shell tools. The exact messages and statuses are part of the user's interface: give a repairable reason for failure, and avoid burying it under an enormous traceback for an expected input mistake.",
+            "Expected result: Run: python3 total.py 20 35\nOutput: 55\nRun: python3 total.py --help\nOutput: generated usage and argument descriptions"
+          ],
+          "code": {
+            "language": "python",
+            "source": "import argparse\n\ndef total_minutes(values):\n    if any(value < 0 for value in values):\n        raise ValueError(\"minutes must not be negative\")\n    return sum(values)\n\ndef main(argv=None):\n    parser = argparse.ArgumentParser(description=\"Total study minutes\")\n    parser.add_argument(\"minutes\", nargs=\"*\", type=int)\n    args = parser.parse_args(argv)\n    try:\n        result = total_minutes(args.minutes)\n    except ValueError as error:\n        parser.error(str(error))\n    print(result)\n    return 0\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())"
+          }
+        }
+      ],
+      "exercise": {
+        "prompt": "Why should importing a function from total.py not immediately print a report?",
+        "solution": "Top-level code executes during import. Move report execution into main and call it only inside if __name__ == \"__main__\". Tests can then import total_minutes without parsing test-runner arguments or producing unrelated output."
+      },
+      "references": [
+        {
+          "label": "Python standard library",
+          "url": "https://docs.python.org/3/library/"
+        },
+        {
+          "label": "Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-mini-project-data-summary",
+      "courseId": "python",
+      "title": "Mini project: data summary",
+      "summary": "Connect parsing, validation, calculation, errors and testing in one complete program.",
+      "objectives": [
+        "Combine functions, collections, files, and tests in one program"
+      ],
+      "sections": [
+        {
+          "heading": "Specify the reading-ledger contract",
+          "paragraphs": [
+            "Our capstone reads a JSON array of reading sessions and prints total minutes grouped by title. Each record must be an object with exactly title and minutes fields. Titles are trimmed, must remain nonblank and are grouped case-sensitively in this edition. Durations are nonnegative integers, with Booleans rejected explicitly. The program validates the complete input before printing a success report, so a bad later record cannot leave a partial report that looks complete.",
+            "This is a small local command-line tool, not a secure service for arbitrary-size uploads. The boundary below rejects files over one megabyte before parsing, and checks the byte count again after reading; a production service would add stronger streaming and filesystem threat assumptions. It also rejects nonstandard JSON constants and duplicate object fields to keep the accepted format predictable. A normal reading session with zero minutes is accepted; an empty dataset produces an explicit no-sessions message."
+          ]
+        },
+        {
+          "heading": "Separate adapters from a pure core",
+          "paragraphs": [
+            "The loader handles paths, bytes, UTF-8 and JSON. The validator handles shape, allowed fields and domain values. The summarizer receives only accepted records and computes a new mapping without changing its input. The CLI chooses output and an exit code. These boundaries let a test check calculations without touching the filesystem, while a separate integration check verifies a real command and file.",
+            "Walk one example through the design before typing the full program. Two Python sessions of 25 and 35 minutes become one Python total of 60; a Java session of 20 remains a second key. Sorting the titles makes the output deterministic. A malformed minutes value in any row stops the report and names that row. We deliberately avoid silently guessing that the text \"25\" is numeric, because accepting two schema types complicates validation and can conceal an upstream mistake."
+          ]
+        },
+        {
+          "heading": "Complete implementation and verification plan",
+          "paragraphs": [
+            "Save the implementation as ledger.py and the sample input as sessions.json. Run python3 ledger.py sessions.json from the directory containing both files. For the shown sample, the report is Java:20 minutes, Python:60 minutes and Total:80 minutes on separate lines. The parser help explains the positional file argument. Expected input failures print an Error message to standard error and return status 2; unexpected programming defects are not disguised as a successful empty report.",
+            "The accompanying checks exercise the core's happy path, empty dataset, rejection of Boolean durations, a negative value and extra fields. Add an integration test using a temporary file, then run the actual CLI with malformed JSON and a missing path. Passing these cases is useful evidence, not a security audit or a claim that every filesystem race has been eliminated. Review the code yourself and extend the requirements deliberately before adding dates, persistence updates or a graphical interface.",
+            "Expected result: Java: 20 minutes\nPython: 60 minutes\nTotal: 80 minutes"
+          ],
+          "code": {
+            "language": "python",
+            "source": "import argparse\nimport json\nimport sys\nfrom pathlib import Path\n\nMAX_BYTES = 1_000_000\n\ndef reject_constant(value):\n    raise ValueError(\"nonstandard JSON constant: \" + value)\n\ndef unique_fields(pairs):\n    result = {}\n    for key, value in pairs:\n        if key in result:\n            raise ValueError(\"duplicate JSON field: \" + key)\n        result[key] = value\n    return result\n\ndef validate_records(data):\n    if not isinstance(data, list):\n        raise ValueError(\"top level must be an array\")\n    records = []\n    for row, item in enumerate(data, start=1):\n        if not isinstance(item, dict) or set(item) != {\"title\", \"minutes\"}:\n            raise ValueError(f\"row {row}: expected title and minutes fields\")\n        title, minutes = item[\"title\"], item[\"minutes\"]\n        if not isinstance(title, str) or not title.strip():\n            raise ValueError(f\"row {row}: title must be nonblank text\")\n        if type(minutes) is not int or minutes < 0:\n            raise ValueError(f\"row {row}: minutes must be a nonnegative integer\")\n        records.append({\"title\": title.strip(), \"minutes\": minutes})\n    return records\n\ndef load_records(path):\n    if path.stat().st_size > MAX_BYTES:\n        raise ValueError(\"input exceeds the one-megabyte limit\")\n    raw = path.read_bytes()\n    if len(raw) > MAX_BYTES:\n        raise ValueError(\"input exceeds the one-megabyte limit\")\n    data = json.loads(raw.decode(\"utf-8\"), parse_constant=reject_constant,\n                      object_pairs_hook=unique_fields)\n    return validate_records(data)\n\ndef summarize(records):\n    totals = {}\n    for record in records:\n        title = record[\"title\"]\n        totals[title] = totals.get(title, 0) + record[\"minutes\"]\n    return totals\n\ndef main(argv=None):\n    parser = argparse.ArgumentParser(description=\"Summarize a reading ledger\")\n    parser.add_argument(\"file\", type=Path)\n    args = parser.parse_args(argv)\n    try:\n        records = load_records(args.file)\n    except (OSError, UnicodeError, ValueError) as error:\n        print(f\"Error: {error}\", file=sys.stderr)\n        return 2\n    totals = summarize(records)\n    if not records:\n        print(\"No sessions.\")\n    for title in sorted(totals):\n        print(f\"{title}: {totals[title]} minutes\")\n    print(f\"Total: {sum(totals.values())} minutes\")\n    return 0\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())"
+          }
+        },
+        {
+          "heading": "A small input fixture",
+          "paragraphs": [
+            "Save this supporting example as a separate file alongside the program."
+          ],
+          "code": {
+            "language": "json",
+            "source": "[\n  {\"title\": \"Python\", \"minutes\": 25},\n  {\"title\": \"Java\", \"minutes\": 20},\n  {\"title\": \"Python\", \"minutes\": 35}\n]"
+          }
+        },
+        {
+          "heading": "Core checks; run python3 -m unittest test_ledger.py",
+          "paragraphs": [
+            "Expected result: The runner reports 3 passing tests, including 3 invalid-row subtests."
+          ],
+          "code": {
+            "language": "python",
+            "source": "import unittest\nfrom ledger import summarize, validate_records\n\nclass LedgerTests(unittest.TestCase):\n    def test_grouping(self):\n        rows = validate_records([\n            {\"title\": \"Python\", \"minutes\": 25},\n            {\"title\": \" Python \", \"minutes\": 35}])\n        self.assertEqual(summarize(rows), {\"Python\": 60})\n\n    def test_empty(self):\n        self.assertEqual(summarize(validate_records([])), {})\n\n    def test_invalid_rows(self):\n        for row in ({\"title\": \"Python\", \"minutes\": True},\n                    {\"title\": \"Python\", \"minutes\": -1},\n                    {\"title\": \"Python\", \"minutes\": 3, \"extra\": 1}):\n            with self.subTest(row=row):\n                with self.assertRaises(ValueError):\n                    validate_records([row])\n\nif __name__ == \"__main__\":\n    unittest.main()"
+          }
+        }
+      ],
+      "exercise": {
+        "prompt": "Add a minimum-minutes command-line filter without hiding invalid source records. Specify when filtering happens and add two tests.",
+        "solution": "Parse the threshold as an integer, reject a negative threshold, load and validate all records, then filter accepted records before summarizing. Test a boundary session exactly at the threshold and a malformed row below the threshold; that row must still fail validation rather than being silently skipped."
+      },
+      "references": [
+        {
+          "label": "Python standard library",
+          "url": "https://docs.python.org/3/library/"
+        },
+        {
+          "label": "Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-type-hints-and-readable-contracts",
+      "courseId": "python",
+      "title": "Type hints and readable contracts",
+      "summary": "Build evidence around contracts rather than around implementation details.",
+      "objectives": [
+        "Explain what type annotations document and what they do not enforce automatically"
+      ],
+      "sections": [
+        {
+          "heading": "Tests are executable claims",
+          "paragraphs": [
+            "A test arranges inputs, performs an operation and compares the observed behavior with an expected result. It is strongest when the expectation comes from the contract or an independently worked example rather than a copy of the implementation. Testing the sum function by repeating the same buggy sum loop in the expected-value calculation can make both sides agree for the wrong reason. Use small values whose correct answer you can explain manually.",
+            "Cover normal cases, boundary cases and the specified failure cases. For an average calculation, useful examples include several observations, one observation, zero-valued observations and no observations. For a validator, assert the exception type and a useful aspect of its message where appropriate. Avoid tests that depend on the current clock, a personal folder or a remote service unless that dependency is the actual subject of the test."
+          ]
+        },
+        {
+          "heading": "Test boundaries without coupling internals",
+          "paragraphs": [
+            "A unit test usually focuses on a small behavior with controlled dependencies. An integration test checks that cooperating pieces work together, such as parsing a temporary file and feeding the resulting records into a report. Both are useful, but they answer different questions. A thousand isolated tests cannot prove that a command-line argument reaches the intended calculation if no test exercises that connection.",
+            "Do not test private implementation details just because they are easy to inspect. A refactoring that preserves the public contract should not require rewriting every assertion. Make the observable behavior clear: returned values, deliberate state changes and reported failures. Temporary directories isolate file tests, and injected collaborators can avoid unnecessary real network calls. A test suite is also code, so keep its data and names readable.",
+            "Expected result: The runner reports 3 passing tests. Timing and formatting depend on the Python version."
+          ],
+          "code": {
+            "language": "python",
+            "source": "import unittest\n\ndef average(values):\n    return None if not values else sum(values) / len(values)\n\nclass AverageTests(unittest.TestCase):\n    def test_two_values(self):\n        self.assertEqual(average([20, 40]), 30)\n\n    def test_empty_is_missing(self):\n        self.assertIsNone(average([]))\n\n    def test_zero_is_observed(self):\n        self.assertEqual(average([0]), 0)\n\nif __name__ == \"__main__\":\n    unittest.main()"
+          }
+        },
+        {
+          "heading": "Type hints and feedback layers",
+          "paragraphs": [
+            "Type annotations communicate intended shapes to readers and analysis tools. Ordinary Python does not enforce them automatically at runtime. A parameter annotated as int can still receive a string unless the caller or validation prevents it. Use annotations to clarify contracts and a static checker when the project benefits, while retaining runtime validation for external data. A successful type check and a successful test suite provide different kinds of evidence.",
+            "When a test fails, read the smallest relevant difference and repair the underlying behavior rather than loosening the assertion until it passes. Add a regression example for an actual defect, then consider the neighboring boundary. Passing tests do not prove a program has no defects; they show that the specified checked examples currently behave as expected. This honest limit helps you choose additional tests based on risk instead of chasing a decorative coverage number."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why should a test for a three-record total use an independently calculated expected number?",
+        "solution": "If the expected value repeats the production loop, the same mistake may occur in both places. Choose tiny records, calculate the total by hand and state that number in the test. Then add a different boundary case rather than duplicating the implementation."
+      },
+      "references": [
+        {
+          "label": "Python standard library",
+          "url": "https://docs.python.org/3/library/"
+        },
+        {
+          "label": "Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-iterators-and-generators",
+      "courseId": "python",
+      "title": "Iterators and generators",
+      "summary": "Choose eagerly stored results or progressive computation deliberately.",
+      "objectives": [
+        "Explain lazy iteration and one-pass consumption"
+      ],
+      "sections": [
+        {
+          "heading": "An iterable is a source of successive values",
+          "paragraphs": [
+            "An iterable can provide an iterator; an iterator supplies successive values until it is exhausted. A list is an iterable that keeps its elements available for repeated traversal. A generator iterator usually computes the next value only when requested and remembers enough state to resume. This distinction matters when input is large or arrives gradually. You can process one record at a time without first building a list containing every transformed record.",
+            "Laziness changes when work happens, not the meaning you should promise. An exception inside a generator may occur during iteration rather than when the generator object is created. Once exhausted, a generator does not automatically restart. If two later operations both need all the results, you must choose between regenerating the values and storing them. Do not advertise memory savings while immediately converting every generator to a large list."
+          ]
+        },
+        {
+          "heading": "Comprehensions express simple transformations",
+          "paragraphs": [
+            "A list comprehension combines iteration, an optional filter and a result expression. It is a readable choice for a short transformation such as squaring accepted numbers. A dictionary comprehension builds key-value associations and a set comprehension builds distinct values. The result type changes the semantics: a set can remove duplicates and a dictionary can replace earlier entries with the same key. Compact syntax does not remove the need for a collision or ordering policy.",
+            "Keep complicated validation, error handling and multiple side effects in a named function or ordinary loop. Several nested comprehensions can hide the amount of work and the order of evaluation. A good test is whether you can read the expression aloud without losing track of which variable belongs to which source. If not, expand it. Clarity in a small pipeline is more useful than proving that everything can fit on one line."
+          ]
+        },
+        {
+          "heading": "A generator with a visible contract",
+          "paragraphs": [
+            "The example yields only nonnegative durations. It does not cache earlier results and it does not know what later consumers will do. Each next request resumes the loop until it finds another accepted value or reaches the end. That makes it suitable for connecting a record reader to a calculation. If the source itself is expensive or stateful, document whether it can be traversed again and who is responsible for closing any associated resources.",
+            "Build a tiny trace before combining many lazy stages. First inspect one generated value, then consume the remainder and explain why the first value is no longer present. Test empty input, all-rejected input and a failure halfway through the source. Streaming does not mean errors cannot occur, and a partial report can be misleading if the tool prints a success message before all required input has been validated.",
+            "Expected result: 10\n[20]\n[]\n[0, 4, 16]"
+          ],
+          "code": {
+            "language": "python",
+            "source": "def accepted_minutes(values):\n    for value in values:\n        if value >= 0:\n            yield value\n\nstream = accepted_minutes([10, -1, 20])\nprint(next(stream))\nprint(list(stream))\nprint(list(stream))\nprint([n * n for n in range(5) if n % 2 == 0])"
+          }
+        }
+      ],
+      "exercise": {
+        "prompt": "Why can sum(stream) followed by list(stream) produce a total and then an empty list?",
+        "solution": "sum requests values until exhaustion, so the iterator has no values left for the later list call. Create a new generator for the second traversal, or collect values once if repeated access justifies the memory. The correct choice depends on source repeatability and size."
+      },
+      "references": [
+        {
+          "label": "Python standard library",
+          "url": "https://docs.python.org/3/library/"
+        },
+        {
+          "label": "Python tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-packaging-and-documentation",
+      "courseId": "python",
+      "title": "Packaging and documentation",
+      "summary": "Organize, document, and prepare a reproducible Python project.",
+      "objectives": [
+        "Describe a reproducible project environment and usage instructions"
+      ],
+      "sections": [
+        {
+          "heading": "From script to project",
+          "paragraphs": [
+            "A project needs instructions that another person can follow without guessing. Choose a directory for source code, tests, and a README. Describe the program’s purpose, the supported Python versions, and a minimal example with expected output. Keep data files and generated artifacts separate from source. A project can be useful locally without being published to an index; distribution is a separate decision with its own naming and maintenance responsibilities."
+          ]
+        },
+        {
+          "heading": "Isolate dependencies",
+          "paragraphs": [
+            "Create a virtual environment with python3 -m venv .venv (or py -m venv .venv on Windows). Activate it using the command for your shell, or invoke its interpreter directly. Use that interpreter with -m pip so installation and execution target the same environment. A virtual environment is disposable; document how to recreate it and avoid committing its generated contents. Record required dependencies and version constraints rather than assuming a reader has the same packages installed."
+          ]
+        },
+        {
+          "heading": "Describe the build",
+          "paragraphs": [
+            "For a distributable project, pyproject.toml describes project metadata and specifies a build backend in the build-system table. The distribution name used by an installer and the import package name do not have to be identical. Follow the Python Packaging User Guide to select a backend, declare the Python requirement, and build a wheel and source distribution. Read the backend documentation for its exact configuration. Do not publish a name until you are ready to maintain it and have checked that you control that name."
+          ]
+        },
+        {
+          "heading": "Explain usage and verification",
+          "paragraphs": [
+            "A useful README includes installation, a small command or import example, expected results, how to run tests, and a link to the license. Include the input format and error behavior for a command-line program. For example, a reading ledger may accept a JSON file and print totals by title; show a short fixture and the command to run it. State whether examples are for macOS, Linux, or Windows where commands differ. Reproduce the instructions in a fresh environment to uncover missing steps."
+          ]
+        },
+        {
+          "heading": "Keep releases reproducible",
+          "paragraphs": [
+            "Dependencies can change over time. Choose a policy for version constraints and update them deliberately; applications may also use a lock file supported by their chosen tool. Run tests after changing dependencies and include representative empty and invalid inputs. Record a version and maintain a short change history so readers can identify what changed. For public distribution, use a test index first and consult current packaging documentation about trusted publishing and authentication. Never put tokens in source files or examples."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Write a README outline for a reading ledger. What should a new user need to run its tests?",
+        "solution": "Include the Python version, environment creation and dependency installation commands, a sample input and usage command, expected output, and the exact test command. Try these instructions in a fresh environment."
+      },
+      "references": [
+        {
+          "label": "Packaging Python projects",
+          "url": "https://packaging.python.org/en/latest/tutorials/packaging-projects/"
+        },
+        {
+          "label": "Creating virtual environments",
+          "url": "https://docs.python.org/3/library/venv.html"
+        }
+      ],
+      "status": "draft"
     }
   ]
 }

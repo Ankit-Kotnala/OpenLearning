@@ -4294,6 +4294,414 @@
         }
       ],
       "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-loop-empty",
+      "courseId": "python",
+      "topic": "Loops",
+      "difficulty": "Beginner",
+      "prompt": "What does a total initialized to 0 return when its loop visits an empty list?",
+      "options": [
+        {
+          "id": "a",
+          "text": "None"
+        },
+        {
+          "id": "b",
+          "text": "An error"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "The last item"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "The loop body never runs, so the initialized total is returned.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-list-alias",
+      "courseId": "python",
+      "topic": "Collections",
+      "difficulty": "Beginner",
+      "prompt": "What happens when b = a assigns a list to another name and b.append(4) runs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only b changes"
+        },
+        {
+          "id": "b",
+          "text": "A new list is created automatically"
+        },
+        {
+          "id": "c",
+          "text": "Both names refer to the changed list"
+        },
+        {
+          "id": "d",
+          "text": "The list becomes a tuple"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Assignment binds another name to the same list; append mutates that list.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-set-empty",
+      "courseId": "python",
+      "topic": "Sets",
+      "difficulty": "Beginner",
+      "prompt": "Which expression creates an empty set?",
+      "options": [
+        {
+          "id": "a",
+          "text": "{}"
+        },
+        {
+          "id": "b",
+          "text": "[]"
+        },
+        {
+          "id": "c",
+          "text": "set()"
+        },
+        {
+          "id": "d",
+          "text": "()"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Empty braces create a dictionary. The set constructor creates an empty set.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-exception-narrow",
+      "courseId": "python",
+      "topic": "Exceptions",
+      "difficulty": "Beginner",
+      "prompt": "Which exception should generally handle int(\"hello\") failing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "KeyError"
+        },
+        {
+          "id": "b",
+          "text": "FileNotFoundError"
+        },
+        {
+          "id": "c",
+          "text": "ValueError"
+        },
+        {
+          "id": "d",
+          "text": "ZeroDivisionError"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "The string is not a valid integer representation, so int raises ValueError.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-file-with",
+      "courseId": "python",
+      "topic": "Files",
+      "difficulty": "Beginner",
+      "prompt": "What does a with statement normally ensure when working with a file?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The file can never be missing"
+        },
+        {
+          "id": "b",
+          "text": "The file always contains valid JSON"
+        },
+        {
+          "id": "c",
+          "text": "The file is closed when the block exits"
+        },
+        {
+          "id": "d",
+          "text": "The file is opened in append mode"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "The file context manager closes the file when the block exits, including on exceptions.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/inputoutput.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-module-main",
+      "courseId": "python",
+      "topic": "Modules",
+      "difficulty": "Beginner",
+      "prompt": "Why guard a command-line entry point with if __name__ == \"__main__\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To prevent Python from importing the module"
+        },
+        {
+          "id": "b",
+          "text": "To make all variables global"
+        },
+        {
+          "id": "c",
+          "text": "To avoid executing the entry point when the module is imported"
+        },
+        {
+          "id": "d",
+          "text": "To install dependencies automatically"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "The guard is true when the module runs as a script and false when it is imported normally.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/modules.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-json-valid",
+      "courseId": "python",
+      "topic": "Structured data",
+      "difficulty": "Beginner",
+      "prompt": "A JSON parser accepts {\"minutes\": -2}. What must an application requiring nonnegative minutes do next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Assume it is valid because the JSON parsed"
+        },
+        {
+          "id": "b",
+          "text": "Change JSON into CSV"
+        },
+        {
+          "id": "c",
+          "text": "Validate the value against the application rules"
+        },
+        {
+          "id": "d",
+          "text": "Ignore the field automatically"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Parsing checks JSON syntax; domain rules require separate validation.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/inputoutput.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-type-validation",
+      "courseId": "python",
+      "topic": "Type hints",
+      "difficulty": "Beginner",
+      "prompt": "Does an int annotation automatically reject a string passed at runtime?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes; Python always raises TypeError"
+        },
+        {
+          "id": "b",
+          "text": "Yes; it silently converts the string"
+        },
+        {
+          "id": "c",
+          "text": "No; annotations do not automatically validate arguments"
+        },
+        {
+          "id": "d",
+          "text": "No; annotations delete the value"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Type annotations document types and support tools; runtime validation must be implemented explicitly.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-iterator-exhaustion",
+      "courseId": "python",
+      "topic": "Iterators",
+      "difficulty": "Beginner",
+      "prompt": "What does list(iterator) return after the same finite iterator has already been exhausted?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The original values again"
+        },
+        {
+          "id": "b",
+          "text": "None"
+        },
+        {
+          "id": "c",
+          "text": "An empty list"
+        },
+        {
+          "id": "d",
+          "text": "A syntax error"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "A consumed iterator does not restart automatically; make a new iterator when another pass is needed.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-testing-boundary",
+      "courseId": "python",
+      "topic": "Testing",
+      "difficulty": "Beginner",
+      "prompt": "Which set provides a useful first check for a function that averages a list?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only one typical input"
+        },
+        {
+          "id": "b",
+          "text": "Only very large inputs"
+        },
+        {
+          "id": "c",
+          "text": "Empty, single-value, and multiple-value inputs"
+        },
+        {
+          "id": "d",
+          "text": "Only strings without calling the function"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Empty and boundary cases expose assumptions about division, missing data, and normal behavior.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-packing-env",
+      "courseId": "python",
+      "topic": "Environments",
+      "difficulty": "Beginner",
+      "prompt": "Why use python -m pip with the interpreter you intend to run?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It automatically removes every dependency"
+        },
+        {
+          "id": "b",
+          "text": "It makes the project compatible with all Python versions"
+        },
+        {
+          "id": "c",
+          "text": "It selects pip for that interpreter"
+        },
+        {
+          "id": "d",
+          "text": "It runs the application tests"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Invoking pip through the intended interpreter helps avoid installing into a different environment.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/venv.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-cli-parse",
+      "courseId": "python",
+      "topic": "Command line",
+      "difficulty": "Beginner",
+      "prompt": "Why keep argument parsing separate from the calculation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Arguments never require validation"
+        },
+        {
+          "id": "b",
+          "text": "It guarantees the input file exists"
+        },
+        {
+          "id": "c",
+          "text": "The calculation can be called and tested without invoking the command-line parser"
+        },
+        {
+          "id": "d",
+          "text": "It makes errors impossible"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "A function with explicit inputs can be tested independently from the command-line adapter.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/modules.html"
+        }
+      ],
+      "status": "reviewed-draft"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Python course plan
 
-Research baseline: 9 December 2026. Python 3.15 is the current stable release; examples should remain compatible with Python 3.10+ unless a newer feature is explicitly identified. Check version-specific features against [What's New in Python 3.15](https://docs.python.org/3.15/whatsnew/3.15.html) and [Python's version status](https://devguide.python.org/versions/).
+Research baseline: 9 December 2026. Examples target Python 3.10+ unless a newer feature is explicitly identified. Consult [Python's version status](https://devguide.python.org/versions/) for currently supported releases and [What's New in Python 3.15](https://docs.python.org/3.15/whatsnew/3.15.html) for release-specific changes.
 
 ## Learner outcomes
 
@@ -27,4 +27,4 @@ Each chapter needs original explanations, executable examples, expected results,
 
 ## Delivery and review
 
-The site renders `content-library/curriculum.json`, `lesson-drafts.json` and the question registry at build time. Add chapters under their existing IDs, validate the library and examples, review the platform display, then deploy through the normal release process. Refresh sources and version notes when Python releases change. Track unfinished chapters explicitly; a complete course requires all planned chapters, exercises, questions and editorial review.
+The site renders `content-library/curriculum.json`, `lesson-drafts.json` and the question registry at build time. All 20 existing chapter IDs now have expanded reading and exercises; several chapters adapt the original Python study guide, and further review should improve topic-specific coverage and reduce repeated material. The content remains a community draft: validate examples, review the platform display and seek technical and accessibility review before treating it as independently reviewed. Refresh sources and version notes when Python releases change. The advanced subjects listed as future extensions remain outside the current course sequence.
