@@ -87,7 +87,9 @@ function setFollowButton(button: HTMLButtonElement): void {
   if (!contentId.test(courseId)) return;
   const signedIn = Boolean(accountKey());
   const following = signedIn && settings.followedCourses.includes(courseId);
-  button.textContent = following ? "Following" : "Notify";
+  const label = following ? "Following course updates" : "Notify me about course updates";
+  button.setAttribute("aria-label", label);
+  button.title = label;
   button.setAttribute("aria-pressed", String(following));
   const note = document.querySelector<HTMLElement>(`[data-follow-note="${courseId}"]`);
   if (note) note.textContent = !signedIn
