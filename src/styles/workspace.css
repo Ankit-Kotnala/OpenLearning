@@ -632,9 +632,9 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 .course-contributor-card-link:focus-visible { outline: 2px solid #4b6d8b; outline-offset: 2px; }
 .course-contributor-card-heading { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .course-contributor-card-heading img { flex: 0 0 48px; width: 48px; height: 48px; object-fit: cover; background: #e7ebef; border-radius: 50%; }
-.course-contributor-card-heading > div { display: grid; min-width: 0; gap: 3px; }
-.course-contributor-name { overflow: hidden; color: #2e4153; font-size: .9rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-.course-contributor-handle { overflow: hidden; color: #788493; font-size: .8rem; text-overflow: ellipsis; white-space: nowrap; }
+.course-contributor-card-heading > div { display: grid; min-width: 0; gap: 0; }
+.course-contributor-name { overflow: hidden; color: #2e4153; font-size: .9rem; font-weight: 700; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.course-contributor-handle { overflow: hidden; color: #788493; font-size: .8rem; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
 .course-contributors-empty { display: grid; align-content: start; min-height: 100px; padding: 12px 0; text-align: left; }
 .course-contributors-empty[hidden] { display: none; }
 .course-contributors-empty p { margin: 0 0 10px; color: #566574; font-size: .875rem; line-height: 1.6; }
