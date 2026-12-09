@@ -1,12 +1,14 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PracticePlayer from '../../components/PracticePlayer.astro';
+import ContributorCarousel from '../../components/ContributorCarousel.astro';
 import { questionBank, curriculumCourses } from '../../data/library';
 import { siteUrl } from '../../utils/paths';
 ---
 <SiteLayout title="Free Programming Practice Questions | OpenLearning" description="Practise programming and computer science with free multiple-choice questions, answer explanations, and subject-based review.">
   <div class="shell course-overview practice-workspace">
     <header class="course-intro"><div class="course-intro-kicker">LEARN BY TRYING</div><h1>Make it stick.</h1><p class="course-description">Think it through, check your answer, and learn from the explanation. Take one question at a time.</p><div class="course-details"><span>{questionBank.length} questions</span><span>{curriculumCourses.length} subjects</span><a href={siteUrl('/paths/')}>Find something to learn</a></div></header>
+    <ContributorCarousel placement="inline" courseParam="course" scopeTitle="Practice questions" />
     <PracticePlayer />
   </div>
 </SiteLayout>

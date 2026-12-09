@@ -2,7 +2,7 @@
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ReadingNavigation from '../../../components/ReadingNavigation.astro';
-import ContributionCredits from '../../../components/ContributionCredits.astro';
+import ContributorCarousel from '../../../components/ContributorCarousel.astro';
 import { starterChapters, curriculumCourses, courseQuestions, type CurriculumCourse, type CurriculumLesson, type StarterChapter } from '../../../data/library';
 import { siteUrl } from '../../../utils/paths';
 import { repositoryUrl } from '../../../data/community';
@@ -55,6 +55,7 @@ const guideStatus = chapter ? 'Expanded reading' : 'Lesson guide';
           <div><button type="button" data-reading-smaller aria-label="Decrease text size">A−</button><button type="button" data-reading-larger aria-label="Increase text size">A+</button><button type="button" data-reading-focus aria-pressed="false">Focus mode</button></div>
         </div>
         <header class="course-intro"><div class="course-intro-kicker"><span>{course.title}</span><span class="research-status">{guideStatus}</span></div><h1>{title}</h1><p class="course-description">{summary}</p></header>
+        <ContributorCarousel placement="inline" courseId={course.id} entityId={topicId} scopeTitle={title} />
         <section class="research-objectives" id="learning-goals"><h2>What you’ll learn</h2><ul>{objectives.map(objective => <li>{objective}</li>)}</ul></section>
         {chapter ? <>
           {chapter.sections.map((section,index) => <section id={`section-${index + 1}`}><h2>{section.heading}</h2>{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}{section.code && <figure class="reading-code"><figcaption>{section.code.language} · Worked example</figcaption><pre tabindex="0" aria-label={`${section.code.language} example`}><code>{section.code.source}</code></pre></figure>}</section>)}
@@ -68,7 +69,6 @@ const guideStatus = chapter ? 'Expanded reading' : 'Lesson guide';
         <div class="reading-completion"><button class="button button-lime" type="button" data-reading-complete>Mark lesson as read</button><p>Saved in this browser. Signed-in progress syncs to your account.</p></div>
         <nav class="reading-next" aria-label="Continue reading">{previous ? <a href={siteUrl(`/courses/${course.id}/${previous.id}/`)}><small>Previous lesson</small><strong>{previous.title}</strong></a> : <a href={siteUrl(`/courses/${course.id}/`)}><small>Course overview</small><strong>{course.title}</strong></a>}{next ? <a href={siteUrl(`/courses/${course.id}/${next.id}/`)}><small>Next lesson</small><strong>{next.title}</strong></a> : <a href={siteUrl(`/practice/?course=${course.id}`)}><small>Keep learning</small><strong>Practise this subject</strong></a>}</nav>
         <footer class="research-credits"><p>{chapter ? 'Original learning material · CC BY-SA 4.0. This community draft is open for review.' : 'Course lesson guide · Start with the goals, practice prompt, and primary source.'}</p><a href={`${repositoryUrl}/edit/main/content-library/lesson-drafts.json`} target="_blank" rel="noreferrer">Improve this lesson on GitHub</a></footer>
-        <ContributionCredits courseId={course.id} entityId={topicId} heading="Contributors to this chapter" />
       </article>
     </div>
   </div>

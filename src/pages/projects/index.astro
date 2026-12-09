@@ -2,6 +2,7 @@
 import { siteUrl } from "../../utils/paths";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import StatusBadge from "../../components/StatusBadge.astro";
+import ContributorCarousel from "../../components/ContributorCarousel.astro";
 import { projects, getPath } from "../../data/learning";
 ---
 
@@ -9,6 +10,7 @@ import { projects, getPath } from "../../data/learning";
   <section class="page-hero"><div class="shell"><span class="eyebrow">Learning you can point to</span><h1>Build a portfolio as you learn.</h1><p>Projects help you connect concepts and show your progress. Start with a brief, meet the checklist, then explain the choices you made.</p></div></section>
   <section class="section"><div class="shell">
     <div class="section-heading"><div><span class="eyebrow">Project library</span><h2>Small builds with a real outcome.</h2></div><span class="result-count">{projects.length} project briefs</span></div>
+    <ContributorCarousel placement="inline" scopeTitle="OpenLearning projects" />
     <div class="project-grid">{projects.map((project) => <article class="project-card">
       <span class="project-symbol" aria-hidden="true">&#123; &#125;</span>
       <div class="project-card-copy"><span class="eyebrow">{project.level} <span>·</span> {getPath(project.pathSlug)?.category}</span>
