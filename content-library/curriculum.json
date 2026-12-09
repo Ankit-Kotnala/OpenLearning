@@ -424,6 +424,66 @@
                 "https://docs.python.org/3/library/logging.html"
               ],
               "status": "planned"
+            },
+            {
+              "id": "python-sorting-and-collections-toolkit",
+              "title": "Sorting and the collections toolkit",
+              "objectives": [
+                "Choose sorting keys and collection types for practical data transformations."
+              ],
+              "practice": "How do sorted(values) and values.sort() differ?",
+              "referenceUrls": [
+                "https://docs.python.org/3/howto/sorting.html"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "python-exception-chaining-and-groups",
+              "title": "Exception chaining and groups",
+              "objectives": [
+                "Add useful failure context while preserving original causes."
+              ],
+              "practice": "Why use raise NewError(...) from error?",
+              "referenceUrls": [
+                "https://docs.python.org/3/tutorial/errors.html#exception-chaining"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "python-custom-context-managers",
+              "title": "Custom context managers",
+              "objectives": [
+                "Manage resource lifetime with contextmanager and predictable cleanup."
+              ],
+              "practice": "What must a generator context manager do if it catches an error only to log it?",
+              "referenceUrls": [
+                "https://docs.python.org/3/library/contextlib.html#contextlib.contextmanager"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "python-typing-protocols-and-generics",
+              "title": "Type protocols and generics",
+              "objectives": [
+                "Describe reusable interfaces while keeping runtime validation explicit."
+              ],
+              "practice": "Do type annotations automatically validate an incoming JSON record?",
+              "referenceUrls": [
+                "https://docs.python.org/3/library/typing.html"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "python-testing-mocks-and-fixtures",
+              "title": "Testing with fixtures and mocks",
+              "objectives": [
+                "Test application boundaries without relying on real external services."
+              ],
+              "practice": "Where should a test patch an imported dependency?",
+              "referenceUrls": [
+                "https://docs.python.org/3/library/unittest.mock.html"
+              ],
+              "status": "planned"
             }
           ]
         }

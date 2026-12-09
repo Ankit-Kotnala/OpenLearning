@@ -11,6 +11,11 @@ expected.update({
  'python-version-compatibility': f'{sys.version_info.major} {sys.version_info.minor}\n',
  'python-dates-numbers-and-randomness': '0.3\n',
  'python-logging-and-performance': 'True\n',
+ 'python-sorting-and-collections-toolkit': "[('Ada', 2), ('Bo', 1)]\n[('B', 1), ('A', 2), ('C', 2)]\n",
+ 'python-exception-chaining-and-groups': 'invalid page count\nValueError\n',
+ 'python-custom-context-managers': 'start\nwork\nfinish\n',
+ 'python-typing-protocols-and-generics': 'Python\n',
+ 'python-testing-mocks-and-fixtures': 'Python\n',
 })
 if sys.version_info >= (3, 10):
  expected['python-pattern-matching'] = '2\n'

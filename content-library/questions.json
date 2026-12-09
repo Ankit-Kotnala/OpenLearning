@@ -8714,6 +8714,346 @@
         }
       ],
       "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-stable-sort",
+      "courseId": "python",
+      "topic": "Sorting",
+      "difficulty": "Intermediate",
+      "prompt": "What does a stable sort preserve for items with equal keys?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Their original numeric keys only"
+        },
+        {
+          "id": "b",
+          "text": "The exact list object in every case"
+        },
+        {
+          "id": "c",
+          "text": "Their original relative order"
+        },
+        {
+          "id": "d",
+          "text": "Random ordering between ties"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Stable sorting retains the original relative order of equal-key items.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-sort-return",
+      "courseId": "python",
+      "topic": "Sorting",
+      "difficulty": "Intermediate",
+      "prompt": "What does list.sort() return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A new sorted list"
+        },
+        {
+          "id": "b",
+          "text": "The original unsorted list"
+        },
+        {
+          "id": "c",
+          "text": "None"
+        },
+        {
+          "id": "d",
+          "text": "A tuple of keys"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "list.sort modifies the list in place and returns None.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/stdtypes.html#list.sort"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-counter-missing",
+      "courseId": "python",
+      "topic": "Collections",
+      "difficulty": "Intermediate",
+      "prompt": "What does Counter return when a missing key is looked up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "None"
+        },
+        {
+          "id": "b",
+          "text": "An empty list"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "A KeyError in every case"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Counter returns a zero count for a missing element.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/collections.html#collections.Counter"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-defaultdict-get",
+      "courseId": "python",
+      "topic": "Collections",
+      "difficulty": "Intermediate",
+      "prompt": "Does defaultdict.get(key) invoke its default factory for a missing key?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, on every get"
+        },
+        {
+          "id": "b",
+          "text": "Only when the factory returns a string"
+        },
+        {
+          "id": "c",
+          "text": "No"
+        },
+        {
+          "id": "d",
+          "text": "Only for an empty dictionary"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "The default factory is used by subscription for missing keys; get does not invoke it.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/collections.html#collections.defaultdict"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-exception-cause",
+      "courseId": "python",
+      "topic": "Exceptions",
+      "difficulty": "Intermediate",
+      "prompt": "What does raise NewError() from error record?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A successful return value"
+        },
+        {
+          "id": "b",
+          "text": "A new logging configuration"
+        },
+        {
+          "id": "c",
+          "text": "The original error as the explicit cause"
+        },
+        {
+          "id": "d",
+          "text": "The caller’s local variables"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Explicit chaining preserves the original exception as the cause.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/errors.html#exception-chaining"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-except-star-version",
+      "courseId": "python",
+      "topic": "Exceptions",
+      "difficulty": "Intermediate",
+      "prompt": "What is the minimum Python version for except* syntax?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3.8"
+        },
+        {
+          "id": "b",
+          "text": "3.10"
+        },
+        {
+          "id": "c",
+          "text": "3.11"
+        },
+        {
+          "id": "d",
+          "text": "3.15"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "except* and exception groups were introduced in Python 3.11.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/whatsnew/3.11.html#pep-654-exception-groups-and-except"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-context-rethrow",
+      "courseId": "python",
+      "topic": "Context managers",
+      "difficulty": "Intermediate",
+      "prompt": "A generator context manager catches an exception only to log it. How does it avoid suppressing it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Return a true value"
+        },
+        {
+          "id": "b",
+          "text": "Ignore it and continue"
+        },
+        {
+          "id": "c",
+          "text": "Re-raise the exception"
+        },
+        {
+          "id": "d",
+          "text": "Yield a second time"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Re-raising preserves the failure rather than treating it as handled.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/contextlib.html#contextlib.contextmanager"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-context-exit",
+      "courseId": "python",
+      "topic": "Context managers",
+      "difficulty": "Intermediate",
+      "prompt": "What can a true return value from __exit__ do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Always retry the block"
+        },
+        {
+          "id": "b",
+          "text": "Make the resource immutable"
+        },
+        {
+          "id": "c",
+          "text": "Suppress the exception"
+        },
+        {
+          "id": "d",
+          "text": "Restart the interpreter"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "A true return value tells the with statement the exception was handled.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/reference/datamodel.html#object.__exit__"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-protocol-structural",
+      "courseId": "python",
+      "topic": "Type hints",
+      "difficulty": "Intermediate",
+      "prompt": "What does structural typing focus on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the spelling of a class name"
+        },
+        {
+          "id": "b",
+          "text": "The number of files in a package"
+        },
+        {
+          "id": "c",
+          "text": "The supported interface or behavior"
+        },
+        {
+          "id": "d",
+          "text": "Whether an object was created in a loop"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "A structural type contract describes required operations rather than requiring explicit inheritance.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/typing.html#typing.Protocol"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-patch-lookup",
+      "courseId": "python",
+      "topic": "Testing",
+      "difficulty": "Intermediate",
+      "prompt": "Where should a mock patch a dependency?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Always in the original standard-library module"
+        },
+        {
+          "id": "b",
+          "text": "Only in the test runner executable"
+        },
+        {
+          "id": "c",
+          "text": "Where the code under test looks up the name"
+        },
+        {
+          "id": "d",
+          "text": "In every imported module simultaneously"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Patch the lookup location so the code under test sees the replacement.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/unittest.mock.html#where-to-patch"
+        }
+      ],
+      "status": "reviewed-draft"
     }
   ]
 }

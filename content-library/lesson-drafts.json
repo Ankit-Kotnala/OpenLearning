@@ -3863,6 +3863,261 @@
         }
       ],
       "status": "draft"
+    },
+    {
+      "id": "python-sorting-and-collections-toolkit",
+      "courseId": "python",
+      "title": "Sorting and the collections toolkit",
+      "summary": "Choose sorting keys and collection types for practical data transformations.",
+      "objectives": [
+        "Choose sorting keys and collection types for practical data transformations."
+      ],
+      "sections": [
+        {
+          "heading": "Choose a sort operation",
+          "paragraphs": [
+            "sorted(iterable) creates a new list, while list.sort() changes a list in place and returns None. Both accept a key function and reverse=True. Python sorting is stable: records with equal keys retain their original order. This makes it possible to sort by a secondary key and then by a primary key, although a tuple key is often clearer. Check whether the values are comparable; sorting a mixture of unrelated types can raise TypeError."
+          ]
+        },
+        {
+          "heading": "Count and rank values",
+          "paragraphs": [
+            "collections.Counter counts hashable values and returns zero for a missing count. The example prints [('Ada', 2), ('Bo', 1)] after ordering names alphabetically, which makes the output deterministic. The second print shows records ordered by score while retaining the input order for equal scores. Counter supports operations beyond simple tallies, including negative counts in some contexts; define whether negative counts make sense for your application.",
+            "Expected output: [('Ada', 2), ('Bo', 1)], [('B', 1), ('A', 2), ('C', 2)]."
+          ],
+          "code": {
+            "language": "python",
+            "source": "from collections import Counter\n\ncounts = Counter(['Ada', 'Bo', 'Ada'])\nprint(sorted(counts.items()))\nrecords = [('A', 2), ('B', 1), ('C', 2)]\nprint(sorted(records, key=lambda row: row[1]))"
+          }
+        },
+        {
+          "heading": "Select a useful container",
+          "paragraphs": [
+            "deque supports efficient appends and pops at either end and is useful for queues. defaultdict calls a factory for a missing key when accessed through subscription; get() does not invoke that factory. A standard dictionary may be clearer when a missing key represents an error. Treat the factory as part of the data structure’s behavior and avoid accidental writes during reads. Choose a list for straightforward indexing and iteration rather than replacing every list with a deque."
+          ]
+        },
+        {
+          "heading": "Validate the result",
+          "paragraphs": [
+            "Test empty input, equal sort keys, repeated items, case differences, and missing values. If case-insensitive sorting is required, key=str.casefold may help, but it is not a complete locale-aware collation policy. Do not rely on ordering where an API does not promise it, and do not assume that sorting preserves the original order when a custom comparison is inconsistent. Keep the original data when a transformation must be reversible or auditable. Document the ordering rule alongside the code so that ties and missing values have predictable treatment."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "How do sorted(values) and values.sort() differ?",
+        "solution": "sorted returns a new list; list.sort modifies that list in place and returns None."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/howto/sorting.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-exception-chaining-and-groups",
+      "courseId": "python",
+      "title": "Exception chaining and groups",
+      "summary": "Add useful failure context while preserving original causes.",
+      "objectives": [
+        "Add useful failure context while preserving original causes."
+      ],
+      "sections": [
+        {
+          "heading": "Preserve the cause",
+          "paragraphs": [
+            "A low-level exception can be meaningful to a developer but unclear to an application user. Raise a more specific error at a boundary and use raise NewError(...) from error to preserve the original cause. The traceback then records both failures. Do not include passwords, private files, or full request bodies in error messages. If there is no added value in wrapping an exception, let it propagate unchanged instead."
+          ]
+        },
+        {
+          "heading": "Make context actionable",
+          "paragraphs": [
+            "The example attempts to parse a page count and raises a ValueError with a domain-specific message while preserving the conversion error as __cause__. It prints invalid page count followed by ValueError. Catch only the expected exception around the narrow operation that can produce it. Raising an unrelated exception or returning a default after a failure can make a defective input look like a successful empty result.",
+            "Expected output: invalid page count, ValueError."
+          ],
+          "code": {
+            "language": "python",
+            "source": "def parse_pages(text):\n    try:\n        return int(text)\n    except ValueError as error:\n        raise ValueError('invalid page count') from error\n\ntry:\n    parse_pages('many')\nexcept ValueError as error:\n    print(error)\n    print(type(error.__cause__).__name__)"
+          }
+        },
+        {
+          "heading": "Handle multiple failures",
+          "paragraphs": [
+            "ExceptionGroup and except* were introduced in Python 3.11. They can represent multiple independent exceptions, for example from concurrent tasks, and except* handles matching subgroups while unmatched exceptions continue to propagate. Code using except* cannot be parsed by Python 3.10, so it must live in code that explicitly requires Python 3.11 or newer. Do not assume that catching one subgroup handled every failure."
+          ]
+        },
+        {
+          "heading": "Review failure behavior",
+          "paragraphs": [
+            "Exercise valid input, malformed values, conversion failures, and the propagation of unexpected bugs. Inspect both the human-readable message and the original cause where it matters. Add tests that ensure cleanup runs after a failure and that no partially written report is treated as complete. For services, report useful error categories without disclosing sensitive details to end users. Explicitly document which exceptions a public function raises and which ones it handles internally. For example, a batch import might report one invalid row and one unreadable file as separate failures. Decide whether partial success is acceptable, then report each failure without discarding the others. Keep the original exception available to diagnostics."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why use raise NewError(...) from error?",
+        "solution": "It attaches the original failure as the explicit cause, preserving useful context for debugging."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/errors.html#exception-chaining"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-custom-context-managers",
+      "courseId": "python",
+      "title": "Custom context managers",
+      "summary": "Manage resource lifetime with contextmanager and predictable cleanup.",
+      "objectives": [
+        "Manage resource lifetime with contextmanager and predictable cleanup."
+      ],
+      "sections": [
+        {
+          "heading": "Make ownership explicit",
+          "paragraphs": [
+            "A context manager defines what happens when entering and leaving a with block. This is useful for files, locks, temporary resources, or a scoped configuration change. The manager should acquire only what it owns, release it reliably, and document whether it suppresses errors. A with block provides structure around a resource; it does not make operations within the block transactional or safe unless the manager’s contract says so."
+          ]
+        },
+        {
+          "heading": "Use a generator manager",
+          "paragraphs": [
+            "The contextlib.contextmanager decorator adapts a generator with one yield into a context manager. Code before yield runs on entry, and code in finally runs when the block exits, including after an exception. The example prints start, work, and finish. A generator context manager should yield exactly once for each use; create a fresh manager for a new with statement rather than assuming an exhausted generator can be reused.",
+            "Expected output: start, work, finish."
+          ],
+          "code": {
+            "language": "python",
+            "source": "from contextlib import contextmanager\n\n@contextmanager\ndef activity():\n    print('start')\n    try:\n        yield\n    finally:\n        print('finish')\n\nwith activity():\n    print('work')"
+          }
+        },
+        {
+          "heading": "Understand error handling",
+          "paragraphs": [
+            "An exception in the with block is raised back into the generator at the yield point. If the generator catches it only to log or inspect it, it must re-raise unless suppression is intentional. Silently swallowing an unexpected error can make a failed operation look successful. A class-based manager implements __enter__ and __exit__; returning a true value from __exit__ suppresses the exception, so choose that behavior deliberately."
+          ]
+        },
+        {
+          "heading": "Test cleanup paths",
+          "paragraphs": [
+            "Test normal exit and an exception raised within the with block. Confirm cleanup occurs exactly once and that the original exception remains visible when the manager should not suppress it. contextlib.ExitStack can manage a variable number of resources, while asynchronous resources may need async with and async context managers. Keep cleanup independent of the happy path, and avoid releasing a resource that belongs to a caller rather than the manager. When acquisition itself fails before yielding, cleanup must still cover anything already acquired. Build the manager incrementally and test partial acquisition so no resource remains open after an error."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What must a generator context manager do if it catches an error only to log it?",
+        "solution": "Re-raise the error unless suppressing it is intentional; otherwise the with statement may treat the exception as handled."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/contextlib.html#contextlib.contextmanager"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-typing-protocols-and-generics",
+      "courseId": "python",
+      "title": "Type protocols and generics",
+      "summary": "Describe reusable interfaces while keeping runtime validation explicit.",
+      "objectives": [
+        "Describe reusable interfaces while keeping runtime validation explicit."
+      ],
+      "sections": [
+        {
+          "heading": "Describe an interface",
+          "paragraphs": [
+            "A type protocol describes the operations a cooperating object must support. A static checker can accept different classes that satisfy the protocol without requiring them to share an explicit base class. This is structural typing. A protocol is primarily a static contract; runtime isinstance checks have special requirements and do not perform deep type validation. Do not treat a protocol check as proof that external JSON, network data, or untrusted objects satisfy a full business rule."
+          ]
+        },
+        {
+          "heading": "Write a small contract",
+          "paragraphs": [
+            "The example declares a protocol requiring a label method and a class that provides it. The program prints Python. On Python 3.10 and newer, annotations can use built-in generic types such as list[str]. Type hints do not change the implementation into a secure sandbox and do not enforce the return annotation on every call. Run a chosen static checker separately and configure it for the target interpreter version.",
+            "Expected output: Python."
+          ],
+          "code": {
+            "language": "python",
+            "source": "from typing import Protocol\n\nclass Labelled(Protocol):\n    def label(self) -> str: ...\n\nclass Topic:\n    def label(self) -> str:\n        return 'Python'\n\ndef show(item: Labelled) -> str:\n    return item.label()\n\nprint(show(Topic()))"
+          }
+        },
+        {
+          "heading": "Express reusable types",
+          "paragraphs": [
+            "TypeVar can relate the input and output types of a generic function. Generic annotations are useful when they capture a meaningful relationship, but they can become harder to understand than a straightforward concrete annotation. Python 3.12 introduced additional type parameter syntax; code using that syntax cannot be parsed by Python 3.10. Select syntax compatible with your minimum version and consult the typing documentation for version-specific behavior."
+          ]
+        },
+        {
+          "heading": "Combine checks",
+          "paragraphs": [
+            "Keep runtime validation at boundaries where data enters the application. Tests should include missing fields, unexpected types, and valid edge values, even if static checks pass. When accepting a sequence, decide whether a function needs a mutable list or only an iterable; a narrower requirement can make the function easier to reuse. Record version assumptions in project metadata and continuous integration, and treat static warnings as feedback to investigate rather than evidence that a program is automatically correct. A protocol should describe the smallest useful behavior rather than every method of a concrete implementation. Confirm that the documentation explains any preconditions that type annotations cannot encode."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Do type annotations automatically validate an incoming JSON record?",
+        "solution": "No. Validate the decoded type, fields, and domain rules at runtime; annotations and static checking serve a different role."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/typing.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-testing-mocks-and-fixtures",
+      "courseId": "python",
+      "title": "Testing with fixtures and mocks",
+      "summary": "Test application boundaries without relying on real external services.",
+      "objectives": [
+        "Test application boundaries without relying on real external services."
+      ],
+      "sections": [
+        {
+          "heading": "Keep tests independent",
+          "paragraphs": [
+            "A test fixture prepares the data and resources a test needs, then cleans them up. TemporaryDirectory is useful for isolated files, while a small in-memory fake can stand in for a network service. Avoid contacting a real external API for every unit test: service availability, rate limits, and changing data make tests unreliable. Integration tests can exercise real boundaries separately with controlled credentials and an explicit environment."
+          ]
+        },
+        {
+          "heading": "Substitute a dependency",
+          "paragraphs": [
+            "The example accepts a fetch function as an argument and supplies a mock during the test. It prints Python and checks that the dependency was called once with the expected identifier. Dependency injection makes the substitution visible; it is often easier to understand than patching deep global state. A mock proves the interaction you assert, not that a real server will return data in the assumed shape.",
+            "Expected output: Python."
+          ],
+          "code": {
+            "language": "python",
+            "source": "from unittest.mock import Mock\n\ndef title_for(fetch, topic_id):\n    return fetch(topic_id)['title']\n\nfetch = Mock(return_value={'title': 'Python'})\nprint(title_for(fetch, 7))\nfetch.assert_called_once_with(7)"
+          }
+        },
+        {
+          "heading": "Patch the lookup location",
+          "paragraphs": [
+            "When patching is necessary, patch the name where the code under test looks it up, not automatically where the original object was defined. Use a context manager or decorator to restore the original after the test. autospec can help detect invalid calls for supported objects, but no mock can establish that an external system honors your assumptions. Keep a small number of integration or contract checks for the actual boundary."
+          ]
+        },
+        {
+          "heading": "Test outcomes and cleanup",
+          "paragraphs": [
+            "Cover success, timeout, malformed data, and explicit error responses. Prefer assertions about visible behavior over implementation details that may change during a harmless refactor. Use independent expected values so the test does not repeat the same bug as the code. Check that temporary resources and patches are cleaned up after failures. Never use production secrets or destructive production operations as ordinary test fixtures; use an isolated environment and deliberate permissions. If a fake response differs from the actual service contract, passing unit tests can still hide a production failure. Keep fixture examples current and verify assumptions with a separately configured integration check."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Where should a test patch an imported dependency?",
+        "solution": "Patch the name where the code under test looks it up, and restore it after the test."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/unittest.mock.html"
+        }
+      ],
+      "status": "draft"
     }
   ]
 }
