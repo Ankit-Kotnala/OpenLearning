@@ -2414,7 +2414,7 @@
         {
           "heading": "Check your installation",
           "paragraphs": [
-            "Install Python from python.org or your operating system’s trusted package manager. In a terminal, try python3 --version; on Windows, py --version is a common alternative. If a command is not found, consult the installer instructions for your operating system. Python 3.15 is the current stable series; these initial examples work on earlier Python 3 releases too."
+            "Install a supported Python 3 release from python.org or your operating system’s trusted package manager. In a terminal, try python3 --version; on Windows, py --version is a common alternative. If a command is not found, consult the installer instructions for your operating system. The Python documentation lists supported releases and platform-specific installation steps; these initial examples work across modern Python 3 versions."
           ]
         },
         {
@@ -2430,7 +2430,14 @@
         {
           "heading": "Read an error as a clue",
           "paragraphs": [
-            "A SyntaxError points to code Python could not parse. A file-not-found message from the operating system often means the command is running in a different directory. Read the full message, check the filename and working directory, and change one thing at a time."
+            "A SyntaxError points to code Python could not parse. A file-not-found message from the operating system often means the command is running in a different directory. Read the full message, check the filename and working directory, and change one thing at a time.",
+            "Read the exception type first, then check the file name, line number, and source line. A NameError often means a name is misspelled or has not been defined; a TypeError often means an operation received a value of an unsuitable type. Error wording can seem formal, but it narrows the search. Fix the earliest relevant error first, because later messages may be consequences of the same problem."
+          ]
+        },
+        {
+          "heading": "Use the interactive prompt carefully",
+          "paragraphs": [
+            "The interactive interpreter is useful for trying a small expression without creating a file. Start it with python3 or py; the >>> prompt shows that Python is waiting for Python code. Type 2 + 2 and inspect the result. Calling exit() returns you to the operating-system terminal. Shell commands such as python3 hello.py belong at the shell prompt, not after >>>. Mixing these two prompts is a common source of confusing syntax errors."
           ]
         }
       ],
@@ -2483,6 +2490,13 @@
           "paragraphs": [
             "An f-string evaluates expressions inside braces and builds text. For example, f\"{pages} pages\" converts the integer for display without changing the original integer. Avoid joining strings to construct commands or SQL statements from untrusted input; those interfaces need their own safe argument or parameter handling."
           ]
+        },
+        {
+          "heading": "Clean and validate text",
+          "paragraphs": [
+            "Whitespace at the beginning or end can make otherwise identical responses behave differently. Call strip() to create a value without that surrounding whitespace; use lower() or casefold() for deliberate case-insensitive comparisons. Do not change capitalization when it matters, such as in a person’s name or a case-sensitive token. Blank input becomes an empty string after stripping, so check for it explicitly before using it.",
+            "Text that looks numeric still needs a format and range decision. int(\"08\") is a valid decimal integer; int(\"3.5\") is not, and commas or units such as \"12 pages\" need parsing rules you define. If decimal values are expected, choose float or Decimal deliberately and decide how rounding should work. Conversion only proves that text can map to a type; it does not prove the value is allowed. Keep conversion close to validation so each failure has a clear response."
+          ]
         }
       ],
       "exercise": {
@@ -2533,6 +2547,18 @@
           "heading": "Combine and simplify conditions",
           "paragraphs": [
             "and and or evaluate from left to right and can stop early. Parentheses make a mixed condition easier to read. Empty strings and zero are false in a boolean context, but neither is the same thing as a missing value; choose an explicit comparison when that distinction matters."
+          ]
+        },
+        {
+          "heading": "Make boundary behavior visible",
+          "paragraphs": [
+            "An if/elif chain is ordered, so a broad condition placed first can hide a narrower case. If score >= 50 comes before score >= 80, a high score enters the pass branch and never reaches distinction. Order cases from most specific to more general, or use mutually exclusive ranges with clear thresholds. Write down expected behavior at the boundaries (49, 50, 79, 80) before coding; these small test values reveal off-by-one errors."
+          ]
+        },
+        {
+          "heading": "Guard operations and inputs",
+          "paragraphs": [
+            "Use and short-circuiting when later checks depend on earlier values. For example, if text and text.isdecimal(): checks that a string is not empty before examining its characters. A guard such as if divisor != 0: belongs before division. These checks are part of the program’s behavior, not temporary patches. Avoid deeply nested conditions; early returns or a named boolean variable can make a rule easier to review."
           ]
         }
       ],
