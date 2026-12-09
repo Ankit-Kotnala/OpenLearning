@@ -13,6 +13,9 @@ onPageLoad((signal) => {
     document.querySelectorAll<HTMLElement>("[data-open-learning]").forEach((link) => {
       link.hidden = !signedIn;
     });
+    document.querySelectorAll<HTMLElement>("[data-notification-center], [data-mobile-notifications]").forEach((control) => {
+      control.hidden = !signedIn;
+    });
   };
   window.addEventListener("openlearning:session-change", render, { signal });
   window.addEventListener("openlearning:sync-change", render, { signal });

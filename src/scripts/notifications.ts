@@ -1,11 +1,11 @@
 import { contentUpdates } from "../data/content-updates";
 import { siteUrl } from "../utils/paths";
 import { readSession } from "./auth-state";
+import { readSyncStatus } from "./cloud-sync";
 
 type NotificationSettings = { followedCourses: string[]; readUpdateIds: string[] };
 type RemoteSettings = NotificationSettings & { initialized: boolean };
 const emptySettings = (): NotificationSettings => ({ followedCourses: [], readUpdateIds: [] });
-const guestKey = "openlearning:notifications:guest:v1";
 const contentId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function configuredApiOrigin(): string {
@@ -19,14 +19,16 @@ function configuredApiOrigin(): string {
 const apiOrigin = configuredApiOrigin();
 const updates = [...contentUpdates].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 let settings = emptySettings();
-let activeStorageKey = guestKey;
+let activeStorageKey: string | null = null;
 let saveTimer: number | undefined;
 let saveQueue: Promise<unknown> = Promise.resolve();
 let stateRevision = 0;
 
 function accountKey(): string | null {
   const session = readSession();
-  return session ? `openlearning:notifications:${encodeURIComponent(session.user.id)}` : null;
+  return session && readSyncStatus() !== "expired"
+    ? `openlearning:notifications:${encodeURIComponent(session.user.id)}`
+    : null;
 }
 
 function pendingKey(key: string): string { return `${key}:pending`; }
@@ -83,13 +85,16 @@ function unreadUpdates(): typeof updates {
 function setFollowButton(button: HTMLButtonElement): void {
   const courseId = button.dataset.followCourse ?? "";
   if (!contentId.test(courseId)) return;
-  const following = settings.followedCourses.includes(courseId);
+  const signedIn = Boolean(accountKey());
+  const following = signedIn && settings.followedCourses.includes(courseId);
   button.textContent = following ? "Following updates" : "Notify me about updates";
   button.setAttribute("aria-pressed", String(following));
   const note = document.querySelector<HTMLElement>(`[data-follow-note="${courseId}"]`);
-  if (note) note.textContent = following
-    ? "You’ll see new lessons and practice for this course in Course updates."
-    : "Get an in-app notice when new lessons or practice are added.";
+  if (note) note.textContent = !signedIn
+    ? "Sign in to get course update notifications."
+    : following
+      ? "You’ll see new lessons and practice for this course in Course updates."
+      : "Get an in-app notice when new lessons or practice are added.";
 }
 
 function render(): void {
@@ -162,15 +167,17 @@ function render(): void {
 }
 
 function saveLocal(): void {
+  if (!activeStorageKey) return;
   try { localStorage.setItem(activeStorageKey, JSON.stringify(settings)); }
   catch { /* Browser storage can be unavailable. */ }
 }
 
 function changed(): void {
+  if (!activeStorageKey || !accountKey()) return;
   stateRevision += 1;
   saveLocal();
   render();
-  if (activeStorageKey !== guestKey) markPending(activeStorageKey);
+  markPending(activeStorageKey);
   scheduleRemoteSave();
 }
 
@@ -199,7 +206,6 @@ function scheduleRemoteSave(): void {
     saveQueue = saveQueue.then(() => remoteRequest("PUT", session.token, snapshot)).then(() => {
       if (activeStorageKey === key && sameSettings(settings, snapshot)) {
         clearPending(key);
-        try { localStorage.removeItem(guestKey); } catch { /* Best effort. */ }
       }
       const note = document.querySelector<HTMLElement>("[data-notification-sync-note]");
       if (note && activeStorageKey === key && !hasPending(key)) note.textContent = "Updates are synced to your account.";
@@ -214,7 +220,6 @@ async function loadAccountSettings(): Promise<void> {
   const session = readSession();
   const key = accountKey();
   if (!session || !key || !apiOrigin) return;
-  const guest = stored(guestKey);
   let local = stored(key);
   let localHasPendingChanges = hasPending(key);
   const revisionAtRequest = stateRevision;
@@ -231,13 +236,13 @@ async function loadAccountSettings(): Promise<void> {
       localHasPendingChanges = hasPending(key);
     }
     const merged = !remote.initialized
-      ? mergeSettings(local, guest, remote)
+      ? mergeSettings(local, remote)
       : localHasPendingChanges
         ? {
-            followedCourses: [...new Set([...local.followedCourses, ...guest.followedCourses])].slice(0, 1000),
-            readUpdateIds: [...new Set([...local.readUpdateIds, ...guest.readUpdateIds, ...remote.readUpdateIds])].slice(-1000),
+            followedCourses: [...new Set([...local.followedCourses, ...remote.followedCourses])].slice(0, 1000),
+            readUpdateIds: [...new Set([...local.readUpdateIds, ...remote.readUpdateIds])].slice(-1000),
           }
-        : mergeSettings(remote, guest);
+        : remote;
     settings = merged;
     saveLocal();
     render();
@@ -252,7 +257,6 @@ async function loadAccountSettings(): Promise<void> {
       return;
     }
     clearPending(key);
-    try { localStorage.removeItem(guestKey); } catch { /* Best effort. */ }
     const note = document.querySelector<HTMLElement>("[data-notification-sync-note]");
     if (note) note.textContent = "Updates are synced to your account.";
   } catch {
@@ -263,17 +267,13 @@ async function loadAccountSettings(): Promise<void> {
 
 function loadActiveSettings(): void {
   const key = accountKey();
-  activeStorageKey = key ?? guestKey;
-  settings = stored(activeStorageKey);
+  activeStorageKey = key;
+  settings = key ? stored(key) : emptySettings();
   render();
   if (key && apiOrigin) void loadAccountSettings();
   else if (key) {
     const note = document.querySelector<HTMLElement>("[data-notification-sync-note]");
     if (note) note.textContent = "Account sync is unavailable. Your settings are saved on this device.";
-  }
-  else {
-    const note = document.querySelector<HTMLElement>("[data-notification-sync-note]");
-    if (note) note.textContent = "Sign in to sync followed courses across devices.";
   }
 }
 
@@ -307,6 +307,14 @@ document.addEventListener("click", (event) => {
   if (follow) {
     const courseId = follow.dataset.followCourse ?? "";
     if (!contentId.test(courseId)) return;
+    if (!accountKey()) {
+      // Reuse the site-wide account dialog so the action always asks for
+      // authentication before touching account notification settings.
+      const signIn = document.querySelector<HTMLAnchorElement>('a[data-account-link][href]');
+      if (signIn) signIn.click();
+      else window.location.assign(siteUrl("/sign-in/"));
+      return;
+    }
     if (settings.followedCourses.includes(courseId)) {
       settings.followedCourses = settings.followedCourses.filter((id) => id !== courseId);
     } else {
@@ -332,5 +340,14 @@ document.addEventListener("pointerdown", (event) => {
 document.addEventListener("keydown", (event) => { if (event.key === "Escape") setPanelOpen(false); });
 document.addEventListener("astro:page-load", render);
 window.addEventListener("openlearning:session-change", loadActiveSettings);
-window.addEventListener("online", () => { if (accountKey() && hasPending(activeStorageKey)) scheduleRemoteSave(); });
+window.addEventListener("openlearning:sync-change", () => {
+  if (!accountKey()) {
+    activeStorageKey = null;
+    settings = emptySettings();
+  }
+  render();
+});
+window.addEventListener("online", () => {
+  if (activeStorageKey && accountKey() && hasPending(activeStorageKey)) scheduleRemoteSave();
+});
 loadActiveSettings();

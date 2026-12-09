@@ -507,6 +507,7 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 
 /* Course updates live in a small, keyboard-friendly popover in the shared header. */
 .notification-center { position: relative; display: grid; place-items: center; }
+.notification-center[hidden], .mobile-notification-link[hidden] { display: none !important; }
 .notification-trigger {
   position: relative;
   display: grid;
