@@ -578,9 +578,11 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 .mobile-notification-link { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 42px; padding: 10px 2px; color: #3a4a5a; background: transparent; border: 0; border-bottom: 1px solid #edeef0; font-size: .9375rem; text-align: left; cursor: pointer; }
 .mobile-notification-link [data-mobile-notification-count] { border: 0; }
 .course-follow-note { min-height: 1.4em; margin: 8px 0 0; color: #68737e; font-size: .75rem; line-height: 1.45; }
-.course-follow-button[aria-pressed="true"] { color: #273f55 !important; background: #eef2f5 !important; border-color: #9eabb7 !important; }
-.course-overview .path-action-row .course-follow-button { display: inline-flex; width: 44px; min-width: 44px; align-items: center; justify-content: center; padding: 0; }
-.course-follow-button svg { width: 19px; height: 19px; }
+.course-overview .path-action-row .course-follow-button { display: inline-grid; width: 44px; min-width: 44px; height: 44px; min-height: 44px; place-items: center; padding: 0; color: #334456; background: transparent; border: 0; border-radius: 50%; cursor: pointer; transition: color .16s ease, background-color .16s ease; }
+.course-overview .path-action-row .course-follow-button:hover { color: #20374e; background: #edf0f3; }
+.course-overview .path-action-row .course-follow-button:focus-visible { outline: 2px solid #3b5c77; outline-offset: 3px; }
+.course-follow-button[aria-pressed="true"] { color: #273f55; background: transparent; }
+.course-follow-button svg { width: 24px; height: 24px; }
 
 @media (max-width: 760px) {
   .header-actions > .header-text-link { display: none; }
