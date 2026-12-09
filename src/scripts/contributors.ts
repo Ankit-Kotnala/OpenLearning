@@ -242,7 +242,7 @@ onPageLoad((signal) => {
         return;
       }
       primary.replaceChildren(...people.map(createCourseContributor));
-      clone.replaceChildren(...(people.length > 1 ? people.map(createCourseContributor) : []));
+      clone.replaceChildren(...people.map(createCourseContributor));
       clone.querySelectorAll<HTMLElement>("a").forEach((link) => { link.tabIndex = -1; });
       track.hidden = false;
       empty.hidden = true;
@@ -251,7 +251,7 @@ onPageLoad((signal) => {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const smallScreen = window.matchMedia("(max-width: 900px)");
       const syncMotion = () => {
-        const staticMode = reducedMotion.matches || smallScreen.matches || people.length < 3;
+        const staticMode = reducedMotion.matches || smallScreen.matches;
         carousel.dataset.static = String(staticMode);
         toggle.hidden = staticMode;
         track.dataset.motion = staticMode || manuallyPaused ? "paused" : "playing";
