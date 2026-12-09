@@ -8,7 +8,7 @@
       "title": "Python and practical programming",
       "category": "Programming",
       "level": "Beginner",
-      "description": "Learn to read programs, solve small problems, and organize reliable Python projects.",
+      "description": "Learn Python foundations, practical tools, and core topics through examples and exercises.",
       "prerequisites": [
         "Basic computer use"
       ],
@@ -299,6 +299,133 @@
             }
           ],
           "status": "planned"
+        },
+        {
+          "id": "python-core-and-practical-extensions",
+          "title": "Core language and practical extensions",
+          "status": "planned",
+          "lessons": [
+            {
+              "id": "python-function-arguments-and-decorators",
+              "title": "Function arguments and decorators",
+              "objectives": [
+                "Use Python’s calling conventions and understand how wrappers change behavior."
+              ],
+              "practice": "Why use None instead of [] as a function default when each call needs a fresh list?",
+              "referenceUrls": [
+                "https://docs.python.org/3/tutorial/controlflow.html#more-on-defining-functions"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "python-pattern-matching",
+              "title": "Pattern matching",
+              "objectives": [
+                "Recognize structural matching and avoid confusing captures with comparisons."
+              ],
+              "practice": "Does a mapping pattern require the subject to contain only the keys named in the pattern?",
+              "referenceUrls": [
+                "https://docs.python.org/3/tutorial/controlflow.html#match-statements"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "python-object-protocols",
+              "title": "Objects, inheritance, and protocols",
+              "objectives": [
+                "Use composition, inheritance, and Python’s object protocols deliberately."
+              ],
+              "practice": "What is the difference between identity and equality?",
+              "referenceUrls": [
+                "https://docs.python.org/3/tutorial/classes.html"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "python-bytes-and-regular-expressions",
+              "title": "Bytes, Unicode, and regular expressions",
+              "objectives": [
+                "Work with text boundaries and use regular expressions with care."
+              ],
+              "practice": "What additional check is needed after a digit-only match for a page count limited to 100?",
+              "referenceUrls": [
+                "https://docs.python.org/3/howto/unicode.html"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "python-sqlite-transactions",
+              "title": "SQLite and transactions",
+              "objectives": [
+                "Store structured records safely using parameters and transaction boundaries."
+              ],
+              "practice": "Why should values be passed as parameters instead of concatenated into SQL?",
+              "referenceUrls": [
+                "https://docs.python.org/3/library/sqlite3.html"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "python-http-and-security",
+              "title": "HTTP, networking, and security",
+              "objectives": [
+                "Use external services while setting explicit trust and failure boundaries."
+              ],
+              "practice": "Why is urlparse alone insufficient when a server accepts a URL to fetch?",
+              "referenceUrls": [
+                "https://docs.python.org/3/library/urllib.request.html"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "python-concurrency-and-async",
+              "title": "Concurrency and async",
+              "objectives": [
+                "Choose threads, processes, or async I/O and manage cancellation and shared state."
+              ],
+              "practice": "What happens when an async function is called without awaiting or scheduling the returned coroutine?",
+              "referenceUrls": [
+                "https://docs.python.org/3/library/asyncio.html"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "python-version-compatibility",
+              "title": "Python versions and modern features",
+              "objectives": [
+                "Choose a supported interpreter and assess version-specific features before adoption."
+              ],
+              "practice": "Why might a Python 3.15-only syntax feature fail on Python 3.10 even inside an unreachable branch?",
+              "referenceUrls": [
+                "https://docs.python.org/3.15/whatsnew/3.15.html"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "python-dates-numbers-and-randomness",
+              "title": "Dates, precision, and randomness",
+              "objectives": [
+                "Choose appropriate representations for time, decimal values, and randomness."
+              ],
+              "practice": "Why use secrets instead of random for a password reset token?",
+              "referenceUrls": [
+                "https://docs.python.org/3/library/datetime.html"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "python-logging-and-performance",
+              "title": "Logging, profiling, and maintenance",
+              "objectives": [
+                "Diagnose programs safely and measure a real performance question."
+              ],
+              "practice": "Why should optimization begin with a representative measurement?",
+              "referenceUrls": [
+                "https://docs.python.org/3/library/logging.html"
+              ],
+              "status": "planned"
+            }
+          ]
         }
       ],
       "status": "planned"

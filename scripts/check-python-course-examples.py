@@ -1,6 +1,21 @@
 import json,subprocess,sys,tempfile,pathlib
 lessons=json.load(open('content-library/lesson-drafts.json'))['lessons']
 expected={'python-names-values-and-types':'15 int\n15 str\n','python-functions-and-return-values':'15\n0\n','python-generators-and-iteration':'4\n[10, 16]\n[]\n','python-run-your-first-program':'Hello, learner!\n','python-strings-and-user-input':'Pages read: You read 5 pages.\n','python-decisions-and-comparisons':'mild\n','python-loops-and-accumulation':'12\n0\n','python-lists-tuples-and-dictionaries':'[2, 4, 6]\n[2, 4, 6, 8]\n','python-sets-and-comprehensions':"['python', 'sql']\n",'python-exceptions-and-tracebacks':'8\nEnter a whole number.\n','python-files-and-context-managers':'12\n','python-modules-and-environments':'55\n','python-classes-and-data-models':'Python 25\n','python-csv-and-json-data':'Networks, gently\n30\n','python-command-line-tools':'55\n','python-type-hints-and-readable-contracts':'3\ninvalid\n','python-iterators-and-generators':'10\n[20]\n[]\n[0, 4, 16]\n'}
+expected.update({
+ 'python-function-arguments-and-decorators': 'Calling greet\nHello, Ada\n',
+ 'python-object-protocols': '2\n',
+ 'python-bytes-and-regular-expressions': 'True\nFalse\n',
+ 'python-sqlite-transactions': '25\n',
+ 'python-http-and-security': 'https\nexample.com\n',
+ 'python-concurrency-and-async': 'ready\n',
+ 'python-version-compatibility': f'{sys.version_info.major} {sys.version_info.minor}\n',
+ 'python-dates-numbers-and-randomness': '0.3\n',
+ 'python-logging-and-performance': 'True\n',
+})
+if sys.version_info >= (3, 10):
+ expected['python-pattern-matching'] = '2\n'
+else:
+ print('SKIP python-pattern-matching: requires Python 3.10 or newer')
 with tempfile.TemporaryDirectory() as d:
  root=pathlib.Path(d)
  for c in lessons:
@@ -31,4 +46,4 @@ with tempfile.TemporaryDirectory() as d:
  invalid=subprocess.run([sys.executable,'ledger.py','invalid.json'],cwd=root,capture_output=True,text=True,timeout=5)
  assert invalid.returncode==2 and 'nonnegative integer' in invalid.stderr and not invalid.stdout
  print('PASS average and capstone tests')
- print('All examples passed on',sys.version.split()[0])
+ print('Configured examples passed on',sys.version.split()[0])

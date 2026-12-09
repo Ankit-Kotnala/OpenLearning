@@ -4702,6 +4702,618 @@
         }
       ],
       "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-defaults",
+      "courseId": "python",
+      "topic": "Function arguments",
+      "difficulty": "Intermediate",
+      "prompt": "When is a function default expression evaluated?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every time the function is called"
+        },
+        {
+          "id": "b",
+          "text": "When the function is defined"
+        },
+        {
+          "id": "c",
+          "text": "Only when an exception occurs"
+        },
+        {
+          "id": "d",
+          "text": "When the module is uninstalled"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "A default is evaluated at function definition, so a mutable default can be shared across calls.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#default-argument-values"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-decorators",
+      "courseId": "python",
+      "topic": "Decorators",
+      "difficulty": "Intermediate",
+      "prompt": "What does a decorator applied to a function do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It always executes the function body immediately"
+        },
+        {
+          "id": "b",
+          "text": "It transforms the function binding at definition time"
+        },
+        {
+          "id": "c",
+          "text": "It permanently disables exceptions"
+        },
+        {
+          "id": "d",
+          "text": "It changes Python into a compiled language"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "The decorator receives the function and its result becomes the decorated binding.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/glossary.html#term-decorator"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-match-capture",
+      "courseId": "python",
+      "topic": "Pattern matching",
+      "difficulty": "Intermediate",
+      "prompt": "In a match pattern, what does a bare name normally do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It compares with an existing local value"
+        },
+        {
+          "id": "b",
+          "text": "It captures a value"
+        },
+        {
+          "id": "c",
+          "text": "It always raises an error"
+        },
+        {
+          "id": "d",
+          "text": "It matches only strings"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "A bare name is a capture pattern; use an appropriate value pattern or guard to compare values.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/reference/compound_stmts.html#capture-patterns"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-match-version",
+      "courseId": "python",
+      "topic": "Pattern matching",
+      "difficulty": "Intermediate",
+      "prompt": "What is the minimum Python version for match and case syntax?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3.6"
+        },
+        {
+          "id": "b",
+          "text": "3.10"
+        },
+        {
+          "id": "c",
+          "text": "3.8"
+        },
+        {
+          "id": "d",
+          "text": "3.15"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Structural pattern matching was introduced in Python 3.10.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/whatsnew/3.10.html#pep-634-structural-pattern-matching"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-protocol",
+      "courseId": "python",
+      "topic": "Object protocols",
+      "difficulty": "Intermediate",
+      "prompt": "What does len(obj) request from an object?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its memory address"
+        },
+        {
+          "id": "b",
+          "text": "Its length protocol, normally __len__"
+        },
+        {
+          "id": "c",
+          "text": "Its class name"
+        },
+        {
+          "id": "d",
+          "text": "Its file contents"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "The built-in length operation uses the object’s length protocol.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/reference/datamodel.html#object.__len__"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-utf8",
+      "courseId": "python",
+      "topic": "Unicode",
+      "difficulty": "Intermediate",
+      "prompt": "What does decoding UTF-8 do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Converts text into encoded bytes"
+        },
+        {
+          "id": "b",
+          "text": "Converts encoded bytes into text"
+        },
+        {
+          "id": "c",
+          "text": "Encrypts a string"
+        },
+        {
+          "id": "d",
+          "text": "Removes all punctuation"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Decoding interprets bytes using an encoding and produces text; invalid bytes can fail.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/howto/unicode.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-regex",
+      "courseId": "python",
+      "topic": "Regular expressions",
+      "difficulty": "Intermediate",
+      "prompt": "What does re.fullmatch require?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The pattern occurs anywhere in the string"
+        },
+        {
+          "id": "b",
+          "text": "The pattern matches the entire string"
+        },
+        {
+          "id": "c",
+          "text": "Only the first character matches"
+        },
+        {
+          "id": "d",
+          "text": "The input is valid JSON"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "fullmatch requires the complete string to match the pattern.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/re.html#re.fullmatch"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-sql-parameters",
+      "courseId": "python",
+      "topic": "SQLite",
+      "difficulty": "Intermediate",
+      "prompt": "Why pass SQL values through placeholders?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It validates every business rule automatically"
+        },
+        {
+          "id": "b",
+          "text": "Values stay separate from SQL syntax"
+        },
+        {
+          "id": "c",
+          "text": "It substitutes table names safely"
+        },
+        {
+          "id": "d",
+          "text": "It disables transactions"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Parameters bind data values and help prevent SQL injection; identifiers need trusted selection.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-sql-close",
+      "courseId": "python",
+      "topic": "SQLite",
+      "difficulty": "Intermediate",
+      "prompt": "Does exiting a sqlite3 connection context manager automatically close the connection?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, it always closes it"
+        },
+        {
+          "id": "b",
+          "text": "No; close it separately"
+        },
+        {
+          "id": "c",
+          "text": "Only if the transaction succeeds"
+        },
+        {
+          "id": "d",
+          "text": "Only if the database is in memory"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "The context manager handles transaction commit or rollback; connection lifetime still needs explicit cleanup.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/sqlite3.html#how-to-use-the-connection-context-manager"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-network",
+      "courseId": "python",
+      "topic": "Networking",
+      "difficulty": "Intermediate",
+      "prompt": "Which issue remains after parsing a user-supplied URL with urlparse?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The response has already been downloaded safely"
+        },
+        {
+          "id": "b",
+          "text": "The destination and scheme still need validation"
+        },
+        {
+          "id": "c",
+          "text": "TLS verification has already completed"
+        },
+        {
+          "id": "d",
+          "text": "The URL is guaranteed to point to a public server"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Parsing breaks a URL into components but is not a security validation policy.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/urllib.parse.html#url-parsing-security"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-pickle",
+      "courseId": "python",
+      "topic": "Security",
+      "difficulty": "Intermediate",
+      "prompt": "What is the risk of loading untrusted pickle data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It can only contain plain text"
+        },
+        {
+          "id": "b",
+          "text": "Unpickling can execute arbitrary code"
+        },
+        {
+          "id": "c",
+          "text": "It validates all object fields"
+        },
+        {
+          "id": "d",
+          "text": "It prevents all network access"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Never unpickle data from an untrusted or unauthenticated source.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/pickle.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-async",
+      "courseId": "python",
+      "topic": "Concurrency",
+      "difficulty": "Intermediate",
+      "prompt": "What does calling an async function create?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A running operating-system process"
+        },
+        {
+          "id": "b",
+          "text": "A coroutine object"
+        },
+        {
+          "id": "c",
+          "text": "An already completed result"
+        },
+        {
+          "id": "d",
+          "text": "A new Python interpreter"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "The coroutine must be awaited or scheduled to run.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/asyncio-task.html#coroutines"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-taskgroup",
+      "courseId": "python",
+      "topic": "Concurrency",
+      "difficulty": "Intermediate",
+      "prompt": "What is the minimum Python version for asyncio.TaskGroup?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3.8"
+        },
+        {
+          "id": "b",
+          "text": "3.11"
+        },
+        {
+          "id": "c",
+          "text": "3.10"
+        },
+        {
+          "id": "d",
+          "text": "3.15"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "TaskGroup was added in Python 3.11; projects targeting 3.10 need an alternative.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/asyncio-task.html#task-groups"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-syntax",
+      "courseId": "python",
+      "topic": "Version compatibility",
+      "difficulty": "Intermediate",
+      "prompt": "Why can newer Python syntax fail on an older interpreter inside an unreachable branch?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Branches are always executed"
+        },
+        {
+          "id": "b",
+          "text": "The interpreter parses the source before evaluating the branch"
+        },
+        {
+          "id": "c",
+          "text": "Comments execute first"
+        },
+        {
+          "id": "d",
+          "text": "The interpreter silently upgrades itself"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Unsupported syntax may fail at parse time before the condition is evaluated.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/reference/executionmodel.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-decimal",
+      "courseId": "python",
+      "topic": "Decimal arithmetic",
+      "difficulty": "Intermediate",
+      "prompt": "Why construct Decimal from \"0.1\" rather than from a binary float when starting with decimal text?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It encrypts the number"
+        },
+        {
+          "id": "b",
+          "text": "It preserves the intended decimal value"
+        },
+        {
+          "id": "c",
+          "text": "It disables rounding permanently"
+        },
+        {
+          "id": "d",
+          "text": "It changes the value into a date"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "A string describes the intended decimal value directly; a float may already contain an approximation.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/decimal.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-secrets",
+      "courseId": "python",
+      "topic": "Security",
+      "difficulty": "Intermediate",
+      "prompt": "Which module is intended for security-sensitive random tokens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "random"
+        },
+        {
+          "id": "b",
+          "text": "secrets"
+        },
+        {
+          "id": "c",
+          "text": "timeit"
+        },
+        {
+          "id": "d",
+          "text": "csv"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Use secrets for security-sensitive randomness; random is intended for simulation and related uses.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/secrets.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-timezones",
+      "courseId": "python",
+      "topic": "Time",
+      "difficulty": "Intermediate",
+      "prompt": "What is missing from a naive datetime when identifying a unique instant?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The month"
+        },
+        {
+          "id": "b",
+          "text": "Time zone or offset information"
+        },
+        {
+          "id": "c",
+          "text": "A string representation"
+        },
+        {
+          "id": "d",
+          "text": "Its Python type"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "A naive datetime lacks the information needed to locate it unambiguously relative to other time zones.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/datetime.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-profiling",
+      "courseId": "python",
+      "topic": "Performance",
+      "difficulty": "Intermediate",
+      "prompt": "Why benchmark a representative workload before optimizing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To guarantee identical timings on every computer"
+        },
+        {
+          "id": "b",
+          "text": "To locate a bottleneck and establish a baseline"
+        },
+        {
+          "id": "c",
+          "text": "To replace correctness tests"
+        },
+        {
+          "id": "d",
+          "text": "To make all algorithms constant time"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Measurements show where time is spent and help compare changes without assuming the bottleneck.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/timeit.html"
+        }
+      ],
+      "status": "reviewed-draft"
     }
   ]
 }

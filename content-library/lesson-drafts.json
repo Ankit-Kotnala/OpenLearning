@@ -3345,6 +3345,524 @@
         }
       ],
       "status": "draft"
+    },
+    {
+      "id": "python-function-arguments-and-decorators",
+      "courseId": "python",
+      "title": "Function arguments and decorators",
+      "summary": "Use Python’s calling conventions and understand how wrappers change behavior.",
+      "objectives": [
+        "Use Python’s calling conventions and understand how wrappers change behavior."
+      ],
+      "sections": [
+        {
+          "heading": "Calling conventions",
+          "paragraphs": [
+            "A function receives positional and keyword arguments. A parameter before / is positional-only; a parameter after a bare * is keyword-only. Default values are evaluated once when the function is defined, not every time it is called. Avoid a mutable default when each call needs independent state: use None and create a new list inside the function. Arguments are references to objects, so mutating a passed list is visible to the caller; rebinding a local name is not the same operation."
+          ]
+        },
+        {
+          "heading": "Collect and forward",
+          "paragraphs": [
+            "*args gathers extra positional arguments into a tuple and **kwargs gathers extra keyword arguments into a dictionary. In a call, * and ** unpack values into arguments. Prefer explicit parameters when they make the contract clearer. A TypeError can mean missing arguments, duplicated values, or an unexpected keyword. Decide which inputs the function accepts, document defaults, and test both positional and keyword calls as appropriate."
+          ]
+        },
+        {
+          "heading": "Wrap a function",
+          "paragraphs": [
+            "A decorator expression transforms a function at definition time. The example wraps a function and returns a new callable; it prints Calling greet and then Hello, Ada. functools.wraps preserves useful metadata on the wrapper. A wrapper that forwards arbitrary arguments should return the original result and allow exceptions to propagate unless its contract states otherwise. Decorators may add logging, validation, or caching, but can also hide behavior if overused.",
+            "Expected output: Calling greet, Hello, Ada."
+          ],
+          "code": {
+            "language": "python",
+            "source": "from functools import wraps\n\ndef announce(function):\n    @wraps(function)\n    def wrapper(*args, **kwargs):\n        print('Calling', function.__name__)\n        return function(*args, **kwargs)\n    return wrapper\n\n@announce\ndef greet(name):\n    return f'Hello, {name}'\n\nprint(greet('Ada'))"
+          }
+        },
+        {
+          "heading": "Test behavior",
+          "paragraphs": [
+            "Test a default call, an explicit override, invalid inputs, and any effect of a wrapper. Avoid using print as the only evidence that a decorator returns the correct value. A decorator with parameters adds another layer: the outer function creates the actual decorator. Class decorators, static methods, and properties use the same broad idea of transforming a definition, but each has a specific purpose; consult the reference before assuming a wrapper’s signature or state is unchanged. Treat argument handling as part of the public API and document surprising defaults."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why use None instead of [] as a function default when each call needs a fresh list?",
+        "solution": "Default expressions are evaluated once at definition time. Use None and create a new list inside the function so calls do not share the same mutable default."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#more-on-defining-functions"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-pattern-matching",
+      "courseId": "python",
+      "title": "Pattern matching",
+      "summary": "Recognize structural matching and avoid confusing captures with comparisons.",
+      "objectives": [
+        "Recognize structural matching and avoid confusing captures with comparisons."
+      ],
+      "sections": [
+        {
+          "heading": "Match a shape",
+          "paragraphs": [
+            "match evaluates a subject once and compares it against case patterns in order. The first matching case whose guard succeeds runs; subsequent cases are skipped. Patterns can recognize values, sequences, mappings, and class structures. The wildcard _ matches anything without binding a name. Structural pattern matching is available from Python 3.10. For a simple comparison, an if statement may be easier to read and equally appropriate."
+          ]
+        },
+        {
+          "heading": "Capture and guard",
+          "paragraphs": [
+            "A bare name in a pattern captures the matching value rather than comparing it with an existing variable. Literal values, qualified constants, and class patterns have different matching rules. A guard follows if and runs only after the pattern matches; it can apply a domain condition such as a nonnegative count. In the example, a mapping with kind page and a count of two prints 2; missing fields or a negative count reach the fallback.",
+            "Expected output: 2."
+          ],
+          "code": {
+            "language": "python",
+            "source": "event = {'kind': 'page', 'count': 2}\nmatch event:\n    case {'kind': 'page', 'count': int(count)} if type(count) is int and count >= 0:\n        print(count)\n    case _:\n        print('invalid')"
+          }
+        },
+        {
+          "heading": "Order and fallbacks",
+          "paragraphs": [
+            "A mapping pattern can match keys while allowing extra keys; require an explicit validation step if extra fields are forbidden. Case ordering matters because a broad earlier pattern may absorb a more specific one. A pattern failure is not an exception, but a guard expression can raise an exception if it performs an unsafe operation. Include a fallback case or define how unmatched data should be handled, and do not assume a successful shape match establishes every business rule."
+          ]
+        },
+        {
+          "heading": "Practice boundary cases",
+          "paragraphs": [
+            "Test a matching record, a missing key, an unsupported kind, and a negative or wrongly typed value. bool is a subclass of int, so an integer class pattern can match a Boolean; use an explicit exact-type guard if your application must reject it. Patterns are useful when they reveal the shape of input, but deeply nested matches can be harder to maintain than small validation functions. Keep the subject and result visible to someone reading the code."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Does a mapping pattern require the subject to contain only the keys named in the pattern?",
+        "solution": "No. Extra keys can be present; check the key set separately if the contract forbids them."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#match-statements"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-object-protocols",
+      "courseId": "python",
+      "title": "Objects, inheritance, and protocols",
+      "summary": "Use composition, inheritance, and Python’s object protocols deliberately.",
+      "objectives": [
+        "Use composition, inheritance, and Python’s object protocols deliberately."
+      ],
+      "sections": [
+        {
+          "heading": "Choose relationships",
+          "paragraphs": [
+            "A class combines behavior with state. Composition stores or uses another object; inheritance establishes a subtype relationship and should preserve the expectations of the base class. A derived class can override methods, and super() can call the next implementation in the method resolution order. Prefer composition when behavior can be reused without promising that one object is a subtype of another. A dataclass can reduce boilerplate but does not automatically validate every field."
+          ]
+        },
+        {
+          "heading": "Use common protocols",
+          "paragraphs": [
+            "Python operations delegate to special methods. len(obj) uses __len__; iteration requests an iterator with __iter__; a readable representation can use __repr__. Implementing a protocol means honoring its contract: __len__ must return a nonnegative integer, and an iterator eventually raises StopIteration. The example makes a collection of sessions report its length and prints 2. Do not call double-underscore methods directly when the corresponding built-in operation expresses intent.",
+            "Expected output: 2."
+          ],
+          "code": {
+            "language": "python",
+            "source": "class ReadingLog:\n    def __init__(self, sessions):\n        self.sessions = list(sessions)\n\n    def __len__(self):\n        return len(self.sessions)\n\nprint(len(ReadingLog([10, 20])))"
+          }
+        },
+        {
+          "heading": "Properties and state",
+          "paragraphs": [
+            "A property exposes a method through attribute syntax and can validate a later assignment. Initialization, mutation, and deserialization must all preserve an invariant. Frozen dataclasses prevent ordinary attribute assignment but do not make nested mutable objects immutable. Equality compares values according to the object’s implementation; identity with is asks whether two references designate the same object. Keep APIs unsurprising and avoid inheritance solely to share a few lines of code."
+          ]
+        },
+        {
+          "heading": "Check the contract",
+          "paragraphs": [
+            "Test construction with valid and invalid data, normal operations, empty state, and mutation attempts. When overriding behavior, verify that callers using the base contract still get the promised result. Multiple inheritance uses a defined method resolution order; cooperative super calls must have compatible signatures. Metaclasses and descriptors are useful in specialized frameworks, but understanding protocols and composition first is more valuable for most programs. Consult the data model reference for exact protocol rules. A helpful representation should support debugging without exposing passwords, tokens, or other private data. Test empty and nonempty collections."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What is the difference between identity and equality?",
+        "solution": "is compares whether references point to the same object; == requests a value comparison defined by the objects."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-bytes-and-regular-expressions",
+      "courseId": "python",
+      "title": "Bytes, Unicode, and regular expressions",
+      "summary": "Work with text boundaries and use regular expressions with care.",
+      "objectives": [
+        "Work with text boundaries and use regular expressions with care."
+      ],
+      "sections": [
+        {
+          "heading": "Text and bytes",
+          "paragraphs": [
+            "A str represents Unicode text; bytes represents integer byte values. Encoding turns text into bytes and decoding turns bytes into text. Specify the encoding at a file or network boundary rather than assuming that arbitrary bytes are UTF-8. Invalid bytes can raise UnicodeDecodeError. Python 3.15 defaults to UTF-8 in more situations, but explicit encodings still make a cross-version contract clear and do not make unknown input valid."
+          ]
+        },
+        {
+          "heading": "Compare what you mean",
+          "paragraphs": [
+            "Text that looks identical can have different Unicode representations. Casefold supports many case-insensitive comparisons, while unicodedata.normalize can normalize equivalent forms when that matches the application’s rules. Do not normalize security tokens or other exact identifiers without an explicit policy. Indexing a string operates on code points, not necessarily on user-perceived characters. Use an appropriate text processing library for grapheme-aware operations when needed."
+          ]
+        },
+        {
+          "heading": "Search with a pattern",
+          "paragraphs": [
+            "The standard re module matches regular expressions. fullmatch requires the entire string to match; search looks anywhere, and match begins at the start. The example accepts ASCII digits only and prints True then False. A raw string prevents Python string escapes from obscuring the regular expression; it does not turn an untrusted pattern into a safe one. For simple checks, string methods may be clearer. Never assume a successful pattern match alone validates a numeric range.",
+            "Expected output: True, False."
+          ],
+          "code": {
+            "language": "python",
+            "source": "import re\npattern = re.compile(r'[0-9]+')\nprint(pattern.fullmatch('42') is not None)\nprint(pattern.fullmatch('42x') is not None)"
+          }
+        },
+        {
+          "heading": "Bound inputs and validate",
+          "paragraphs": [
+            "Use compiled patterns when a pattern is reused or named. Carefully review patterns applied to untrusted or very long input: ambiguous nested repetitions can take excessive time. Limit input size and choose simpler expressions where possible. Test an empty string, unexpected whitespace, Unicode characters, and long nonmatching values. A pattern such as [0-9]+ accepts digits but rejects a leading minus sign; decide deliberately whether that fits the domain. For incoming data, handle decoding errors explicitly and decide whether the application should reject invalid input or report it for correction. Test both short and long inputs."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What additional check is needed after a digit-only match for a page count limited to 100?",
+        "solution": "Convert the matched text to an integer and reject values greater than 100; syntax matching does not enforce the range."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/howto/unicode.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-sqlite-transactions",
+      "courseId": "python",
+      "title": "SQLite and transactions",
+      "summary": "Store structured records safely using parameters and transaction boundaries.",
+      "objectives": [
+        "Store structured records safely using parameters and transaction boundaries."
+      ],
+      "sections": [
+        {
+          "heading": "Connect and model data",
+          "paragraphs": [
+            "sqlite3 is a standard-library interface to SQLite, a local relational database engine. A connection owns database operations; cursors execute statements and fetch results. Use :memory: for a disposable exercise and a file path for persistent data. Define a table schema and constraints that reflect your application’s rules. SQL is a separate language, and database behavior can vary by engine; do not assume all databases share SQLite’s concurrency or type behavior."
+          ]
+        },
+        {
+          "heading": "Bind values",
+          "paragraphs": [
+            "Use placeholders and pass values separately to execute. Parameter binding handles values without constructing SQL by concatenating user input. The example creates a table, inserts one record, and prints 25. Placeholders bind values, not SQL identifiers such as table names; select identifiers from a trusted allowlist instead. Avoid logging sensitive values and restrict access to database files when they contain private records.",
+            "Expected output: 25."
+          ],
+          "code": {
+            "language": "python",
+            "source": "import sqlite3\n\nconnection = sqlite3.connect(':memory:')\ntry:\n    with connection:\n        connection.execute('CREATE TABLE sessions (minutes INTEGER NOT NULL)')\n        connection.execute('INSERT INTO sessions VALUES (?)', (25,))\n    print(connection.execute('SELECT SUM(minutes) FROM sessions').fetchone()[0])\nfinally:\n    connection.close()"
+          }
+        },
+        {
+          "heading": "Commit as a unit",
+          "paragraphs": [
+            "A transaction groups changes so an application can commit a successful unit of work or roll back on failure. The connection context manager commits or rolls back transaction work when its block exits; it does not close the connection. Close it explicitly, including on errors. Python sqlite3 transaction defaults and configuration have changed across versions, so consult the reference for the interpreter in use and choose the policy intentionally. Never assume two separately committed writes are atomic together."
+          ]
+        },
+        {
+          "heading": "Check failures",
+          "paragraphs": [
+            "Test valid records, constraint violations, empty results, and rollback behavior. Decide how the application handles a missing database file and schema migrations. Use backups appropriate to SQLite rather than blindly copying a live database file while writes are occurring. Transactions protect consistency within their scope, but do not replace access control, input validation, backups, or a recovery plan. For concurrent writers or remote access, evaluate whether a server database is a better fit. Confirm the database location and test using a temporary directory before pointing an exercise at persistent user data."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why should values be passed as parameters instead of concatenated into SQL?",
+        "solution": "Parameters keep values separate from SQL syntax and avoid common injection errors; SQL identifiers still require trusted choices."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/sqlite3.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-http-and-security",
+      "courseId": "python",
+      "title": "HTTP, networking, and security",
+      "summary": "Use external services while setting explicit trust and failure boundaries.",
+      "objectives": [
+        "Use external services while setting explicit trust and failure boundaries."
+      ],
+      "sections": [
+        {
+          "heading": "Requests cross a boundary",
+          "paragraphs": [
+            "An HTTP request can fail because a host is unreachable, a connection times out, a certificate cannot be verified, a response has an unexpected status, or content is malformed. Set a timeout and handle expected network failures at the boundary. Use HTTPS and verify certificates; do not disable verification to make a test pass. Keep credentials outside source code and logs, and understand the service’s usage limits and terms."
+          ]
+        },
+        {
+          "heading": "Parse a URL safely",
+          "paragraphs": [
+            "The urllib.parse module separates a URL into components, but parsing is not security validation. The example prints the scheme and host of a fixed URL. If a URL comes from users, validate allowed schemes and destinations and consider redirects and DNS resolution before fetching it. A service that fetches arbitrary internal addresses can expose its own network. Treat response bodies as untrusted data, bound their size, and validate their content before using it.",
+            "Expected output: https, example.com."
+          ],
+          "code": {
+            "language": "python",
+            "source": "from urllib.parse import urlparse\n\nparsed = urlparse('https://example.com/guide')\nprint(parsed.scheme)\nprint(parsed.hostname)"
+          }
+        },
+        {
+          "heading": "Limit side effects",
+          "paragraphs": [
+            "A read request can still have side effects on a poorly designed service. Retries may repeat an operation, so understand idempotency before retrying a write; use a service’s supported idempotency key where appropriate. A timeout on one operation is not necessarily a total request deadline. Handle HTTP error responses separately from connection errors, and avoid printing response bodies that may contain sensitive information. Start with local fixtures or a mock server for deterministic tests."
+          ]
+        },
+        {
+          "heading": "Security fundamentals",
+          "paragraphs": [
+            "Use secrets from a protected configuration source, never from committed files. Validate inputs at their boundaries, use parameterized SQL for values, and avoid shell=True with constructed commands. Do not unpickle untrusted data: unpickling can execute arbitrary code. Keep dependencies updated and consult official security advisories. Test timeout, malformed JSON, non-success statuses, and unexpected content types; a successful HTTP status does not mean the response meets your application’s schema. If an endpoint needs authentication, use the provider’s documented mechanism and store credentials in an appropriately protected environment."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why is urlparse alone insufficient when a server accepts a URL to fetch?",
+        "solution": "It separates components but does not enforce an allowed scheme or destination, or handle redirect and DNS-based access to internal services."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/urllib.request.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-concurrency-and-async",
+      "courseId": "python",
+      "title": "Concurrency and async",
+      "summary": "Choose threads, processes, or async I/O and manage cancellation and shared state.",
+      "objectives": [
+        "Choose threads, processes, or async I/O and manage cancellation and shared state."
+      ],
+      "sections": [
+        {
+          "heading": "Choose a model",
+          "paragraphs": [
+            "Concurrency organizes work that can overlap; parallelism means work executes at the same time. Threads can be useful for blocking I/O, while processes can isolate CPU-heavy work and have separate memory. asyncio coordinates coroutines that yield control at await points, making it useful for compatible I/O. None of these models makes shared state automatically safe. Choose based on the workload, library support, deployment constraints, and measured behavior."
+          ]
+        },
+        {
+          "heading": "Await a coroutine",
+          "paragraphs": [
+            "Calling an async function creates a coroutine object; it does not execute the function body to completion by itself. asyncio.run starts an event loop and runs a top-level coroutine in a synchronous program. The example prints ready. Within a running event loop, await the coroutine rather than calling asyncio.run again in the same thread. Blocking functions inside an async task can stall the event loop, so use an appropriate nonblocking API or an executor.",
+            "Expected output: ready."
+          ],
+          "code": {
+            "language": "python",
+            "source": "import asyncio\n\nasync def main():\n    await asyncio.sleep(0)\n    print('ready')\n\nif __name__ == '__main__':\n    asyncio.run(main())"
+          }
+        },
+        {
+          "heading": "Cancellation and cleanup",
+          "paragraphs": [
+            "Tasks may be cancelled during an await. Use try/finally or an async context manager for cleanup, and do not casually suppress cancellation. Timeouts, bounded queues, and limits on concurrent work help prevent unbounded resource use. Task groups can manage related tasks, but asyncio.TaskGroup was introduced in Python 3.11; use a compatible design or explicitly raise the project’s minimum Python version before relying on it."
+          ]
+        },
+        {
+          "heading": "Sharing and testing",
+          "paragraphs": [
+            "Thread synchronization protects shared mutable state, and multiprocessing communication requires explicit transfer between processes. The traditional CPython global interpreter lock limits simultaneous Python bytecode execution in ordinary builds; optional free-threaded builds have different behavior and require compatibility checks. Do not rely on the GIL as an application-level lock. Test cancellation, timeouts, failure propagation, and cleanup, and use deterministic fake I/O when possible. Measure before claiming that concurrency makes an application faster. Avoid modifying shared state concurrently without a clear ownership or synchronization policy; errors may only appear intermittently under load. Record assumptions about expected task lifetime."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What happens when an async function is called without awaiting or scheduling the returned coroutine?",
+        "solution": "Calling it creates a coroutine object; the work does not run to completion merely because the function was called."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/asyncio.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-version-compatibility",
+      "courseId": "python",
+      "title": "Python versions and modern features",
+      "summary": "Choose a supported interpreter and assess version-specific features before adoption.",
+      "objectives": [
+        "Choose a supported interpreter and assess version-specific features before adoption."
+      ],
+      "sections": [
+        {
+          "heading": "Set a compatibility policy",
+          "paragraphs": [
+            "Choose the minimum Python version based on your users, dependencies, and the security support schedule. Python 3.15 is the latest stable release at this review, while the status of each branch changes over time. A syntax feature introduced in a later version may prevent an older interpreter from parsing a file even if that branch is never executed. State the supported versions in project metadata, documentation, and continuous integration rather than relying on the developer’s laptop."
+          ]
+        },
+        {
+          "heading": "Check the running interpreter",
+          "paragraphs": [
+            "The example displays the running interpreter’s major and minor versions. Its exact output depends on your environment; for example, a Python 3.15 interpreter prints 3 15. sys.version_info is useful for a compatibility check, but use feature detection when it communicates the real requirement. Test both the minimum version and current supported releases. Running examples under one interpreter cannot prove compatibility with every operating system, implementation, or dependency combination.",
+            "Expected output depends on your interpreter version."
+          ],
+          "code": {
+            "language": "python",
+            "source": "import sys\nprint(sys.version_info.major, sys.version_info.minor)"
+          }
+        },
+        {
+          "heading": "Read release notes",
+          "paragraphs": [
+            "Python 3.15 introduces features including explicit lazy imports, frozendict and sentinel builtins, unpacking in comprehensions, and UTF-8 as the default encoding. These features have specific version and semantic requirements. Older Python releases cannot be assumed to support their syntax or builtins. Consult the official release notes and porting section for deprecations, removals, and library changes before upgrading. Prefer the documented default behavior to guesses based on a particular implementation."
+          ]
+        },
+        {
+          "heading": "Keep examples portable",
+          "paragraphs": [
+            "This course’s core executable examples target Python 3.10 and newer, with newer-only behavior called out separately. Explicit UTF-8 encodings remain useful when data has a known encoding even if the interpreter defaults to UTF-8. Avoid assuming a new feature exists just because it appears in current online documentation; select the documentation version matching the target interpreter. Add automated checks for supported versions and record which environments actually ran before describing a release as verified. Verify supported interpreters in continuous integration and revisit the policy as Python releases reach end of support."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why might a Python 3.15-only syntax feature fail on Python 3.10 even inside an unreachable branch?",
+        "solution": "The older interpreter parses the source before executing the branch, so it can reject unsupported syntax before any condition is evaluated."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3.15/whatsnew/3.15.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-dates-numbers-and-randomness",
+      "courseId": "python",
+      "title": "Dates, precision, and randomness",
+      "summary": "Choose appropriate representations for time, decimal values, and randomness.",
+      "objectives": [
+        "Choose appropriate representations for time, decimal values, and randomness."
+      ],
+      "sections": [
+        {
+          "heading": "Dates and time zones",
+          "paragraphs": [
+            "datetime represents dates and times; timezone-aware values identify an offset, while naive values do not carry enough information to identify a unique instant. Store an unambiguous instant in UTC where the application requires it, and use zoneinfo for named time zones. Daylight-saving transitions can make local times ambiguous or nonexistent; define a policy rather than assuming every local clock reading uniquely identifies an instant. Use ISO-formatted strings when an interoperable text representation is needed."
+          ]
+        },
+        {
+          "heading": "Choose numeric semantics",
+          "paragraphs": [
+            "Binary floating-point arithmetic can round decimal fractions because many decimal values have no exact binary representation. Use decimal.Decimal when decimal arithmetic and an explicit rounding policy are needed. Construct Decimal from a decimal string when the source is decimal text; passing an already rounded float preserves that float’s approximation. The example prints 0.3. Decimal is not a universal fix: decide precision, rounding, units, and handling of exceptional values according to the domain.",
+            "Expected output: 0.3."
+          ],
+          "code": {
+            "language": "python",
+            "source": "from decimal import Decimal\n\nprint(Decimal('0.1') + Decimal('0.2'))"
+          }
+        },
+        {
+          "heading": "Random versus secret",
+          "paragraphs": [
+            "The random module is useful for simulations and reproducible examples; a chosen seed can make a sequence repeatable in a given environment. Its pseudorandom generator is not suitable for passwords, reset links, or authentication tokens. Use the secrets module for security-sensitive randomness and consult its documentation for appropriate token lengths. Never log generated secrets or use predictable seeds as a security mechanism."
+          ]
+        },
+        {
+          "heading": "Test the boundaries",
+          "paragraphs": [
+            "Test leap days, time-zone transitions, zero, negative values when relevant, decimal rounding boundaries, and missing values. Separate time acquisition from calculations so tests can supply a fixed clock. A test for a randomized algorithm can use a seeded generator or a fake input while separately checking that the production source is appropriate. Document assumptions about currency, locale, precision, and time zone rather than guessing from the host machine. When reporting elapsed durations, use a monotonic clock appropriate for measuring intervals instead of subtracting local clock values that can change."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why use secrets instead of random for a password reset token?",
+        "solution": "secrets is designed for security-sensitive randomness; the random module is intended for simulation and is not suitable for tokens."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/datetime.html"
+        },
+        {
+          "label": "Python standard library",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "python-logging-and-performance",
+      "courseId": "python",
+      "title": "Logging, profiling, and maintenance",
+      "summary": "Diagnose programs safely and measure a real performance question.",
+      "objectives": [
+        "Diagnose programs safely and measure a real performance question."
+      ],
+      "sections": [
+        {
+          "heading": "Record useful events",
+          "paragraphs": [
+            "The logging module lets an application classify events by severity and send them to configured destinations. A library should normally create a named logger and let its host application configure handlers and levels. Log useful context such as an operation and failure category, while avoiding passwords, access tokens, private data, and entire untrusted payloads. Logging is not a replacement for actionable error handling: callers still need a documented success or failure result."
+          ]
+        },
+        {
+          "heading": "Read and measure",
+          "paragraphs": [
+            "An error message, a failing test, and a profiler answer different questions. First reproduce the behavior using a small representative input; then measure the operation you suspect. The example uses perf_counter to time a small calculation and prints whether elapsed time is nonnegative. Timings vary across devices and runs. For microbenchmarks use timeit, and for larger workloads use a profiler; Python 3.15 adds a dedicated profiling package, but older interpreters need their available tools.",
+            "Expected output: True."
+          ],
+          "code": {
+            "language": "python",
+            "source": "from time import perf_counter\n\nstart = perf_counter()\nsum(range(100))\nelapsed = perf_counter() - start\nprint(elapsed >= 0)"
+          }
+        },
+        {
+          "heading": "Make changes with evidence",
+          "paragraphs": [
+            "A slow program can be limited by network calls, disk access, an algorithm, memory pressure, or startup cost. Measure a realistic workload before selecting an optimization. Compare equivalent results, keep correctness tests, and repeat measurements under similar conditions. Big-O analysis helps explain how work scales as input grows, but constants, data shape, and I/O also matter. Avoid reporting one timing as a guaranteed speedup for every machine or dataset."
+          ]
+        },
+        {
+          "heading": "Maintain and observe",
+          "paragraphs": [
+            "Choose log levels and retention policies appropriate to the application, and use structured data when the logging destination supports it. Avoid high-volume logging inside a tight loop. Recheck dependencies and runtime support over time, and write a short troubleshooting guide describing how to reproduce failures and where to find diagnostics. Test failure paths and redaction with harmless fixtures. Profiling and logs can contain sensitive information, so restrict access and handle them according to your application’s data policy. Check that diagnostic messages remain understandable when optional context is unavailable."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why should optimization begin with a representative measurement?",
+        "solution": "It reveals the actual bottleneck and provides a baseline for comparing equivalent, correct implementations."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/logging.html"
+        },
+        {
+          "label": "Python standard library",
+          "url": "https://docs.python.org/3/library/"
+        }
+      ],
+      "status": "draft"
     }
   ]
 }
