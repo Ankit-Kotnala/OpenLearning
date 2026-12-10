@@ -1005,10 +1005,12 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 /* Study notes keep explanations and examples easy to scan. */
 .study-note-list { margin: 18px 0; padding-left: 1.5em; color: #384856; line-height: 1.75; }
 .study-note-list li + li { margin-top: 7px; }
-.study-note { margin: 20px 0; padding: 14px 18px; border-left: 3px solid #7890a6; background: #f3f6f8; color: #344657; }
-.study-note strong { color: #263e52; font-size: .9rem; }
-.study-note p, .reading-workspace .research-article .study-note p { margin: 5px 0 0; font-size: .9375rem; line-height: 1.65; }
-.study-note-interview { border-left-color: #a98858; background: #f9f6f0; }
+.study-note { margin: 16px 0; color: #344657; }
+.study-note-label { min-height: 36px; padding: 6px 12px; color: #31536e; background: #edf3f7; border: 0; border-radius: 999px; font: inherit; font-size: .8125rem; font-weight: 650; cursor: pointer; }
+.study-note-interview .study-note-label { color: #74562e; background: #f7f1e7; }
+.study-note-label:hover, .study-note-label[aria-expanded="true"] { text-decoration: underline; text-underline-offset: 3px; }
+.study-note-label:focus-visible { outline: 2px solid #7890a6; outline-offset: 3px; }
+.study-note noscript p { margin: 8px 0 0; }
 .study-code { margin: 24px 0; min-width: 0; }
 .study-code figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; color: #dfe8f1; background: #24394e; border-radius: 7px 7px 0 0; font-size: .8125rem; }
 .study-code figcaption small { margin-left: 8px; color: #b9cad8; }
