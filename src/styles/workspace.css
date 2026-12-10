@@ -1023,3 +1023,18 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 .study-code-output { margin-top: 10px; padding: 12px 14px; background: #f2f5f7; border-left: 3px solid #a8b7c3; }
 .study-code-output strong { color: #415568; font-size: .8125rem; }
 .study-code-output pre, .research-article .study-code-output pre { margin: 8px 0 0; padding: 0; overflow-x: auto; color: #263744; background: transparent; font-size: .9rem; }
+
+/* Guided Python practice editor */
+.lesson-shell .practice-code { min-height: 170px; color: #edf3f7; background: #1a2938; border-color: #384e61; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .875rem; tab-size: 4; }
+.lesson-shell .practice-code::placeholder { color: #a9bbc9; }
+.practice-input { margin-top: 12px; color: #42586a; font-size: .8125rem; }
+.practice-input summary { width: fit-content; cursor: pointer; font-weight: 650; }
+.practice-input summary span { color: #6a7986; font-weight: 400; }
+.practice-input label { display: block; margin: 10px 0 6px; }
+.practice-input textarea { display: block; width: 100%; padding: 10px; border: 1px solid #b9c6d1; border-radius: 6px; font: inherit; resize: vertical; }
+.practice-run-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.practice-run-row [hidden], .practice-output[hidden] { display: none; }
+.practice-run-row [role="status"] { color: #596b7a; font-size: .75rem; line-height: 1.5; }
+.practice-output { margin-top: 14px; padding: 12px 14px; background: #fff; border: 1px solid #d5dfe6; border-radius: 6px; }
+.practice-output strong { color: #40566a; font-size: .8125rem; }
+.practice-output pre { margin: 8px 0 0; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: #283a49; font: .875rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
