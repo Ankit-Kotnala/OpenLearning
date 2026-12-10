@@ -24,6 +24,14 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 
 .brand { color: #273442; font-size: 1.05rem; font-weight: 690; letter-spacing: -.025em; }
 .main-nav { gap: clamp(16px, 2vw, 29px); }
+@media (min-width: 761px) {
+  .main-nav { margin-inline: auto; }
+}
+@media (min-width: 1050px) {
+  .header-inner.shell { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .header-inner .brand { justify-self: start; }
+  .header-inner .header-actions { justify-self: end; }
+}
 .desktop-nav .nav-link {
   min-height: 72px;
   color: #545f6a;
