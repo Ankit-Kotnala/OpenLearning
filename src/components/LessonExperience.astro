@@ -84,7 +84,6 @@ const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotat
           <div class="hint-response" data-solution hidden><strong>One possible answer</strong><p class="lesson-solution-text">{lesson.exercise.solution}</p></div>
         </section>}
         {lesson.recap && <section class="lesson-section"><h2>Remember</h2><ul class="study-note-list">{lesson.recap.map(item => <li>{item}</li>)}</ul></section>}
-        {lesson.sources && lesson.sources.length > 0 && <div class="source-list"><strong>Continue reading</strong>{lesson.sources.map((source) => <a href={source.url} target="_blank" rel="noreferrer">{source.label}</a>)}{lesson.lastReviewed && <span>Reviewed {lesson.lastReviewed}</span>}</div>}
         <section class="lesson-community" aria-labelledby="lesson-community-heading">
           <div class="lesson-community-heading"><div><p class="community-kicker">BUILT TOGETHER</p><h2 id="lesson-community-heading">Help make this explanation better.</h2></div><span aria-hidden="true">&#123; + &#125;</span></div>
           <p>Have a clearer explanation, a useful example, or a correction? Share it with the community.</p>
