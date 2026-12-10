@@ -5,6 +5,8 @@ import { lessons } from "../data/learning";
 import { lessonEditUrl, lessonIssueUrl, lessonSourceUrl } from "../data/community";
 import Breadcrumbs from "./Breadcrumbs.astro";
 import CodeExample from "./CodeExample.astro";
+import GlossaryParagraph from "./GlossaryParagraph.astro";
+import { annotatePythonParagraphs } from "../utils/python-glossary";
 
 interface Props { lesson: Lesson; path: LearningPath }
 const { lesson, path } = Astro.props;
@@ -12,6 +14,9 @@ const index = path.lessonSlugs.indexOf(lesson.slug);
 const previous = index > 0 ? path.lessonSlugs[index - 1] : null;
 const next = index >= 0 && index < path.lessonSlugs.length - 1 ? path.lessonSlugs[index + 1] : null;
 const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.slug === slug)).filter((item): item is Lesson => Boolean(item));
+const sectionParagraphs = lesson.sections.map(section => Array.isArray(section.body) ? section.body : [section.body]);
+const paragraphStarts = sectionParagraphs.map((_, index) => sectionParagraphs.slice(0, index).reduce((sum, paragraphs) => sum + paragraphs.length, 0));
+const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotatePythonParagraphs(sectionParagraphs.flat()) : [];
 ---
 
 <div class="shell lesson-shell" data-reading-workspace>
@@ -59,7 +64,7 @@ const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.s
       {lesson.prerequisite && <p class="detail-note lesson-prerequisite"><strong>Helpful background:</strong> {lesson.prerequisite}</p>}
 
       <div class="lesson-body">
-        {lesson.sections.map((section, sectionIndex) => <section id={`lesson-section-${sectionIndex + 1}`} class="lesson-section"><h2>{section.heading}</h2>{(Array.isArray(section.body) ? section.body : [section.body]).map((paragraph) => <p>{paragraph}</p>)}{section.code && <CodeExample example={section.code} />}</section>)}
+        {lesson.sections.map((section, sectionIndex) => <section id={`lesson-section-${sectionIndex + 1}`} class="lesson-section"><h2>{section.heading}</h2>{sectionParagraphs[sectionIndex].map((paragraph, paragraphIndex) => path.slug === 'python-and-data-foundations' ? <GlossaryParagraph parts={glossaryParagraphs[paragraphStarts[sectionIndex] + paragraphIndex]} prefix={`glossary-${sectionIndex}-${paragraphIndex}`} /> : <p>{paragraph}</p>)}{section.code && <CodeExample example={section.code} />}</section>)}
         {lesson.code && <CodeExample example={lesson.code} />}
         {lesson.check && <section class="check-card" aria-labelledby="quick-check-heading">
           <div class="check-title">Knowledge check</div>
@@ -96,4 +101,5 @@ const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.s
   import "../scripts/lesson.ts";
   import "../scripts/progress-ui.ts";
   import "../scripts/reading-experience.ts";
+  import "../scripts/glossary.ts";
 </script>

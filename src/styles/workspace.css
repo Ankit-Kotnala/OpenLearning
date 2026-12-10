@@ -993,3 +993,11 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
   .research-module > summary { font-size: .875rem; }
   .research-module > ol { padding-left: 32px; padding-right: 15px; }
 }
+
+/* Inline definitions for Python lessons. */
+.glossary-trigger { display: inline; padding: 0; color: #294d6c; background: transparent; border: 0; border-bottom: 1px dashed #66849b; border-radius: 0; font: inherit; line-height: inherit; cursor: help; }
+.glossary-trigger:hover, .glossary-trigger[aria-expanded="true"] { color: #17364f; border-bottom-style: solid; }
+.glossary-trigger:focus-visible { outline: 2px solid #7890a6; outline-offset: 3px; }
+.glossary-definition { position: fixed; z-index: 200; display: grid; gap: 5px; width: max-content; max-width: min(300px, calc(100vw - 16px)); padding: 12px 14px; color: #283746; background: #fff; border: 1px solid #cfd8e0; border-radius: 8px; box-shadow: 0 8px 24px rgba(28, 43, 57, .16); font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; }
+.glossary-definition[hidden] { display: none; }
+.glossary-definition strong { color: #243b50; text-transform: capitalize; }

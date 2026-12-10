@@ -1,0 +1,3 @@
+# Python contextual glossary
+
+Provide short, in-place reminders in both Python lesson formats. Mark the first occurrence of a selected term per lesson and at most two terms per paragraph, leaving code and other subjects untouched. Use a curated shared vocabulary with plain-language definitions. Hover, keyboard focus, and tap reveal the same definition; Escape, outside clicks, scrolling, navigation, and resizing dismiss it. Preserve the original prose in the server-rendered page. Future changes should review term matching and definitions in context and add targeted coverage before expanding the vocabulary.

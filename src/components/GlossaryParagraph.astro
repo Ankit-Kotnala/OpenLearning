@@ -1,0 +1,6 @@
+---
+import type { GlossaryPart } from '../utils/python-glossary';
+interface Props { parts: GlossaryPart[]; prefix: string }
+const { parts, prefix } = Astro.props;
+---
+<p>{parts.map((part, index) => part.term ? <span class="glossary-term" data-glossary-term><button type="button" class="glossary-trigger" data-glossary-trigger aria-describedby={`${prefix}-${index}`} aria-expanded="false">{part.text}</button><span class="glossary-definition" id={`${prefix}-${index}`} role="tooltip" hidden><strong>{part.term}</strong><span>{part.definition}</span></span></span> : part.text)}</p>
