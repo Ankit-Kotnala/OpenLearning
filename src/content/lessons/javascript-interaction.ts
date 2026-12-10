@@ -6,7 +6,7 @@ const lesson: Lesson = {
     objectives: ["Find an element with JavaScript", "Respond to a click with an event listener"],
     prerequisite: "Basic HTML and a little JavaScript syntax.",
     sections: [
-      { heading: "Behavior starts with an event", body: "A browser can report events such as clicks, typing, and form submission. JavaScript can listen for an event and run a function in response." },
+      { notes: [{ type: "tip", title: "Practical tip", text: "Use a form submit event for submission so keyboard and button activation follow the same path. Validate data at the appropriate boundary." }], heading: "Behavior starts with an event", body: "A browser can report events such as clicks, typing, and form submission. JavaScript can listen for an event and run a function in response." },
       { heading: "Keep the first interaction small", body: "Find one element, listen for one event, and update one part of the page. Small steps make it easier to see what your code is doing and to debug it." },
       { heading: "Explain what changed", body: "A clear interface tells the user that an action worked. Update text, show a message, or change a visible state instead of leaving the result hidden." },
     ],

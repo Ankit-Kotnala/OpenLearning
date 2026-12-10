@@ -164,8 +164,8 @@ body { font-size: 1rem; line-height: 1.65; }
 .code-card-head button { min-height: 32px; font-size: .75rem; }
 .code-card pre { font-size: .875rem; }
 .save-button, .hint-button, .solution-toggle { min-height: 40px; font-size: .8125rem; }
-.check-title, .source-list strong { font-size: .75rem; }
-.check-submit > span, .source-list a { font-size: .8125rem; }
+.check-title { font-size: .75rem; }
+.check-submit > span { font-size: .8125rem; }
 .lesson-community { margin-top: 2rem; padding: 1.4rem; background: #f0f4fb; border: 1px solid #d7e2f1; border-radius: 4px; }
 .lesson-community-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
 .lesson-community-heading h2 { margin: .35rem 0 0; font-size: 1.25rem; letter-spacing: -.025em; line-height: 1.3; }

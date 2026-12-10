@@ -41,7 +41,7 @@ const lesson: Lesson = {
       },
     },
     {
-      heading: "Defaults and names",
+      notes: [{ type: "mistake", title: "Common mistake", text: "A mutable default is created when the function is defined and can be shared across calls. Use None and create a fresh list when each call needs one." }], heading: "Defaults and names",
       body: [
         "A parameter can have a default used when the caller omits that argument. Local names created inside a function are separate from names in the caller.",
         "Avoid using a mutable object such as a list as a default argument unless you intend to share it between calls.",
@@ -60,6 +60,7 @@ const lesson: Lesson = {
       ],
     },
   ],
+  recap: ["Functions group reusable work and can return a result.", "Parameters receive arguments; keep calculations separate from input and display."],
   check: {
     question: "What does return do inside a function?",
     options: [

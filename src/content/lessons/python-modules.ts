@@ -35,7 +35,7 @@ const lesson: Lesson = {
       ],
     },
     {
-      heading: "Organize your own code",
+      notes: [{ type: "tip", title: "Practical tip", text: "Keep reusable functions separate from application startup. A main guard avoids running the entry point when the module is imported." }], heading: "Organize your own code",
       body: [
         "You can put related functions in a Python file and import that module from another file in the same project. Python searches for modules using its import path.",
         'Modules are executed when first imported in a process. Use the common if __name__ == "__main__" guard for code that should run when a file is executed directly rather than imported.',
@@ -49,6 +49,7 @@ const lesson: Lesson = {
       ],
     },
   ],
+  recap: ["Import modules to reuse definitions and standard-library tools.", "Keep project dependencies isolated in an appropriate environment."],
   check: {
     question: "Where does the statistics module in the example come from?",
     options: [

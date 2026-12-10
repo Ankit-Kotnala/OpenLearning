@@ -2,10 +2,13 @@
 import { siteUrl } from "../utils/paths";
 import type { Lesson, LearningPath } from "../data/learning";
 import { lessons } from "../data/learning";
-import { lessonEditUrl, lessonIssueUrl, lessonSourceUrl } from "../data/community";
+import { lessonEditUrl } from "../data/community";
 import Breadcrumbs from "./Breadcrumbs.astro";
 import CodeExample from "./CodeExample.astro";
-import ContributorCarousel from "./ContributorCarousel.astro";
+import GlossaryParagraph from "./GlossaryParagraph.astro";
+import NoteBlocks from "./NoteBlocks.astro";
+import StudyCode from "./StudyCode.astro";
+import { annotatePythonParagraphs } from "../utils/python-glossary";
 
 interface Props { lesson: Lesson; path: LearningPath }
 const { lesson, path } = Astro.props;
@@ -13,14 +16,20 @@ const index = path.lessonSlugs.indexOf(lesson.slug);
 const previous = index > 0 ? path.lessonSlugs[index - 1] : null;
 const next = index >= 0 && index < path.lessonSlugs.length - 1 ? path.lessonSlugs[index + 1] : null;
 const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.slug === slug)).filter((item): item is Lesson => Boolean(item));
+const nextLesson = next ? pathLessons.find(item => item.slug === next) : undefined;
+const sectionParagraphs = lesson.sections.map(section => Array.isArray(section.body) ? section.body : [section.body]);
+const paragraphStarts = sectionParagraphs.map((_, index) => sectionParagraphs.slice(0, index).reduce((sum, paragraphs) => sum + paragraphs.length, 0));
+const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotatePythonParagraphs(sectionParagraphs.flat()) : [];
 ---
 
-<div class="shell lesson-shell">
+<div class="shell lesson-shell" data-reading-workspace>
   <div class="lesson-topline">
     <Breadcrumbs items={[{ label: "Courses", href: "/paths/" }, { label: path.title, href: `/paths/${path.slug}/` }, { label: lesson.title }]} />
   </div>
   <div class="lesson-workspace">
-    <aside class="lesson-rail" aria-label="Course lessons">
+    <div class="lesson-navigation">
+    <button class="lesson-navigation-toggle" type="button" data-lesson-nav-toggle aria-controls="lesson-course-navigation" aria-expanded="true" aria-label="Collapse course navigation" title="Collapse course navigation" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 4v16m7-11-3 3 3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <aside id="lesson-course-navigation" class="lesson-rail" aria-label="Course lessons">
       <a class="lesson-rail-course" href={siteUrl(`/paths/${path.slug}/`)}><span class="rail-back" aria-hidden="true">←</span><span><small>COURSE</small><strong>{path.title}</strong></span></a>
       <div class="lesson-rail-progress"><span>{path.duration}</span></div>
       <ol class="lesson-rail-list">
@@ -34,6 +43,7 @@ const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.s
       </ol>
       <a class="lesson-rail-project" href={siteUrl(`/projects/${path.projectSlug}/`)}><small>{path.status === "preview" ? "PROJECT PREVIEW" : "AFTER THE COURSE"}</small><strong>{path.status === "preview" ? "Explore the idea" : "Build the project"}</strong></a>
     </aside>
+    </div>
 
     <details class="lesson-mobile-navigation">
       <summary><span>Course contents</span><span>Lesson {index + 1} of {pathLessons.length}</span></summary>
@@ -49,42 +59,45 @@ const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.s
       </ol>
     </details>
 
+    <div class="lesson-content-layout">
     <article class="lesson-reading" data-lesson data-lesson-slug={lesson.slug} data-lesson-path-slug={path.slug} data-answer-index={lesson.check?.answer} data-answer-feedback={lesson.check?.feedback}>
       <div class="lesson-heading-row">
         <div><p class="eyebrow">{path.category} <span>·</span> Lesson {String(index + 1).padStart(2, "0")}</p><h1>{lesson.title}</h1></div>
-        <div class="lesson-heading-actions"><a class="lesson-edit-link" href={lessonEditUrl(lesson.slug)} target="_blank" rel="noreferrer">Edit lesson</a><button class="save-button" type="button" data-save-lesson={lesson.slug} aria-pressed="false">Save lesson</button></div>
+        <div class="lesson-heading-actions"><a class="lesson-edit-link" href={lessonEditUrl(lesson.slug)} target="_blank" rel="noreferrer">Edit lesson</a><button class="save-button" type="button" data-save-lesson={lesson.slug} aria-pressed="false">Save lesson</button><button class="lesson-focus-button" type="button" data-reading-focus data-focus-icon aria-label="Enter focus mode" title="Enter focus mode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
       </div>
       <p class="lesson-summary">{lesson.summary}</p>
       <div class="lesson-meta"><span>{lesson.duration}</span><span>Progress saves on this device</span></div>
-      <ContributorCarousel placement="inline" courseId={path.slug} entityId={lesson.slug} scopeTitle={lesson.title} />
-
       {lesson.objectives && lesson.objectives.length > 0 && <div class="objectives-card"><strong>In this lesson</strong><ul>{lesson.objectives.map((objective) => <li><span class="check-mark" aria-hidden="true">✓</span>{objective}</li>)}</ul></div>}
       {lesson.prerequisite && <p class="detail-note lesson-prerequisite"><strong>Helpful background:</strong> {lesson.prerequisite}</p>}
 
       <div class="lesson-body">
-        {lesson.sections.map((section, sectionIndex) => <section id={`lesson-section-${sectionIndex + 1}`} class="lesson-section"><h2>{section.heading}</h2>{(Array.isArray(section.body) ? section.body : [section.body]).map((paragraph) => <p>{paragraph}</p>)}{section.code && <CodeExample example={section.code} />}</section>)}
+        {lesson.sections.map((section, sectionIndex) => <section id={`lesson-section-${sectionIndex + 1}`} class="lesson-section"><h2>{section.heading}</h2>{sectionParagraphs[sectionIndex].map((paragraph, paragraphIndex) => path.slug === 'python-and-data-foundations' ? <GlossaryParagraph parts={glossaryParagraphs[paragraphStarts[sectionIndex] + paragraphIndex]} prefix={`glossary-${sectionIndex}-${paragraphIndex}`} /> : <p>{paragraph}</p>)}<NoteBlocks blocks={section.notes} prefix={`lesson-${sectionIndex}`} />{section.code && (section.code.output !== undefined ? <StudyCode {...section.code} /> : <CodeExample example={section.code} />)}</section>)}
         {lesson.code && <CodeExample example={lesson.code} />}
-        {lesson.check && <section class="check-card" aria-labelledby="quick-check-heading">
+        {lesson.check && <section id="lesson-check" class="check-card" aria-labelledby="quick-check-heading">
           <div class="check-title">Knowledge check</div>
           <h2 id="quick-check-heading">{lesson.check.question}</h2>
           <div class="answer-list">{lesson.check.options.map((option, answerIndex) => <button type="button" class="answer-option" data-answer-choice={answerIndex} aria-pressed="false"><span class="radio-dot">{String.fromCharCode(65 + answerIndex)}</span>{option}</button>)}</div>
           <div class="check-submit"><button class="button button-dark button-small" type="button" data-check-answer disabled>Check answer</button><span>Try first; feedback appears after you check.</span></div>
           <div class="feedback" data-answer-result role="status" hidden></div>
         </section>}
-        {lesson.exercise && <section class="exercise-card">
-          <div class="check-title">Apply it</div>
-          <h2>Your turn</h2><p>{lesson.exercise.prompt}</p>
-          <div class="hint-actions">{lesson.exercise.hints.map((hint, hintIndex) => <button type="button" class="hint-button" data-show-hint={hintIndex} data-hint-text={hint}>Show hint {hintIndex + 1}</button>)}</div>
+        {lesson.exercise && <section id="lesson-practice" class:list={['exercise-card', { 'python-practice': path.slug === 'python-and-data-foundations' }]} aria-labelledby="lesson-practice-heading">
+          <div class="check-title">Practice</div>
+          <h2 id="lesson-practice-heading">Try it yourself</h2><p class="practice-prompt">{lesson.exercise.prompt}</p>
+          {path.slug === 'python-and-data-foundations' ? <div class="practice-editor" data-python-editor data-lesson-id={lesson.slug} data-python-check={lesson.slug === 'python-variables-and-types' ? 'book-output' : undefined}>
+            <div class="practice-editor-frame"><div class="practice-editor-heading"><label for="lesson-practice-answer"><span aria-hidden="true">●</span> Python</label><span>main.py</span></div>
+              <textarea id="lesson-practice-answer" class="exercise-answer practice-code" data-python-source rows="7" placeholder="# Write your code here" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+              <div class="practice-editor-footer"><button type="button" class="button button-dark" data-python-run><span aria-hidden="true">▶</span> Run code</button><button type="button" class="button button-outline" data-python-stop hidden>Stop</button><span class="practice-shortcut">Ctrl/⌘ + Enter to run</span></div>
+            </div>
+            <div class="practice-console"><div class="practice-console-heading"><strong>Output</strong><span data-python-status role="status" aria-live="polite">Ready to run</span></div><div class="practice-output" data-python-output-wrap><pre data-python-output aria-live="polite">Run your code to see the result here.</pre></div></div>
+            <div class="practice-celebration" data-python-celebration hidden role="status"><span aria-hidden="true">🎉</span><span>Nice work! Your output includes your title and page count.</span><span class="practice-confetti" aria-hidden="true">{Array.from({length: 48}, (_, index) => <i style={`left:${2 + ((index * 37) % 96)}%;animation-delay:${(index % 12) * 65}ms;--drift:${(index % 5 - 2) * 24}px`} />)}</span></div>
+            <details class="practice-input"><summary>Program input <span>for input()</span></summary><label for="lesson-practice-input">One response per line</label><textarea id="lesson-practice-input" data-python-input rows="3" spellcheck="false"></textarea></details>
+            <p class="practice-editor-note">Runs in your browser. Files reset after each run.</p>
+          </div> : <><label class="exercise-answer-label" for="lesson-practice-answer">Your answer</label><textarea id="lesson-practice-answer" class="exercise-answer" rows="5" placeholder="Write your answer here" spellcheck="false"></textarea></>}
+          <div class="hint-actions">{lesson.exercise.hints.map((hint, hintIndex) => <button type="button" class="hint-button" data-show-hint={hintIndex} data-hint-text={hint}>Show hint {hintIndex + 1}</button>)}<button type="button" class="solution-toggle" data-toggle-solution aria-expanded="false" aria-controls="lesson-practice-solution">Reveal an example answer</button></div>
           <div class="hint-response" data-hint-result role="status" hidden></div>
-          <button type="button" class="solution-toggle" data-toggle-solution>Reveal an example answer</button>
-          <div class="hint-response" data-solution hidden><strong>One possible answer</strong><p class="lesson-solution-text">{lesson.exercise.solution}</p></div>
+          <div class="hint-response" id="lesson-practice-solution" data-solution hidden><strong>One possible answer</strong><p class="lesson-solution-text">{lesson.exercise.solution}</p></div>
         </section>}
-        {lesson.sources && lesson.sources.length > 0 && <div class="source-list"><strong>Continue reading</strong>{lesson.sources.map((source) => <a href={source.url} target="_blank" rel="noreferrer">{source.label}</a>)}{lesson.lastReviewed && <span>Reviewed {lesson.lastReviewed}</span>}</div>}
-        <section class="lesson-community" aria-labelledby="lesson-community-heading">
-          <div class="lesson-community-heading"><div><p class="community-kicker">BUILT TOGETHER</p><h2 id="lesson-community-heading">Help make this explanation better.</h2></div><span aria-hidden="true">&#123; + &#125;</span></div>
-          <p>Have a clearer explanation, a useful example, or a correction? Share it with the community.</p>
-          <div class="lesson-community-actions"><a class="button button-dark" href={lessonEditUrl(lesson.slug)} target="_blank" rel="noreferrer">Edit this lesson</a><a class="button button-outline" href={lessonIssueUrl(lesson.slug, lesson.title)} target="_blank" rel="noreferrer">Suggest an improvement</a><a class="community-link" href={lessonSourceUrl(lesson.slug)} target="_blank" rel="noreferrer">View source</a></div>
-        </section>
+        {lesson.recap && <section id="lesson-recap" class="lesson-section"><h2>Remember</h2><ul class="study-note-list">{lesson.recap.map(item => <li>{item}</li>)}</ul></section>}
         <div class="lesson-actions">
           {previous ? <a href={siteUrl(`/learn/${previous}/`)} class="button button-outline">Previous lesson</a> : <a href={siteUrl(`/paths/${path.slug}/`)} class="button button-outline">Course overview</a>}
           <button class="button button-dark" type="button" data-complete-lesson>Mark lesson complete</button>
@@ -92,10 +105,25 @@ const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.s
         </div>
       </div>
     </article>
+    <aside class="lesson-guide" aria-label="In this lesson">
+      <p class="lesson-guide-label">LESSON GUIDE</p>
+      <p class="lesson-guide-meta">Lesson {index + 1} of {pathLessons.length} <span aria-hidden="true">·</span> {lesson.duration}</p>
+      <nav aria-label="Jump to a section">
+        <h2>On this page</h2>
+        <ol>{lesson.sections.map((section, sectionIndex) => <li><a href={`#lesson-section-${sectionIndex + 1}`}>{section.heading}</a></li>)}</ol>
+        {(lesson.check || lesson.exercise || lesson.recap) && <ul class="lesson-guide-practice">{lesson.check && <li><a href="#lesson-check">Knowledge check</a></li>}{lesson.exercise && <li><a href="#lesson-practice">Practice</a></li>}{lesson.recap && <li><a href="#lesson-recap">Remember</a></li>}</ul>}
+      </nav>
+      {nextLesson && <div class="lesson-guide-next"><span>UP NEXT</span><a href={siteUrl(`/learn/${nextLesson.slug}/`)}>{nextLesson.title} <span aria-hidden="true">→</span></a><small>{nextLesson.duration}</small></div>}
+    </aside>
+    </div>
   </div>
 </div>
 
 <script>
   import "../scripts/lesson.ts";
   import "../scripts/progress-ui.ts";
+  import "../scripts/reading-experience.ts";
+  import "../scripts/glossary.ts";
+  import "../scripts/python-editor.ts";
+  import "../scripts/lesson-navigation.ts";
 </script>

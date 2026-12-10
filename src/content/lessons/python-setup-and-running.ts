@@ -39,7 +39,7 @@ const lesson: Lesson = {
       },
     },
     {
-      heading: "Run the file",
+      notes: [{ type: "mistake", title: "Common mistake", text: "Enter the command in your terminal, not at the Python >>> prompt. Check your current directory if the file cannot be found." }], heading: "Run the file",
       body: [
         "In your terminal, change to the folder containing hello.py, then run it with your Python command. The terminal command launches the interpreter; the contents of the file are Python code.",
         "If the terminal cannot find the file, check your current directory and the file name. On Windows, use py hello.py if that is how your Python installation is configured.",
@@ -58,6 +58,7 @@ const lesson: Lesson = {
       ],
     },
   ],
+  recap: ["Check the installed Python version and run a saved script from the terminal.", "Python code and shell commands belong at different prompts."],
   check: {
     question: "Where do you enter the command to run hello.py?",
     options: [

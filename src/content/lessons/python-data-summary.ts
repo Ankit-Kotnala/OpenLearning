@@ -41,7 +41,7 @@ const lesson: Lesson = {
       },
     },
     {
-      heading: "Calculate an average safely",
+      notes: [{ type: "tip", title: "Boundary check", text: "An empty dataset has no arithmetic mean. Decide how the program reports that case before dividing by the number of items." }], heading: "Calculate an average safely",
       body: [
         "An average is the total divided by the number of records. Dividing by zero raises ZeroDivisionError, so decide what an empty collection should mean before calculating.",
         "This example returns None when there are no records. A caller can then show a helpful message instead of treating missing data as zero.",
@@ -61,6 +61,7 @@ const lesson: Lesson = {
       ],
     },
   ],
+  recap: ["Use a clear question and calculate totals from the data.", "Handle empty input before calculating an average and explain what the result means."],
   check: {
     question: "Why does average_visitors check for an empty list?",
     options: [

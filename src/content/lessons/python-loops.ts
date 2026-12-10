@@ -40,7 +40,7 @@ const lesson: Lesson = {
       },
     },
     {
-      heading: "Build a result",
+      notes: [{ type: "mistake", title: "Common mistake", text: "Initialize the accumulator before the loop. Resetting it on every iteration loses the previous result." }], heading: "Build a result",
       body: [
         "Initialize an accumulator before the loop, update it inside the loop, and use the final result afterwards. Here total starts at zero and increases for each daily count.",
       ],
@@ -64,6 +64,7 @@ const lesson: Lesson = {
       },
     },
   ],
+  recap: ["for visits items from an iterable; range excludes its stop.", "Initialize a running total before the loop and make while loops progress toward stopping."],
   check: {
     question: "Which numbers are produced by range(3)?",
     options: ["0, 1, 2", "1, 2, 3", "0, 1, 2, 3"],

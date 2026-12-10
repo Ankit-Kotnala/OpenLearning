@@ -20,14 +20,16 @@ const pathLessons = path.lessonSlugs.map((slug) => lessons.find((lesson) => less
 <SiteLayout title={`${path.title} | OpenLearning`} description={path.description} breadcrumbs={[{ label: "Courses", href: "/paths/" }, { label: path.title }]}>
   <div class="shell course-overview">
     <Breadcrumbs items={[{ label: "Courses", href: "/paths/" }, { label: path.title }]} />
-    <header class="course-intro">
-      <div class="course-intro-kicker"><span>{path.category}</span><StatusBadge status={path.status} /></div>
-      <h1>{path.title}</h1>
-      <p class="course-description">{path.description}</p>
-      <div class="course-details"><span>{path.level}</span><span>{path.duration}</span></div>
-      <PathActions path={path} />
+    <header class="course-intro research-course-intro">
+      <div class="research-course-intro-copy">
+        <div class="course-intro-kicker"><span>{path.category}</span><StatusBadge status={path.status} /></div>
+        <h1>{path.title}</h1>
+        <p class="course-description">{path.description}</p>
+        <div class="course-details"><span>{path.level}</span><span>{path.duration}</span></div>
+        <PathActions path={path} />
+      </div>
+      <ContributorCarousel courseId={path.slug} scopeTitle={path.title} />
     </header>
-    <ContributorCarousel placement="inline" courseId={path.slug} scopeTitle={path.title} />
 
     {path.status === "preview" && <div class="course-preview-message"><strong>Course preview</strong><span>{pathLessons.length === 1 ? "One lesson is" : `${pathLessons.length} lessons are`} ready to explore. More content is being developed.</span><a href={siteUrl("/contribute/")}>Help grow this course <span aria-hidden="true">→</span></a></div>}
 

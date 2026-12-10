@@ -7,7 +7,7 @@ const lesson: Lesson = {
     prerequisite: "Basic HTML elements and CSS selectors.",
     sections: [
       { heading: "Start with the content", body: "A good layout gives content room to breathe and keeps the reading order clear. Decide what should sit beside what, then choose a layout tool that fits." },
-      { heading: "Flexbox for a row or column", body: "Flexbox is useful when items need to line up in one direction. It can distribute space and wrap items as the available width changes." },
+      { notes: [{ type: "tip", title: "Practical tip", text: "Choose flexbox for one-dimensional flow. Test wrapping with longer content and a narrow viewport instead of relying on fixed widths." }], heading: "Flexbox for a row or column", body: "Flexbox is useful when items need to line up in one direction. It can distribute space and wrap items as the available width changes." },
       { heading: "Grid for two dimensions", body: "CSS Grid is useful when you want to define rows and columns together. A small media query can switch a two-column layout into a single column on narrow screens." },
     ],
     code: { language: "css", label: "One layout, two screen sizes", source: ".cards {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 1rem;\n}\n\n@media (max-width: 42rem) {\n  .cards { grid-template-columns: 1fr; }\n}" },

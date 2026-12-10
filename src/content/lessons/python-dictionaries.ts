@@ -28,7 +28,7 @@ const lesson: Lesson = {
       },
     },
     {
-      heading: "Handle a missing key",
+      notes: [{ type: "tip", title: "Practical tip", text: "Use get() when a missing key has a meaningful fallback; use direct indexing when a missing key should be treated as an error." }], heading: "Handle a missing key",
       body: [
         "get() returns a default when a key is absent; without a supplied default, that value is None. Check whether a key is present when a missing value needs a different action.",
         "Do not assume that a returned value is present merely because it is truthy: zero and empty strings can be valid values.",
@@ -66,6 +66,7 @@ const lesson: Lesson = {
       },
     },
   ],
+  recap: ["Dictionaries map keys to values; get can supply a fallback for a missing key.", "Tuples are ordered collections with fixed outer elements."],
   check: {
     question:
       "What happens when a missing dictionary key is accessed with square brackets?",

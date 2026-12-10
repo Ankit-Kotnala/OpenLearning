@@ -75,6 +75,7 @@ document.querySelectorAll<HTMLElement>("[data-lesson]").forEach((lesson) => {
   solutionButton?.addEventListener("click", () => {
     if (!solution) return;
     solution.hidden = !solution.hidden;
+    solutionButton.setAttribute('aria-expanded', String(!solution.hidden));
     solutionButton.textContent = solution.hidden ? "Reveal an example answer" : "Hide the example answer";
   });
 

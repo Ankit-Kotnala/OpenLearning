@@ -1,0 +1,7 @@
+---
+import type { NoteBlock } from '../data/note-blocks';
+interface Props { blocks?: NoteBlock[]; prefix: string }
+const { blocks = [], prefix } = Astro.props;
+---
+{blocks.map((block, index) => block.type === 'bullets' ? <ul class="study-note-list">{block.items.map(item => <li>{item}</li>)}</ul> : block.type === 'steps' ? <ol class="study-note-list">{block.items.map(item => <li>{item}</li>)}</ol> : <aside class:list={['study-note', `study-note-${block.type}`]}><span data-glossary-term><button type="button" class="study-note-label" data-glossary-trigger aria-describedby={`${prefix}-note-${index}`} aria-expanded="false">{block.title}</button><span class="glossary-definition" id={`${prefix}-note-${index}`} role="tooltip" hidden>{block.text}</span></span><noscript><p>{block.text}</p></noscript></aside>)}
+<script>import '../scripts/glossary';</script>

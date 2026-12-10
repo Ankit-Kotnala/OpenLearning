@@ -2,7 +2,7 @@ export type ContentStatus = "complete" | "preview" | "curated" | "coming-soon";
 export type Level = "Beginner" | "Intermediate" | "Advanced";
 
 export type Contributor = { name: string; github: string };
-export type CodeExample = { language: string; label: string; source: string };
+export type CodeExample = { language: string; label: string; source: string; output?: string };
 
 export type Lesson = {
   slug: string;
@@ -12,7 +12,8 @@ export type Lesson = {
   summary: string;
   objectives?: string[];
   prerequisite?: string;
-  sections: { heading: string; body: string | string[]; code?: CodeExample }[];
+  sections: { heading: string; body: string | string[]; notes?: NoteBlock[]; code?: CodeExample }[];
+  recap?: string[];
   code?: CodeExample;
   check?: { question: string; options: string[]; answer: number; feedback: string };
   exercise?: { prompt: string; hints: string[]; solution: string };
@@ -101,6 +102,13 @@ export const lessons: Lesson[] = Object.entries(lessonModules).map(([file, modul
     throw new Error(`Lesson slug must match its lowercase, hyphenated file name: ${file}`);
   }
   if (!lesson.sections.length) throw new Error(`Lesson ${lesson.slug} needs at least one section.`);
+  for (const section of lesson.sections) {
+    for (const note of section.notes ?? []) {
+      if (note.type === 'bullets' || note.type === 'steps') {
+        if (!note.items.length || note.items.some(item => !item.trim())) throw new Error(`Lesson ${lesson.slug} has an empty note list.`);
+      } else if (!note.title.trim() || !note.text.trim()) throw new Error(`Lesson ${lesson.slug} has an incomplete note.`);
+    }
+  }
   if (lesson.check && (!Number.isInteger(lesson.check.answer) || lesson.check.answer < 0 || lesson.check.answer >= lesson.check.options.length)) {
     throw new Error(`Lesson ${lesson.slug} has an invalid knowledge-check answer.`);
   }
@@ -167,3 +175,4 @@ export const statusLabels: Record<ContentStatus, string> = {
 export const getPath = (slug: string) => paths.find((path) => path.slug === slug);
 export const getLesson = (slug: string) => lessons.find((lesson) => lesson.slug === slug);
 export const getProject = (slug: string) => projects.find((project) => project.slug === slug);
+import type { NoteBlock } from './note-blocks';

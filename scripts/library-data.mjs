@@ -16,6 +16,14 @@ const validId = value => typeof value === 'string' && identifier.test(value);
 const ensure = (condition, message) => { if (!condition) throw new Error(message); };
 const url = value => { try { return new URL(value).protocol === 'https:'; } catch { return false; } };
 
+export function validateNoteBlocks(notes, label = 'lesson') {
+  ensure(Array.isArray(notes), label + ': notes must be a list');
+  for (const note of notes) {
+    const list = note?.type === 'bullets' || note?.type === 'steps';
+    ensure(list ? Array.isArray(note.items) && note.items.length > 0 && note.items.every(item => typeof item === 'string' && item.trim()) : ['note', 'tip', 'mistake', 'interview'].includes(note?.type) && typeof note.title === 'string' && note.title.trim() && typeof note.text === 'string' && note.text.trim(), label + ': invalid note block');
+  }
+}
+
 export async function loadLibrary() {
   const library = {};
   const files = {};
@@ -78,6 +86,11 @@ export async function loadLibrary() {
     ensure(courseIds.has(draft.courseId) && draft.status === 'draft', draft.id + ': invalid draft course/status');
     ensure(plans.some(plan => plan.courseId === draft.courseId && plan.id === draft.courseId + ':' + draft.id), draft.id + ': draft needs a matching curriculum topic');
     ensure(draft.sections?.length >= 2 && draft.sections.every(section => section.heading && section.paragraphs?.length), draft.id + ': incomplete sections');
+    for (const section of draft.sections) {
+      if (section.notes !== undefined) validateNoteBlocks(section.notes, draft.id);
+      if (section.code?.output !== undefined) ensure(typeof section.code.output === 'string', draft.id + ': code output must be text');
+    }
+    if (draft.recap !== undefined) ensure(Array.isArray(draft.recap) && draft.recap.length > 0 && draft.recap.every(item => typeof item === 'string' && item.trim()), draft.id + ': invalid recap');
     ensure(draft.exercise?.prompt && draft.exercise?.solution, draft.id + ': missing exercise');
     ensure(draft.references?.length && draft.references.every(reference => url(reference.url)), draft.id + ': missing references');
   }
