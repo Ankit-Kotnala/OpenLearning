@@ -13,6 +13,7 @@ onPageLoad((signal) => {
   const search = landing?.querySelector<HTMLElement>(".landing-search");
   const searchLine = landing?.querySelector<HTMLElement>(".landing-search-line");
   const searchInput = landing?.querySelector<HTMLInputElement>("#landing-query");
+  let accountPrewarmStarted = false;
   let trigger: HTMLElement | null = null;
   let panelAnimation: Animation | undefined;
   let contentAnimation: Animation | undefined;
@@ -42,7 +43,7 @@ onPageLoad((signal) => {
     if (!motionAllowed() || typeof dialog.animate !== "function") return;
     const collapsed = { opacity: .45, transform: transformFromSearch(), borderRadius: "6px" };
     panelAnimation = dialog.animate([collapsed, { opacity: 1, transform: "none", borderRadius: getComputedStyle(dialog).borderRadius }], {
-      duration: 640,
+      duration: 360,
       easing: "cubic-bezier(.22, .8, .2, 1)",
     });
     if (content && typeof content.animate === "function") {
@@ -50,16 +51,18 @@ onPageLoad((signal) => {
         { opacity: 0, transform: "translateY(8px)", offset: 0 },
         { opacity: 0, transform: "translateY(8px)", offset: .34 },
         { opacity: 1, transform: "none", offset: 1 },
-      ], { duration: 600, easing: "ease-out" });
+      ], { duration: 300, easing: "ease-out" });
     }
   };
 
   const reset = (restoreFocus: boolean) => {
+    const wasOpen = dialog.open;
     landing?.removeAttribute("data-account-open");
     landing?.removeAttribute("data-account-returning");
     dialog.removeAttribute("data-closing");
     dialog.style.removeProperty("--account-exit-duration");
     if (dialog.open) dialog.close();
+    if (wasOpen) account?.dispatchEvent(new Event("openlearning:account-close"));
     cancelAnimations();
     closing = false;
     if (restoreFocus) {
@@ -115,6 +118,16 @@ onPageLoad((signal) => {
     account?.dispatchEvent(new Event("openlearning:account-open"));
     openAnimation();
   };
+
+  const prewarmAccount = () => {
+    if (accountPrewarmStarted) return;
+    accountPrewarmStarted = true;
+    account?.dispatchEvent(new Event("openlearning:account-prewarm"));
+  };
+  document.querySelectorAll<HTMLElement>("[data-account-link], [data-open-account], [data-open-learning]").forEach((element) => {
+    element.addEventListener("pointerenter", prewarmAccount, { once: true, signal });
+    element.addEventListener("focus", prewarmAccount, { once: true, signal });
+  });
 
   document.addEventListener("click", (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
