@@ -16,6 +16,7 @@ const index = path.lessonSlugs.indexOf(lesson.slug);
 const previous = index > 0 ? path.lessonSlugs[index - 1] : null;
 const next = index >= 0 && index < path.lessonSlugs.length - 1 ? path.lessonSlugs[index + 1] : null;
 const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.slug === slug)).filter((item): item is Lesson => Boolean(item));
+const nextLesson = next ? pathLessons.find(item => item.slug === next) : undefined;
 const sectionParagraphs = lesson.sections.map(section => Array.isArray(section.body) ? section.body : [section.body]);
 const paragraphStarts = sectionParagraphs.map((_, index) => sectionParagraphs.slice(0, index).reduce((sum, paragraphs) => sum + paragraphs.length, 0));
 const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotatePythonParagraphs(sectionParagraphs.flat()) : [];
@@ -58,6 +59,7 @@ const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotat
       </ol>
     </details>
 
+    <div class="lesson-content-layout">
     <article class="lesson-reading" data-lesson data-lesson-slug={lesson.slug} data-lesson-path-slug={path.slug} data-answer-index={lesson.check?.answer} data-answer-feedback={lesson.check?.feedback}>
       <div class="lesson-heading-row">
         <div><p class="eyebrow">{path.category} <span>·</span> Lesson {String(index + 1).padStart(2, "0")}</p><h1>{lesson.title}</h1></div>
@@ -71,14 +73,14 @@ const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotat
       <div class="lesson-body">
         {lesson.sections.map((section, sectionIndex) => <section id={`lesson-section-${sectionIndex + 1}`} class="lesson-section"><h2>{section.heading}</h2>{sectionParagraphs[sectionIndex].map((paragraph, paragraphIndex) => path.slug === 'python-and-data-foundations' ? <GlossaryParagraph parts={glossaryParagraphs[paragraphStarts[sectionIndex] + paragraphIndex]} prefix={`glossary-${sectionIndex}-${paragraphIndex}`} /> : <p>{paragraph}</p>)}<NoteBlocks blocks={section.notes} prefix={`lesson-${sectionIndex}`} />{section.code && (section.code.output !== undefined ? <StudyCode {...section.code} /> : <CodeExample example={section.code} />)}</section>)}
         {lesson.code && <CodeExample example={lesson.code} />}
-        {lesson.check && <section class="check-card" aria-labelledby="quick-check-heading">
+        {lesson.check && <section id="lesson-check" class="check-card" aria-labelledby="quick-check-heading">
           <div class="check-title">Knowledge check</div>
           <h2 id="quick-check-heading">{lesson.check.question}</h2>
           <div class="answer-list">{lesson.check.options.map((option, answerIndex) => <button type="button" class="answer-option" data-answer-choice={answerIndex} aria-pressed="false"><span class="radio-dot">{String.fromCharCode(65 + answerIndex)}</span>{option}</button>)}</div>
           <div class="check-submit"><button class="button button-dark button-small" type="button" data-check-answer disabled>Check answer</button><span>Try first; feedback appears after you check.</span></div>
           <div class="feedback" data-answer-result role="status" hidden></div>
         </section>}
-        {lesson.exercise && <section class:list={['exercise-card', { 'python-practice': path.slug === 'python-and-data-foundations' }]} aria-labelledby="lesson-practice-heading">
+        {lesson.exercise && <section id="lesson-practice" class:list={['exercise-card', { 'python-practice': path.slug === 'python-and-data-foundations' }]} aria-labelledby="lesson-practice-heading">
           <div class="check-title">Practice</div>
           <h2 id="lesson-practice-heading">Try it yourself</h2><p class="practice-prompt">{lesson.exercise.prompt}</p>
           {path.slug === 'python-and-data-foundations' ? <div class="practice-editor" data-python-editor data-lesson-id={lesson.slug} data-python-check={lesson.slug === 'python-variables-and-types' ? 'book-output' : undefined}>
@@ -95,7 +97,7 @@ const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotat
           <div class="hint-response" data-hint-result role="status" hidden></div>
           <div class="hint-response" id="lesson-practice-solution" data-solution hidden><strong>One possible answer</strong><p class="lesson-solution-text">{lesson.exercise.solution}</p></div>
         </section>}
-        {lesson.recap && <section class="lesson-section"><h2>Remember</h2><ul class="study-note-list">{lesson.recap.map(item => <li>{item}</li>)}</ul></section>}
+        {lesson.recap && <section id="lesson-recap" class="lesson-section"><h2>Remember</h2><ul class="study-note-list">{lesson.recap.map(item => <li>{item}</li>)}</ul></section>}
         <div class="lesson-actions">
           {previous ? <a href={siteUrl(`/learn/${previous}/`)} class="button button-outline">Previous lesson</a> : <a href={siteUrl(`/paths/${path.slug}/`)} class="button button-outline">Course overview</a>}
           <button class="button button-dark" type="button" data-complete-lesson>Mark lesson complete</button>
@@ -103,6 +105,17 @@ const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotat
         </div>
       </div>
     </article>
+    <aside class="lesson-guide" aria-label="In this lesson">
+      <p class="lesson-guide-label">LESSON GUIDE</p>
+      <p class="lesson-guide-meta">Lesson {index + 1} of {pathLessons.length} <span aria-hidden="true">·</span> {lesson.duration}</p>
+      <nav aria-label="Jump to a section">
+        <h2>On this page</h2>
+        <ol>{lesson.sections.map((section, sectionIndex) => <li><a href={`#lesson-section-${sectionIndex + 1}`}>{section.heading}</a></li>)}</ol>
+        {(lesson.check || lesson.exercise || lesson.recap) && <ul class="lesson-guide-practice">{lesson.check && <li><a href="#lesson-check">Knowledge check</a></li>}{lesson.exercise && <li><a href="#lesson-practice">Practice</a></li>}{lesson.recap && <li><a href="#lesson-recap">Remember</a></li>}</ul>}
+      </nav>
+      {nextLesson && <div class="lesson-guide-next"><span>UP NEXT</span><a href={siteUrl(`/learn/${nextLesson.slug}/`)}>{nextLesson.title} <span aria-hidden="true">→</span></a><small>{nextLesson.duration}</small></div>}
+    </aside>
+    </div>
   </div>
 </div>
 
