@@ -14,7 +14,7 @@ const next = index >= 0 && index < path.lessonSlugs.length - 1 ? path.lessonSlug
 const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.slug === slug)).filter((item): item is Lesson => Boolean(item));
 ---
 
-<div class="shell lesson-shell">
+<div class="shell lesson-shell" data-reading-workspace>
   <div class="lesson-topline">
     <Breadcrumbs items={[{ label: "Courses", href: "/paths/" }, { label: path.title, href: `/paths/${path.slug}/` }, { label: lesson.title }]} />
   </div>
@@ -49,6 +49,9 @@ const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.s
     </details>
 
     <article class="lesson-reading" data-lesson data-lesson-slug={lesson.slug} data-lesson-path-slug={path.slug} data-answer-index={lesson.check?.answer} data-answer-feedback={lesson.check?.feedback}>
+      <div class="reading-toolbar lesson-reading-toolbar" aria-label="Reading controls">
+        <div><button type="button" data-reading-focus aria-pressed="false">Focus mode</button></div>
+      </div>
       <div class="lesson-heading-row">
         <div><p class="eyebrow">{path.category} <span>·</span> Lesson {String(index + 1).padStart(2, "0")}</p><h1>{lesson.title}</h1></div>
         <div class="lesson-heading-actions"><a class="lesson-edit-link" href={lessonEditUrl(lesson.slug)} target="_blank" rel="noreferrer">Edit lesson</a><button class="save-button" type="button" data-save-lesson={lesson.slug} aria-pressed="false">Save lesson</button></div>
@@ -95,4 +98,5 @@ const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.s
 <script>
   import "../scripts/lesson.ts";
   import "../scripts/progress-ui.ts";
+  import "../scripts/reading-experience.ts";
 </script>

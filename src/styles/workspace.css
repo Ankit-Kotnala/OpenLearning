@@ -898,6 +898,10 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 .reading-focus .workspace-surface { height: calc(100svh - 48px); margin-top: 24px; }
 .reading-focus .reading-layout { grid-template-columns: minmax(0,1fr); }
 .reading-focus .reading-toolbar { position: sticky; top: 0; z-index: 10; background: #f2f5f8; padding-block: 12px; }
+.lesson-reading-toolbar { justify-content: flex-end; }
+.reading-focus .lesson-shell .lesson-topline, .reading-focus .lesson-shell .lesson-rail, .reading-focus .lesson-shell .lesson-mobile-navigation { display: none; }
+.reading-focus .lesson-shell .lesson-workspace { grid-template-columns: minmax(0, 1fr); }
+.reading-focus .lesson-shell .lesson-reading { width: 100%; margin-inline: auto; }
 
 /* Practice keeps a single question and its reasoning in view. */
 .workspace-surface .practice-workspace { max-width: 980px; }
