@@ -49,12 +49,9 @@ const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.s
     </details>
 
     <article class="lesson-reading" data-lesson data-lesson-slug={lesson.slug} data-lesson-path-slug={path.slug} data-answer-index={lesson.check?.answer} data-answer-feedback={lesson.check?.feedback}>
-      <div class="reading-toolbar lesson-reading-toolbar" aria-label="Reading controls">
-        <div><button type="button" data-reading-focus aria-pressed="false">Focus mode</button></div>
-      </div>
       <div class="lesson-heading-row">
         <div><p class="eyebrow">{path.category} <span>·</span> Lesson {String(index + 1).padStart(2, "0")}</p><h1>{lesson.title}</h1></div>
-        <div class="lesson-heading-actions"><a class="lesson-edit-link" href={lessonEditUrl(lesson.slug)} target="_blank" rel="noreferrer">Edit lesson</a><button class="save-button" type="button" data-save-lesson={lesson.slug} aria-pressed="false">Save lesson</button></div>
+        <div class="lesson-heading-actions"><a class="lesson-edit-link" href={lessonEditUrl(lesson.slug)} target="_blank" rel="noreferrer">Edit lesson</a><button class="save-button" type="button" data-save-lesson={lesson.slug} aria-pressed="false">Save lesson</button><button class="lesson-focus-button" type="button" data-reading-focus data-focus-icon aria-label="Enter focus mode" title="Enter focus mode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
       </div>
       <p class="lesson-summary">{lesson.summary}</p>
       <div class="lesson-meta"><span>{lesson.duration}</span><span>Progress saves on this device</span></div>

@@ -22,7 +22,11 @@ onPageLoad(signal => {
   const setFocus = (enabled: boolean) => {
     document.documentElement.classList.toggle('reading-focus', enabled);
     focusButton?.setAttribute('aria-pressed', String(enabled));
-    if (focusButton) focusButton.textContent = enabled ? 'Exit focus' : 'Focus mode';
+    if (focusButton?.hasAttribute('data-focus-icon')) {
+      const label = enabled ? 'Exit focus mode' : 'Enter focus mode';
+      focusButton.setAttribute('aria-label', label);
+      focusButton.title = label;
+    } else if (focusButton) focusButton.textContent = enabled ? 'Exit focus' : 'Focus mode';
   };
   focusButton?.addEventListener('click', () => setFocus(!document.documentElement.classList.contains('reading-focus')));
   smaller?.addEventListener('click', () => { size = Math.max(16, size - 1); resize(); });

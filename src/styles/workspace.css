@@ -898,7 +898,10 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 .reading-focus .workspace-surface { height: calc(100svh - 48px); margin-top: 24px; }
 .reading-focus .reading-layout { grid-template-columns: minmax(0,1fr); }
 .reading-focus .reading-toolbar { position: sticky; top: 0; z-index: 10; background: #f2f5f8; padding-block: 12px; }
-.lesson-reading-toolbar { justify-content: flex-end; }
+.lesson-focus-button { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; color: #40566a; background: transparent; border: 0; border-radius: 50%; cursor: pointer; }
+.lesson-focus-button svg { width: 22px; height: 22px; }
+.lesson-focus-button:hover, .lesson-focus-button[aria-pressed="true"] { color: #20374e; background: #e5eaef; }
+.lesson-focus-button:focus-visible { outline: 2px solid #7890a6; outline-offset: 2px; }
 .reading-focus .lesson-shell .lesson-topline, .reading-focus .lesson-shell .lesson-rail, .reading-focus .lesson-shell .lesson-mobile-navigation { display: none; }
 .reading-focus .lesson-shell .lesson-workspace { grid-template-columns: minmax(0, 1fr); }
 .reading-focus .lesson-shell .lesson-reading { width: 100%; margin-inline: auto; }
