@@ -1130,3 +1130,12 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 .practice-confetti i:nth-child(3n) { background: #83a9c8; }
 @keyframes practice-confetti-fall { 0% { transform: translate(0, -10px) rotate(0); opacity: 0; } 8% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translate(var(--drift), 105vh) rotate(540deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .practice-confetti { display: none; } }
+
+/* Library chapters use the same lesson workspace and retain text sizing. */
+.chapter-text-controls { display: inline-flex; gap: 6px; align-items: center; }
+.lesson-meta .chapter-text-controls::before { content: none; }
+.chapter-text-controls button { min-width: 34px; min-height: 32px; padding: 2px 7px; color: #40566a; background: transparent; border: 1px solid #cbd5dd; border-radius: 5px; font: inherit; font-weight: 650; cursor: pointer; }
+.chapter-text-controls button:disabled { opacity: .5; cursor: default; }
+.chapter-text-controls button:focus-visible { outline: 2px solid #7890a6; outline-offset: 2px; }
+.workspace-surface .lesson-shell.reading-workspace .lesson-section p { font-size: var(--reading-font-size, 1rem); }
+.lesson-shell .research-solution { white-space: pre-wrap; overflow-wrap: anywhere; }
