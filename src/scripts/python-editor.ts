@@ -14,6 +14,11 @@ onPageLoad(signal => {
     try { source.value = sessionStorage.getItem(draftKey) ?? ''; } catch { /* Storage is optional. */ }
     source.addEventListener('input', () => { try { sessionStorage.setItem(draftKey, source.value); } catch { /* Storage is optional. */ } }, { signal });
     source.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !event.isComposing) {
+        event.preventDefault();
+        if (!run.disabled) run.click();
+        return;
+      }
       if (event.key !== 'Enter' || event.isComposing || event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return;
       const before = source.value.slice(0, source.selectionStart);
       const line = before.slice(before.lastIndexOf('\n') + 1);
@@ -30,6 +35,7 @@ onPageLoad(signal => {
       timer = undefined;
       worker?.terminate(); worker = undefined;
       run.disabled = false; stop.hidden = true; status.textContent = message;
+      if (!output.textContent && message !== 'Finished.') output.textContent = message;
     };
     const setTimeoutFor = (ms: number, message: string) => {
       if (timer !== undefined) window.clearTimeout(timer);

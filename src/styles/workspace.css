@@ -1038,3 +1038,33 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 .practice-output { margin-top: 14px; padding: 12px 14px; background: #fff; border: 1px solid #d5dfe6; border-radius: 6px; }
 .practice-output strong { color: #40566a; font-size: .8125rem; }
 .practice-output pre { margin: 8px 0 0; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: #283a49; font: .875rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+/* A compact practice workspace that keeps the result beside the work. */
+.lesson-shell .python-practice { padding: clamp(20px, 3vw, 28px); background: #fff; border: 1px solid #d6e0e7; border-radius: 12px; }
+.lesson-shell .python-practice .check-title { color: #62798a; letter-spacing: .1em; }
+.lesson-shell .python-practice h2 { margin: 8px 0 10px; color: #253747; font-size: 1.25rem; }
+.lesson-shell .python-practice > .practice-prompt { max-width: 62ch; color: #526170; font-size: .9375rem; line-height: 1.7; }
+.practice-editor { margin-top: 22px; }
+.practice-editor-frame { overflow: hidden; background: #1a2938; border: 1px solid #344b5d; border-radius: 8px; }
+.practice-editor-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 15px; color: #bccbd6; background: #223647; border-bottom: 1px solid #3a5060; font-size: .75rem; }
+.practice-editor-heading label { color: #eef4f7; font-weight: 650; }
+.practice-editor-heading label span { margin-right: 5px; color: #8db6a3; font-size: .6rem; }
+.practice-editor-heading > span { color: #a9bdcb; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.lesson-shell .practice-editor-frame .practice-code { min-height: 190px; padding: 15px; border: 0; border-radius: 0; resize: vertical; }
+.lesson-shell .practice-editor-frame .practice-code:focus-visible { outline: 2px solid #9dc0d8; outline-offset: -2px; }
+.practice-editor-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 12px; border-top: 1px solid #344b5d; }
+.practice-editor-footer .button { min-height: 40px; padding: 8px 14px; border-radius: 5px; font-size: .8125rem; }
+.practice-editor-footer .button-outline { color: #eef4f7; border-color: #9aabb7; background: transparent; }
+.practice-editor-footer .button[hidden] { display: none; }
+.practice-shortcut { margin-left: auto; color: #aabdc9; font-size: .6875rem; }
+.practice-console { margin-top: 14px; overflow: hidden; background: #f6f8fa; border: 1px solid #dbe3e9; border-radius: 7px; }
+.practice-console-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding: 10px 14px; border-bottom: 1px solid #e0e7ec; }
+.practice-console-heading strong { color: #344c60; font-size: .8125rem; }
+.practice-console-heading [role="status"] { color: #627788; font-size: .75rem; }
+.practice-console .practice-output { margin: 0; padding: 12px 14px; border: 0; border-radius: 0; background: transparent; }
+.practice-console .practice-output pre { min-height: 1.6em; margin: 0; }
+.practice-editor-note { margin: 12px 0 0; color: #687c8b; font-size: .75rem; line-height: 1.5; }
+.lesson-shell .python-practice .hint-actions { gap: 8px; margin-top: 20px; }
+.lesson-shell .python-practice .hint-button, .lesson-shell .python-practice .solution-toggle { min-height: 40px; padding: 8px 12px; color: #3b556b; border: 1px solid #c8d5de; border-radius: 5px; background: #fff; font-size: .8125rem; }
+.lesson-shell .python-practice .hint-button:hover, .lesson-shell .python-practice .solution-toggle:hover { background: #f2f6f8; border-color: #95abba; }
+@media (max-width: 480px) { .practice-shortcut { display: none; } .practice-editor-heading { padding-inline: 12px; } }
