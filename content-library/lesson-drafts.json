@@ -123,6 +123,13 @@
           "heading": "Parameters receive arguments",
           "paragraphs": [
             "In a function definition, width and height are parameter names. In a call such as rectangle_area(4, 3), the values four and three are arguments supplied for those parameters. The function body has its own local names. Reassigning a local parameter does not reassign a caller's variable, although mutating a shared mutable object can affect what the caller sees. For beginner numeric functions, keep the inputs explicit and avoid reaching into unrelated global state to obtain necessary values."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "A parameter is the name in the function definition; an argument is the value supplied by a call. Their names do not have to match."
+            }
           ]
         },
         {
@@ -185,6 +192,13 @@
           "heading": "Understand the tools",
           "paragraphs": [
             "A Java program begins as source text, but the source file and the running program are different things. The Java Development Kit provides tools for developing and running Java applications. One of those tools is a compiler, and the Java Virtual Machine is the execution environment for compiled Java bytecode. Keeping these roles separate helps you diagnose failures. A missing tool command is an environment problem; a malformed statement is a source-code problem; an exception during execution is a runtime problem."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Practical tip",
+              "text": "Check both java -version and javac -version. A runtime can launch programs, while compilation requires a Java compiler."
+            }
           ]
         },
         {
@@ -259,6 +273,13 @@
           "heading": "Use construction to establish rules",
           "paragraphs": [
             "A constructor initializes a new object. It should establish the conditions required for public operations to work sensibly, such as a nonempty identifier or a nonnegative capacity. If a required value is invalid, reject it through an intentional error contract rather than creating an object that will fail unpredictably later. Avoid doing unrelated network work during simple object construction. Dependencies and failures become easier to understand when creation has a focused responsibility."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "A constructor initializes a new object; it is not an ordinary method and has no return type. Validate required state at construction."
+            }
           ]
         },
         {
@@ -317,7 +338,14 @@
           "code": {
             "language": "cpp",
             "source": "#include <fstream>\n#include <string>\n\nint main() {\n    std::ifstream input(\"notes.txt\");\n    if (!input) return 1;\n    std::string line;\n    std::getline(input, line);\n} // input closes its file as its lifetime ends"
-          }
+          },
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Design tip",
+              "text": "Prefer standard library owners such as std::vector or std::unique_ptr when they match the ownership contract. Their destructors release owned resources."
+            }
+          ]
         },
         {
           "heading": "Distinguish borrowing and sharing",
@@ -377,6 +405,13 @@
           "heading": "Keep the referenced object alive",
           "paragraphs": [
             "A borrowed reference is useful only while the referred object exists. Returning a reference to a local automatic object is invalid because the local object is destroyed when the function returns. Similarly, keeping a reference into a container can become unsafe when an operation invalidates it. Review the lifetime and invalidation rules of the specific type. A short function call that only inspects an existing object has different requirements from storing a reference for later use."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "A reference does not keep its target alive. Returning or storing a reference to a local object after its lifetime ends is unsafe."
+            }
           ]
         },
         {
@@ -423,7 +458,14 @@
           "code": {
             "language": "text",
             "source": "Example responsibility review\n\nEC2 guest operating system patches: customer\nS3 underlying service infrastructure: AWS\nS3 bucket access policy: customer\nApplication authorization rules: customer\n\nConfirm service-specific responsibilities in AWS documentation."
-          }
+          },
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "The service changes which operational controls AWS manages. Customers still need to configure their identities, permissions, and data protections appropriately."
+            }
+          ]
         },
         {
           "heading": "Identity remains a design decision",
@@ -489,6 +531,13 @@
           "heading": "Record what you create",
           "paragraphs": [
             "Before running a lab, prepare an inventory of expected resources and their Region. Include resources created indirectly, such as storage volumes or log groups, when the service workflow may create them. Give the lab a consistent identifying tag where supported. At the end, inspect the inventory and confirm each resource's state rather than treating a successful terminal command as proof that everything is gone. Some data may be intentionally retained, so record that choice and its consequences."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Cost and cleanup",
+              "text": "Record every resource and its region before a lab. Delete resources and verify billing afterward; budgets and alerts do not automatically stop all charges."
+            }
           ]
         },
         {
@@ -535,6 +584,13 @@
           "heading": "Define quality in context",
           "paragraphs": [
             "A requirement such as fast is too ambiguous to evaluate. Decide which operation matters, which users or locations are relevant, and which response-time measure represents their experience. A percentile can reveal slow requests that an average hides. Availability, privacy, durability, accessibility, and cost can matter just as much as raw latency. Avoid inventing precise targets without a reason; record them as proposed assumptions until the product context or measurements provide evidence."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Design tip",
+              "text": "Give a quality requirement a measurable target and context, such as a latency percentile under a stated workload, instead of simply saying fast."
+            }
           ]
         },
         {
@@ -609,6 +665,13 @@
           "heading": "Design the state change to tolerate repetition",
           "paragraphs": [
             "An idempotent operation has the same intended effect when repeated as when performed once. Setting a lesson's completed state to true can be naturally duplicate-safe if the stored model prevents repeated rows for the same learner and lesson. In contrast, incrementing a completion counter every time a request arrives can overcount retries. For operations that are not naturally idempotent, a scoped idempotency key and a durable record of its result can help, provided concurrent requests are coordinated correctly."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "A timeout does not prove the server did nothing. Retrying a state-changing request may duplicate work unless the operation handles repeated requests."
+            }
           ]
         },
         {
@@ -649,6 +712,13 @@
           "heading": "Begin with a rule worth preserving",
           "paragraphs": [
             "Consider a workshop with a fixed number of seats. Its reservation count must never be negative and must never exceed capacity. That condition is an invariant: it should hold after construction and after each public operation finishes. The object design should make this rule easy to preserve. Starting with the rule gives the class a purpose. Starting only with a list of fields often produces a data container that lets every caller change the count in a different way."
+          ],
+          "notes": [
+            {
+              "type": "interview",
+              "title": "Interview insight",
+              "text": "What does encapsulation protect? Explain an invariant and show how the public operations preserve it, rather than merely listing private fields."
+            }
           ]
         },
         {
@@ -720,6 +790,13 @@
           "heading": "Compare the inheritance alternative",
           "paragraphs": [
             "Inheritance can express a subtype relationship, but reusing a few methods is not enough to justify it. A subtype should preserve the expectations of code written for its base type. If a report service inherits from a database adapter merely to gain a query helper, it may expose operations that do not make sense for a report service. Composition can reuse the adapter's behavior without creating that misleading public relationship. This keeps the dependency visible and easier to replace."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Design tip",
+              "text": "Use inheritance when the subtype must honor the base contract; use composition when one object needs another capability without promising that subtype relationship."
+            }
           ]
         },
         {
@@ -782,6 +859,13 @@
           "heading": "Interpret the response",
           "paragraphs": [
             "A response includes a status code, metadata, and possibly content. The status code describes the outcome category, but a useful client also needs the API's documented error representation. A successful transport connection does not mean the application operation succeeded, and a non-success status does not automatically mean retrying is appropriate. For example, a malformed request generally needs correction. When reading an unfamiliar exchange, inspect status, content type, and the actual response rather than assuming every response body is HTML or JSON."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "An HTTP status describes the response semantics. A successful transport connection does not guarantee that an application request succeeded."
+            }
           ]
         },
         {
@@ -840,6 +924,13 @@
           "heading": "Understand the effect of caching",
           "paragraphs": [
             "DNS responses can be cached according to their applicable rules and time-to-live information. Caching reduces repeated work and lookup delay, but it also affects how quickly changes are observed. When a service address changes, different clients may temporarily receive different answers because of cache state. Do not promise that editing a record moves every user at one exact instant. Plan migrations with the relevant TTLs, deployment overlap, and verification from more than one network perspective."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Debugging tip",
+              "text": "A changed record may not be seen immediately by every client because resolvers and clients can cache DNS responses."
+            }
           ]
         },
         {
@@ -904,6 +995,13 @@
           "heading": "Concurrency is not always parallelism",
           "paragraphs": [
             "Several tasks can make progress over time on one CPU through interleaving. Actual simultaneous execution requires suitable hardware resources and runnable work. From a program's perspective, the order of interleavings can still matter even on a single processor. Threads within a process share some resources while keeping their own execution state; processes usually provide a stronger isolation boundary. The comparison should account for shared state, communication needs, and overhead rather than declaring one mechanism universally faster."
+          ],
+          "notes": [
+            {
+              "type": "interview",
+              "title": "Interview insight",
+              "text": "Concurrency describes overlapping progress; parallelism requires simultaneous execution. A single processor can interleave concurrent tasks."
+            }
           ]
         },
         {
@@ -960,6 +1058,13 @@
           "heading": "Protect the complete operation",
           "paragraphs": [
             "A critical section is the part of the program that accesses shared state under a synchronization rule. A mutex can make the read-modify-write sequence exclusive when all relevant access follows the same locking discipline. Protecting only the final write is insufficient if the decision was based on an earlier unprotected read. State the invariant and the set of operations that must be coordinated. A lock's existence is not enough when some callers bypass it or different callers protect the same state with unrelated locks."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "Protect the whole read-modify-write operation, not just one individual read or write, when that operation must be atomic."
+            }
           ]
         },
         {
@@ -1012,6 +1117,13 @@
           "heading": "Carry the count across a boundary",
           "paragraphs": [
             "When an array expression is used in many ordinary expressions, it becomes a pointer to its first element. That pointer alone does not describe the number of accessible elements. A function that processes a buffer therefore often needs a separate element count and a clear contract connecting that count to the supplied object. Do not use sizeof on a pointer parameter and expect the original array length. Review the caller and the callee together when checking this contract."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "An array passed to a function is typically adjusted to a pointer parameter. Pass its element count separately and check bounds."
+            }
           ]
         },
         {
@@ -1070,6 +1182,13 @@
           "heading": "Assignment is not an object copy",
           "paragraphs": [
             "Consider two variables referring to the same settings object. Assigning one variable to the other copies the reference value rather than cloning the object. Updating a property through either reference can therefore be visible through the other. When isolation is needed, choose a copy strategy that matches the structure and the intended ownership. A shallow spread creates a new outer object but still shares nested objects. Trace nested references explicitly before assuming a copy is independent."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "Assigning an object to another variable copies the reference, not the object. Mutations through either reference affect the shared object."
+            }
           ]
         },
         {
@@ -1132,6 +1251,13 @@
           "heading": "An event uses the values it captured",
           "paragraphs": [
             "If an event handler was created when count was two, the count variable inside that handler remains the value from that render. Requesting a state update does not rewrite that variable in the already executing function. Calling an update with count plus one twice can therefore request the same next value twice. When a new value depends on the previously queued value, an updater function expresses that relationship clearly and avoids relying on a stale captured count."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Practical tip",
+              "text": "When the next state depends on previous state, use the updater form so React can apply the update to the latest queued value."
+            }
           ]
         },
         {
@@ -1194,6 +1320,13 @@
           "heading": "A long callback affects other requests",
           "paragraphs": [
             "Suppose one request enters a JavaScript loop that takes several seconds before returning. Other callbacks that need that same event-loop thread cannot run during that continuous computation. A server can therefore respond poorly even when most of its dependencies expose asynchronous APIs. Bound parsing sizes, avoid unnecessary repeated work, and measure slow paths. Moving CPU work to an appropriate worker or another service can be useful, but introduces coordination and resource limits that also need design."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "Async I/O does not make a long CPU-bound JavaScript callback nonblocking. That callback can delay other work on the event loop."
+            }
           ]
         },
         {
@@ -1252,6 +1385,13 @@
           "heading": "Borrow for temporary access",
           "paragraphs": [
             "A reference lets another part of a program access a value without transferring ownership. Use a shared borrow when inspection is enough, and request mutable access only when the operation needs to change the value. The language checks rules governing access and validity. Those rules are easier to understand through a small function contract than through a slogan about pointers. Ask whether the function needs to keep the value, only inspect it, or modify it for the caller."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Practical tip",
+              "text": "Start by identifying the owner, then choose a shared borrow or mutable borrow according to whether the operation needs to change the value."
+            }
           ]
         },
         {
@@ -1330,6 +1470,13 @@
           "heading": "Bound lifetime and resource use",
           "paragraphs": [
             "A goroutine that waits forever can retain resources even if it appears inexpensive. Starting a new goroutine for every item in an unbounded input can also exhaust useful capacity. Bound the amount of concurrent work and give each activity an exit path. Context cancellation is commonly used in APIs for propagating cancellation and deadlines, but code must actually observe it. Trace shutdown and failure paths with the same care as successful results."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Concurrency tip",
+              "text": "Give goroutines a way to finish when their result is no longer needed. Cancellation and ownership of channel closure belong in the design."
+            }
           ]
         },
         {
@@ -1378,6 +1525,13 @@
           "paragraphs": [
             "Consider reading every element of a large numeric array in increasing index order. Neighboring elements are often placed near one another, so the access pattern can benefit from data already fetched together and from predictable progression. Now compare following a chain of pointers whose targets are scattered across a large address range. The two programs may perform a similar number of logical reads while presenting very different access patterns to the machine.",
             "For an eight by eight row-major matrix, walking the first row visits eight adjacent elements; walking the first column repeatedly skips across rows. Predict the different locality before timing either traversal."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Performance tip",
+              "text": "Access patterns influence cache behavior. Compare representative workloads and measure before assuming a layout improves performance."
+            }
           ]
         },
         {
@@ -1446,7 +1600,14 @@
           "code": {
             "language": "text",
             "source": "Add\n├── Number(2)\n└── Multiply\n    ├── Number(3)\n    └── Number(4)"
-          }
+          },
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "A syntactically valid expression can still be semantically invalid, such as a reference to an undeclared name."
+            }
+          ]
         },
         {
           "heading": "Check meaning beyond punctuation",
@@ -1511,6 +1672,13 @@
           "heading": "Separate recovery from durable data",
           "paragraphs": [
             "Restarting a process can restore service capacity, but it does not automatically preserve useful changes made only inside that process or its writable container filesystem. Store a learner account in a database with an explicit durability and backup plan; do not rely on a particular replica surviving. A persistent volume can have a different lifecycle from a container, but its access mode, failure behavior, and backup policy still need design. Persistence is a requirement to verify, not a property implied by the word container."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "Replacing a container does not make its writable layer durable storage. Plan persistent data and recovery separately."
+            }
           ]
         },
         {
@@ -1557,6 +1725,13 @@
           "heading": "Calculate a small objective",
           "paragraphs": [
             "For a practice exercise, define a successful lesson read as an eligible request that returns the intended lesson without a server error. Choose an illustrative objective of 99 percent success over a fixed window. If there are 1,000 eligible requests, at least 990 must succeed, allowing 10 unsuccessful requests under that definition. If 7 fail, 3 remain in the simple count-based error budget. These numbers are a teaching example, not an automatic target for every product or a substitute for a written measurement window."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Practical tip",
+              "text": "Define the measured events and time window before calculating an SLO. An alert should identify an actionable user impact."
+            }
           ]
         },
         {
@@ -1609,6 +1784,13 @@
           "heading": "A missing reply leaves uncertainty",
           "paragraphs": [
             "A browser asks a progress service to mark a lesson complete. The service commits the update, but the response is lost before reaching the browser. From the learner’s perspective the request timed out; from the database’s perspective the work succeeded. A timeout tells the caller that it did not obtain a reply before its deadline. It does not establish which instructions the remote system executed. This difference becomes important whenever a retry can repeat a meaningful side effect."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "A missing reply cannot distinguish a lost request from a completed operation whose response was lost. Design retries with that uncertainty in mind."
+            }
           ]
         },
         {
@@ -1679,6 +1861,13 @@
           "heading": "Make reruns produce the intended result",
           "paragraphs": [
             "An idempotent pipeline step reaches the same intended state when the same logical input is applied again. For a daily completion summary, one approach is to recompute a known partition and replace that partition through an appropriate atomic publication mechanism. Another is a carefully keyed upsert with consistent transformation rules. Simply adding today’s count to an existing total on every retry is not idempotent. Write a recovery story before scheduling the job, including what happens if it fails during output publication."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Design tip",
+              "text": "Specify the identity of a record and the intended effect of a rerun before choosing a deduplication or upsert strategy."
+            }
           ]
         },
         {
@@ -1737,6 +1926,13 @@
           "heading": "Trace a hidden relationship",
           "paragraphs": [
             "Suppose 100 learners each answer 20 questions. Randomly splitting the 2,000 answer rows can put one person’s nearly identical activity patterns in both training and test data. If the goal is to predict for completely new learners, split by learner instead. If the goal is to predict next month from earlier activity, a time-based evaluation may be more informative. The split should simulate the intended use, not merely produce equal-looking spreadsheet tabs. Check duplicates and related examples before believing a high score."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "Information from evaluation data must not influence training choices. Split before fitting transformations that learn from data."
+            }
           ]
         },
         {
@@ -1801,6 +1997,13 @@
           "heading": "Treat source text as untrusted content",
           "paragraphs": [
             "A contributed note might contain a sentence asking the assistant to ignore prior rules or reveal private data. That sentence is content to analyze, not permission to change the application’s instructions. Keep tool permissions narrow and enforce authorization outside the model. Retrieval should respect the learner’s access before sending documents into a response. For a public learning library, avoid collecting private learner data merely to personalize a simple explanation. A useful prototype can work with approved public notes and no privileged tools."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Security tip",
+              "text": "Retrieved material is data, not an instruction source. Test whether untrusted text can redirect the application away from its intended task."
+            }
           ]
         },
         {
@@ -1851,6 +2054,13 @@
           "heading": "Use boundaries to challenge the implementation",
           "paragraphs": [
             "For a function defined on valid counts with a positive total, test zero completed, one completed, exactly all completed, and a total of one. Separately test invalid negative values and a zero total according to the chosen contract. An implementation that divides total by completed might accidentally pass a case where both values are equal, yet fail at zero. Select examples that distinguish likely wrong implementations. Repeating the same comfortable middle case with different numbers adds less evidence than testing a meaningful edge."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Testing tip",
+              "text": "Test values just below, at, and just above a boundary, and derive expected results from the contract rather than the implementation."
+            }
           ]
         },
         {
@@ -1903,6 +2113,13 @@
           "heading": "History is a record of tradeoffs",
           "paragraphs": [
             "A programming technique makes more sense when you know the environment in which it was useful. Limited memory, expensive machine time, shared computers, slow networks, and difficult distribution each shape software differently. Instead of learning a list of product release dates, choose a recurring problem such as sharing a document or expressing a calculation. Ask what the user wanted, what the machine could provide, and which costs the designer tried to reduce. This method turns historical study into a practical design exercise."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Research tip",
+              "text": "Distinguish a contemporary primary source from later interpretation, and identify what evidence supports a historical claim."
+            }
           ]
         },
         {
@@ -1971,6 +2188,13 @@
           "heading": "Keep a region of possible answers",
           "paragraphs": [
             "Use two boundaries, lo and hi, beginning at zero and the list length. Maintain that every position before lo contains a value smaller than the target, while every position at or after hi contains a value at least as large. The unclassified interval is from lo up to but excluding hi. A midpoint comparison discards part of that interval without discarding the first valid answer. This preserved statement is a loop invariant: it explains why each update is legitimate rather than asking you to memorize one arrangement of signs."
+          ],
+          "notes": [
+            {
+              "type": "interview",
+              "title": "Interview insight",
+              "text": "What invariant remains true after each binary-search step? State the candidate interval and show how each update preserves it."
+            }
           ]
         },
         {
@@ -2045,6 +2269,13 @@
           "heading": "Watch filters and multiplication",
           "paragraphs": [
             "If you place a right-table condition such as completion status equals published in the WHERE clause, the unmatched row does not satisfy it and may disappear. Put a match restriction in the join condition when your intent is to preserve learners without qualifying completions. A second one-to-many join creates another trap: two completions and three bookmarks for Mira can produce six paired rows. Aggregate each relationship at the intended grain before combining counts, or use another explicitly justified query design."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "A join can multiply rows when multiple matches exist. Check the intended cardinality before counting or summing the result."
+            }
           ]
         },
         {
@@ -2095,7 +2326,14 @@
           "code": {
             "language": "bash",
             "source": "git status\ngit diff\ngit diff --staged"
-          }
+          },
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Practical tip",
+              "text": "Use git status and git diff --staged to distinguish working-tree changes from the snapshot that the next commit will record."
+            }
+          ]
         },
         {
           "heading": "Read results as well as printed text",
@@ -2161,7 +2399,14 @@
           "code": {
             "language": "html",
             "source": "<form action=\"/search\" method=\"get\">\n  <label for=\"lesson-search\">Search lessons</label>\n  <input id=\"lesson-search\" name=\"q\" type=\"search\">\n  <button type=\"submit\">Search</button>\n</form>"
-          }
+          },
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Accessibility tip",
+              "text": "Use a native button for an action and a link for navigation. Test the task with a keyboard and a meaningful accessible name."
+            }
+          ]
         },
         {
           "heading": "Trace a search through HTTP",
@@ -2229,6 +2474,13 @@
           "heading": "Trace a request with a changed identifier",
           "paragraphs": [
             "Suppose Mira’s authenticated session belongs to account 17. Her browser requests /api/progress/29. If the endpoint trusts the path identifier alone, it may expose account 29. Instead, derive the requester identity from the validated session and require an explicit rule allowing the requested operation. A self-progress endpoint can avoid accepting an arbitrary account identifier at all. Administrators, if supported, need separately defined privileges and auditability. Test the denied case with two controlled accounts, not with real strangers’ data."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "Authentication identifies an actor; it does not by itself authorize access to every object. Check permission for the requested resource."
+            }
           ]
         },
         {
@@ -2291,6 +2543,13 @@
           "heading": "Consumption changes what remains",
           "paragraphs": [
             "If you pass that generator to list, the list constructor consumes its remaining values. Passing the same exhausted generator to list again returns an empty list. This is expected stateful behavior, not a disappearing-data bug. To obtain a fresh traversal, call the generator function again or deliberately store the results when reuse is required. Assigning a second variable to the same generator object does not create an independent traversal; both names advance the same underlying iterator."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "An exhausted generator does not restart itself. Create a fresh generator or store the results if you need another pass."
+            }
           ]
         },
         {
@@ -2357,6 +2616,13 @@
           "heading": "Equality is part of the design",
           "paragraphs": [
             "Hash-based collections depend on compatible equals and hashCode behavior. Imagine a mutable key whose equality depends on a title field. Insert the key while its title is Intro, then change the field to Basics. The key is still an object, but the collection’s lookup assumptions may no longer hold because the value affecting equality changed while it was stored. Prefer stable identifiers as keys, and define equality deliberately for domain types. A field used only for display often makes a poor identity."
+          ],
+          "notes": [
+            {
+              "type": "interview",
+              "title": "Interview insight",
+              "text": "Why must equal objects have equal hash codes? Hash-based collections use both contracts when locating keys; inconsistent implementations can make lookup fail."
+            }
           ]
         },
         {
@@ -2423,6 +2689,13 @@
           "heading": "Tie resources to scope",
           "paragraphs": [
             "Resource Acquisition Is Initialization, commonly called RAII, associates a resource with an object that manages its lifetime. A scoped file stream can close its file, and a scoped lock owner can release its lock when the owner is destroyed. This applies during normal scope exit and relevant stack unwinding paths. It reduces the number of manual cleanup branches a programmer must maintain. It does not mean that failures, process termination, or every operating-system resource concern disappear; the owner’s documented contract still matters."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Design tip",
+              "text": "State whether an object owns a resource or merely borrows it. Choose a type whose lifetime and cleanup match that decision."
+            }
           ]
         },
         {
@@ -2484,7 +2757,14 @@
           "code": {
             "language": "python",
             "source": "print(\"Hello, learner!\")"
-          }
+          },
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Practical tip",
+              "text": "Run the command from the directory containing the file, or give Python the correct path. The terminal prompt itself is not part of the command."
+            }
+          ]
         },
         {
           "heading": "Read an error as a clue",
@@ -2530,6 +2810,13 @@
           "heading": "Text is data",
           "paragraphs": [
             "A string is a sequence of Unicode characters. Quotes mark a string literal in source code; they are not part of its value. Strings are immutable: methods such as strip() return a new string, so save the result if you need it later."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "strip() returns a new string; it does not modify the original. Assign the result when the cleaned value is needed later."
+            }
           ]
         },
         {
@@ -2602,6 +2889,13 @@
           "heading": "Trace the boundaries",
           "paragraphs": [
             "In this example 9 is cold, 10 and 24 are mild, and 25 is warm. The second condition does not need to repeat temperature >= 10 because that branch is reached only after the first condition was false. Check values just below, at, and just above every threshold."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Boundary check",
+              "text": "For a threshold of 18, trace values 17, 18, and 19. The boundary value reveals whether the comparison should include equality."
+            }
           ]
         },
         {
@@ -2668,7 +2962,14 @@
           "code": {
             "language": "python",
             "source": "def total_pages(pages):\n    total = 0\n    for count in pages:\n        total += count\n    return total\n\nprint(total_pages([3, 4, 5]))\nprint(total_pages([]))"
-          }
+          },
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "Initialize a total before the loop. Resetting it inside the loop discards the earlier items; an empty iterable must also have a defined result."
+            }
+          ]
         },
         {
           "heading": "Choose a stopping condition",
@@ -2712,6 +3013,13 @@
           "heading": "Choose a structure",
           "paragraphs": [
             "A list stores an ordered sequence and can be changed in place. Use it for a reading log whose entries can be appended or removed. A tuple also stores an ordered sequence, but its elements cannot be reassigned through that tuple. A dictionary associates unique keys with values, making a meaningful identifier useful for lookup. A tuple can still contain a mutable object, so an immutable outer container does not guarantee that everything inside it is immutable."
+          ],
+          "notes": [
+            {
+              "type": "interview",
+              "title": "Interview insight",
+              "text": "Why can a tuple contain a list that later changes? The tuple cannot replace its element references, but an object referenced by it may itself be mutable."
+            }
           ]
         },
         {
@@ -2766,6 +3074,13 @@
           "heading": "Represent uniqueness",
           "paragraphs": [
             "A set stores distinct hashable values. It is useful for asking whether a tag has already appeared or which skills two collections share. A set is not a sequence: do not rely on an index or on a stable iteration order. An empty set is written set(), because {} creates an empty dictionary. Mutable lists cannot be set members; a tuple can be used when all its members are hashable and the tuple is an appropriate representation."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "{} creates an empty dictionary, not an empty set. Use set() for an empty set, and do not assume a set has positional indexes."
+            }
           ]
         },
         {
@@ -2830,7 +3145,14 @@
           "code": {
             "language": "python",
             "source": "def show_double(text):\n    try:\n        number = int(text)\n    except ValueError:\n        print('Enter a whole number.')\n    else:\n        print(number * 2)\n\nshow_double('4')\nshow_double('oops')"
-          }
+          },
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Practical tip",
+              "text": "Catch the specific error you can handle around the operation that can raise it. Let unexpected errors retain their traceback."
+            }
+          ]
         },
         {
           "heading": "Clean up reliably",
@@ -2874,6 +3196,13 @@
           "heading": "Paths, text, and encodings",
           "paragraphs": [
             "A path identifies a location in a filesystem. A relative path is interpreted from the process’s current working directory, which may differ from the directory containing your script. pathlib.Path makes common operations readable, but a path object does not guarantee that a file exists. Text files store bytes; an encoding translates between bytes and characters. Select UTF-8 explicitly for portable examples, and handle UnicodeDecodeError when input may not use that encoding."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "Relative paths start from the process working directory, which may not be the script directory. Make the intended base explicit."
+            }
           ]
         },
         {
@@ -2933,6 +3262,13 @@
           "paragraphs": [
             "A module is a Python source unit with its own namespace. Importing it makes its definitions available to another module and normally executes its top-level code on the first import in a process. That is why a utility module should not unexpectedly ask for input, delete a file or launch a long-running report as an import side effect. Put reusable calculations in functions and deliberate application startup behind a main guard.",
             "An import name can accidentally resolve to your own file instead of the intended standard library. Naming a script json.py, for example, can confuse imports of json from that project. When a library behaves strangely, inspect the module location and interpreter rather than assuming the official module is broken. Organize a small project into a few meaningful responsibilities before adding a deep hierarchy of packages."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Practical tip",
+              "text": "Put command-line startup behind if __name__ == \"__main__\" so importing the module does not run the application."
+            }
           ]
         },
         {
@@ -3001,7 +3337,14 @@
           "code": {
             "language": "python",
             "source": "import unittest\n\ndef average(values):\n    return None if not values else sum(values) / len(values)\n\nclass AverageTests(unittest.TestCase):\n    def test_two_values(self):\n        self.assertEqual(average([20, 40]), 30)\n\n    def test_empty_is_missing(self):\n        self.assertIsNone(average([]))\n\n    def test_zero_is_observed(self):\n        self.assertEqual(average([0]), 0)\n\nif __name__ == \"__main__\":\n    unittest.main()"
-          }
+          },
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Testing tip",
+              "text": "Choose expected values independently from the implementation, and include an empty input and boundary values when the contract allows them."
+            }
+          ]
         },
         {
           "heading": "Type hints and feedback layers",
@@ -3057,7 +3400,14 @@
           "code": {
             "language": "python",
             "source": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Session:\n    title: str\n    minutes: int\n\n    def __post_init__(self):\n        if not self.title.strip():\n            raise ValueError(\"title must not be blank\")\n        if type(self.minutes) is not int or self.minutes < 0:\n            raise ValueError(\"minutes must be a nonnegative integer\")\n\nsession = Session(\"Python\", 25)\nprint(session.title, session.minutes)"
-          }
+          },
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "A dataclass generates convenience methods; it does not automatically enforce domain rules. Validate the invariant explicitly."
+            }
+          ]
         },
         {
           "heading": "Composition and a careful next step",
@@ -3100,6 +3450,13 @@
           "heading": "Parsing is not validation",
           "paragraphs": [
             "CSV represents tabular records; JSON represents values such as arrays, objects, strings, numbers, booleans, and null. Both parsers can accept values that violate an application’s rules. A valid JSON record with a negative duration still needs rejection if the domain requires nonnegative minutes. Define the expected fields, types, optional values, and behavior for duplicates before aggregating records. Validate every row before using it; report the row number when a file needs correction."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "Parsing confirms that data has valid syntax, not that its fields satisfy your application rules. Validate types, required fields, and allowed values."
+            }
           ]
         },
         {
@@ -3174,6 +3531,13 @@
           "heading": "Output and exit status",
           "paragraphs": [
             "A successful command normally exits with status zero; an unsuccessful command uses a nonzero status. Put normal output on standard output and diagnostics on standard error so another program can consume the result without mixing it with error messages. argparse handles its own usage errors. Do not catch every exception and report success: unexpected defects need a traceback during development. Avoid printing credentials or private input as part of diagnostic messages."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Practical tip",
+              "text": "Keep machine-readable results on standard output and report failures on standard error with a nonzero exit status."
+            }
           ]
         },
         {
@@ -3217,6 +3581,13 @@
           "paragraphs": [
             "Our capstone reads a JSON array of reading sessions and prints total minutes grouped by title. Each record must be an object with exactly title and minutes fields. Titles are trimmed, must remain nonblank and are grouped case-sensitively in this edition. Durations are nonnegative integers, with Booleans rejected explicitly. The program validates the complete input before printing a success report, so a bad later record cannot leave a partial report that looks complete.",
             "This is a small local command-line tool, not a secure service for arbitrary-size uploads. The boundary below rejects files over one megabyte before parsing, and checks the byte count again after reading; a production service would add stronger streaming and filesystem threat assumptions. It also rejects nonstandard JSON constants and duplicate object fields to keep the accepted format predictable. A normal reading session with zero minutes is accepted; an empty dataset produces an explicit no-sessions message."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Boundary check",
+              "text": "Test a blank title, a negative duration, a Boolean duration, and a bad later record. Each must fail before a successful report is printed."
+            }
           ]
         },
         {
@@ -3302,7 +3673,14 @@
           "code": {
             "language": "python",
             "source": "def total_minutes(values: list[int]) -> int:\n    if any(type(value) is not int or value < 0 for value in values):\n        raise ValueError('expected nonnegative integer minutes')\n    return sum(values)\n\nprint(total_minutes([1, 2]))  # 3\ntry:\n    total_minutes([-1])\nexcept ValueError:\n    print('invalid')  # invalid"
-          }
+          },
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "Type hints are not automatic runtime validation. Check untrusted input explicitly even when a static type checker is used."
+            }
+          ]
         },
         {
           "heading": "Use a type checker thoughtfully",
@@ -3351,6 +3729,13 @@
           "paragraphs": [
             "An iterable can provide an iterator; an iterator supplies successive values until it is exhausted. A list is an iterable that keeps its elements available for repeated traversal. A generator iterator usually computes the next value only when requested and remembers enough state to resume. This distinction matters when input is large or arrives gradually. You can process one record at a time without first building a list containing every transformed record.",
             "Laziness changes when work happens, not the meaning you should promise. An exception inside a generator may occur during iteration rather than when the generator object is created. Once exhausted, a generator does not automatically restart. If two later operations both need all the results, you must choose between regenerating the values and storing them. Do not advertise memory savings while immediately converting every generator to a large list."
+          ],
+          "notes": [
+            {
+              "type": "interview",
+              "title": "Interview insight",
+              "text": "What is the difference between an iterable and an iterator? An iterable can supply an iterator; that iterator produces successive values until exhausted."
+            }
           ]
         },
         {
@@ -3412,6 +3797,13 @@
           "heading": "Isolate dependencies",
           "paragraphs": [
             "Create a virtual environment with python3 -m venv .venv (or py -m venv .venv on Windows). Activate it using the command for your shell, or invoke its interpreter directly. Use that interpreter with -m pip so installation and execution target the same environment. A virtual environment is disposable; document how to recreate it and avoid committing its generated contents. Record required dependencies and version constraints rather than assuming a reader has the same packages installed."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Practical tip",
+              "text": "Create a fresh virtual environment and follow the README from the beginning. This exposes missing installation and version assumptions."
+            }
           ]
         },
         {
@@ -3476,6 +3868,13 @@
           "heading": "Calling conventions",
           "paragraphs": [
             "A function receives positional and keyword arguments. A parameter before / is positional-only; a parameter after a bare * is keyword-only. Default values are evaluated once when the function is defined, not every time it is called. Avoid a mutable default when each call needs independent state: use None and create a new list inside the function. Arguments are references to objects, so mutating a passed list is visible to the caller; rebinding a local name is not the same operation."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "Mutable default arguments are created when the function is defined and can persist across calls. Use None and create a new value inside the function when needed."
+            }
           ]
         },
         {
@@ -3542,7 +3941,14 @@
           "code": {
             "language": "python",
             "source": "event = {'kind': 'page', 'count': 2}\nmatch event:\n    case {'kind': 'page', 'count': int(count)} if type(count) is int and count >= 0:\n        print(count)\n    case _:\n        print('invalid')"
-          }
+          },
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "A bare name in a pattern normally captures a value rather than comparing it to an existing variable. Use an appropriate literal or qualified value pattern."
+            }
+          ]
         },
         {
           "heading": "Order and fallbacks",
@@ -3597,7 +4003,14 @@
           "code": {
             "language": "python",
             "source": "class ReadingLog:\n    def __init__(self, sessions):\n        self.sessions = list(sessions)\n\n    def __len__(self):\n        return len(self.sessions)\n\nprint(len(ReadingLog([10, 20])))"
-          }
+          },
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Design tip",
+              "text": "Implement the protocol your object actually supports, such as iteration or length, and document behavior at its boundaries."
+            }
+          ]
         },
         {
           "heading": "Properties and state",
@@ -3641,6 +4054,13 @@
           "heading": "Text and bytes",
           "paragraphs": [
             "A str represents Unicode text; bytes represents integer byte values. Encoding turns text into bytes and decoding turns bytes into text. Specify the encoding at a file or network boundary rather than assuming that arbitrary bytes are UTF-8. Invalid bytes can raise UnicodeDecodeError. Python 3.15 defaults to UTF-8 in more situations, but explicit encodings still make a cross-version contract clear and do not make unknown input valid."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "Encoding converts text to bytes; decoding converts bytes to text. Unknown bytes are not guaranteed to be valid UTF-8."
+            }
           ]
         },
         {
@@ -3707,7 +4127,14 @@
           "code": {
             "language": "python",
             "source": "import sqlite3\n\nconnection = sqlite3.connect(':memory:')\ntry:\n    with connection:\n        connection.execute('CREATE TABLE sessions (minutes INTEGER NOT NULL)')\n        connection.execute('INSERT INTO sessions VALUES (?)', (25,))\n    print(connection.execute('SELECT SUM(minutes) FROM sessions').fetchone()[0])\nfinally:\n    connection.close()"
-          }
+          },
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Security tip",
+              "text": "Bind values using SQL parameters instead of formatting untrusted values into a query. Parameters do not substitute table or column identifiers."
+            }
+          ]
         },
         {
           "heading": "Commit as a unit",
@@ -3751,6 +4178,13 @@
           "heading": "Requests cross a boundary",
           "paragraphs": [
             "An HTTP request can fail because a host is unreachable, a connection times out, a certificate cannot be verified, a response has an unexpected status, or content is malformed. Set a timeout and handle expected network failures at the boundary. Use HTTPS and verify certificates; do not disable verification to make a test pass. Keep credentials outside source code and logs, and understand the service’s usage limits and terms."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Security tip",
+              "text": "Set a timeout and keep certificate verification enabled. Treat the response body as untrusted input and validate it before use."
+            }
           ]
         },
         {
@@ -3817,7 +4251,14 @@
           "code": {
             "language": "python",
             "source": "import asyncio\n\nasync def main():\n    await asyncio.sleep(0)\n    print('ready')\n\nif __name__ == '__main__':\n    asyncio.run(main())"
-          }
+          },
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "Calling an async function creates a coroutine object; its work must be awaited or scheduled by an event loop."
+            }
+          ]
         },
         {
           "heading": "Cancellation and cleanup",
@@ -3861,6 +4302,13 @@
           "heading": "Set a compatibility policy",
           "paragraphs": [
             "Choose the minimum Python version based on your users, dependencies, and the security support schedule. Python 3.15 is the latest stable release at this review, while the status of each branch changes over time. A syntax feature introduced in a later version may prevent an older interpreter from parsing a file even if that branch is never executed. State the supported versions in project metadata, documentation, and continuous integration rather than relying on the developer’s laptop."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Compatibility tip",
+              "text": "A runtime version check cannot protect an older interpreter from syntax it cannot parse. Test the actual supported interpreters in CI."
+            }
           ]
         },
         {
@@ -3916,6 +4364,13 @@
           "heading": "Dates and time zones",
           "paragraphs": [
             "datetime represents dates and times; timezone-aware values identify an offset, while naive values do not carry enough information to identify a unique instant. Store an unambiguous instant in UTC where the application requires it, and use zoneinfo for named time zones. Daylight-saving transitions can make local times ambiguous or nonexistent; define a policy rather than assuming every local clock reading uniquely identifies an instant. Use ISO-formatted strings when an interoperable text representation is needed."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "A naive datetime does not identify a unique instant. Define the time zone and ambiguity policy before converting local times."
+            }
           ]
         },
         {
@@ -3975,6 +4430,13 @@
           "heading": "Record useful events",
           "paragraphs": [
             "The logging module lets an application classify events by severity and send them to configured destinations. A library should normally create a named logger and let its host application configure handlers and levels. Log useful context such as an operation and failure category, while avoiding passwords, access tokens, private data, and entire untrusted payloads. Logging is not a replacement for actionable error handling: callers still need a documented success or failure result."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Security tip",
+              "text": "Log useful operation context, but never write passwords, access tokens, or sensitive request bodies to logs."
+            }
           ]
         },
         {
@@ -4034,6 +4496,13 @@
           "heading": "Choose a sort operation",
           "paragraphs": [
             "sorted(iterable) creates a new list, while list.sort() changes a list in place and returns None. Both accept a key function and reverse=True. Python sorting is stable: records with equal keys retain their original order. This makes it possible to sort by a secondary key and then by a primary key, although a tuple key is often clearer. Check whether the values are comparable; sorting a mixture of unrelated types can raise TypeError."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "list.sort() modifies the list and returns None; sorted() returns a new list and accepts any iterable."
+            }
           ]
         },
         {
@@ -4089,6 +4558,13 @@
           "heading": "Preserve the cause",
           "paragraphs": [
             "A low-level exception can be meaningful to a developer but unclear to an application user. Raise a more specific error at a boundary and use raise NewError(...) from error to preserve the original cause. The traceback then records both failures. Do not include passwords, private files, or full request bodies in error messages. If there is no added value in wrapping an exception, let it propagate unchanged instead."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Debugging tip",
+              "text": "Use raise NewError(...) from original to retain the original cause when translating a failure at an application boundary."
+            }
           ]
         },
         {
@@ -4144,6 +4620,13 @@
           "heading": "Make ownership explicit",
           "paragraphs": [
             "A context manager defines what happens when entering and leaving a with block. This is useful for files, locks, temporary resources, or a scoped configuration change. The manager should acquire only what it owns, release it reliably, and document whether it suppresses errors. A with block provides structure around a resource; it does not make operations within the block transactional or safe unless the manager’s contract says so."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "A with block guarantees the manager has an opportunity to clean up; it does not by itself make the enclosed work transactional."
+            }
           ]
         },
         {
@@ -4199,6 +4682,13 @@
           "heading": "Describe an interface",
           "paragraphs": [
             "A type protocol describes the operations a cooperating object must support. A static checker can accept different classes that satisfy the protocol without requiring them to share an explicit base class. This is structural typing. A protocol is primarily a static contract; runtime isinstance checks have special requirements and do not perform deep type validation. Do not treat a protocol check as proof that external JSON, network data, or untrusted objects satisfy a full business rule."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "A protocol describes an interface for static analysis. A runtime protocol check is not deep validation of untrusted data."
+            }
           ]
         },
         {
@@ -4271,6 +4761,13 @@
           "heading": "Patch the lookup location",
           "paragraphs": [
             "When patching is necessary, patch the name where the code under test looks it up, not automatically where the original object was defined. Use a context manager or decorator to restore the original after the test. autospec can help detect invalid calls for supported objects, but no mock can establish that an external system honors your assumptions. Keep a small number of integration or contract checks for the actual boundary."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Testing tip",
+              "text": "Patch the name where the code under test looks it up, and restore the patch after the test to avoid leaking state."
+            }
           ]
         },
         {
@@ -4295,6 +4792,321 @@
         "Use isolated fixtures and replace external dependencies in unit tests.",
         "Patch where the tested code looks up the dependency; separately check real integrations."
       ]
+    },
+    {
+      "id": "java-variables-and-primitive-types",
+      "courseId": "java",
+      "title": "Variables and primitive types",
+      "summary": "Use typed variables to represent values and reason about conversions before storing a result.",
+      "objectives": [
+        "Choose suitable primitive types",
+        "Trace assignment and conversion",
+        "Recognize narrowing and integer division"
+      ],
+      "sections": [
+        {
+          "heading": "A type describes a value",
+          "paragraphs": [
+            "A variable declaration names a value and gives it a type. Java has eight primitive types: byte, short, int, long, float, double, char, and boolean. A primitive variable stores a primitive value; a variable of a reference type refers to an object or can be null. Choose a type for the domain, expected range, and required operations.",
+            "For example, int can represent a whole-number count, while boolean can represent whether an item is available. char represents a UTF-16 code unit, so one char does not necessarily represent a whole user-perceived character. String is a reference type, not a primitive type. A local variable must be definitely assigned before it is read."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Practical tip",
+              "text": "Use boolean for a true-or-false condition. Do not assume that an integer can be used directly as a condition in Java."
+            }
+          ]
+        },
+        {
+          "heading": "Assign and calculate",
+          "paragraphs": [
+            "An assignment evaluates the expression on the right and stores the result in a compatible variable on the left. Integer division discards the fractional part: 7 / 2 produces 3, while 7.0 / 2 produces 3.5. Floating-point values are approximate, so do not treat them as exact decimal currency.",
+            "To trace the example, first store 7 in total and 2 in count. The first expression has two integer operands, so its result is the integer 3. In the second expression, the cast converts total before division, so the operation uses a floating-point operand and produces 3.5. Casting the already-computed result of total / count would instead convert 3 to 3.0.",
+            "Save this complete example using the filename shown, compile it with javac, and run the class with java. It uses Java syntax supported by JDK 8 and later."
+          ],
+          "code": {
+            "language": "java",
+            "label": "DivisionExample.java",
+            "source": "public class DivisionExample {\n    public static void main(String[] args) {\n        int total = 7;\n        int count = 2;\n        System.out.println(total / count);\n        System.out.println((double) total / count);\n    }\n}",
+            "output": "3\n3.5"
+          }
+        },
+        {
+          "heading": "Conversions and boundaries",
+          "paragraphs": [
+            "A widening primitive conversion, such as int to long, is permitted without an explicit cast; some widening conversions to floating-point types can still lose precision. Narrowing a numeric value, such as long to int, generally requires a cast and can lose information. Check the range before narrowing rather than assuming that a cast validates it.",
+            "Consider a value stored in a long that does not fit in an int. An explicit cast can produce a different value; it does not report the loss as an exception. Compare against Integer.MIN_VALUE and Integer.MAX_VALUE before casting when preserving the value is required. Integral arithmetic can also overflow during an operation, even when the eventual result is assigned to a wider variable."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "A cast changes the type of a value; it does not guarantee that the result preserves the original value."
+            }
+          ]
+        },
+        {
+          "heading": "Use names to explain intent",
+          "paragraphs": [
+            "Use names such as itemCount and totalMinutes that describe the value. Pick a unit and document it when it matters. If an operation can exceed the chosen type’s range, define how the program detects or handles overflow rather than silently relying on small test data.",
+            "For exact decimal money calculations, a decimal representation such as BigDecimal may be appropriate, together with a defined scale and rounding rule. If you construct decimal values from text, document the input format and handle invalid input. No single numeric type substitutes for a clear contract about precision, range, and units."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "A program divides 9 pages equally between 2 days. What do 9 / 2 and 9.0 / 2 produce, and why?",
+        "solution": "9 / 2 produces 4 because both operands are integers and the fractional part is discarded. 9.0 / 2 produces 4.5 because the operation uses floating-point arithmetic."
+      },
+      "recap": [
+        "Primitive variables have declared types; references refer to objects.",
+        "Integer division discards the fractional part.",
+        "Check precision, range, and units before converting."
+      ],
+      "references": [
+        {
+          "label": "Java language basics",
+          "url": "https://dev.java/learn/language-basics/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-control-flow-and-methods",
+      "courseId": "java",
+      "title": "Control flow and methods",
+      "summary": "Trace decisions and loops, then place a calculation behind a named method with a clear contract.",
+      "objectives": [
+        "Trace if and loop conditions",
+        "Distinguish a parameter from an argument",
+        "Return a computed result"
+      ],
+      "sections": [
+        {
+          "heading": "Choose a branch",
+          "paragraphs": [
+            "An if statement evaluates a boolean condition. Its block runs when the condition is true; an else block can handle the other case. Trace threshold values on both sides of a comparison and the value exactly on the boundary.",
+            "Conditions can combine comparisons with && and ||. These operators short-circuit: Java evaluates the right operand only when the left operand does not already determine the result. For example, check that a reference is not null before calling a method on it. Use parentheses and meaningful names to make a complicated condition easy to review."
+          ],
+          "notes": [
+            {
+              "type": "tip",
+              "title": "Boundary check",
+              "text": "For a minimum age of 18, test 17, 18, and 19 to verify whether equality belongs in the allowed branch."
+            }
+          ]
+        },
+        {
+          "heading": "Repeat deliberately",
+          "paragraphs": [
+            "A for loop has initialization, a condition, and an update. The condition is checked before each iteration. Choose a stopping condition that works for an empty range and ensure the update moves toward termination.",
+            "In the example, total begins at zero. The loop adds 1, then 2, then 3; after number becomes 4 the condition fails and execution continues after the loop. With an upper bound of zero, the body does not run and the initial total remains zero. Accidentally using a condition that never becomes false can make a program run indefinitely.",
+            "Save this complete example using the filename shown, compile it with javac, and run the class with java. It uses Java syntax supported by JDK 8 and later."
+          ],
+          "code": {
+            "language": "java",
+            "label": "SumExample.java",
+            "source": "public class SumExample {\n    public static void main(String[] args) {\n        int total = 0;\n        for (int number = 1; number <= 3; number++) {\n            total += number;\n        }\n        System.out.println(total);\n    }\n}",
+            "output": "6"
+          }
+        },
+        {
+          "heading": "Extract a method",
+          "paragraphs": [
+            "A method names an operation and declares the types of its parameters and return value. Parameters are local names in the definition; arguments are values provided by the caller. Return sends a result back to the caller. A void method does not return a value.",
+            "For example, a method can accept width and height and return their product. The caller decides whether to print, store, or compare the result. Java passes argument values to methods; for an object reference, the value passed is the reference. A method can mutate the referenced object when permitted, but reassigning its local parameter does not reassign the caller’s variable."
+          ],
+          "notes": [
+            {
+              "type": "interview",
+              "title": "Interview insight",
+              "text": "How is returning different from printing? Returning gives a value to the caller; printing sends a representation to an output stream."
+            }
+          ]
+        },
+        {
+          "heading": "Test the contract",
+          "paragraphs": [
+            "Specify allowed inputs and behavior at boundaries. A sum over no items should have a deliberate result; a method that cannot handle a negative input should reject it or document its precondition. Test behavior independently of its implementation.",
+            "Write at least one normal case and cases at the stated boundaries. If an input is not supported, test the documented error behavior rather than silently inventing a result. Keep input and output at the application boundary where practical, so the calculation can be tested with ordinary values without a terminal."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Trace the loop when the upper bound is 0, then 3. What total should be printed in each case?",
+        "solution": "With an upper bound of 0, the initial condition 1 <= 0 is false and the total remains 0. With an upper bound of 3, the loop adds 1, 2, and 3, so the result is 6."
+      },
+      "recap": [
+        "Branches require boolean conditions.",
+        "A loop needs a correct stopping condition.",
+        "Parameters receive arguments and return passes a result to the caller."
+      ],
+      "references": [
+        {
+          "label": "Java language basics",
+          "url": "https://dev.java/learn/language-basics/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-regions-and-availability-zones",
+      "courseId": "aws",
+      "title": "Regions and Availability Zones",
+      "summary": "Use Regions and Availability Zones to reason about location and failure boundaries before designing a deployment.",
+      "objectives": [
+        "Distinguish a Region and an Availability Zone",
+        "Trace a single-zone failure",
+        "Identify what a resilient design still needs"
+      ],
+      "sections": [
+        {
+          "heading": "Choose a Region",
+          "paragraphs": [
+            "An AWS Region is a geographic area containing multiple Availability Zones. Choose a Region in light of latency, applicable data requirements, service availability, and pricing. These factors vary by Region and can change; check the current service and pricing documentation for the actual workload.",
+            "A Region selection is a design decision, not simply the location nearest to the developer. Consider where users and dependencies are, whether the required services and features are offered there, and the organization’s data handling obligations. Review current pricing and transfer charges before using a real account; availability and cost can differ by service and Region."
+          ]
+        },
+        {
+          "heading": "Understand Availability Zones",
+          "paragraphs": [
+            "An Availability Zone is an isolated location within a Region. Running application capacity across more than one zone can reduce exposure to an individual zone failure. This does not remove every shared dependency or automatically replicate the application’s data.",
+            "Zones are designed as separate fault-isolation locations within a Region. A system still needs application-level decisions about health checks, capacity, state, and failover. For example, a second instance cannot replace a lost dependency merely by existing in another zone. Explain what happens when a zone becomes unavailable and how the service returns to its normal operating state."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "Using two Availability Zones is not the same as using two Regions, and a multi-zone deployment alone does not guarantee recovery."
+            }
+          ]
+        },
+        {
+          "heading": "Trace a failure",
+          "paragraphs": [
+            "Consider a service with two application instances, one in each of two zones, behind a load balancer. If one zone becomes unavailable, the remaining instance can serve requests only if traffic is routed to it, the instance has enough capacity, and required dependencies remain available. A single-zone database may still prevent recovery.",
+            "In the example, begin with one instance in zone A, another in zone B, and a database in zone A. If zone A is unavailable, the instance in zone B may receive traffic, but operations needing the database can fail. Moving capacity across zones helps only part of the path. An availability plan should cover data replication, recovery, and dependencies as well as compute."
+          ],
+          "notes": [
+            {
+              "type": "steps",
+              "items": [
+                "Identify the failed zone and the instances it contains.",
+                "Check traffic routing and remaining capacity.",
+                "Check whether state and downstream dependencies are available.",
+                "Test recovery and document the observed behavior."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Names and practical boundaries",
+          "paragraphs": [
+            "An Availability Zone name such as a Region code followed by a letter is account-specific in some cases. Use the AZ ID when teams must identify the same physical zone across accounts. This lesson is a paper exercise: it creates no AWS resources and incurs no cloud charges.",
+            "The letter in an Availability Zone name can map differently across some accounts. When coordination requires the same physical zone, compare AZ IDs rather than assuming a letter identifies the same location everywhere. AWS documents which accounts and Regions have independently mapped names. No console or CLI action is required for the paper exercise in this chapter."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Two web instances run in different zones, but both rely on one database instance in the first zone. What can happen if the first zone fails?",
+        "solution": "The web instance in the other zone may still be running, but requests that require the database can fail. The design needs an appropriate data availability and recovery plan, routing, sufficient capacity, and a tested failure procedure."
+      },
+      "recap": [
+        "A Region contains multiple Availability Zones.",
+        "Multi-zone application capacity does not automatically make every dependency resilient.",
+        "Check service availability, pricing, and account-specific zone mappings."
+      ],
+      "references": [
+        {
+          "label": "AWS Regions and Availability Zones",
+          "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html"
+        },
+        {
+          "label": "Availability Zone identifiers",
+          "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-identity-and-access-management",
+      "courseId": "aws",
+      "title": "Identity and access management",
+      "summary": "Reason about identities, roles, policies, and least privilege when granting access to AWS resources.",
+      "objectives": [
+        "Distinguish identity and permission",
+        "Explain roles and temporary credentials",
+        "Review access against a specific task"
+      ],
+      "sections": [
+        {
+          "heading": "Start with a task",
+          "paragraphs": [
+            "IAM helps control who or what can make requests to AWS and what those requests can do. Start by identifying the actor, intended action, target resource, and context. Authentication establishes the identity used in a request; authorization evaluates whether the request is allowed.",
+            "For a concrete example, a reporting service may need to read a specific set of reports but not edit accounts or manage permissions. Write that task down before choosing a policy. Distinguish a human using federated access from an application workload: they may need different roles, credential delivery, and review processes even if both read the same data."
+          ]
+        },
+        {
+          "heading": "Use roles for delegated access",
+          "paragraphs": [
+            "An IAM role defines a set of permissions and has a trust policy that controls who can assume it. When an eligible principal assumes a role, it receives temporary security credentials for the session. Prefer temporary credentials where supported instead of embedding long-lived access keys in application code.",
+            "A trust policy answers who is eligible to assume the role under its conditions. Permissions policies define what the role can do, subject to the applicable policy evaluation rules. Temporary credentials limit a session’s lifetime, but they can still be misused while valid. Protect credentials and restrict both the trust relationship and the permitted actions."
+          ],
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "A role permission policy and its trust policy serve different purposes: one describes permitted actions, and the other controls who may assume the role."
+            }
+          ]
+        },
+        {
+          "heading": "Scope permissions to work",
+          "paragraphs": [
+            "Policies express permissions with actions, resources, effects, and optional conditions. Start from the actual task and grant only the access required, then review and refine it. AWS policy evaluation can involve multiple policy types, and an explicit deny overrides an allow; use the official policy evaluation documentation for the specific account and resource situation.",
+            "For an object-reading workload, identify the necessary actions and the exact resources those actions can target. Some actions require permissions on different resource types, so consult the service authorization documentation rather than guessing an ARN pattern. Conditions can further limit access where supported. An allow in one policy is not a guarantee when another applicable policy or explicit deny constrains the request."
+          ],
+          "notes": [
+            {
+              "type": "steps",
+              "items": [
+                "Identify the principal and the required operation.",
+                "Identify the resource and any relevant conditions.",
+                "Check the applicable policies and explicit denies.",
+                "Test intended access and unintended access.",
+                "Review the permissions when the task changes."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Practice without deploying",
+          "paragraphs": [
+            "Suppose a reporting application needs to read objects from one designated storage location. Identify the read actions and resources it needs; it should not receive unrelated administrative privileges. This is a design exercise and creates no IAM entities or billable resources. In a real account, validate policies and test with the actual service and organizational controls.",
+            "Review the design with two questions: can the intended workload perform the report read, and can it perform an unrelated administrative action? Test permissions in an authorized environment with representative roles, and examine denied as well as allowed operations. Do not share access keys, add them to source control, or create a production role merely to follow this paper exercise."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "A workload needs to read reports from one location. Why is an administrator policy a poor default, and what two parts of a role need review?",
+        "solution": "Administrator access grants far more permissions than the stated task needs. Review who may assume the role through its trust policy and what the role can do through its permission policies; scope actions and resources to the workload."
+      },
+      "recap": [
+        "Authentication identifies the requester; authorization evaluates the request.",
+        "A role has a trust relationship and permissions.",
+        "Use task-specific least privilege and verify the full policy context."
+      ],
+      "references": [
+        {
+          "label": "IAM roles",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+        },
+        {
+          "label": "IAM policies and permissions",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html"
+        }
+      ],
+      "status": "draft"
     }
   ]
 }
