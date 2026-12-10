@@ -1005,7 +1005,7 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 /* Study notes keep explanations and examples easy to scan. */
 .study-note-list { margin: 18px 0; padding-left: 1.5em; color: #384856; line-height: 1.75; }
 .study-note-list li + li { margin-top: 7px; }
-.study-note { margin: 16px 0; color: #344657; }
+.study-note { display: inline-block; max-width: 100%; margin: 16px 10px 0 0; color: #344657; vertical-align: top; }
 .study-note-label { min-height: 36px; padding: 6px 12px; color: #31536e; background: #edf3f7; border: 0; border-radius: 999px; font: inherit; font-size: .8125rem; font-weight: 650; cursor: pointer; }
 .study-note-interview .study-note-label { color: #74562e; background: #f7f1e7; }
 .study-note-label:hover, .study-note-label[aria-expanded="true"] { text-decoration: underline; text-underline-offset: 3px; }
