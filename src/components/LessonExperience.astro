@@ -5,7 +5,6 @@ import { lessons } from "../data/learning";
 import { lessonEditUrl, lessonIssueUrl, lessonSourceUrl } from "../data/community";
 import Breadcrumbs from "./Breadcrumbs.astro";
 import CodeExample from "./CodeExample.astro";
-import ContributorCarousel from "./ContributorCarousel.astro";
 
 interface Props { lesson: Lesson; path: LearningPath }
 const { lesson, path } = Astro.props;
@@ -56,8 +55,6 @@ const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.s
       </div>
       <p class="lesson-summary">{lesson.summary}</p>
       <div class="lesson-meta"><span>{lesson.duration}</span><span>Progress saves on this device</span></div>
-      <ContributorCarousel placement="inline" courseId={path.slug} entityId={lesson.slug} scopeTitle={lesson.title} />
-
       {lesson.objectives && lesson.objectives.length > 0 && <div class="objectives-card"><strong>In this lesson</strong><ul>{lesson.objectives.map((objective) => <li><span class="check-mark" aria-hidden="true">✓</span>{objective}</li>)}</ul></div>}
       {lesson.prerequisite && <p class="detail-note lesson-prerequisite"><strong>Helpful background:</strong> {lesson.prerequisite}</p>}
 

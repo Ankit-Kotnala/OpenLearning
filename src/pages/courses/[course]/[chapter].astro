@@ -2,7 +2,6 @@
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ReadingNavigation from '../../../components/ReadingNavigation.astro';
-import ContributorCarousel from '../../../components/ContributorCarousel.astro';
 import { starterChapters, curriculumCourses, courseQuestions, type CurriculumCourse, type CurriculumLesson, type StarterChapter } from '../../../data/library';
 import { siteUrl } from '../../../utils/paths';
 import { repositoryUrl } from '../../../data/community';
@@ -55,7 +54,6 @@ const guideStatus = chapter ? 'Expanded reading' : 'Lesson guide';
           <div><button type="button" data-reading-smaller aria-label="Decrease text size">A−</button><button type="button" data-reading-larger aria-label="Increase text size">A+</button><button type="button" data-reading-focus aria-pressed="false">Focus mode</button></div>
         </div>
         <header class="course-intro"><div class="course-intro-kicker"><span>{course.title}</span><span class="research-status">{guideStatus}</span></div><h1>{title}</h1><p class="course-description">{summary}</p></header>
-        <ContributorCarousel placement="inline" courseId={course.id} entityId={topicId} scopeTitle={title} />
         <section class="research-objectives" id="learning-goals"><h2>What you’ll learn</h2><ul>{objectives.map(objective => <li>{objective}</li>)}</ul></section>
         {chapter ? <>
           {chapter.sections.map((section,index) => <section id={`section-${index + 1}`}><h2>{section.heading}</h2>{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}{section.code && <figure class="reading-code"><figcaption>{section.code.language} · Worked example</figcaption><pre tabindex="0" aria-label={`${section.code.language} example`}><code>{section.code.source}</code></pre></figure>}</section>)}
