@@ -1114,11 +1114,11 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 @media (max-width: 480px) { .practice-shortcut { display: none; } .practice-editor-heading { padding-inline: 12px; } }
 
 /* A short celebration for an explicitly checked practice result. */
-.practice-celebration { position: relative; display: flex; align-items: center; gap: 9px; margin-top: 12px; padding: 12px 14px; overflow: hidden; color: #285342; background: #edf7f1; border: 1px solid #c8e4d4; border-radius: 7px; font-size: .875rem; line-height: 1.5; }
+.practice-celebration { display: flex; align-items: center; gap: 9px; margin-top: 12px; padding: 12px 14px; color: #285342; background: #edf7f1; border: 1px solid #c8e4d4; border-radius: 7px; font-size: .875rem; line-height: 1.5; }
 .practice-celebration[hidden] { display: none; }
-.practice-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.practice-confetti i { position: absolute; top: -12px; width: 6px; height: 10px; border-radius: 2px; background: #80b99a; opacity: 0; animation: practice-confetti-fall 1.3s ease-out both; }
+.practice-confetti { position: fixed; inset: 0; z-index: 1000; overflow: hidden; pointer-events: none; }
+.practice-confetti i { position: absolute; top: -18px; width: 8px; height: 13px; border-radius: 2px; background: #80b99a; opacity: 0; animation: practice-confetti-fall 2.8s ease-in both; }
 .practice-confetti i:nth-child(3n + 2) { background: #e0b76d; }
 .practice-confetti i:nth-child(3n) { background: #83a9c8; }
-@keyframes practice-confetti-fall { 0% { transform: translateY(-10px) rotate(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(72px) rotate(160deg); opacity: 0; } }
+@keyframes practice-confetti-fall { 0% { transform: translate(0, -10px) rotate(0); opacity: 0; } 8% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translate(var(--drift), 105vh) rotate(540deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .practice-confetti { display: none; } }
