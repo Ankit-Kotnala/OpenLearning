@@ -721,19 +721,23 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 .lesson-shell .lesson-topline { margin-bottom: 26px; }
 .lesson-shell .lesson-workspace { grid-template-columns: 230px minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); }
 .lesson-navigation { position: sticky; top: 18px; min-width: 0; }
-.lesson-navigation-toggle { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 0 8px auto; padding: 0; color: #40566a; background: transparent; border: 0; border-radius: 6px; cursor: pointer; }
+.lesson-navigation-toggle { position: absolute; z-index: 1; top: 7px; right: 7px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: #40566a; background: transparent; border: 0; border-radius: 6px; cursor: pointer; }
 .lesson-navigation-toggle[hidden] { display: none; }
 .lesson-navigation-toggle:hover { background: #e8edf1; }
 .lesson-navigation-toggle:focus-visible { outline: 2px solid #7890a6; outline-offset: 2px; }
 .lesson-navigation-toggle svg { width: 21px; height: 21px; }
+.lesson-shell.is-navigation-collapsed .lesson-navigation { min-height: 40px; }
+.lesson-shell.is-navigation-collapsed .lesson-navigation-toggle { top: 0; right: 0; }
 .lesson-shell.is-navigation-collapsed .lesson-navigation-toggle svg { transform: scaleX(-1); }
-.workspace-surface .lesson-shell .lesson-rail { position: static; display: flex; flex-direction: column; max-height: calc(100svh - 180px); overflow: hidden; background: rgba(244, 246, 249, .7); border-color: #d7dce0; border-radius: 10px; }
+.workspace-surface .lesson-shell .lesson-rail { position: static; display: flex; flex-direction: column; max-height: calc(100svh - 132px); overflow: hidden; background: rgba(244, 246, 249, .7); border-color: #d7dce0; border-radius: 10px; }
 @media (min-width: 761px) {
   .lesson-shell.is-navigation-collapsed .lesson-workspace { grid-template-columns: 40px minmax(0, 1fr); }
   .workspace-surface .lesson-shell.is-navigation-collapsed .lesson-rail { display: none; }
 }
 .lesson-shell .lesson-rail > .lesson-rail-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .lesson-shell .lesson-rail-course, .lesson-shell .lesson-rail-progress, .lesson-shell .lesson-rail-item { border-color: #dde2e6; }
+.lesson-shell .lesson-rail-course small { padding-right: 38px; }
+.lesson-shell .lesson-rail-course strong { margin-top: 12px; }
 .lesson-shell .lesson-rail-progress, .lesson-shell .lesson-rail-project { color: #59646f; background: transparent; }
 .lesson-shell .lesson-rail-item.is-current { background: #e8ecf1; box-shadow: inset 3px 0 #596e84; }
 .lesson-shell .lesson-rail-item.is-current .rail-step-number { color: #fff; background: #54687c; }
