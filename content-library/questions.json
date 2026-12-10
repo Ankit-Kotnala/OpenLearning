@@ -4294,6 +4294,4766 @@
         }
       ],
       "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-loop-empty",
+      "courseId": "python",
+      "topic": "Loops",
+      "difficulty": "Beginner",
+      "prompt": "What does a total initialized to 0 return when its loop visits an empty list?",
+      "options": [
+        {
+          "id": "a",
+          "text": "None"
+        },
+        {
+          "id": "b",
+          "text": "An error"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "The last item"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "The loop body never runs, so the initialized total is returned.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-list-alias",
+      "courseId": "python",
+      "topic": "Collections",
+      "difficulty": "Beginner",
+      "prompt": "What happens when b = a assigns a list to another name and b.append(4) runs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only b changes"
+        },
+        {
+          "id": "b",
+          "text": "A new list is created automatically"
+        },
+        {
+          "id": "c",
+          "text": "Both names refer to the changed list"
+        },
+        {
+          "id": "d",
+          "text": "The list becomes a tuple"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Assignment binds another name to the same list; append mutates that list.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-set-empty",
+      "courseId": "python",
+      "topic": "Sets",
+      "difficulty": "Beginner",
+      "prompt": "Which expression creates an empty set?",
+      "options": [
+        {
+          "id": "a",
+          "text": "{}"
+        },
+        {
+          "id": "b",
+          "text": "[]"
+        },
+        {
+          "id": "c",
+          "text": "set()"
+        },
+        {
+          "id": "d",
+          "text": "()"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Empty braces create a dictionary. The set constructor creates an empty set.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-exception-narrow",
+      "courseId": "python",
+      "topic": "Exceptions",
+      "difficulty": "Beginner",
+      "prompt": "Which exception should generally handle int(\"hello\") failing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "KeyError"
+        },
+        {
+          "id": "b",
+          "text": "FileNotFoundError"
+        },
+        {
+          "id": "c",
+          "text": "ValueError"
+        },
+        {
+          "id": "d",
+          "text": "ZeroDivisionError"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "The string is not a valid integer representation, so int raises ValueError.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-file-with",
+      "courseId": "python",
+      "topic": "Files",
+      "difficulty": "Beginner",
+      "prompt": "What does a with statement normally ensure when working with a file?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The file can never be missing"
+        },
+        {
+          "id": "b",
+          "text": "The file always contains valid JSON"
+        },
+        {
+          "id": "c",
+          "text": "The file is closed when the block exits"
+        },
+        {
+          "id": "d",
+          "text": "The file is opened in append mode"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "The file context manager closes the file when the block exits, including on exceptions.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/inputoutput.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-module-main",
+      "courseId": "python",
+      "topic": "Modules",
+      "difficulty": "Beginner",
+      "prompt": "Why guard a command-line entry point with if __name__ == \"__main__\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To prevent Python from importing the module"
+        },
+        {
+          "id": "b",
+          "text": "To make all variables global"
+        },
+        {
+          "id": "c",
+          "text": "To avoid executing the entry point when the module is imported"
+        },
+        {
+          "id": "d",
+          "text": "To install dependencies automatically"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "The guard is true when the module runs as a script and false when it is imported normally.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/modules.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-json-valid",
+      "courseId": "python",
+      "topic": "Structured data",
+      "difficulty": "Beginner",
+      "prompt": "A JSON parser accepts {\"minutes\": -2}. What must an application requiring nonnegative minutes do next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Assume it is valid because the JSON parsed"
+        },
+        {
+          "id": "b",
+          "text": "Change JSON into CSV"
+        },
+        {
+          "id": "c",
+          "text": "Validate the value against the application rules"
+        },
+        {
+          "id": "d",
+          "text": "Ignore the field automatically"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Parsing checks JSON syntax; domain rules require separate validation.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/inputoutput.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-type-validation",
+      "courseId": "python",
+      "topic": "Type hints",
+      "difficulty": "Beginner",
+      "prompt": "Does an int annotation automatically reject a string passed at runtime?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes; Python always raises TypeError"
+        },
+        {
+          "id": "b",
+          "text": "Yes; it silently converts the string"
+        },
+        {
+          "id": "c",
+          "text": "No; annotations do not automatically validate arguments"
+        },
+        {
+          "id": "d",
+          "text": "No; annotations delete the value"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Type annotations document types and support tools; runtime validation must be implemented explicitly.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-iterator-exhaustion",
+      "courseId": "python",
+      "topic": "Iterators",
+      "difficulty": "Beginner",
+      "prompt": "What does list(iterator) return after the same finite iterator has already been exhausted?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The original values again"
+        },
+        {
+          "id": "b",
+          "text": "None"
+        },
+        {
+          "id": "c",
+          "text": "An empty list"
+        },
+        {
+          "id": "d",
+          "text": "A syntax error"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "A consumed iterator does not restart automatically; make a new iterator when another pass is needed.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-testing-boundary",
+      "courseId": "python",
+      "topic": "Testing",
+      "difficulty": "Beginner",
+      "prompt": "Which set provides a useful first check for a function that averages a list?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only one typical input"
+        },
+        {
+          "id": "b",
+          "text": "Only very large inputs"
+        },
+        {
+          "id": "c",
+          "text": "Empty, single-value, and multiple-value inputs"
+        },
+        {
+          "id": "d",
+          "text": "Only strings without calling the function"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Empty and boundary cases expose assumptions about division, missing data, and normal behavior.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-packing-env",
+      "courseId": "python",
+      "topic": "Environments",
+      "difficulty": "Beginner",
+      "prompt": "Why use python -m pip with the interpreter you intend to run?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It automatically removes every dependency"
+        },
+        {
+          "id": "b",
+          "text": "It makes the project compatible with all Python versions"
+        },
+        {
+          "id": "c",
+          "text": "It selects pip for that interpreter"
+        },
+        {
+          "id": "d",
+          "text": "It runs the application tests"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Invoking pip through the intended interpreter helps avoid installing into a different environment.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/venv.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-course-cli-parse",
+      "courseId": "python",
+      "topic": "Command line",
+      "difficulty": "Beginner",
+      "prompt": "Why keep argument parsing separate from the calculation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Arguments never require validation"
+        },
+        {
+          "id": "b",
+          "text": "It guarantees the input file exists"
+        },
+        {
+          "id": "c",
+          "text": "The calculation can be called and tested without invoking the command-line parser"
+        },
+        {
+          "id": "d",
+          "text": "It makes errors impossible"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "A function with explicit inputs can be tested independently from the command-line adapter.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/modules.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-defaults",
+      "courseId": "python",
+      "topic": "Function arguments",
+      "difficulty": "Intermediate",
+      "prompt": "When is a function default expression evaluated?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every time the function is called"
+        },
+        {
+          "id": "b",
+          "text": "When the function is defined"
+        },
+        {
+          "id": "c",
+          "text": "Only when an exception occurs"
+        },
+        {
+          "id": "d",
+          "text": "When the module is uninstalled"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "A default is evaluated at function definition, so a mutable default can be shared across calls.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#default-argument-values"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-decorators",
+      "courseId": "python",
+      "topic": "Decorators",
+      "difficulty": "Intermediate",
+      "prompt": "What does a decorator applied to a function do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It always executes the function body immediately"
+        },
+        {
+          "id": "b",
+          "text": "It transforms the function binding at definition time"
+        },
+        {
+          "id": "c",
+          "text": "It permanently disables exceptions"
+        },
+        {
+          "id": "d",
+          "text": "It changes Python into a compiled language"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "The decorator receives the function and its result becomes the decorated binding.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/glossary.html#term-decorator"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-match-capture",
+      "courseId": "python",
+      "topic": "Pattern matching",
+      "difficulty": "Intermediate",
+      "prompt": "In a match pattern, what does a bare name normally do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It compares with an existing local value"
+        },
+        {
+          "id": "b",
+          "text": "It captures a value"
+        },
+        {
+          "id": "c",
+          "text": "It always raises an error"
+        },
+        {
+          "id": "d",
+          "text": "It matches only strings"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "A bare name is a capture pattern; use an appropriate value pattern or guard to compare values.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/reference/compound_stmts.html#capture-patterns"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-match-version",
+      "courseId": "python",
+      "topic": "Pattern matching",
+      "difficulty": "Intermediate",
+      "prompt": "What is the minimum Python version for match and case syntax?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3.6"
+        },
+        {
+          "id": "b",
+          "text": "3.10"
+        },
+        {
+          "id": "c",
+          "text": "3.8"
+        },
+        {
+          "id": "d",
+          "text": "3.15"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Structural pattern matching was introduced in Python 3.10.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/whatsnew/3.10.html#pep-634-structural-pattern-matching"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-protocol",
+      "courseId": "python",
+      "topic": "Object protocols",
+      "difficulty": "Intermediate",
+      "prompt": "What does len(obj) request from an object?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its memory address"
+        },
+        {
+          "id": "b",
+          "text": "Its length protocol, normally __len__"
+        },
+        {
+          "id": "c",
+          "text": "Its class name"
+        },
+        {
+          "id": "d",
+          "text": "Its file contents"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "The built-in length operation uses the object’s length protocol.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/reference/datamodel.html#object.__len__"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-utf8",
+      "courseId": "python",
+      "topic": "Unicode",
+      "difficulty": "Intermediate",
+      "prompt": "What does decoding UTF-8 do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Converts text into encoded bytes"
+        },
+        {
+          "id": "b",
+          "text": "Converts encoded bytes into text"
+        },
+        {
+          "id": "c",
+          "text": "Encrypts a string"
+        },
+        {
+          "id": "d",
+          "text": "Removes all punctuation"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Decoding interprets bytes using an encoding and produces text; invalid bytes can fail.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/howto/unicode.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-regex",
+      "courseId": "python",
+      "topic": "Regular expressions",
+      "difficulty": "Intermediate",
+      "prompt": "What does re.fullmatch require?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The pattern occurs anywhere in the string"
+        },
+        {
+          "id": "b",
+          "text": "The pattern matches the entire string"
+        },
+        {
+          "id": "c",
+          "text": "Only the first character matches"
+        },
+        {
+          "id": "d",
+          "text": "The input is valid JSON"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "fullmatch requires the complete string to match the pattern.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/re.html#re.fullmatch"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-sql-parameters",
+      "courseId": "python",
+      "topic": "SQLite",
+      "difficulty": "Intermediate",
+      "prompt": "Why pass SQL values through placeholders?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It validates every business rule automatically"
+        },
+        {
+          "id": "b",
+          "text": "Values stay separate from SQL syntax"
+        },
+        {
+          "id": "c",
+          "text": "It substitutes table names safely"
+        },
+        {
+          "id": "d",
+          "text": "It disables transactions"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Parameters bind data values and help prevent SQL injection; identifiers need trusted selection.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-sql-close",
+      "courseId": "python",
+      "topic": "SQLite",
+      "difficulty": "Intermediate",
+      "prompt": "Does exiting a sqlite3 connection context manager automatically close the connection?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, it always closes it"
+        },
+        {
+          "id": "b",
+          "text": "No; close it separately"
+        },
+        {
+          "id": "c",
+          "text": "Only if the transaction succeeds"
+        },
+        {
+          "id": "d",
+          "text": "Only if the database is in memory"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "The context manager handles transaction commit or rollback; connection lifetime still needs explicit cleanup.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/sqlite3.html#how-to-use-the-connection-context-manager"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-network",
+      "courseId": "python",
+      "topic": "Networking",
+      "difficulty": "Intermediate",
+      "prompt": "Which issue remains after parsing a user-supplied URL with urlparse?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The response has already been downloaded safely"
+        },
+        {
+          "id": "b",
+          "text": "The destination and scheme still need validation"
+        },
+        {
+          "id": "c",
+          "text": "TLS verification has already completed"
+        },
+        {
+          "id": "d",
+          "text": "The URL is guaranteed to point to a public server"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Parsing breaks a URL into components but is not a security validation policy.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/urllib.parse.html#url-parsing-security"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-pickle",
+      "courseId": "python",
+      "topic": "Security",
+      "difficulty": "Intermediate",
+      "prompt": "What is the risk of loading untrusted pickle data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It can only contain plain text"
+        },
+        {
+          "id": "b",
+          "text": "Unpickling can execute arbitrary code"
+        },
+        {
+          "id": "c",
+          "text": "It validates all object fields"
+        },
+        {
+          "id": "d",
+          "text": "It prevents all network access"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Never unpickle data from an untrusted or unauthenticated source.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/pickle.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-async",
+      "courseId": "python",
+      "topic": "Concurrency",
+      "difficulty": "Intermediate",
+      "prompt": "What does calling an async function create?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A running operating-system process"
+        },
+        {
+          "id": "b",
+          "text": "A coroutine object"
+        },
+        {
+          "id": "c",
+          "text": "An already completed result"
+        },
+        {
+          "id": "d",
+          "text": "A new Python interpreter"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "The coroutine must be awaited or scheduled to run.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/asyncio-task.html#coroutines"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-taskgroup",
+      "courseId": "python",
+      "topic": "Concurrency",
+      "difficulty": "Intermediate",
+      "prompt": "What is the minimum Python version for asyncio.TaskGroup?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3.8"
+        },
+        {
+          "id": "b",
+          "text": "3.11"
+        },
+        {
+          "id": "c",
+          "text": "3.10"
+        },
+        {
+          "id": "d",
+          "text": "3.15"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "TaskGroup was added in Python 3.11; projects targeting 3.10 need an alternative.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/asyncio-task.html#task-groups"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-syntax",
+      "courseId": "python",
+      "topic": "Version compatibility",
+      "difficulty": "Intermediate",
+      "prompt": "Why can newer Python syntax fail on an older interpreter inside an unreachable branch?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Branches are always executed"
+        },
+        {
+          "id": "b",
+          "text": "The interpreter parses the source before evaluating the branch"
+        },
+        {
+          "id": "c",
+          "text": "Comments execute first"
+        },
+        {
+          "id": "d",
+          "text": "The interpreter silently upgrades itself"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Unsupported syntax may fail at parse time before the condition is evaluated.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/reference/executionmodel.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-decimal",
+      "courseId": "python",
+      "topic": "Decimal arithmetic",
+      "difficulty": "Intermediate",
+      "prompt": "Why construct Decimal from \"0.1\" rather than from a binary float when starting with decimal text?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It encrypts the number"
+        },
+        {
+          "id": "b",
+          "text": "It preserves the intended decimal value"
+        },
+        {
+          "id": "c",
+          "text": "It disables rounding permanently"
+        },
+        {
+          "id": "d",
+          "text": "It changes the value into a date"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "A string describes the intended decimal value directly; a float may already contain an approximation.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/decimal.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-secrets",
+      "courseId": "python",
+      "topic": "Security",
+      "difficulty": "Intermediate",
+      "prompt": "Which module is intended for security-sensitive random tokens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "random"
+        },
+        {
+          "id": "b",
+          "text": "secrets"
+        },
+        {
+          "id": "c",
+          "text": "timeit"
+        },
+        {
+          "id": "d",
+          "text": "csv"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Use secrets for security-sensitive randomness; random is intended for simulation and related uses.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/secrets.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-timezones",
+      "courseId": "python",
+      "topic": "Time",
+      "difficulty": "Intermediate",
+      "prompt": "What is missing from a naive datetime when identifying a unique instant?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The month"
+        },
+        {
+          "id": "b",
+          "text": "Time zone or offset information"
+        },
+        {
+          "id": "c",
+          "text": "A string representation"
+        },
+        {
+          "id": "d",
+          "text": "Its Python type"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "A naive datetime lacks the information needed to locate it unambiguously relative to other time zones.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/datetime.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-core-profiling",
+      "courseId": "python",
+      "topic": "Performance",
+      "difficulty": "Intermediate",
+      "prompt": "Why benchmark a representative workload before optimizing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To guarantee identical timings on every computer"
+        },
+        {
+          "id": "b",
+          "text": "To locate a bottleneck and establish a baseline"
+        },
+        {
+          "id": "c",
+          "text": "To replace correctness tests"
+        },
+        {
+          "id": "d",
+          "text": "To make all algorithms constant time"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Measurements show where time is spent and help compare changes without assuming the bottleneck.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/timeit.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-01-01",
+      "courseId": "python",
+      "topic": "Values and operators",
+      "difficulty": "Beginner",
+      "prompt": "What does 7 // 2 evaluate to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "3.5"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "1"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "Floor division rounds the quotient down to an integer for integer operands.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/introduction.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-01-02",
+      "courseId": "python",
+      "topic": "Values and operators",
+      "difficulty": "Beginner",
+      "prompt": "What does 7 % 2 evaluate to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "3.5"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "The remainder after floor division of 7 by 2 is 1.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/introduction.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-01-03",
+      "courseId": "python",
+      "topic": "Values and operators",
+      "difficulty": "Beginner",
+      "prompt": "What is the result of 2 ** 3?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "9"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "5"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "The exponentiation operator raises 2 to the third power.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/introduction.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-01-04",
+      "courseId": "python",
+      "topic": "Values and operators",
+      "difficulty": "Beginner",
+      "prompt": "What is the value of -7 // 2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "-3"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "-3.5"
+        },
+        {
+          "id": "d",
+          "text": "-4"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "Floor division rounds toward negative infinity, so -3.5 becomes -4.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/introduction.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-01-05",
+      "courseId": "python",
+      "topic": "Values and operators",
+      "difficulty": "Beginner",
+      "prompt": "What does 3 == 3.0 evaluate to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "True"
+        },
+        {
+          "id": "b",
+          "text": "False"
+        },
+        {
+          "id": "c",
+          "text": "None"
+        },
+        {
+          "id": "d",
+          "text": "A TypeError"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "Numeric equality compares values; integer 3 and float 3.0 compare equal.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/introduction.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-01-06",
+      "courseId": "python",
+      "topic": "Values and operators",
+      "difficulty": "Beginner",
+      "prompt": "What is type(True).__name__?",
+      "options": [
+        {
+          "id": "a",
+          "text": "int"
+        },
+        {
+          "id": "b",
+          "text": "bool"
+        },
+        {
+          "id": "c",
+          "text": "str"
+        },
+        {
+          "id": "d",
+          "text": "boolean"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "True is a value of the built-in bool type, which is a subclass of int.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/introduction.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-01-07",
+      "courseId": "python",
+      "topic": "Values and operators",
+      "difficulty": "Beginner",
+      "prompt": "What does bool(0) return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "True"
+        },
+        {
+          "id": "b",
+          "text": "None"
+        },
+        {
+          "id": "c",
+          "text": "False"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Zero is false in a Boolean context.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/introduction.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-01-08",
+      "courseId": "python",
+      "topic": "Values and operators",
+      "difficulty": "Beginner",
+      "prompt": "What does int(\"12\") + 1 produce?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"121\""
+        },
+        {
+          "id": "b",
+          "text": "\"13\""
+        },
+        {
+          "id": "c",
+          "text": "A TypeError"
+        },
+        {
+          "id": "d",
+          "text": "13"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "int converts the digit string to an integer before addition.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/introduction.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-01-09",
+      "courseId": "python",
+      "topic": "Values and operators",
+      "difficulty": "Beginner",
+      "prompt": "Which expression checks whether x is a string?",
+      "options": [
+        {
+          "id": "a",
+          "text": "isinstance(x, str)"
+        },
+        {
+          "id": "b",
+          "text": "type(x) = str"
+        },
+        {
+          "id": "c",
+          "text": "x is str"
+        },
+        {
+          "id": "d",
+          "text": "str == \"x\""
+        }
+      ],
+      "answerId": "a",
+      "explanation": "isinstance checks whether a value is an instance of a type or its subclasses.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/functions.html#isinstance"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-01-10",
+      "courseId": "python",
+      "topic": "Values and operators",
+      "difficulty": "Beginner",
+      "prompt": "What does divmod(8, 3) return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(2, 3)"
+        },
+        {
+          "id": "b",
+          "text": "(2, 2)"
+        },
+        {
+          "id": "c",
+          "text": "(3, 2)"
+        },
+        {
+          "id": "d",
+          "text": "2.6666666667"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "divmod returns the floor quotient and remainder as a tuple.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/functions.html#divmod"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-02-01",
+      "courseId": "python",
+      "topic": "Strings and input",
+      "difficulty": "Beginner",
+      "prompt": "What does \"  Ada  \".strip() return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"  Ada  \""
+        },
+        {
+          "id": "b",
+          "text": "\"ada\""
+        },
+        {
+          "id": "c",
+          "text": "\"Ada\""
+        },
+        {
+          "id": "d",
+          "text": "\" A d a \""
+        }
+      ],
+      "answerId": "c",
+      "explanation": "strip returns a new string with surrounding whitespace removed.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-02-02",
+      "courseId": "python",
+      "topic": "Strings and input",
+      "difficulty": "Beginner",
+      "prompt": "What does \"Python\"[0] return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"y\""
+        },
+        {
+          "id": "b",
+          "text": "\"n\""
+        },
+        {
+          "id": "c",
+          "text": "A list"
+        },
+        {
+          "id": "d",
+          "text": "\"P\""
+        }
+      ],
+      "answerId": "d",
+      "explanation": "String indexing starts at zero and returns a one-character string.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-02-03",
+      "courseId": "python",
+      "topic": "Strings and input",
+      "difficulty": "Beginner",
+      "prompt": "What does \"Python\"[-1] return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"n\""
+        },
+        {
+          "id": "b",
+          "text": "\"P\""
+        },
+        {
+          "id": "c",
+          "text": "\"o\""
+        },
+        {
+          "id": "d",
+          "text": "An IndexError"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "A negative index counts from the end; -1 selects the final character.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-02-04",
+      "courseId": "python",
+      "topic": "Strings and input",
+      "difficulty": "Beginner",
+      "prompt": "What does \"abcd\"[1:3] return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"bcd\""
+        },
+        {
+          "id": "b",
+          "text": "\"bc\""
+        },
+        {
+          "id": "c",
+          "text": "\"ab\""
+        },
+        {
+          "id": "d",
+          "text": "\"c\""
+        }
+      ],
+      "answerId": "b",
+      "explanation": "A slice includes its start and excludes its stop.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-02-05",
+      "courseId": "python",
+      "topic": "Strings and input",
+      "difficulty": "Beginner",
+      "prompt": "What does \"a,b,c\".split(\",\") return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"abc\""
+        },
+        {
+          "id": "b",
+          "text": "[\"a,b,c\"]"
+        },
+        {
+          "id": "c",
+          "text": "[\"a\", \"b\", \"c\"]"
+        },
+        {
+          "id": "d",
+          "text": "(\"a\", \"b\", \"c\")"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "split creates a list of substrings separated by the delimiter.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-02-06",
+      "courseId": "python",
+      "topic": "Strings and input",
+      "difficulty": "Beginner",
+      "prompt": "What does \"-\".join([\"a\", \"b\"]) return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"ab-\""
+        },
+        {
+          "id": "b",
+          "text": "[\"a\", \"b\"]"
+        },
+        {
+          "id": "c",
+          "text": "\"-a-b-\""
+        },
+        {
+          "id": "d",
+          "text": "\"a-b\""
+        }
+      ],
+      "answerId": "d",
+      "explanation": "join inserts the separator between the string elements.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-02-07",
+      "courseId": "python",
+      "topic": "Strings and input",
+      "difficulty": "Beginner",
+      "prompt": "What is the result of len(\"\")?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "None"
+        },
+        {
+          "id": "d",
+          "text": "An error"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "An empty string contains zero code points.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-02-08",
+      "courseId": "python",
+      "topic": "Strings and input",
+      "difficulty": "Beginner",
+      "prompt": "What does \"Cat\".lower() return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"CAT\""
+        },
+        {
+          "id": "b",
+          "text": "\"cat\""
+        },
+        {
+          "id": "c",
+          "text": "\"Cat\""
+        },
+        {
+          "id": "d",
+          "text": "None"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "lower returns a new lowercase string without mutating the original.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-02-09",
+      "courseId": "python",
+      "topic": "Strings and input",
+      "difficulty": "Beginner",
+      "prompt": "What does \"a\" in \"cat\" evaluate to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "False"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "True"
+        },
+        {
+          "id": "d",
+          "text": "None"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "The membership test is true when the substring occurs in the string.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-02-10",
+      "courseId": "python",
+      "topic": "Strings and input",
+      "difficulty": "Beginner",
+      "prompt": "What does f\"{2 + 3}\" produce?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "\"2 + 3\""
+        },
+        {
+          "id": "c",
+          "text": "\"23\""
+        },
+        {
+          "id": "d",
+          "text": "\"5\""
+        }
+      ],
+      "answerId": "d",
+      "explanation": "An f-string evaluates the expression and formats the result as text.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-03-01",
+      "courseId": "python",
+      "topic": "Control flow",
+      "difficulty": "Beginner",
+      "prompt": "What does list(range(4)) produce?",
+      "options": [
+        {
+          "id": "a",
+          "text": "[0, 1, 2, 3]"
+        },
+        {
+          "id": "b",
+          "text": "[1, 2, 3, 4]"
+        },
+        {
+          "id": "c",
+          "text": "[0, 1, 2, 3, 4]"
+        },
+        {
+          "id": "d",
+          "text": "[4]"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "range begins at zero by default and excludes its stop.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-03-02",
+      "courseId": "python",
+      "topic": "Control flow",
+      "difficulty": "Beginner",
+      "prompt": "What does list(range(5, 1, -2)) produce?",
+      "options": [
+        {
+          "id": "a",
+          "text": "[5, 3, 1]"
+        },
+        {
+          "id": "b",
+          "text": "[5, 3]"
+        },
+        {
+          "id": "c",
+          "text": "[1, 3, 5]"
+        },
+        {
+          "id": "d",
+          "text": "[]"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "The negative step moves downward and still excludes the stop value.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-03-03",
+      "courseId": "python",
+      "topic": "Control flow",
+      "difficulty": "Beginner",
+      "prompt": "What does break do in a loop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exits the whole program"
+        },
+        {
+          "id": "b",
+          "text": "Skips only the current expression"
+        },
+        {
+          "id": "c",
+          "text": "Exits the nearest enclosing loop"
+        },
+        {
+          "id": "d",
+          "text": "Restarts all loops"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "break stops the nearest loop and continues after it.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-03-04",
+      "courseId": "python",
+      "topic": "Control flow",
+      "difficulty": "Beginner",
+      "prompt": "What does continue do in a loop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exits the function"
+        },
+        {
+          "id": "b",
+          "text": "Ends the entire program"
+        },
+        {
+          "id": "c",
+          "text": "Repeats the current statement forever"
+        },
+        {
+          "id": "d",
+          "text": "Starts the next iteration of the nearest loop"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "continue skips the rest of the current loop body.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-03-05",
+      "courseId": "python",
+      "topic": "Control flow",
+      "difficulty": "Beginner",
+      "prompt": "What does pass do when executed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing; execution continues"
+        },
+        {
+          "id": "b",
+          "text": "Exits the function"
+        },
+        {
+          "id": "c",
+          "text": "Raises an exception"
+        },
+        {
+          "id": "d",
+          "text": "Skips the next iteration"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "pass is a no-op used where a statement is syntactically required.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-03-06",
+      "courseId": "python",
+      "topic": "Control flow",
+      "difficulty": "Beginner",
+      "prompt": "What does list(enumerate([\"a\", \"b\"])) produce?",
+      "options": [
+        {
+          "id": "a",
+          "text": "[(1, \"a\"), (2, \"b\")]"
+        },
+        {
+          "id": "b",
+          "text": "[(0, \"a\"), (1, \"b\")]"
+        },
+        {
+          "id": "c",
+          "text": "[\"a\", \"b\"]"
+        },
+        {
+          "id": "d",
+          "text": "[0, 1]"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "enumerate pairs each item with an index starting at zero by default.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-03-07",
+      "courseId": "python",
+      "topic": "Control flow",
+      "difficulty": "Beginner",
+      "prompt": "Which branch runs for if False: ... else: ...?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The if branch"
+        },
+        {
+          "id": "b",
+          "text": "Both branches"
+        },
+        {
+          "id": "c",
+          "text": "The else branch"
+        },
+        {
+          "id": "d",
+          "text": "Neither branch"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "The else branch runs when the if condition is false.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-03-08",
+      "courseId": "python",
+      "topic": "Control flow",
+      "difficulty": "Beginner",
+      "prompt": "What does False and print(\"hello\") do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It prints hello"
+        },
+        {
+          "id": "b",
+          "text": "It raises a TypeError"
+        },
+        {
+          "id": "c",
+          "text": "It prints False"
+        },
+        {
+          "id": "d",
+          "text": "It does not call print"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "and short-circuits when the left operand is false.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-03-09",
+      "courseId": "python",
+      "topic": "Control flow",
+      "difficulty": "Beginner",
+      "prompt": "What does True or print(\"hello\") do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It does not call print"
+        },
+        {
+          "id": "b",
+          "text": "It prints hello"
+        },
+        {
+          "id": "c",
+          "text": "It returns None"
+        },
+        {
+          "id": "d",
+          "text": "It raises a TypeError"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "or short-circuits when the left operand is true.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-03-10",
+      "courseId": "python",
+      "topic": "Control flow",
+      "difficulty": "Beginner",
+      "prompt": "When does a while loop evaluate its condition?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only once at program startup"
+        },
+        {
+          "id": "b",
+          "text": "Before each iteration"
+        },
+        {
+          "id": "c",
+          "text": "Only after the loop finishes"
+        },
+        {
+          "id": "d",
+          "text": "Only when break runs"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "A while condition is checked before each pass through its body.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-04-01",
+      "courseId": "python",
+      "topic": "Functions",
+      "difficulty": "Beginner",
+      "prompt": "What happens when return runs inside a function?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It restarts the function"
+        },
+        {
+          "id": "b",
+          "text": "It only prints the value"
+        },
+        {
+          "id": "c",
+          "text": "The function exits and supplies a value"
+        },
+        {
+          "id": "d",
+          "text": "It defines a new parameter"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "return ends the current function call and gives a result to the caller.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-04-02",
+      "courseId": "python",
+      "topic": "Functions",
+      "difficulty": "Beginner",
+      "prompt": "What is the value of (lambda x: x * 2)(4)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "A function object"
+        },
+        {
+          "id": "d",
+          "text": "8"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "The lambda creates a function and the call applies it to 4.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-04-03",
+      "courseId": "python",
+      "topic": "Functions",
+      "difficulty": "Beginner",
+      "prompt": "What does *args collect in a function definition?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Extra positional arguments as a tuple"
+        },
+        {
+          "id": "b",
+          "text": "All keyword arguments as a list"
+        },
+        {
+          "id": "c",
+          "text": "Only one required argument"
+        },
+        {
+          "id": "d",
+          "text": "The return value"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "A starred parameter gathers additional positional arguments into a tuple.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-04-04",
+      "courseId": "python",
+      "topic": "Functions",
+      "difficulty": "Beginner",
+      "prompt": "What does **kwargs collect in a function definition?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Positional arguments as a set"
+        },
+        {
+          "id": "b",
+          "text": "Extra keyword arguments as a dictionary"
+        },
+        {
+          "id": "c",
+          "text": "The function’s local variables"
+        },
+        {
+          "id": "d",
+          "text": "Exceptions as a tuple"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "A double-starred parameter gathers extra keyword arguments by name.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-04-05",
+      "courseId": "python",
+      "topic": "Functions",
+      "difficulty": "Beginner",
+      "prompt": "What does a keyword-only parameter require at the call site?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It must be passed as the first positional value"
+        },
+        {
+          "id": "b",
+          "text": "It cannot have a default"
+        },
+        {
+          "id": "c",
+          "text": "It must be passed by keyword"
+        },
+        {
+          "id": "d",
+          "text": "It must always be a string"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Parameters following a bare star are supplied by keyword.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-04-06",
+      "courseId": "python",
+      "topic": "Functions",
+      "difficulty": "Beginner",
+      "prompt": "Where is a local name assigned inside a function normally visible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In every module automatically"
+        },
+        {
+          "id": "b",
+          "text": "Only in the caller’s local scope"
+        },
+        {
+          "id": "c",
+          "text": "Across all programs"
+        },
+        {
+          "id": "d",
+          "text": "In that function call’s local scope"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "Assignments normally bind names in the function’s local scope.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-04-07",
+      "courseId": "python",
+      "topic": "Functions",
+      "difficulty": "Beginner",
+      "prompt": "What does a docstring primarily describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The purpose and contract of a module, class, or function"
+        },
+        {
+          "id": "b",
+          "text": "A required runtime type check"
+        },
+        {
+          "id": "c",
+          "text": "A package installer"
+        },
+        {
+          "id": "d",
+          "text": "An exception handler"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "A docstring documents behavior for readers and tools.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-04-08",
+      "courseId": "python",
+      "topic": "Functions",
+      "difficulty": "Beginner",
+      "prompt": "What does functools.wraps help preserve on a wrapper?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Automatic input validation"
+        },
+        {
+          "id": "b",
+          "text": "Metadata such as the wrapped function’s name"
+        },
+        {
+          "id": "c",
+          "text": "Every local variable"
+        },
+        {
+          "id": "d",
+          "text": "The original function’s execution time"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "wraps copies common metadata and exposes the wrapped function.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/functools.html#functools.wraps"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-04-09",
+      "courseId": "python",
+      "topic": "Functions",
+      "difficulty": "Beginner",
+      "prompt": "What does calling a function without a required argument generally raise?",
+      "options": [
+        {
+          "id": "a",
+          "text": "KeyError"
+        },
+        {
+          "id": "b",
+          "text": "FileNotFoundError"
+        },
+        {
+          "id": "c",
+          "text": "TypeError"
+        },
+        {
+          "id": "d",
+          "text": "StopIteration"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "A call with missing required parameters raises TypeError.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-04-10",
+      "courseId": "python",
+      "topic": "Functions",
+      "difficulty": "Beginner",
+      "prompt": "What does sum([2, 3]) return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "[2, 3]"
+        },
+        {
+          "id": "b",
+          "text": "23"
+        },
+        {
+          "id": "c",
+          "text": "None"
+        },
+        {
+          "id": "d",
+          "text": "5"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "sum adds the numbers and returns the total.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/functions.html#sum"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-05-01",
+      "courseId": "python",
+      "topic": "Collections",
+      "difficulty": "Beginner",
+      "prompt": "What does [1, 2] + [3] produce?",
+      "options": [
+        {
+          "id": "a",
+          "text": "[1, 2, 3]"
+        },
+        {
+          "id": "b",
+          "text": "[4, 5]"
+        },
+        {
+          "id": "c",
+          "text": "[1, 2, [3]]"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "List addition concatenates the two lists into a new list.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-05-02",
+      "courseId": "python",
+      "topic": "Collections",
+      "difficulty": "Beginner",
+      "prompt": "What does values.append(4) return for a list?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The updated list"
+        },
+        {
+          "id": "b",
+          "text": "None"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "A new tuple"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "append mutates the list and returns None.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-05-03",
+      "courseId": "python",
+      "topic": "Collections",
+      "difficulty": "Beginner",
+      "prompt": "What does [10, 20, 30].pop() return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10"
+        },
+        {
+          "id": "b",
+          "text": "[10, 20]"
+        },
+        {
+          "id": "c",
+          "text": "30"
+        },
+        {
+          "id": "d",
+          "text": "None"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "pop without an index removes and returns the final item.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-05-04",
+      "courseId": "python",
+      "topic": "Collections",
+      "difficulty": "Beginner",
+      "prompt": "What does {1, 1, 2} contain?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Three separate values"
+        },
+        {
+          "id": "b",
+          "text": "A dictionary"
+        },
+        {
+          "id": "c",
+          "text": "Only the value 1"
+        },
+        {
+          "id": "d",
+          "text": "The unique values 1 and 2"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "Sets keep distinct hashable elements.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-05-05",
+      "courseId": "python",
+      "topic": "Collections",
+      "difficulty": "Beginner",
+      "prompt": "What does {1, 2} & {2, 3} produce?",
+      "options": [
+        {
+          "id": "a",
+          "text": "{2}"
+        },
+        {
+          "id": "b",
+          "text": "{1, 2, 3}"
+        },
+        {
+          "id": "c",
+          "text": "{1}"
+        },
+        {
+          "id": "d",
+          "text": "{3}"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "The intersection contains elements present in both sets.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-05-06",
+      "courseId": "python",
+      "topic": "Collections",
+      "difficulty": "Beginner",
+      "prompt": "What does {1, 2} | {2, 3} produce?",
+      "options": [
+        {
+          "id": "a",
+          "text": "{2}"
+        },
+        {
+          "id": "b",
+          "text": "{1, 2, 3}"
+        },
+        {
+          "id": "c",
+          "text": "{1, 3}"
+        },
+        {
+          "id": "d",
+          "text": "{}"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "The union contains the distinct values from both sets.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-05-07",
+      "courseId": "python",
+      "topic": "Collections",
+      "difficulty": "Beginner",
+      "prompt": "What does a dictionary iteration normally yield?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Values only"
+        },
+        {
+          "id": "b",
+          "text": "Key-value tuples automatically"
+        },
+        {
+          "id": "c",
+          "text": "Keys"
+        },
+        {
+          "id": "d",
+          "text": "Indexes only"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Iterating over a dictionary yields its keys; items yields pairs.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-05-08",
+      "courseId": "python",
+      "topic": "Collections",
+      "difficulty": "Beginner",
+      "prompt": "What does len({\"a\": 1, \"b\": 2}) return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "The dictionary has two key-value entries.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-05-09",
+      "courseId": "python",
+      "topic": "Collections",
+      "difficulty": "Beginner",
+      "prompt": "Which operation creates a shallow copy of a list named values?",
+      "options": [
+        {
+          "id": "a",
+          "text": "values.copy()"
+        },
+        {
+          "id": "b",
+          "text": "other = values"
+        },
+        {
+          "id": "c",
+          "text": "values.append(values)"
+        },
+        {
+          "id": "d",
+          "text": "len(values)"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "copy creates a new outer list while nested objects remain shared.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-05-10",
+      "courseId": "python",
+      "topic": "Collections",
+      "difficulty": "Beginner",
+      "prompt": "What does sorted([3, 1, 2]) return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "None"
+        },
+        {
+          "id": "b",
+          "text": "[1, 2, 3]"
+        },
+        {
+          "id": "c",
+          "text": "[3, 1, 2]"
+        },
+        {
+          "id": "d",
+          "text": "(1, 2, 3)"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "sorted returns a new list containing the sorted values.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/functions.html#sorted"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-06-01",
+      "courseId": "python",
+      "topic": "Exceptions and files",
+      "difficulty": "Intermediate",
+      "prompt": "What does a finally block generally do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Runs only if no exception occurs"
+        },
+        {
+          "id": "b",
+          "text": "Automatically repairs every error"
+        },
+        {
+          "id": "c",
+          "text": "Runs cleanup when leaving the try statement"
+        },
+        {
+          "id": "d",
+          "text": "Prevents all exceptions from propagating"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "finally runs on normal exit and during exception propagation.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-06-02",
+      "courseId": "python",
+      "topic": "Exceptions and files",
+      "difficulty": "Intermediate",
+      "prompt": "Which exception results from accessing a missing dictionary key with brackets?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ValueError"
+        },
+        {
+          "id": "b",
+          "text": "IndexError"
+        },
+        {
+          "id": "c",
+          "text": "NameError"
+        },
+        {
+          "id": "d",
+          "text": "KeyError"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "Dictionary subscription raises KeyError when the requested key is absent.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-06-03",
+      "courseId": "python",
+      "topic": "Exceptions and files",
+      "difficulty": "Intermediate",
+      "prompt": "Which exception results from dividing an integer by zero?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ZeroDivisionError"
+        },
+        {
+          "id": "b",
+          "text": "KeyError"
+        },
+        {
+          "id": "c",
+          "text": "ValueError"
+        },
+        {
+          "id": "d",
+          "text": "OSError"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "Division by zero raises ZeroDivisionError.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-06-04",
+      "courseId": "python",
+      "topic": "Exceptions and files",
+      "difficulty": "Intermediate",
+      "prompt": "Which exception results from referring to an undefined local or global name?",
+      "options": [
+        {
+          "id": "a",
+          "text": "FileNotFoundError"
+        },
+        {
+          "id": "b",
+          "text": "NameError"
+        },
+        {
+          "id": "c",
+          "text": "ZeroDivisionError"
+        },
+        {
+          "id": "d",
+          "text": "StopIteration"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "A name that cannot be found raises NameError in the usual case.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-06-05",
+      "courseId": "python",
+      "topic": "Exceptions and files",
+      "difficulty": "Intermediate",
+      "prompt": "What does opening a file in mode \"w\" do to an existing file?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Always appends to it"
+        },
+        {
+          "id": "b",
+          "text": "Makes it read-only"
+        },
+        {
+          "id": "c",
+          "text": "Truncates it"
+        },
+        {
+          "id": "d",
+          "text": "Preserves all existing contents"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Opening in write mode truncates an existing file before writing.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/functions.html#open"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-06-06",
+      "courseId": "python",
+      "topic": "Exceptions and files",
+      "difficulty": "Intermediate",
+      "prompt": "Which file mode creates a new file and fails if it already exists?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"w\""
+        },
+        {
+          "id": "b",
+          "text": "\"a\""
+        },
+        {
+          "id": "c",
+          "text": "\"r\""
+        },
+        {
+          "id": "d",
+          "text": "\"x\""
+        }
+      ],
+      "answerId": "d",
+      "explanation": "Exclusive creation mode fails when the destination already exists.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/functions.html#open"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-06-07",
+      "courseId": "python",
+      "topic": "Exceptions and files",
+      "difficulty": "Intermediate",
+      "prompt": "What does file mode \"a\" generally do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Opens for appending"
+        },
+        {
+          "id": "b",
+          "text": "Deletes the file before reading"
+        },
+        {
+          "id": "c",
+          "text": "Opens only for binary reading"
+        },
+        {
+          "id": "d",
+          "text": "Creates an immutable file"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "Append mode writes at the end and creates the file if needed.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/functions.html#open"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-06-08",
+      "courseId": "python",
+      "topic": "Exceptions and files",
+      "difficulty": "Intermediate",
+      "prompt": "Why specify encoding=\"utf-8\" when opening a known UTF-8 text file?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It encrypts the file"
+        },
+        {
+          "id": "b",
+          "text": "It states how bytes should be decoded"
+        },
+        {
+          "id": "c",
+          "text": "It validates the application schema"
+        },
+        {
+          "id": "d",
+          "text": "It guarantees the file exists"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "The encoding defines how file bytes are translated to and from text.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/functions.html#open"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-06-09",
+      "courseId": "python",
+      "topic": "Exceptions and files",
+      "difficulty": "Intermediate",
+      "prompt": "What does a traceback help identify?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The internet speed"
+        },
+        {
+          "id": "b",
+          "text": "The exact fix for every bug"
+        },
+        {
+          "id": "c",
+          "text": "The exception and call locations leading to it"
+        },
+        {
+          "id": "d",
+          "text": "All possible future failures"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "A traceback shows the exception and the chain of execution locations.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-06-10",
+      "courseId": "python",
+      "topic": "Exceptions and files",
+      "difficulty": "Intermediate",
+      "prompt": "What happens if an exception is not handled by the current function?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is converted to zero"
+        },
+        {
+          "id": "b",
+          "text": "The function silently succeeds"
+        },
+        {
+          "id": "c",
+          "text": "The exception deletes the source file"
+        },
+        {
+          "id": "d",
+          "text": "It propagates to the caller"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "An unhandled exception propagates until handled or the program terminates.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-07-01",
+      "courseId": "python",
+      "topic": "Objects and iteration",
+      "difficulty": "Intermediate",
+      "prompt": "What does self conventionally refer to in an instance method?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The instance receiving the method call"
+        },
+        {
+          "id": "b",
+          "text": "The class source file"
+        },
+        {
+          "id": "c",
+          "text": "The caller’s local variables"
+        },
+        {
+          "id": "d",
+          "text": "A global singleton"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "self is the conventional name for the instance passed to an instance method.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-07-02",
+      "courseId": "python",
+      "topic": "Objects and iteration",
+      "difficulty": "Intermediate",
+      "prompt": "What is the role of __init__ in a typical class?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete an instance immediately"
+        },
+        {
+          "id": "b",
+          "text": "Initialize an instance after creation"
+        },
+        {
+          "id": "c",
+          "text": "Import the class automatically"
+        },
+        {
+          "id": "d",
+          "text": "Convert every attribute to a string"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "__init__ initializes a newly created instance.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-07-03",
+      "courseId": "python",
+      "topic": "Objects and iteration",
+      "difficulty": "Intermediate",
+      "prompt": "What does isinstance(value, SomeClass) check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether value is the class itself"
+        },
+        {
+          "id": "b",
+          "text": "Whether the object is empty"
+        },
+        {
+          "id": "c",
+          "text": "Whether value is an instance of that class or a subclass"
+        },
+        {
+          "id": "d",
+          "text": "Whether value can be saved as JSON"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "isinstance includes instances of subclasses in the usual case.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-07-04",
+      "courseId": "python",
+      "topic": "Objects and iteration",
+      "difficulty": "Intermediate",
+      "prompt": "What does iter([1, 2]) produce?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A sorted list"
+        },
+        {
+          "id": "b",
+          "text": "An integer"
+        },
+        {
+          "id": "c",
+          "text": "A copy that must be a tuple"
+        },
+        {
+          "id": "d",
+          "text": "An iterator over the list"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "iter returns an iterator that can yield the list’s elements.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-07-05",
+      "courseId": "python",
+      "topic": "Objects and iteration",
+      "difficulty": "Intermediate",
+      "prompt": "Which exception signals a normally exhausted iterator?",
+      "options": [
+        {
+          "id": "a",
+          "text": "StopIteration"
+        },
+        {
+          "id": "b",
+          "text": "SyntaxError"
+        },
+        {
+          "id": "c",
+          "text": "KeyError"
+        },
+        {
+          "id": "d",
+          "text": "RuntimeWarning"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "The iteration protocol uses StopIteration to signal exhaustion.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-07-06",
+      "courseId": "python",
+      "topic": "Objects and iteration",
+      "difficulty": "Intermediate",
+      "prompt": "What does next(iterator, default) return if the iterator is exhausted?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Always None"
+        },
+        {
+          "id": "b",
+          "text": "The supplied default"
+        },
+        {
+          "id": "c",
+          "text": "The first item again"
+        },
+        {
+          "id": "d",
+          "text": "A new iterator"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "The default is returned on exhaustion when it is supplied.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/functions.html#next"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-07-07",
+      "courseId": "python",
+      "topic": "Objects and iteration",
+      "difficulty": "Intermediate",
+      "prompt": "What does yield inside a function make that function produce when called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A completed list automatically"
+        },
+        {
+          "id": "b",
+          "text": "A module"
+        },
+        {
+          "id": "c",
+          "text": "A generator object"
+        },
+        {
+          "id": "d",
+          "text": "A thread"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Calling a generator function returns a generator whose execution is resumed during iteration.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-07-08",
+      "courseId": "python",
+      "topic": "Objects and iteration",
+      "difficulty": "Intermediate",
+      "prompt": "Can a tuple contain a mutable list?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; tuple elements must all be immutable"
+        },
+        {
+          "id": "b",
+          "text": "Only in Python 2"
+        },
+        {
+          "id": "c",
+          "text": "Only if the list is empty"
+        },
+        {
+          "id": "d",
+          "text": "Yes"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "A tuple can hold references to mutable values even though its own slots cannot be reassigned.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-07-09",
+      "courseId": "python",
+      "topic": "Objects and iteration",
+      "difficulty": "Intermediate",
+      "prompt": "What does __repr__ generally provide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A developer-oriented representation"
+        },
+        {
+          "id": "b",
+          "text": "A network connection"
+        },
+        {
+          "id": "c",
+          "text": "Automatic database persistence"
+        },
+        {
+          "id": "d",
+          "text": "A function argument parser"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "repr requests an object representation intended to aid inspection.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/reference/datamodel.html#object.__repr__"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-07-10",
+      "courseId": "python",
+      "topic": "Objects and iteration",
+      "difficulty": "Intermediate",
+      "prompt": "What does a property allow a class to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Make all methods asynchronous"
+        },
+        {
+          "id": "b",
+          "text": "Expose managed access through attribute syntax"
+        },
+        {
+          "id": "c",
+          "text": "Hide all exceptions automatically"
+        },
+        {
+          "id": "d",
+          "text": "Turn a list into a tuple"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "A property can invoke getter, setter, or deleter behavior through attribute access.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/functions.html#property"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-08-01",
+      "courseId": "python",
+      "topic": "Modules and packaging",
+      "difficulty": "Intermediate",
+      "prompt": "What happens to module top-level statements on the first normal import?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are always ignored"
+        },
+        {
+          "id": "b",
+          "text": "They run in a separate operating system"
+        },
+        {
+          "id": "c",
+          "text": "They execute as the module is initialized"
+        },
+        {
+          "id": "d",
+          "text": "They run only when a function is called"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Import initializes a module, including execution of its top-level statements.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/modules.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-08-02",
+      "courseId": "python",
+      "topic": "Modules and packaging",
+      "difficulty": "Intermediate",
+      "prompt": "What is the purpose of a virtual environment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace all system security updates"
+        },
+        {
+          "id": "b",
+          "text": "Encrypt the source code"
+        },
+        {
+          "id": "c",
+          "text": "Guarantee every package is trustworthy"
+        },
+        {
+          "id": "d",
+          "text": "Isolate a project’s Python packages"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "A virtual environment provides an isolated package installation context.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/venv.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-08-03",
+      "courseId": "python",
+      "topic": "Modules and packaging",
+      "difficulty": "Intermediate",
+      "prompt": "Which command creates a virtual environment named .venv?",
+      "options": [
+        {
+          "id": "a",
+          "text": "python3 -m venv .venv"
+        },
+        {
+          "id": "b",
+          "text": "python3 -m json .venv"
+        },
+        {
+          "id": "c",
+          "text": "pip delete .venv"
+        },
+        {
+          "id": "d",
+          "text": "python3 --compile .venv"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "The venv module creates a virtual environment in the requested directory.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/venv.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-08-04",
+      "courseId": "python",
+      "topic": "Modules and packaging",
+      "difficulty": "Intermediate",
+      "prompt": "What does python3 -m pip install package use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Any random pip executable on the system"
+        },
+        {
+          "id": "b",
+          "text": "pip associated with the selected interpreter"
+        },
+        {
+          "id": "c",
+          "text": "A built-in guarantee of package safety"
+        },
+        {
+          "id": "d",
+          "text": "The operating system package manager only"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Running pip as a module selects it through the specified Python interpreter.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://pip.pypa.io/en/stable/user_guide/"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-08-05",
+      "courseId": "python",
+      "topic": "Modules and packaging",
+      "difficulty": "Intermediate",
+      "prompt": "What file commonly declares Python project metadata and its build backend?",
+      "options": [
+        {
+          "id": "a",
+          "text": "requirements.png"
+        },
+        {
+          "id": "b",
+          "text": "README.exe"
+        },
+        {
+          "id": "c",
+          "text": "pyproject.toml"
+        },
+        {
+          "id": "d",
+          "text": "package.lock.py"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "pyproject.toml is the standard configuration location for modern Python project metadata and builds.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://packaging.python.org/en/latest/guides/writing-pyproject-toml/"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-08-06",
+      "courseId": "python",
+      "topic": "Modules and packaging",
+      "difficulty": "Intermediate",
+      "prompt": "What is the role of a Python package __init__.py in a regular package?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It encrypts every module"
+        },
+        {
+          "id": "b",
+          "text": "It is the only place functions may be defined"
+        },
+        {
+          "id": "c",
+          "text": "It deletes import caches"
+        },
+        {
+          "id": "d",
+          "text": "It marks and initializes the package"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "A regular package uses __init__.py as its package initialization module.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/modules.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-08-07",
+      "courseId": "python",
+      "topic": "Modules and packaging",
+      "difficulty": "Intermediate",
+      "prompt": "What does from math import sqrt make available in the importing module?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The name sqrt"
+        },
+        {
+          "id": "b",
+          "text": "A variable named every"
+        },
+        {
+          "id": "c",
+          "text": "All modules on the machine"
+        },
+        {
+          "id": "d",
+          "text": "The pip executable"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "The import statement binds the selected attribute to the local module namespace.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/modules.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-08-08",
+      "courseId": "python",
+      "topic": "Modules and packaging",
+      "difficulty": "Intermediate",
+      "prompt": "What does __name__ equal when a module is executed as the main script?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"__import__\""
+        },
+        {
+          "id": "b",
+          "text": "\"__main__\""
+        },
+        {
+          "id": "c",
+          "text": "\"__module__\""
+        },
+        {
+          "id": "d",
+          "text": "The current username"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "The main module receives the special name __main__.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/modules.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-08-09",
+      "courseId": "python",
+      "topic": "Modules and packaging",
+      "difficulty": "Intermediate",
+      "prompt": "Why document dependency versions or constraints?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To remove the need for tests"
+        },
+        {
+          "id": "b",
+          "text": "To prevent Python syntax errors automatically"
+        },
+        {
+          "id": "c",
+          "text": "To help reproduce a compatible environment"
+        },
+        {
+          "id": "d",
+          "text": "To ensure packages never change"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Version information helps others install compatible dependencies.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/modules.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-08-10",
+      "courseId": "python",
+      "topic": "Modules and packaging",
+      "difficulty": "Intermediate",
+      "prompt": "What does a Python wheel represent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A source-code license"
+        },
+        {
+          "id": "b",
+          "text": "A running event loop"
+        },
+        {
+          "id": "c",
+          "text": "A database transaction"
+        },
+        {
+          "id": "d",
+          "text": "A built distribution format"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "A wheel is a built distribution that an installer can install.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://packaging.python.org/en/latest/specifications/binary-distribution-format/"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-09-01",
+      "courseId": "python",
+      "topic": "Structured data and security",
+      "difficulty": "Intermediate",
+      "prompt": "What Python value does json.loads(\"null\") return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "None"
+        },
+        {
+          "id": "b",
+          "text": "\"null\""
+        },
+        {
+          "id": "c",
+          "text": "False"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "JSON null decodes to Python None.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/json.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-09-02",
+      "courseId": "python",
+      "topic": "Structured data and security",
+      "difficulty": "Intermediate",
+      "prompt": "What does json.dumps({\"x\": 1}) return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Python dictionary"
+        },
+        {
+          "id": "b",
+          "text": "JSON text as a string"
+        },
+        {
+          "id": "c",
+          "text": "A database connection"
+        },
+        {
+          "id": "d",
+          "text": "A CSV reader"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "dumps serializes a Python value to a JSON-formatted string.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/json.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-09-03",
+      "courseId": "python",
+      "topic": "Structured data and security",
+      "difficulty": "Intermediate",
+      "prompt": "What Python type does json.loads(\"[1, 2]\") return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "tuple"
+        },
+        {
+          "id": "b",
+          "text": "set"
+        },
+        {
+          "id": "c",
+          "text": "list"
+        },
+        {
+          "id": "d",
+          "text": "str"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "A JSON array decodes to a Python list by default.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/json.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-09-04",
+      "courseId": "python",
+      "topic": "Structured data and security",
+      "difficulty": "Intermediate",
+      "prompt": "Why use csv.reader instead of splitting each line on commas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It guarantees every row is valid for the application"
+        },
+        {
+          "id": "b",
+          "text": "It encrypts each field"
+        },
+        {
+          "id": "c",
+          "text": "It only works with numbers"
+        },
+        {
+          "id": "d",
+          "text": "It handles CSV quoting rules"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "A CSV parser understands delimiters and quoted fields.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/csv.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-09-05",
+      "courseId": "python",
+      "topic": "Structured data and security",
+      "difficulty": "Intermediate",
+      "prompt": "What is a safe principle for credentials used by an application?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep them out of source control and logs"
+        },
+        {
+          "id": "b",
+          "text": "Put them in every README example"
+        },
+        {
+          "id": "c",
+          "text": "Print them on every error"
+        },
+        {
+          "id": "d",
+          "text": "Send them as query parameters by default"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "Secrets should be stored and handled through appropriate protected configuration.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/security_warnings.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-09-06",
+      "courseId": "python",
+      "topic": "Structured data and security",
+      "difficulty": "Intermediate",
+      "prompt": "Why can an HTTP response with status 200 still need validation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Status 200 guarantees the body is trusted"
+        },
+        {
+          "id": "b",
+          "text": "The body may be malformed or violate the expected schema"
+        },
+        {
+          "id": "c",
+          "text": "The server cannot send text"
+        },
+        {
+          "id": "d",
+          "text": "HTTP has no response body"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "A success status does not prove the content is valid for the application.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/urllib.request.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-09-07",
+      "courseId": "python",
+      "topic": "Structured data and security",
+      "difficulty": "Intermediate",
+      "prompt": "What does json.load(file) expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A dictionary to modify in place"
+        },
+        {
+          "id": "b",
+          "text": "An already parsed integer only"
+        },
+        {
+          "id": "c",
+          "text": "A file-like object containing JSON text"
+        },
+        {
+          "id": "d",
+          "text": "A SQL connection"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "load reads JSON content from a suitable file-like object.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/json.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-09-08",
+      "courseId": "python",
+      "topic": "Structured data and security",
+      "difficulty": "Intermediate",
+      "prompt": "What is the main risk of building shell commands from untrusted text?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The shell automatically validates every input"
+        },
+        {
+          "id": "b",
+          "text": "Python converts all text to integers"
+        },
+        {
+          "id": "c",
+          "text": "The command cannot have arguments"
+        },
+        {
+          "id": "d",
+          "text": "The text may be interpreted as shell syntax"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "Shell interpretation can allow unintended command execution; use argument lists and avoid a shell when possible.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/subprocess.html#security-considerations"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-09-09",
+      "courseId": "python",
+      "topic": "Structured data and security",
+      "difficulty": "Intermediate",
+      "prompt": "What should a program do with an unexpectedly large untrusted response?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Apply a defined size limit before processing"
+        },
+        {
+          "id": "b",
+          "text": "Assume the response is harmless"
+        },
+        {
+          "id": "c",
+          "text": "Disable all error handling"
+        },
+        {
+          "id": "d",
+          "text": "Print its full contents to logs"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "Limits reduce resource exhaustion risk, and sensitive response bodies should not be blindly logged.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/json.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-09-10",
+      "courseId": "python",
+      "topic": "Structured data and security",
+      "difficulty": "Intermediate",
+      "prompt": "Does parsing a JSON number establish that it is a valid page count?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes; all JSON numbers are positive integers"
+        },
+        {
+          "id": "b",
+          "text": "No; domain validation is still needed"
+        },
+        {
+          "id": "c",
+          "text": "Yes; parsing enforces application rules"
+        },
+        {
+          "id": "d",
+          "text": "Only when the value is negative"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "Syntax and data representation are separate from domain constraints.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/json.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-10-01",
+      "courseId": "python",
+      "topic": "Testing, concurrency, and dates",
+      "difficulty": "Intermediate",
+      "prompt": "What does unittest assertEqual(actual, expected) check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That they are the same object"
+        },
+        {
+          "id": "b",
+          "text": "That they are both strings"
+        },
+        {
+          "id": "c",
+          "text": "That the two values compare equal"
+        },
+        {
+          "id": "d",
+          "text": "That no code was executed"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "assertEqual checks value equality and reports a test failure when it differs.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/unittest.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-10-02",
+      "courseId": "python",
+      "topic": "Testing, concurrency, and dates",
+      "difficulty": "Intermediate",
+      "prompt": "What does unittest assertRaises check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That a value is always None"
+        },
+        {
+          "id": "b",
+          "text": "That code runs without any exception"
+        },
+        {
+          "id": "c",
+          "text": "That a file is automatically deleted"
+        },
+        {
+          "id": "d",
+          "text": "That an expected exception is raised"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "assertRaises checks for the specified exception type.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/unittest.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-10-03",
+      "courseId": "python",
+      "topic": "Testing, concurrency, and dates",
+      "difficulty": "Intermediate",
+      "prompt": "Why test an empty collection as well as typical data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It can reveal boundary behavior and missing initialization"
+        },
+        {
+          "id": "b",
+          "text": "Empty cases are impossible in real programs"
+        },
+        {
+          "id": "c",
+          "text": "It proves all large cases are correct"
+        },
+        {
+          "id": "d",
+          "text": "It makes type hints unnecessary"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "Empty inputs often exercise different branches and expose missing assumptions.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/unittest.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-10-04",
+      "courseId": "python",
+      "topic": "Testing, concurrency, and dates",
+      "difficulty": "Intermediate",
+      "prompt": "What does asyncio.run(main()) do in a synchronous entry point?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Creates a virtual environment"
+        },
+        {
+          "id": "b",
+          "text": "Runs the coroutine using an event loop"
+        },
+        {
+          "id": "c",
+          "text": "Automatically starts a database"
+        },
+        {
+          "id": "d",
+          "text": "Makes all functions asynchronous"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "asyncio.run manages an event loop to execute the supplied coroutine.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/asyncio-runner.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-10-05",
+      "courseId": "python",
+      "topic": "Testing, concurrency, and dates",
+      "difficulty": "Intermediate",
+      "prompt": "What does await allow a coroutine to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run a shell command automatically"
+        },
+        {
+          "id": "b",
+          "text": "Create an OS process for each line"
+        },
+        {
+          "id": "c",
+          "text": "Wait for an awaitable while yielding control to the event loop"
+        },
+        {
+          "id": "d",
+          "text": "Convert a coroutine into a string"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "await suspends the coroutine until the awaitable is ready, allowing other tasks to progress.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/asyncio-task.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-10-06",
+      "courseId": "python",
+      "topic": "Testing, concurrency, and dates",
+      "difficulty": "Intermediate",
+      "prompt": "Why use a timeout for network operations?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To guarantee the remote server is correct"
+        },
+        {
+          "id": "b",
+          "text": "To encrypt the connection"
+        },
+        {
+          "id": "c",
+          "text": "To prevent every possible failure"
+        },
+        {
+          "id": "d",
+          "text": "To bound waiting under specified conditions"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "A timeout limits certain waits; total deadlines and retry policies require separate design.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/urllib.request.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-10-07",
+      "courseId": "python",
+      "topic": "Testing, concurrency, and dates",
+      "difficulty": "Intermediate",
+      "prompt": "What does Decimal(\"0.1\") + Decimal(\"0.2\") produce?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Decimal(\"0.3\")"
+        },
+        {
+          "id": "b",
+          "text": "Decimal(\"0.30000000000000004\")"
+        },
+        {
+          "id": "c",
+          "text": "Decimal(\"3\")"
+        },
+        {
+          "id": "d",
+          "text": "The string \"0.12\""
+        }
+      ],
+      "answerId": "a",
+      "explanation": "Decimal values constructed from decimal strings can represent these values exactly.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/decimal.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-10-08",
+      "courseId": "python",
+      "topic": "Testing, concurrency, and dates",
+      "difficulty": "Intermediate",
+      "prompt": "Why inject a fixed clock into time-dependent tests?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It changes the system time for all users"
+        },
+        {
+          "id": "b",
+          "text": "It makes results reproducible"
+        },
+        {
+          "id": "c",
+          "text": "It automatically fixes time zones"
+        },
+        {
+          "id": "d",
+          "text": "It prevents any exception"
+        }
+      ],
+      "answerId": "b",
+      "explanation": "A controlled clock lets tests avoid depending on the current wall-clock time.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/datetime.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-10-09",
+      "courseId": "python",
+      "topic": "Testing, concurrency, and dates",
+      "difficulty": "Intermediate",
+      "prompt": "Which module supplies named IANA time zones in the standard library?",
+      "options": [
+        {
+          "id": "a",
+          "text": "argparse"
+        },
+        {
+          "id": "b",
+          "text": "pickle"
+        },
+        {
+          "id": "c",
+          "text": "zoneinfo"
+        },
+        {
+          "id": "d",
+          "text": "math"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "zoneinfo provides access to IANA time zone data when available.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/zoneinfo.html"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-practice-100-10-10",
+      "courseId": "python",
+      "topic": "Testing, concurrency, and dates",
+      "difficulty": "Intermediate",
+      "prompt": "Why should cancellation cleanup use finally or a context manager?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cancellation can never interrupt work"
+        },
+        {
+          "id": "b",
+          "text": "It makes all tasks execute in parallel"
+        },
+        {
+          "id": "c",
+          "text": "It turns an exception into valid data"
+        },
+        {
+          "id": "d",
+          "text": "Cleanup should run when work exits early"
+        }
+      ],
+      "answerId": "d",
+      "explanation": "Cleanup in finally or a context manager runs as control leaves the protected scope.",
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.python.org/3/library/asyncio-task.html#task-cancellation"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-stable-sort",
+      "courseId": "python",
+      "topic": "Sorting",
+      "difficulty": "Intermediate",
+      "prompt": "What does a stable sort preserve for items with equal keys?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Their original numeric keys only"
+        },
+        {
+          "id": "b",
+          "text": "The exact list object in every case"
+        },
+        {
+          "id": "c",
+          "text": "Their original relative order"
+        },
+        {
+          "id": "d",
+          "text": "Random ordering between ties"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Stable sorting retains the original relative order of equal-key items.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-sort-return",
+      "courseId": "python",
+      "topic": "Sorting",
+      "difficulty": "Intermediate",
+      "prompt": "What does list.sort() return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A new sorted list"
+        },
+        {
+          "id": "b",
+          "text": "The original unsorted list"
+        },
+        {
+          "id": "c",
+          "text": "None"
+        },
+        {
+          "id": "d",
+          "text": "A tuple of keys"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "list.sort modifies the list in place and returns None.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/stdtypes.html#list.sort"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-counter-missing",
+      "courseId": "python",
+      "topic": "Collections",
+      "difficulty": "Intermediate",
+      "prompt": "What does Counter return when a missing key is looked up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "None"
+        },
+        {
+          "id": "b",
+          "text": "An empty list"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "A KeyError in every case"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Counter returns a zero count for a missing element.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/collections.html#collections.Counter"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-defaultdict-get",
+      "courseId": "python",
+      "topic": "Collections",
+      "difficulty": "Intermediate",
+      "prompt": "Does defaultdict.get(key) invoke its default factory for a missing key?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, on every get"
+        },
+        {
+          "id": "b",
+          "text": "Only when the factory returns a string"
+        },
+        {
+          "id": "c",
+          "text": "No"
+        },
+        {
+          "id": "d",
+          "text": "Only for an empty dictionary"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "The default factory is used by subscription for missing keys; get does not invoke it.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/collections.html#collections.defaultdict"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-exception-cause",
+      "courseId": "python",
+      "topic": "Exceptions",
+      "difficulty": "Intermediate",
+      "prompt": "What does raise NewError() from error record?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A successful return value"
+        },
+        {
+          "id": "b",
+          "text": "A new logging configuration"
+        },
+        {
+          "id": "c",
+          "text": "The original error as the explicit cause"
+        },
+        {
+          "id": "d",
+          "text": "The caller’s local variables"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Explicit chaining preserves the original exception as the cause.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/tutorial/errors.html#exception-chaining"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-except-star-version",
+      "courseId": "python",
+      "topic": "Exceptions",
+      "difficulty": "Intermediate",
+      "prompt": "What is the minimum Python version for except* syntax?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3.8"
+        },
+        {
+          "id": "b",
+          "text": "3.10"
+        },
+        {
+          "id": "c",
+          "text": "3.11"
+        },
+        {
+          "id": "d",
+          "text": "3.15"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "except* and exception groups were introduced in Python 3.11.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/whatsnew/3.11.html#pep-654-exception-groups-and-except"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-context-rethrow",
+      "courseId": "python",
+      "topic": "Context managers",
+      "difficulty": "Intermediate",
+      "prompt": "A generator context manager catches an exception only to log it. How does it avoid suppressing it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Return a true value"
+        },
+        {
+          "id": "b",
+          "text": "Ignore it and continue"
+        },
+        {
+          "id": "c",
+          "text": "Re-raise the exception"
+        },
+        {
+          "id": "d",
+          "text": "Yield a second time"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Re-raising preserves the failure rather than treating it as handled.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/contextlib.html#contextlib.contextmanager"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-context-exit",
+      "courseId": "python",
+      "topic": "Context managers",
+      "difficulty": "Intermediate",
+      "prompt": "What can a true return value from __exit__ do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Always retry the block"
+        },
+        {
+          "id": "b",
+          "text": "Make the resource immutable"
+        },
+        {
+          "id": "c",
+          "text": "Suppress the exception"
+        },
+        {
+          "id": "d",
+          "text": "Restart the interpreter"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "A true return value tells the with statement the exception was handled.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/reference/datamodel.html#object.__exit__"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-protocol-structural",
+      "courseId": "python",
+      "topic": "Type hints",
+      "difficulty": "Intermediate",
+      "prompt": "What does structural typing focus on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the spelling of a class name"
+        },
+        {
+          "id": "b",
+          "text": "The number of files in a package"
+        },
+        {
+          "id": "c",
+          "text": "The supported interface or behavior"
+        },
+        {
+          "id": "d",
+          "text": "Whether an object was created in a loop"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "A structural type contract describes required operations rather than requiring explicit inheritance.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/typing.html#typing.Protocol"
+        }
+      ],
+      "status": "reviewed-draft"
+    },
+    {
+      "id": "python-deep-patch-lookup",
+      "courseId": "python",
+      "topic": "Testing",
+      "difficulty": "Intermediate",
+      "prompt": "Where should a mock patch a dependency?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Always in the original standard-library module"
+        },
+        {
+          "id": "b",
+          "text": "Only in the test runner executable"
+        },
+        {
+          "id": "c",
+          "text": "Where the code under test looks up the name"
+        },
+        {
+          "id": "d",
+          "text": "In every imported module simultaneously"
+        }
+      ],
+      "answerId": "c",
+      "explanation": "Patch the lookup location so the code under test sees the replacement.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/library/unittest.mock.html#where-to-patch"
+        }
+      ],
+      "status": "reviewed-draft"
     }
   ]
 }

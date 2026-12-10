@@ -1,6 +1,6 @@
 # Python course plan
 
-Research baseline: 9 December 2026. Python 3.15 is the current stable release; examples should remain compatible with Python 3.10+ unless a newer feature is explicitly identified. Check version-specific features against [What's New in Python 3.15](https://docs.python.org/3.15/whatsnew/3.15.html) and [Python's version status](https://devguide.python.org/versions/).
+Research baseline: 9 December 2026. Examples target Python 3.10+ unless a newer feature is explicitly identified. Consult [Python's version status](https://devguide.python.org/versions/) for currently supported releases and [What's New in Python 3.15](https://docs.python.org/3.15/whatsnew/3.15.html) for release-specific changes.
 
 ## Learner outcomes
 
@@ -14,7 +14,9 @@ A learner can install Python, work from a terminal, reason about values and cont
 4. **Applied Python:** classes and data models; CSV and JSON; command-line interfaces; a data-summary project with tests and documentation.
 5. **Further practice:** annotations and runtime validation; iterators and generators; packaging and documentation.
 6. **Advanced foundations:** lazy execution and resource lifetime. The existing generator chapters overlap; preserve their URLs and distinguish an introduction from deeper reasoning.
-7. **Future extensions:** networking and HTTP; SQL and transactions; concurrency and async; logging and profiling; security and accessibility; deployment and maintenance. These are planned extensions, not finished lessons.
+7. **Core language and practical extensions:** calling conventions and decorators; pattern matching; object protocols; Unicode and regular expressions; SQLite transactions; HTTP and security; concurrency; version compatibility; dates, numbers, randomness, logging and profiling; sorting and collections; exception chaining; context managers; type protocols; and testing with mocks.
+
+This course covers the main foundations and introduces practical extensions. It does not exhaust the Python language, the standard library, every third-party package, or specialist fields such as numerical computing, frameworks, native extensions, advanced typing, descriptors, deployment, and accessibility engineering. The linked primary references provide the next level of detail.
 
 Each chapter needs original explanations, executable examples, expected results, an exercise with a worked solution, boundary cases, and direct primary references. Question sets should cover output tracing, conceptual distinctions, errors, and practical decisions with explanations. Preserve existing identifiers so saved progress and links keep working.
 
@@ -27,4 +29,4 @@ Each chapter needs original explanations, executable examples, expected results,
 
 ## Delivery and review
 
-The site renders `content-library/curriculum.json`, `lesson-drafts.json` and the question registry at build time. Add chapters under their existing IDs, validate the library and examples, review the platform display, then deploy through the normal release process. Refresh sources and version notes when Python releases change. Track unfinished chapters explicitly; a complete course requires all planned chapters, exercises, questions and editorial review.
+The site renders `content-library/curriculum.json`, `lesson-drafts.json` and the question registry at build time. All 35 chapter IDs have expanded reading, worked examples and exercises. The file handling, structured data, command-line and type-hint chapters have separate topic-focused explanations; other chapters adapt the original Python study guide. Run `python3 scripts/check-python-course-examples.py` to execute the examples and capstone, including invalid-input cases. The matching example requires Python 3.10 and is skipped on older interpreters. A GitHub Actions matrix is configured to run examples on Python 3.10 and 3.15; its results must be checked after the changes are pushed. The content remains a community draft and has not had independent technical or accessibility review. Refresh sources and version notes when Python releases change.
