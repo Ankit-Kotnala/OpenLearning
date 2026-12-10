@@ -7,7 +7,7 @@ const lesson: Lesson = {
     prerequisite: "Semantic HTML and basic page structure.",
     sections: [
       { heading: "A label is part of the control", body: "Every input needs an understandable label. Connecting a label to its input gives the control a name and makes its clickable area easier to use." },
-      { heading: "Be specific about errors", body: "Tell the learner what needs attention and how to fix it. Don’t rely on color alone: pair it with text, and keep focus near the field that needs action." },
+      { notes: [{ type: "tip", title: "Accessibility tip", text: "Associate the error message with its field and explain how to correct the input; color alone is not enough." }], heading: "Be specific about errors", body: "Tell the learner what needs attention and how to fix it. Don’t rely on color alone: pair it with text, and keep focus near the field that needs action." },
       { heading: "Accessible by default", body: "Use native controls when they fit. They already support keyboard interaction and work with assistive technology. Add custom behavior only when it improves the experience." },
     ],
     code: { language: "html", label: "A labeled input", source: "<label for=\"email\">Email address</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>\n<p id=\"email-help\">Use an address you can access.</p>" },

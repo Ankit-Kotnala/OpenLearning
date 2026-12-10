@@ -27,7 +27,7 @@ const lesson: Lesson = {
       },
     },
     {
-      heading: "Change a list",
+      notes: [{ type: "interview", title: "Interview insight", text: "What happens when two names refer to one list? Mutating that list through either name is visible through the other; assigning a new list is different." }], heading: "Change a list",
       body: [
         "append() adds one item to the end. remove() removes the first equal value and raises ValueError if it is absent. pop() removes and returns an item at an index.",
         "These methods modify the existing list; append() does not return the updated list.",

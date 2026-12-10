@@ -6,7 +6,7 @@ const lesson: Lesson = {
     objectives: ["Explain what a Git commit records", "Use a repeatable debugging loop"],
     prerequisite: "A small page or code example you can change.",
     sections: [
-      { heading: "A commit is a checkpoint", body: "Git records a snapshot of selected file changes. A useful commit has a focused change and a message that says what changed. Checkpoints let you review how your project evolved." },
+      { notes: [{ type: "tip", title: "Practical tip", text: "Review git status and the staged diff before committing. A commit records the staged snapshot, not every file in the working directory." }], heading: "A commit is a checkpoint", body: "Git records a snapshot of selected file changes. A useful commit has a focused change and a message that says what changed. Checkpoints let you review how your project evolved." },
       { heading: "Debug in small steps", body: "First reproduce the issue. Then describe what you expected and what happened. Inspect the relevant code and browser console, change one thing, and try again." },
       { heading: "Share context with your future self", body: "A README can explain what the project does, how to open it, and what you learned. A clear project page makes your work easier for another person to understand." },
     ],

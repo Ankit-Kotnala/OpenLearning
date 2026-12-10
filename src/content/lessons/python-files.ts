@@ -15,7 +15,7 @@ const lesson: Lesson = {
   prerequisite: "Understand strings, loops, and exceptions.",
   sections: [
     {
-      heading: "Read a file",
+      notes: [{ type: "mistake", title: "Common mistake", text: "A relative path is resolved from the current working directory, which is not necessarily the directory containing the script." }], heading: "Read a file",
       body: [
         "open() opens a file and returns a file object. A with block closes it when the block ends, even if an exception occurs. Specify UTF-8 when that is the file's encoding.",
         "The example expects a file named notes.txt in the program's current working directory. A missing file raises FileNotFoundError.",

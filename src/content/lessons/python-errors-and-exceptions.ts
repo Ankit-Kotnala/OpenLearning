@@ -22,7 +22,7 @@ const lesson: Lesson = {
       ],
     },
     {
-      heading: "Handle an expected failure",
+      notes: [{ type: "tip", title: "Debugging tip", text: "Catch the specific exception you can handle around the operation that raises it; keep unexpected failures visible for debugging." }], heading: "Handle an expected failure",
       body: [
         "Use try around the operation that may fail and catch the specific exception you can handle. int() raises ValueError when the string is not a valid integer.",
         "Keep the try block small. Catching every exception can hide an unrelated programming error.",

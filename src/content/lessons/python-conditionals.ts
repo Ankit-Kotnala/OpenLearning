@@ -53,7 +53,7 @@ const lesson: Lesson = {
       },
     },
     {
-      heading: "Test the boundaries",
+      notes: [{ type: "tip", title: "Boundary check", text: "For a threshold of 18, try 17, 18, and 19. The value at the boundary reveals whether the condition should include equality." }], heading: "Test the boundaries",
       body: [
         "Try values exactly on either side of a boundary. If the rule is at least 18, test 17, 18, and 19. These examples help reveal an accidental > where >= was intended.",
       ],

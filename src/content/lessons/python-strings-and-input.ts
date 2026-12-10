@@ -40,7 +40,7 @@ const lesson: Lesson = {
       },
     },
     {
-      heading: "Read a response",
+      notes: [{ type: "mistake", title: "Common mistake", text: "input() returns text. Convert it deliberately before numeric arithmetic and handle invalid input when needed." }], heading: "Read a response",
       body: [
         "input() displays a prompt and reads a line of text. Its result is always a string, even when a person types digits. Convert numeric text before doing arithmetic.",
         "This example waits for input when run in a terminal. int() raises ValueError if the entered text is not a valid integer, so real programs should handle invalid input.",

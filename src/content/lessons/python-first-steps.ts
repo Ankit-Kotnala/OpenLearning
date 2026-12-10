@@ -34,7 +34,7 @@ const lesson: Lesson = {
       },
     },
     {
-      heading: "Names make values useful",
+      notes: [{ type: "tip", title: "Practical tip", text: "Give each name a purpose you can explain. Reassigning a name changes what it refers to; it does not change every other name." }], heading: "Names make values useful",
       body: [
         "A variable name refers to a value. The equals sign assigns the value on the right to the name on the left. A name lets you reuse a value without typing it again.",
         "Here, topic refers to a string. The f before the second string makes it an f-string: the expression inside braces is evaluated and included in the message.",

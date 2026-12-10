@@ -40,7 +40,7 @@ const lesson: Lesson = {
       },
     },
     {
-      heading: "Build a result",
+      notes: [{ type: "mistake", title: "Common mistake", text: "Initialize the accumulator before the loop. Resetting it on every iteration loses the previous result." }], heading: "Build a result",
       body: [
         "Initialize an accumulator before the loop, update it inside the loop, and use the final result afterwards. Here total starts at zero and increases for each daily count.",
       ],

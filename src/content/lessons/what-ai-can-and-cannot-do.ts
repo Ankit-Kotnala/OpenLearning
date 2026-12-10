@@ -7,7 +7,7 @@ const lesson: Lesson = {
     prerequisite: "None. This is a preview lesson.",
     sections: [
       { heading: "A model is one part of a system", body: "A model learns patterns from examples and can produce likely outputs for new inputs. A product around it still needs an interface, data handling, instructions, quality checks, and a clear purpose." },
-      { heading: "Fluent does not mean correct", body: "A generated answer may sound confident and still be incomplete or wrong. For important work, compare it with trusted sources, test the output, and keep a human responsible for the decision." },
+      { notes: [{ type: "mistake", title: "Common mistake", text: "A confident answer is not evidence of accuracy. Verify important claims against reliable sources and test outputs for the intended task." }], heading: "Fluent does not mean correct", body: "A generated answer may sound confident and still be incomplete or wrong. For important work, compare it with trusted sources, test the output, and keep a human responsible for the decision." },
     ],
     code: { language: "text", label: "Think in product components", source: "Input → Instructions → Model → Output → Check\n\nA useful product decides what to check before a person relies on the result." },
     check: { question: "Why should you check an AI-generated answer?", options: ["Fluent language can still be inaccurate", "AI always refuses to answer", "A model only works with images"], answer: 0, feedback: "Models can produce plausible but inaccurate answers. Verification is part of responsible use." },

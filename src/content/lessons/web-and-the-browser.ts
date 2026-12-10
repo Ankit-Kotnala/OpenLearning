@@ -6,7 +6,7 @@ const lesson: Lesson = {
     objectives: ["Name the browser, server, and URL in a web request", "Describe the roles of HTML, CSS, and JavaScript"],
     prerequisite: "None. This lesson starts at the beginning.",
     sections: [
-      { heading: "A request and a response", body: "A browser is a program that asks another computer for a resource. The address bar holds a URL; the browser sends a request; a server replies with files. Your browser then interprets those files and draws the page." },
+      { notes: [{ type: "tip", title: "Practical tip", text: "A URL identifies a resource; the response also includes a status and headers that describe how the browser should interpret the result." }], heading: "A request and a response", body: "A browser is a program that asks another computer for a resource. The address bar holds a URL; the browser sends a request; a server replies with files. Your browser then interprets those files and draws the page." },
       { heading: "Three layers make a page", body: "HTML describes the content and its structure. CSS describes its appearance and layout. JavaScript can respond to actions and update the page. They work together, but each has a different job." },
       { heading: "A useful mental model", body: "Think of a web page like a small venue: HTML is the rooms and signs, CSS is the layout and decoration, and JavaScript is the person who responds when someone presses a button." },
     ],
