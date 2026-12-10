@@ -25,6 +25,7 @@ const activeTopicId = lesson?.id ?? chapter?.id;
     <strong>In this chapter</strong>
     {chapter.sections.map((section,index) => <a class="reading-section-link" data-reading-section-link href={`#section-${index + 1}`}>{section.heading}</a>)}
     <a class="reading-section-link" data-reading-section-link href="#try-it">Try it yourself</a>
+    {chapter.recap && <a class="reading-section-link" data-reading-section-link href="#recap">Remember</a>}
     <a class="reading-section-link" data-reading-section-link href="#sources">References</a>
   </> : <>
     <strong>In this lesson</strong>

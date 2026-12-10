@@ -1,0 +1,11 @@
+---
+interface Props { language: string; source: string; label?: string; output?: string }
+const { language, source, label = 'Worked example', output } = Astro.props;
+---
+<figure class="study-code" data-study-code>
+  <figcaption><span>{label} <small>{language}</small></span><button type="button" data-study-copy>Copy code</button></figcaption>
+  <pre tabindex="0"><code data-study-source>{source}</code></pre>
+  {output !== undefined && <div class="study-code-output"><strong>Expected output</strong><pre tabindex="0">{output}</pre></div>}
+  <span class="sr-only" data-study-copy-status role="status" aria-live="polite"></span>
+</figure>
+<script>import '../scripts/study-code';</script>

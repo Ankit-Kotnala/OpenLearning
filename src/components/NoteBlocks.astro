@@ -1,0 +1,6 @@
+---
+import type { NoteBlock } from '../data/note-blocks';
+interface Props { blocks?: NoteBlock[] }
+const { blocks = [] } = Astro.props;
+---
+{blocks.map(block => block.type === 'bullets' ? <ul class="study-note-list">{block.items.map(item => <li>{item}</li>)}</ul> : block.type === 'steps' ? <ol class="study-note-list">{block.items.map(item => <li>{item}</li>)}</ol> : <aside class:list={['study-note', `study-note-${block.type}`]}><strong>{block.title}</strong><p>{block.text}</p></aside>)}

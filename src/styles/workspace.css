@@ -1001,3 +1001,20 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 .glossary-definition { position: fixed; z-index: 200; display: grid; gap: 5px; width: max-content; max-width: min(300px, calc(100vw - 16px)); padding: 12px 14px; color: #283746; background: #fff; border: 1px solid #cfd8e0; border-radius: 8px; box-shadow: 0 8px 24px rgba(28, 43, 57, .16); font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; }
 .glossary-definition[hidden] { display: none; }
 .glossary-definition strong { color: #243b50; text-transform: capitalize; }
+
+/* Study notes keep explanations and examples easy to scan. */
+.study-note-list { margin: 18px 0; padding-left: 1.5em; color: #384856; line-height: 1.75; }
+.study-note-list li + li { margin-top: 7px; }
+.study-note { margin: 20px 0; padding: 14px 18px; border-left: 3px solid #7890a6; background: #f3f6f8; color: #344657; }
+.study-note strong { color: #263e52; font-size: .9rem; }
+.study-note p, .reading-workspace .research-article .study-note p { margin: 5px 0 0; font-size: .9375rem; line-height: 1.65; }
+.study-note-interview { border-left-color: #a98858; background: #f9f6f0; }
+.study-code { margin: 24px 0; min-width: 0; }
+.study-code figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; color: #dfe8f1; background: #24394e; border-radius: 7px 7px 0 0; font-size: .8125rem; }
+.study-code figcaption small { margin-left: 8px; color: #b9cad8; }
+.study-code figcaption button { min-height: 36px; padding: 5px 10px; color: #fff; background: transparent; border: 1px solid #91a5b6; border-radius: 4px; font: inherit; cursor: pointer; }
+.study-code figcaption button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.study-code > pre, .research-article .study-code > pre { margin: 0; max-width: 100%; overflow-x: auto; padding: 16px; color: #edf0f4; background: #1a242f; border-radius: 0 0 7px 7px; font-size: .9rem; line-height: 1.7; }
+.study-code-output { margin-top: 10px; padding: 12px 14px; background: #f2f5f7; border-left: 3px solid #a8b7c3; }
+.study-code-output strong { color: #415568; font-size: .8125rem; }
+.study-code-output pre, .research-article .study-code-output pre { margin: 8px 0 0; padding: 0; overflow-x: auto; color: #263744; background: transparent; font-size: .9rem; }

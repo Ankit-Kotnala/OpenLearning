@@ -6,10 +6,11 @@ import questionData from '../../content-library/questions.json';
 import questionExpansionData from '../../content-library/question-expansions.json';
 import { expandQuestionPacks, type QuestionPack } from '../utils/question-bank.mjs';
 import type { PracticeQuestion } from '../utils/practice-model';
+import type { NoteBlock } from './note-blocks';
 
 export type CurriculumLesson = { id: string; title: string; objectives: string[]; practice: string; referenceUrls: string[]; status: 'planned' };
 export type CurriculumCourse = { id: string; title: string; category: string; level: string; description: string; prerequisites: string[]; outcomes: string[]; modules: { id: string; title: string; lessons: CurriculumLesson[] }[] };
-export type StarterChapter = { id: string; courseId: string; title: string; summary: string; objectives: string[]; sections: { heading: string; paragraphs: string[]; code?: { language: string; source: string } }[]; exercise: { prompt: string; solution: string }; references: { label: string; url: string }[]; status: 'draft' };
+export type StarterChapter = { id: string; courseId: string; title: string; summary: string; objectives: string[]; sections: { heading: string; paragraphs: string[]; notes?: NoteBlock[]; code?: { language: string; source: string; label?: string; output?: string } }[]; recap?: string[]; exercise: { prompt: string; solution: string }; references: { label: string; url: string }[]; status: 'draft' };
 export type LearningResource = { id: string; title: string; provider: string; url: string; courseIds: string[]; kind: string; rightsNote: string; redistribution: string; licenseUrl?: string };
 export type StudyGuide = {
   id: string; courseId: string; title: string; description: string; href: string; pages: number; license: string;

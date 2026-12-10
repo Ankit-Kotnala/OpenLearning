@@ -3,6 +3,8 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ReadingNavigation from '../../../components/ReadingNavigation.astro';
 import GlossaryParagraph from '../../../components/GlossaryParagraph.astro';
+import NoteBlocks from '../../../components/NoteBlocks.astro';
+import StudyCode from '../../../components/StudyCode.astro';
 import { annotatePythonParagraphs } from '../../../utils/python-glossary';
 import { starterChapters, curriculumCourses, courseQuestions, type CurriculumCourse, type CurriculumLesson, type StarterChapter } from '../../../data/library';
 import { siteUrl } from '../../../utils/paths';
@@ -60,8 +62,9 @@ const glossaryParagraphs = course.id === 'python' && chapter ? annotatePythonPar
         <header class="course-intro"><div class="course-intro-kicker"><span>{course.title}</span><span class="research-status">{guideStatus}</span></div><h1>{title}</h1><p class="course-description">{summary}</p></header>
         <section class="research-objectives" id="learning-goals"><h2>What you’ll learn</h2><ul>{objectives.map(objective => <li>{objective}</li>)}</ul></section>
         {chapter ? <>
-          {chapter.sections.map((section,index) => <section id={`section-${index + 1}`}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph, paragraphIndex) => course.id === 'python' ? <GlossaryParagraph parts={glossaryParagraphs[paragraphStarts[index] + paragraphIndex]} prefix={`glossary-${index}-${paragraphIndex}`} /> : <p>{paragraph}</p>)}{section.code && <figure class="reading-code"><figcaption>{section.code.language} · Worked example</figcaption><pre tabindex="0" aria-label={`${section.code.language} example`}><code>{section.code.source}</code></pre></figure>}</section>)}
+          {chapter.sections.map((section,index) => <section id={`section-${index + 1}`}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph, paragraphIndex) => course.id === 'python' ? <GlossaryParagraph parts={glossaryParagraphs[paragraphStarts[index] + paragraphIndex]} prefix={`glossary-${index}-${paragraphIndex}`} /> : <p>{paragraph}</p>)}<NoteBlocks blocks={section.notes} />{section.code && <StudyCode {...section.code} />}</section>)}
           <section id="try-it"><h2>Try it yourself</h2><p>{chapter.exercise.prompt}</p><details class="research-module"><summary>Show a possible solution</summary><p class="research-solution">{chapter.exercise.solution}</p></details></section>
+          {chapter.recap && <section id="recap"><h2>Remember</h2><ul class="study-note-list">{chapter.recap.map(item => <li>{item}</li>)}</ul></section>}
         </> : <>
           <section id="lesson-guide"><h2>Build the idea</h2><p>This lesson is part of the {course.title} learning sequence. Work through each goal in order, then explain the idea in your own words before moving on.</p><p>Use a small example you can inspect step by step. If a term or step feels unclear, note the exact point and compare it with the primary reference below.</p></section>
           <section id="practice"><h2>Put it into practice</h2><p>{currentTopic?.practice ?? 'Write down one question this lesson helped you answer, then explain your reasoning in a short example.'}</p><p>Try the prompt before opening the next lesson. A brief attempt helps reveal which part you understand and which part needs another explanation.</p></section>
