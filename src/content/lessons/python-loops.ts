@@ -64,6 +64,7 @@ const lesson: Lesson = {
       },
     },
   ],
+  recap: ["for visits items from an iterable; range excludes its stop.", "Initialize a running total before the loop and make while loops progress toward stopping."],
   check: {
     question: "Which numbers are produced by range(3)?",
     options: ["0, 1, 2", "1, 2, 3", "0, 1, 2, 3"],

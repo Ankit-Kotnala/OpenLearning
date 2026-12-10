@@ -49,6 +49,7 @@ const lesson: Lesson = {
       ],
     },
   ],
+  recap: ["Import modules to reuse definitions and standard-library tools.", "Keep project dependencies isolated in an appropriate environment."],
   check: {
     question: "Where does the statistics module in the example come from?",
     options: [

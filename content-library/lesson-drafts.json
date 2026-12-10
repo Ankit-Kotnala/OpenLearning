@@ -18,6 +18,16 @@
           "heading": "A name refers to a value",
           "paragraphs": [
             "Imagine a program recording visits to a park. The statement visitors = 12 gives a name to an integer value. You can later print visitors, compare it with another count, or pass it into a function. Assignment is not an equation to solve: Python evaluates the expression on the right and makes the name on the left refer to its result. Reading a program this way helps you predict what each statement will do."
+          ],
+          "notes": [
+            {
+              "type": "steps",
+              "items": [
+                "Evaluate the expression on the right side of the equals sign.",
+                "Bind the name on the left to the resulting object.",
+                "Use the name later to refer to that object."
+              ]
+            }
           ]
         },
         {
@@ -27,13 +37,32 @@
           ],
           "code": {
             "language": "python",
-            "source": "visitors = 12\nvisitors = visitors + 3\nlabel = str(visitors)\nprint(visitors, type(visitors).__name__)  # 15 int\nprint(label, type(label).__name__)        # 15 str"
-          }
+            "source": "visitors = 12\nvisitors = visitors + 3\nlabel = str(visitors)\nprint(visitors, type(visitors).__name__)  # 15 int\nprint(label, type(label).__name__)        # 15 str",
+            "label": "Trace names and types",
+            "output": "15 int\n15 str"
+          },
+          "notes": [
+            {
+              "type": "mistake",
+              "title": "Common mistake",
+              "text": "Assigning one list to another name does not copy the list. Both names can refer to the same mutable object."
+            }
+          ]
         },
         {
           "heading": "Types describe available operations",
           "paragraphs": [
             "The value 12 is an integer, while the value \"12\" is text. Their printed appearance may be similar, but addition means different things for them. Adding two integers performs arithmetic; adding two strings joins text. Python does not automatically decide that numeric-looking text should become a number for arithmetic. Use type() while exploring unfamiliar values, and make conversions explicit at the point where text enters your program. True and False are boolean values used in decisions."
+          ],
+          "notes": [
+            {
+              "type": "bullets",
+              "items": [
+                "An integer represents a whole number, such as 12.",
+                "A string contains text, such as \"12\".",
+                "A boolean is True or False and is commonly used in conditions."
+              ]
+            }
           ]
         },
         {
@@ -46,6 +75,13 @@
           "heading": "Make the program explain itself",
           "paragraphs": [
             "Choose names that describe the meaning of a value, such as visitor_count or park_name. A name like data1 gives the next reader little help. Avoid replacing built-in names such as str or list with your own variables. Then check your understanding with a small trace: write the value and type associated with each name after every assignment. Include zero, empty text, and a failed conversion in your experiments. These cases reveal assumptions that an ordinary positive number can hide."
+          ],
+          "notes": [
+            {
+              "type": "interview",
+              "title": "Interview insight",
+              "text": "How do mutation and reassignment differ? Trace two names that refer to the same list: changing the list is visible through both names, while rebinding one name does not rebind the other."
+            }
           ]
         }
       ],
@@ -59,7 +95,12 @@
           "url": "https://docs.python.org/3/tutorial/introduction.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Assignment binds a name to an object; reassignment can bind it to a different object.",
+        "Different names may refer to the same mutable object.",
+        "Convert text deliberately and handle invalid input."
+      ]
     },
     {
       "id": "python-functions-and-return-values",
@@ -123,7 +164,11 @@
           "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Parameters receive arguments; return supplies a value to the caller.",
+        "Printing displays output and does not replace returning a result."
+      ]
     },
     {
       "id": "java-jdk-compilation-and-execution",
@@ -2275,7 +2320,11 @@
           "url": "https://docs.python.org/3/howto/functional.html#generators"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "A generator resumes at its next yield when requested.",
+        "Laziness affects when errors occur and how long resources remain open."
+      ]
     },
     {
       "id": "java-collections-and-contracts",
@@ -2461,7 +2510,11 @@
           "url": "https://docs.python.org/3/tutorial/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "The terminal starts Python; the interpreter runs source code.",
+        "Check the working directory and read the full error when a command fails."
+      ]
     },
     {
       "id": "python-strings-and-user-input",
@@ -2519,7 +2572,11 @@
           "url": "https://docs.python.org/3/tutorial/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "input() returns text; convert it before numeric calculations.",
+        "Check the allowed range after conversion, including whether zero is valid."
+      ]
     },
     {
       "id": "python-decisions-and-comparisons",
@@ -2582,7 +2639,11 @@
           "url": "https://docs.python.org/3/tutorial/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "if and elif check conditions in order; only the first matching branch runs.",
+        "Test values immediately below, at, and above each boundary."
+      ]
     },
     {
       "id": "python-loops-and-accumulation",
@@ -2632,7 +2693,11 @@
           "url": "https://docs.python.org/3/tutorial/controlflow.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Initialize an accumulator before a loop and update it for each item.",
+        "An empty iterable runs no loop body; a while loop needs a stopping condition."
+      ]
     },
     {
       "id": "python-lists-tuples-and-dictionaries",
@@ -2682,7 +2747,11 @@
           "url": "https://docs.python.org/3/tutorial/datastructures.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Lists are mutable sequences; tuples have fixed outer elements; dictionaries map keys to values.",
+        "Assignment shares a reference; a shallow copy creates a new outer list."
+      ]
     },
     {
       "id": "python-sets-and-comprehensions",
@@ -2732,7 +2801,11 @@
           "url": "https://docs.python.org/3/tutorial/datastructures.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Sets keep distinct hashable values; comprehensions express small transformations.",
+        "Keep the original sequence when duplicate occurrences carry meaning."
+      ]
     },
     {
       "id": "python-exceptions-and-tracebacks",
@@ -2782,7 +2855,11 @@
           "url": "https://docs.python.org/3/tutorial/errors.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Read the exception type and relevant source location in the traceback.",
+        "Catch expected exceptions narrowly and let unrelated failures propagate."
+      ]
     },
     {
       "id": "python-files-and-context-managers",
@@ -2836,7 +2913,11 @@
           "url": "https://docs.python.org/3/library/pathlib.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "A with block closes its file when control exits.",
+        "Choose encodings and file modes deliberately; write mode truncates an existing file."
+      ]
     },
     {
       "id": "python-modules-and-environments",
@@ -2888,7 +2969,11 @@
           "url": "https://docs.python.org/3/tutorial/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Imports make module definitions available and execute module initialization.",
+        "Use an isolated environment and invoke pip with the intended interpreter."
+      ]
     },
     {
       "id": "python-tests-and-debugging",
@@ -2940,7 +3025,11 @@
           "url": "https://docs.python.org/3/tutorial/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Test expected behavior using independently calculated results.",
+        "Include empty, invalid, and boundary cases; annotations do not validate external inputs."
+      ]
     },
     {
       "id": "python-classes-and-data-models",
@@ -2992,7 +3081,11 @@
           "url": "https://docs.python.org/3/tutorial/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "A class groups state and behavior; document and enforce its invariants.",
+        "A frozen outer object can still contain mutable values."
+      ]
     },
     {
       "id": "python-csv-and-json-data",
@@ -3046,7 +3139,11 @@
           "url": "https://docs.python.org/3/library/json.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Use a CSV parser for quoted fields and a JSON parser for JSON values.",
+        "Parsing syntax is not enough: validate required fields and domain rules."
+      ]
     },
     {
       "id": "python-command-line-tools",
@@ -3100,7 +3197,11 @@
           "url": "https://docs.python.org/3/library/sys.html#sys.stdin"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Keep argument parsing and output separate from reusable calculation.",
+        "Use a nonzero exit status and useful diagnostic for invalid input."
+      ]
     },
     {
       "id": "python-mini-project-data-summary",
@@ -3172,7 +3273,11 @@
           "url": "https://docs.python.org/3/tutorial/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Validate every record before calculating a report.",
+        "Keep file handling, calculations, and command-line behavior testable separately."
+      ]
     },
     {
       "id": "python-type-hints-and-readable-contracts",
@@ -3226,7 +3331,11 @@
           "url": "https://docs.python.org/3/tutorial/controlflow.html#function-annotations"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Annotations document expectations and support static analysis.",
+        "Validate untrusted values at runtime, including type and range."
+      ]
     },
     {
       "id": "python-iterators-and-generators",
@@ -3278,7 +3387,11 @@
           "url": "https://docs.python.org/3/tutorial/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "An iterator yields values progressively and is normally exhausted after one pass.",
+        "Create a new iterator or store values when repeated traversal is needed."
+      ]
     },
     {
       "id": "python-packaging-and-documentation",
@@ -3344,7 +3457,11 @@
           "url": "https://docs.python.org/3/library/venv.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Document setup, usage, supported Python versions, and test commands.",
+        "Use an isolated environment and describe a build backend for distributable projects."
+      ]
     },
     {
       "id": "python-function-arguments-and-decorators",
@@ -3395,7 +3512,11 @@
           "url": "https://docs.python.org/3/tutorial/controlflow.html#more-on-defining-functions"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Defaults are evaluated when a function is defined.",
+        "A decorator transforms a definition; preserve the wrapped result and useful metadata."
+      ]
     },
     {
       "id": "python-pattern-matching",
@@ -3446,7 +3567,11 @@
           "url": "https://docs.python.org/3/tutorial/controlflow.html#match-statements"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "match checks patterns in order; a bare name captures a value.",
+        "Pattern matching requires Python 3.10 or newer; validate domain rules separately."
+      ]
     },
     {
       "id": "python-object-protocols",
@@ -3497,7 +3622,11 @@
           "url": "https://docs.python.org/3/tutorial/classes.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Composition and inheritance express different relationships.",
+        "Built-in operations use object protocols; identity and equality are different questions."
+      ]
     },
     {
       "id": "python-bytes-and-regular-expressions",
@@ -3548,7 +3677,11 @@
           "url": "https://docs.python.org/3/howto/unicode.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Encode text into bytes and decode bytes into text using an explicit encoding.",
+        "fullmatch checks the entire string; validate numeric ranges separately."
+      ]
     },
     {
       "id": "python-sqlite-transactions",
@@ -3599,7 +3732,11 @@
           "url": "https://docs.python.org/3/library/sqlite3.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Bind SQL values with placeholders instead of concatenating untrusted text.",
+        "A transaction groups changes; close a connection separately when finished."
+      ]
     },
     {
       "id": "python-http-and-security",
@@ -3650,7 +3787,11 @@
           "url": "https://docs.python.org/3/library/urllib.request.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Set timeouts and validate destinations, response sizes, and response data.",
+        "Keep secrets out of source and logs; never unpickle untrusted data."
+      ]
     },
     {
       "id": "python-concurrency-and-async",
@@ -3701,7 +3842,11 @@
           "url": "https://docs.python.org/3/library/asyncio.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Calling an async function creates a coroutine that must be awaited or scheduled.",
+        "Choose threads, processes, or async based on the workload and manage cancellation."
+      ]
     },
     {
       "id": "python-version-compatibility",
@@ -3752,7 +3897,11 @@
           "url": "https://docs.python.org/3.15/whatsnew/3.15.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "State and test your minimum and current supported Python versions.",
+        "New syntax may fail to parse on older interpreters even in unreachable code."
+      ]
     },
     {
       "id": "python-dates-numbers-and-randomness",
@@ -3807,7 +3956,11 @@
           "url": "https://docs.python.org/3/library/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Use timezone-aware values when identifying an unambiguous instant.",
+        "Use Decimal for appropriate decimal arithmetic and secrets for security-sensitive tokens."
+      ]
     },
     {
       "id": "python-logging-and-performance",
@@ -3862,7 +4015,11 @@
           "url": "https://docs.python.org/3/library/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Logs should provide useful context without exposing secrets.",
+        "Measure representative workloads and preserve correctness before optimizing."
+      ]
     },
     {
       "id": "python-sorting-and-collections-toolkit",
@@ -3913,7 +4070,11 @@
           "url": "https://docs.python.org/3/howto/sorting.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "sorted returns a new list; list.sort changes the list in place.",
+        "Python sorting is stable, and Counter counts hashable elements."
+      ]
     },
     {
       "id": "python-exception-chaining-and-groups",
@@ -3964,7 +4125,11 @@
           "url": "https://docs.python.org/3/tutorial/errors.html#exception-chaining"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Use explicit exception chaining to preserve an underlying cause.",
+        "ExceptionGroup and except* require Python 3.11 or newer."
+      ]
     },
     {
       "id": "python-custom-context-managers",
@@ -4015,7 +4180,11 @@
           "url": "https://docs.python.org/3/library/contextlib.html#contextlib.contextmanager"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "A context manager organizes resource acquisition and cleanup.",
+        "Re-raise errors caught only for logging unless suppression is intentional."
+      ]
     },
     {
       "id": "python-typing-protocols-and-generics",
@@ -4066,7 +4235,11 @@
           "url": "https://docs.python.org/3/library/typing.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Protocols describe required behavior for structural typing.",
+        "Type hints support tooling but do not automatically validate external data."
+      ]
     },
     {
       "id": "python-testing-mocks-and-fixtures",
@@ -4117,7 +4290,11 @@
           "url": "https://docs.python.org/3/library/unittest.mock.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "recap": [
+        "Use isolated fixtures and replace external dependencies in unit tests.",
+        "Patch where the tested code looks up the dependency; separately check real integrations."
+      ]
     }
   ]
 }

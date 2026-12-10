@@ -59,6 +59,7 @@ const lesson: Lesson = {
       ],
     },
   ],
+  recap: ["Conditions choose which block runs; elif checks alternatives in order.", "Test the exact boundary and values on either side."],
   check: {
     question: "Which operator checks whether two values are equal?",
     options: ["==", "=", ">="],

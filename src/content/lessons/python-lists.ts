@@ -59,6 +59,7 @@ const lesson: Lesson = {
       ],
     },
   ],
+  recap: ["Lists are ordered and mutable; indexes start at zero.", "Slices create a new outer list, and iteration visits its elements."],
   check: {
     question: "What does topics[0] select?",
     options: ["The first item", "The last item", "The whole list"],

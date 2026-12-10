@@ -53,6 +53,7 @@ const lesson: Lesson = {
       ],
     },
   ],
+  recap: ["Python executes instructions written as source code.", "A variable name refers to a value; use small experiments and error messages as feedback."],
   check: {
     question: "What does the name topic refer to in this example?",
     options: [

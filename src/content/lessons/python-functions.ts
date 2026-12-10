@@ -60,6 +60,7 @@ const lesson: Lesson = {
       ],
     },
   ],
+  recap: ["Functions group reusable work and can return a result.", "Parameters receive arguments; keep calculations separate from input and display."],
   check: {
     question: "What does return do inside a function?",
     options: [

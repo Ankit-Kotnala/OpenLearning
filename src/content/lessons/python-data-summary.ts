@@ -61,6 +61,7 @@ const lesson: Lesson = {
       ],
     },
   ],
+  recap: ["Use a clear question and calculate totals from the data.", "Handle empty input before calculating an average and explain what the result means."],
   check: {
     question: "Why does average_visitors check for an empty list?",
     options: [

@@ -48,6 +48,7 @@ const lesson: Lesson = {
       ],
     },
   ],
+  recap: ["Read the exception type and relevant line in the traceback.", "Catch expected failures narrowly and use cleanup where needed."],
   check: {
     question: 'Which exception does int("many") raise?',
     options: ["ValueError", "KeyError", "IndexError"],

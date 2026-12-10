@@ -60,6 +60,7 @@ const lesson: Lesson = {
       ],
     },
   ],
+  recap: ["Strings represent text; string methods return new values.", "input() returns text, so convert it deliberately before numeric work."],
   check: {
     question: "What type does input() return?",
     options: ["A string", "Always an integer", "A boolean"],

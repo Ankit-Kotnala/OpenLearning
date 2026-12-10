@@ -58,6 +58,7 @@ const lesson: Lesson = {
       ],
     },
   ],
+  recap: ["Check the installed Python version and run a saved script from the terminal.", "Python code and shell commands belong at different prompts."],
   check: {
     question: "Where do you enter the command to run hello.py?",
     options: [

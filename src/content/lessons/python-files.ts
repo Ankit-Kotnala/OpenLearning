@@ -65,6 +65,7 @@ const lesson: Lesson = {
       },
     },
   ],
+  recap: ["Use a context manager and explicit encoding for text files.", "Choose file modes deliberately; writing can replace existing content."],
   check: {
     question: 'What can opening an existing file in write mode ("w") do?',
     options: ["Replace its contents", "Only read the file", "Always append"],

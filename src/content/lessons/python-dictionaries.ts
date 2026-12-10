@@ -66,6 +66,7 @@ const lesson: Lesson = {
       },
     },
   ],
+  recap: ["Dictionaries map keys to values; get can supply a fallback for a missing key.", "Tuples are ordered collections with fixed outer elements."],
   check: {
     question:
       "What happens when a missing dictionary key is accessed with square brackets?",

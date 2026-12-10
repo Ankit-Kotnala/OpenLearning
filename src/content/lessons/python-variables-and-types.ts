@@ -20,10 +20,12 @@ const lesson: Lesson = {
         "Assignment connects a name to a value. Names can contain letters, digits, and underscores, but cannot begin with a digit. Python is case-sensitive: score and Score are different names.",
         "Use descriptive names. Assigning a new value to a name changes what that name refers to.",
       ],
+      notes: [{ type: 'steps', items: ['Evaluate the expression on the right.', 'Bind the name on the left to the result.', 'Use the name to refer to that value later.'] }],
       code: {
         language: "python",
         label: "Assignment",
         source: "visitors = 12\nvisitors = visitors + 3\nprint(visitors)  # 15",
+        output: "15",
       },
     },
     {
@@ -32,6 +34,7 @@ const lesson: Lesson = {
         "An int is a whole number, a float represents a floating-point number, a str holds text, and a bool is either True or False. type() tells you the type of a value.",
         'Quotation marks matter: 12 is an integer, while "12" is a string. They are different values even though they may look similar when printed.',
       ],
+      notes: [{ type: 'bullets', items: ['int: a whole number.', 'float: a floating-point number.', 'str: text.', 'bool: True or False.'] }],
       code: {
         language: "python",
         label: "Inspect values",
@@ -58,8 +61,13 @@ const lesson: Lesson = {
         "Use lowercase words separated by underscores, such as visitor_count. Avoid names that hide meaning or reuse built-ins such as list, str, and sum.",
         "A comment starts with # and is ignored by Python. Comments are useful for explaining why a decision was made.",
       ],
+      notes: [
+        { type: 'mistake', title: 'Common mistake', text: 'Assigning a list to another name does not copy it. Changes to the shared list are visible through both names.' },
+        { type: 'interview', title: 'Interview insight', text: 'What is the difference between mutation and reassignment? Trace two names for one list: mutation changes the list, while reassignment changes what one name refers to.' },
+      ],
     },
   ],
+  recap: ['Assignment binds a name to a value.', 'Strings and numbers have different types and operations.', 'Convert input deliberately and handle conversion errors.'],
   check: {
     question: 'What is the result of int("12") + 1?',
     options: ["13", '"121"', "A string"],
