@@ -1,6 +1,6 @@
 # OpenLearning course note pattern
 
-**Status:** Proposed standard for review. Start with a Python pilot, then adapt it to other subjects. The pattern describes the learner experience and authoring rules; it does not imply that current lessons already implement every block.
+**Status:** Platform authoring standard. Apply it to guided lessons and course chapters as they are written or revised. Existing drafts and planned topics can still be incomplete; a shared layout or note label does not make a lesson complete or reviewed.
 
 ## Purpose
 
@@ -82,6 +82,10 @@ print(count)
 - Provide a copy control and accessible status for copyable code. Display expected output separately from source and identify when input or version affects it.
 - Contextual definitions must work by keyboard, touch, and pointer, remain within the viewport, and never alter code or URLs. Essential definitions remain readable without JavaScript.
 - On mobile, keep a single reading column and accessible navigation; allow long code to scroll within its own block. Respect zoom, contrast, reduced motion, and focus mode.
+- On wide screens, keep the reading column comfortable, use available space for a lesson guide with real section and practice links, and provide collapsible course navigation. Keep navigation usable at narrow widths and in focus mode.
+- Put optional tips, common mistakes, and interview insights in compact, clearly named labels. Present adjacent labels side by side when space permits; reveal their contents on pointer, keyboard, and touch interaction. Essential explanations must also appear in the lesson itself. Provide a no-JavaScript text fallback.
+- Keep hints and an example solution together with the relevant exercise. Use an editor only where the exercise supports it. A successful program run is not proof of a correct solution: celebrate only checks that actually passed, describe precisely what was checked, and respect reduced motion.
+- Keep learning and practice on the platform. Put source attribution in a clearly identified reference area, without presenting an external link as the learner's next required lesson. Avoid contribution prompts within the teaching flow.
 
 ## Author and reviewer checklist
 
@@ -93,12 +97,12 @@ print(count)
 - Can a learner use the lesson with a keyboard, touch, zoom, a screen reader, and without JavaScript for essential content?
 - Is the content original or appropriately attributed, and is its review status accurate?
 
-## Applying the pattern to Python
+## Applying the pattern across courses
 
-1. Pilot on the existing **Names, values, and types** course chapter and **Variables and data types** guided lesson, keeping their URLs and progress identifiers.
-2. Implement reusable typed blocks and rendering for both formats, with validation and backward compatibility for existing lessons. The current schemas have paragraphs and a single optional code block per section; lists, callouts, outputs, and recaps require an explicit extension.
-3. Review the pilot on desktop and mobile, test interaction and accessibility, and verify examples against supported Python versions. Refine the pattern based on actual content and rendering.
-4. Migrate the remaining Python lessons in reviewed batches. Add author-controlled glossary annotations, questions, hints, and interview insights where relevant; do not fabricate missing material or overwrite authored content automatically.
-5. Reuse the components for other courses after subject-specific authoring and review. Keep navigation, saved progress, contributors, sign-in, and existing links intact.
+1. Use the shared note blocks in both guided lessons and library chapters. Keep URLs, progress identifiers, and authored teaching content intact.
+2. Add topic-specific explanations, worked examples, practice, and recaps in reviewable batches. A tooltip is a supplement, not a replacement for teaching.
+3. For each subject, check details against current primary documentation. State language or service assumptions, and include cost, prerequisites, and cleanup for cloud labs where relevant.
+4. Verify examples and solutions, review keyboard and touch behavior on desktop and mobile, and keep planned topics clearly distinguishable from expanded drafts. Never mark an outline as a complete lesson merely to satisfy the pattern.
+5. Keep implementation and content migrations in separate commits for review and rollback. Track gaps honestly until the actual lesson content and its review are complete.
 
 See [course reading experience plan](../plans/course-reading-experience.md) for the rollout and acceptance checks. Keep implementation and content migrations in separate commits for review and rollback.
