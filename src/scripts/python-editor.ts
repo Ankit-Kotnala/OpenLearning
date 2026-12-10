@@ -9,10 +9,15 @@ onPageLoad(signal => {
     const status = editor.querySelector<HTMLElement>('[data-python-status]');
     const output = editor.querySelector<HTMLElement>('[data-python-output]');
     const outputWrap = editor.querySelector<HTMLElement>('[data-python-output-wrap]');
+    const celebration = editor.querySelector<HTMLElement>('[data-python-celebration]');
     if (!source || !input || !run || !stop || !status || !output || !outputWrap) return;
     const draftKey = `openlearning:python-draft:${editor.dataset.lessonId ?? ''}`;
     try { source.value = sessionStorage.getItem(draftKey) ?? ''; } catch { /* Storage is optional. */ }
-    source.addEventListener('input', () => { try { sessionStorage.setItem(draftKey, source.value); } catch { /* Storage is optional. */ } }, { signal });
+    source.addEventListener('input', () => {
+      if (celebration) celebration.hidden = true;
+      try { sessionStorage.setItem(draftKey, source.value); } catch { /* Storage is optional. */ }
+    }, { signal });
+    input.addEventListener('input', () => { if (celebration) celebration.hidden = true; }, { signal });
     source.addEventListener('keydown', event => {
       if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !event.isComposing) {
         event.preventDefault();
@@ -44,19 +49,28 @@ onPageLoad(signal => {
     run.addEventListener('click', () => {
       if (!source.value.trim()) { status.textContent = 'Write some Python code first.'; source.focus(); return; }
       output.textContent = ''; outputWrap.hidden = false;
+      if (celebration) celebration.hidden = true;
       try { worker = new Worker(new URL('../workers/python-worker.ts', import.meta.url), { type: 'module' }); }
       catch { finish('Could not start the Python editor in this browser.'); return; }
+      const activeWorker = worker;
+      const submittedSource = source.value;
+      const submittedInput = input.value;
       run.disabled = true; stop.hidden = false;
       status.textContent = 'Loading Python…';
       setTimeoutFor(60000, 'Python could not load. Check your connection and try again.');
-      worker.onmessage = ({ data }: MessageEvent<{ type: string; text?: string }>) => {
+      worker.onmessage = ({ data }: MessageEvent<{ type: string; text?: string; checked?: boolean }>) => {
+        if (worker !== activeWorker) return;
         if (data.type === 'ready') { status.textContent = 'Running…'; setTimeoutFor(10000, 'Stopped after 10 seconds. Check for a long or infinite loop.'); }
         else if (data.type === 'output') output.textContent += data.text ?? '';
-        else if (data.type === 'done') { if (!output.textContent) output.textContent = 'No output.'; finish('Finished.'); }
+        else if (data.type === 'done') {
+          if (!output.textContent) output.textContent = 'No output.';
+          finish('Finished.');
+          if (data.checked && celebration && source.value === submittedSource && input.value === submittedInput) celebration.hidden = false;
+        }
         else if (data.type === 'error') { output.textContent += data.text ?? 'An error occurred.'; finish('Could not complete the run.'); }
       };
-      worker.onerror = () => finish('Python could not load. Check your connection and try again.');
-      worker.postMessage({ code: source.value, input: input.value });
+      worker.onerror = () => { if (worker === activeWorker) finish('Python could not load. Check your connection and try again.'); };
+      worker.postMessage({ code: submittedSource, input: submittedInput, check: editor.dataset.pythonCheck });
     }, { signal });
     stop.addEventListener('click', () => finish('Stopped.'), { signal });
     signal.addEventListener('abort', () => { if (timer !== undefined) window.clearTimeout(timer); worker?.terminate(); }, { once: true });
