@@ -151,7 +151,10 @@ function setupEmailAccount(root: HTMLElement, signal: AbortSignal) {
   }, { signal });
 
   setMode("login");
-  if (root.hasAttribute("data-account-lazy")) root.addEventListener("openlearning:account-open", () => { void loadAvailability(); }, { signal });
+  if (root.hasAttribute("data-account-lazy")) {
+    root.addEventListener("openlearning:account-prewarm", () => { void loadAvailability(); }, { signal });
+    root.addEventListener("openlearning:account-open", () => { void loadAvailability(); }, { signal });
+  }
   else {
     void loadAvailability();
     const followLink = () => {

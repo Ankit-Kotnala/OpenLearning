@@ -1,21 +1,100 @@
 ---
 import { siteUrl } from "../utils/paths";
+import { curriculumCourses, courseQuestions, plannedLessonCount, questionBank, studyGuides } from "../data/library";
+import { projects } from "../data/learning";
+
 const pathname = Astro.url.pathname;
-const navItems = [
-  { href: "/topics/", label: "Topics" },
-  { href: "/paths/", label: "Courses" },
-  { href: "/practice/", label: "Practice" },
-  { href: "/projects/", label: "Projects" },
-  { href: "/contribute/", label: "Contribute" },
-];
 const isActive = (href: string) => pathname.startsWith(siteUrl(href)) || (href === '/paths/' && pathname.startsWith(siteUrl('/courses/')));
+const courseById = (id: string) => curriculumCourses.find((course) => course.id === id);
+const courseCard = (id: string) => {
+  const course = courseById(id);
+  if (!course) return null;
+  const chapters = plannedLessonCount(course);
+  const questions = courseQuestions(course.id).length;
+  return {
+    title: course.title,
+    detail: `${chapters} chapters · ${questions} practice ${questions === 1 ? 'question' : 'questions'}`,
+    href: `/courses/${course.id}/`,
+  };
+};
+
+const menuItems = [
+  {
+    id: 'topics', href: '/topics/', label: 'Topics', eyebrow: 'Find your next idea',
+    heading: 'Explore by subject',
+    description: 'Browse the concepts, tools, and foundations behind the technology you use.',
+    cta: 'Browse all topics', ctaHref: '/topics/',
+    links: [
+      { title: 'Python & data', detail: 'Programming, automation, and analysis', href: '/topics/?q=Python' },
+      { title: 'Programming languages', detail: 'Java, C++, JavaScript, and more', href: '/topics/?q=Java' },
+      { title: 'Cloud & infrastructure', detail: 'AWS, DevOps, and security', href: '/topics/?q=AWS' },
+      { title: 'Computer science', detail: 'Algorithms, systems, and networks', href: '/topics/?q=computer+science' },
+    ],
+  },
+  {
+    id: 'courses', href: '/paths/', label: 'Courses', eyebrow: 'Learn step by step',
+    heading: 'Choose a course',
+    description: 'Follow a guided path or open a subject library and learn at your own pace.',
+    cta: 'Browse all courses', ctaHref: '/paths/',
+    links: ['python', 'java', 'aws', 'dsa'].map(courseCard).filter((item) => item !== null),
+  },
+  {
+    id: 'practice', href: '/practice/', label: 'Practice', eyebrow: 'Make it stick',
+    heading: 'Learn by doing',
+    description: 'Check your understanding, work through a study guide, or practise as you follow a course.',
+    cta: 'Start practising', ctaHref: '/practice/',
+    links: [
+      { title: 'Practice questions', detail: `${questionBank.length} questions with explanations`, href: '/practice/' },
+      { title: 'Study guides', detail: `${studyGuides.length} guides for focused reading`, href: '/study-guides/' },
+      { title: 'Course exercises', detail: 'Apply ideas as you move through a course', href: '/paths/' },
+    ],
+  },
+  {
+    id: 'projects', href: '/projects/', label: 'Projects', eyebrow: 'Build something real',
+    heading: 'Turn learning into making',
+    description: 'Start with a clear brief, build at your own pace, and explain the choices behind your work.',
+    cta: 'Explore all projects', ctaHref: '/projects/',
+    links: projects.slice(0, 4).map((project) => ({ title: project.title, detail: `${project.level} · ${project.time}`, href: `/projects/${project.slug}/` })),
+  },
+  {
+    id: 'contribute', href: '/contribute/', label: 'Contribute', eyebrow: 'Learn together',
+    heading: 'Help the next learner',
+    description: 'A clearer sentence, a useful example, or a correction can make a lesson better for everyone.',
+    cta: 'See how to contribute', ctaHref: '/contribute/',
+    links: [
+      { title: 'Suggest an improvement', detail: 'No coding or expert status required', href: '/contribute/' },
+      { title: 'Meet contributors', detail: 'See people helping the library grow', href: '/contributors/' },
+      { title: 'About OpenLearning', detail: 'How this shared learning library works', href: '/about/' },
+    ],
+  },
+];
+
+const isPathActive = (href: string) => isActive(href) || (href === '/contribute/' && pathname.startsWith(siteUrl('/contributors/')));
 ---
 
 <header class="site-header">
   <div class="header-inner shell">
     <a href={siteUrl("/")} class="brand" aria-label="OpenLearning home"><img class="brand-logo" src={siteUrl("/favicon.svg?v=ol2")} width="30" height="30" alt="" />OpenLearning</a>
     <nav class="main-nav desktop-nav" aria-label="Main navigation">
-      {navItems.map((item) => <a href={siteUrl(item.href)} class:list={["nav-link", { active: isActive(item.href) }]} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>)}
+      {menuItems.map((item) => <div class="nav-menu" data-nav-menu>
+        <button id={`nav-trigger-${item.id}`} type="button" class:list={["nav-link", { active: isPathActive(item.href) }]} aria-haspopup="dialog" aria-expanded="false" aria-controls={`nav-panel-${item.id}`} data-nav-trigger>
+          {item.label}<svg class="nav-caret" aria-hidden="true" viewBox="0 0 12 12" fill="none"><path d="m2.5 4.5 3.5 3 3.5-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <section class="nav-flyout" id={`nav-panel-${item.id}`} role="dialog" aria-modal="false" aria-labelledby={`nav-trigger-${item.id}`} aria-hidden="true" data-nav-panel>
+          <div class="nav-flyout-intro">
+            <p class="nav-flyout-eyebrow">{item.eyebrow}</p>
+            <h2>{item.heading}</h2>
+            <p>{item.description}</p>
+            <a class="nav-flyout-cta" href={siteUrl(item.ctaHref)}>{item.cta}<span aria-hidden="true">→</span></a>
+          </div>
+          <div class="nav-flyout-links">
+            {item.links.map((link) => <a class="nav-flyout-link" href={siteUrl(link.href)}>
+              <span class="nav-flyout-link-copy"><strong>{link.title}</strong><small>{link.detail}</small></span>
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>)}
+          </div>
+        </section>
+      </div>)}
     </nav>
     <div class="header-actions">
       <a href={siteUrl("/search/")} class="header-search" aria-label="Search the library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
@@ -35,7 +114,7 @@ const isActive = (href: string) => pathname.startsWith(siteUrl(href)) || (href =
       <details class="mobile-menu">
         <summary aria-label="Open navigation menu">Menu</summary>
         <nav class="mobile-menu-panel" aria-label="Mobile navigation">
-          {navItems.map((item) => <a href={siteUrl(item.href)} class:list={["nav-link", { active: isActive(item.href) }]} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>)}
+          {menuItems.map((item) => <a href={siteUrl(item.href)} class:list={["nav-link", { active: isPathActive(item.href) }]} aria-current={isPathActive(item.href) ? "page" : undefined}>{item.label}</a>)}
           <a href={siteUrl("/search/")} class="nav-link" aria-current={pathname.startsWith(siteUrl("/search/")) ? "page" : undefined}>Search</a>
           <a href={siteUrl("/dashboard/")} class="nav-link" data-open-learning hidden>My learning</a>
           <button class="mobile-notification-link" type="button" data-mobile-notifications hidden>Course updates <span data-mobile-notification-count hidden>0</span></button>

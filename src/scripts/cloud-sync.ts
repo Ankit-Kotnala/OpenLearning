@@ -170,8 +170,15 @@ async function establishSession(sessionRequest: Promise<AccountSession>): Promis
   }
 }
 
-export async function accountCapabilities(): Promise<{ google: boolean; email: boolean; github: boolean }> {
-  return request("/api/auth");
+let capabilitiesRequest: Promise<{ google: boolean; email: boolean; github: boolean }> | undefined;
+export function accountCapabilities(): Promise<{ google: boolean; email: boolean; github: boolean }> {
+  if (!capabilitiesRequest) {
+    capabilitiesRequest = request("/api/auth").catch((error) => {
+      capabilitiesRequest = undefined;
+      throw error;
+    });
+  }
+  return capabilitiesRequest;
 }
 
 export function signInWithGoogle(credential: string): Promise<void> {
