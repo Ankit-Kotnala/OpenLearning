@@ -742,7 +742,10 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 .lesson-shell .lesson-body { max-width: 70ch; }
 .lesson-shell .lesson-section h2 { color: #2a3745; font-size: 1.3rem; font-weight: 650; line-height: 1.3; }
 .workspace-surface .lesson-shell .lesson-section p { color: #3a444e; font-size: 1rem; line-height: 1.8; }
-.lesson-shell .objectives-card, .lesson-shell .check-card, .lesson-shell .exercise-card, .lesson-shell .lesson-community { background: #eff2f5; border-color: #dde2e6; }
+.lesson-shell .objectives-card, .lesson-shell .check-card, .lesson-shell .exercise-card { background: #eff2f5; border-color: #dde2e6; }
+.lesson-shell .exercise-answer-label { display: block; margin: 18px 0 8px; color: #35485a; font-size: .875rem; font-weight: 650; }
+.lesson-shell .exercise-answer { display: block; width: 100%; min-height: 120px; padding: 12px; resize: vertical; color: #263744; background: #fff; border: 1px solid #b9c6d1; border-radius: 6px; font: inherit; line-height: 1.6; }
+.lesson-shell .exercise-answer:focus-visible { outline: 2px solid #7890a6; outline-offset: 2px; }
 .lesson-shell .code-card { border-radius: 8px; }
 .lesson-shell .code-card pre { font-size: .9rem; line-height: 1.8; }
 .lesson-shell .lesson-solution-text { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }

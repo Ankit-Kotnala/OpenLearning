@@ -2,7 +2,7 @@
 import { siteUrl } from "../utils/paths";
 import type { Lesson, LearningPath } from "../data/learning";
 import { lessons } from "../data/learning";
-import { lessonEditUrl, lessonIssueUrl, lessonSourceUrl } from "../data/community";
+import { lessonEditUrl } from "../data/community";
 import Breadcrumbs from "./Breadcrumbs.astro";
 import CodeExample from "./CodeExample.astro";
 import GlossaryParagraph from "./GlossaryParagraph.astro";
@@ -75,20 +75,17 @@ const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotat
           <div class="check-submit"><button class="button button-dark button-small" type="button" data-check-answer disabled>Check answer</button><span>Try first; feedback appears after you check.</span></div>
           <div class="feedback" data-answer-result role="status" hidden></div>
         </section>}
-        {lesson.exercise && <section class="exercise-card">
-          <div class="check-title">Apply it</div>
-          <h2>Your turn</h2><p>{lesson.exercise.prompt}</p>
+        {lesson.exercise && <section class="exercise-card" aria-labelledby="lesson-practice-heading">
+          <div class="check-title">Practice</div>
+          <h2 id="lesson-practice-heading">Try it yourself</h2><p>{lesson.exercise.prompt}</p>
+          <label class="exercise-answer-label" for="lesson-practice-answer">Your answer</label>
+          <textarea id="lesson-practice-answer" class="exercise-answer" rows="5" placeholder="Write your answer here" spellcheck="false"></textarea>
           <div class="hint-actions">{lesson.exercise.hints.map((hint, hintIndex) => <button type="button" class="hint-button" data-show-hint={hintIndex} data-hint-text={hint}>Show hint {hintIndex + 1}</button>)}</div>
           <div class="hint-response" data-hint-result role="status" hidden></div>
           <button type="button" class="solution-toggle" data-toggle-solution>Reveal an example answer</button>
           <div class="hint-response" data-solution hidden><strong>One possible answer</strong><p class="lesson-solution-text">{lesson.exercise.solution}</p></div>
         </section>}
         {lesson.recap && <section class="lesson-section"><h2>Remember</h2><ul class="study-note-list">{lesson.recap.map(item => <li>{item}</li>)}</ul></section>}
-        <section class="lesson-community" aria-labelledby="lesson-community-heading">
-          <div class="lesson-community-heading"><div><p class="community-kicker">BUILT TOGETHER</p><h2 id="lesson-community-heading">Help make this explanation better.</h2></div><span aria-hidden="true">&#123; + &#125;</span></div>
-          <p>Have a clearer explanation, a useful example, or a correction? Share it with the community.</p>
-          <div class="lesson-community-actions"><a class="button button-dark" href={lessonEditUrl(lesson.slug)} target="_blank" rel="noreferrer">Edit this lesson</a><a class="button button-outline" href={lessonIssueUrl(lesson.slug, lesson.title)} target="_blank" rel="noreferrer">Suggest an improvement</a><a class="community-link" href={lessonSourceUrl(lesson.slug)} target="_blank" rel="noreferrer">View source</a></div>
-        </section>
         <div class="lesson-actions">
           {previous ? <a href={siteUrl(`/learn/${previous}/`)} class="button button-outline">Previous lesson</a> : <a href={siteUrl(`/paths/${path.slug}/`)} class="button button-outline">Course overview</a>}
           <button class="button button-dark" type="button" data-complete-lesson>Mark lesson complete</button>
