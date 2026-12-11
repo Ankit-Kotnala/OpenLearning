@@ -1,0 +1,77 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { domainProducts } from '../../../data/catalog';
+import { questionsForDomain } from '../../../data/library';
+import { siteUrl } from '../../../utils/paths';
+
+export function getStaticPaths() {
+  return domainProducts.map(domain => ({ params: { domain: domain.id }, props: { domain } }));
+}
+
+const { domain } = Astro.props as { domain: (typeof domainProducts)[number] };
+const topics = [...domain.publishedTopics].sort((a, b) => a.title.localeCompare(b.title));
+const plannedTopics = [...domain.plannedTopics].sort((a, b) => a.title.localeCompare(b.title));
+const questions = questionsForDomain(domain.id);
+---
+
+<SiteLayout title={`${domain.label} topics | OpenLearning`} description={`Read standalone ${domain.label} notes on OpenLearning. Choose an individual concept, practise it, or follow a related guided course.`} breadcrumbs={[{ label: 'Topics', href: '/topics/' }, { label: domain.label }]}>
+  <section class="shell subject-detail" data-filter-page data-filter-match="words" data-filter-sort="relevance" data-filter-count-label="note">
+    <Breadcrumbs items={[{ label: 'Topics', href: '/topics/' }, { label: domain.label }]} />
+    <header class="subject-detail-heading">
+      <div>
+        <p class="library-kicker">{domain.category} <span aria-hidden="true">/</span> Subject</p>
+        <h1>{domain.label}</h1>
+        <p>{domain.description}</p>
+      </div>
+      <div class="subject-detail-counts">
+        <span><strong>{topics.length}</strong> standalone {topics.length === 1 ? 'note' : 'notes'}</span>
+        <span><strong>{plannedTopics.length}</strong> in development</span>
+      </div>
+    </header>
+
+    {domain.relatedCourses.length > 0 && <section class="subject-course-links" aria-label="Guided courses related to this subject">
+      <div><p class="library-kicker">Want a guided route?</p><h2>Build your understanding step by step.</h2><p>Courses connect concepts in a deliberate sequence and include checkpoints or a project.</p></div>
+      <div class="subject-course-list">{domain.relatedCourses.map(course => <a href={siteUrl(`/paths/${course.slug}/`)} data-learning-transition={course.title}><span><strong>{course.title}</strong><small>{course.duration} · {course.status === 'complete' ? 'Ready to start' : 'Preview'}</small></span><span aria-hidden="true">→</span></a>)}</div>
+    </section>}
+
+    <section class="subject-topics-section" aria-labelledby="subject-topics-heading">
+      <div class="subject-topics-heading">
+        <div><p class="library-kicker">Standalone notes</p><h2 id="subject-topics-heading">Choose a topic</h2><p>Each note explains one concept and can be read on its own. There is no required order.</p></div>
+        <form class="topic-search-line" role="search" action={siteUrl(`/topics/${domain.id}/`)} method="get">
+          <label class="sr-only" for="domain-topic-query">Search {domain.label} topics</label>
+          <input id="domain-topic-query" name="q" type="search" data-filter-search placeholder={`Search ${domain.label} topics`} autocomplete="off" />
+        </form>
+      </div>
+      <p class="subject-topic-count" data-filter-count role="status" aria-live="polite">{topics.length} standalone {topics.length === 1 ? 'note' : 'notes'}</p>
+      {topics.length ? <div class="standalone-topic-grid">{topics.map(topic => <article class="standalone-topic-card" data-filter-card data-title={topic.title} data-search={[topic.title, topic.summary, topic.domainTitle, ...topic.objectives].join(' ').toLowerCase()}>
+        <a href={siteUrl(topic.href)} data-learning-transition={topic.title}>
+          <span class="standalone-topic-meta">{domain.label} <span aria-hidden="true">·</span> Topic note</span>
+          <h3>{topic.title}</h3>
+          <p>{topic.summary}</p>
+          <span class="standalone-topic-open">Read this note <span aria-hidden="true">→</span></span>
+        </a>
+      </article>)}</div> : <div class="subject-no-topics"><h3>Standalone notes are being prepared.</h3><p>This subject is in the library, and its first authored topic notes will appear here as they are ready.</p></div>}
+      {topics.length > 0 && <div class="library-empty" data-filter-empty hidden><h3>No matching topics.</h3><p>Try another search term.</p><button type="button" data-filter-clear>Clear search</button></div>}
+    </section>
+
+    {plannedTopics.length > 0 && <details id="in-development" class="subject-planned-topics">
+      <summary><span>Topics in development</span><small>{plannedTopics.length} planned concepts</small></summary>
+      <p>These are planned subject concepts. They will become standalone notes after their explanations and practice are authored.</p>
+      <ul>{plannedTopics.map(topic => <li><span>{topic.title}</span><small>In development</small></li>)}</ul>
+    </details>}
+
+    {questions.length > 0 && <section class="subject-practice-link"><div><p class="library-kicker">Practice</p><h2>Check what you understand</h2><p>{questions.length} questions are available across {domain.label}. Use explanations to review any answer that surprised you.</p></div><a class="button button-outline" href={siteUrl(`/practice/?subject=${domain.id}`)}>Practice {domain.label}</a></section>}
+    <p class="subject-back-link"><a href={siteUrl('/topics/')}>← Browse all subjects</a><span aria-hidden="true"> · </span><a href={siteUrl('/paths/')}>View guided courses</a></p>
+  </section>
+  <script>
+    if (window.location.hash === '#in-development') {
+      const planned = document.getElementById('in-development');
+      if (planned instanceof HTMLDetailsElement) {
+        planned.open = true;
+        requestAnimationFrame(() => planned.scrollIntoView({ block: 'start' }));
+      }
+    }
+  </script>
+  <script>import '../../../scripts/filters.ts';</script>
+</SiteLayout>

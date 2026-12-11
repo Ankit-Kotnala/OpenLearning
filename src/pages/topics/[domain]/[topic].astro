@@ -1,0 +1,74 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import GlossaryParagraph from '../../../components/GlossaryParagraph.astro';
+import NoteBlocks from '../../../components/NoteBlocks.astro';
+import StudyCode from '../../../components/StudyCode.astro';
+import { annotatePythonParagraphs } from '../../../utils/python-glossary';
+import { domainProducts, topicProducts } from '../../../data/catalog';
+import { questionsForDomain } from '../../../data/library';
+import { siteUrl } from '../../../utils/paths';
+
+type TopicPath = { domain: (typeof domainProducts)[number]; topic: (typeof topicProducts)[number] };
+export function getStaticPaths() {
+  return topicProducts.map(topic => ({
+    params: { domain: topic.domainId, topic: topic.id },
+    props: { domain: domainProducts.find(domain => domain.id === topic.domainId)!, topic },
+  }));
+}
+
+const { domain, topic } = Astro.props as TopicPath;
+const title = topic.title;
+const summary = topic.summary;
+const sections = topic.sections;
+const objectives = topic.objectives;
+const relatedTopics = domain.publishedTopics.filter(item => item.id !== topic.id).sort((a, b) => a.title.localeCompare(b.title)).slice(0, 4);
+const questions = questionsForDomain(domain.id);
+const minutes = Math.max(3, Math.ceil(sections.flatMap(section => section.paragraphs).join(' ').split(/\s+/).length / 180));
+const paragraphStarts = sections.map((_, index) => sections.slice(0, index).reduce((sum, section) => sum + section.paragraphs.length, 0));
+const glossaryParagraphs = domain.id === 'python' ? annotatePythonParagraphs(sections.flatMap(section => section.paragraphs)) : [];
+---
+
+<SiteLayout title={`${title} · ${domain.label} topic | OpenLearning`} description={summary} breadcrumbs={[{ label: 'Topics', href: '/topics/' }, { label: domain.label, href: `/topics/${domain.id}/` }, { label: title }]}>
+  <div class="shell lesson-shell reading-workspace topic-reading-workspace" data-reading-workspace data-topic-reading data-reading-progress-id={`topic-${domain.id}-${topic.id}`}>
+    <div class="lesson-topline"><Breadcrumbs items={[{ label: 'Topics', href: '/topics/' }, { label: domain.label, href: `/topics/${domain.id}/` }, { label: title }]} /></div>
+    <div class="topic-reading-layout">
+      <article class="lesson-reading research-article topic-note-article">
+        <div class="lesson-heading-row"><div><p class="eyebrow">{domain.label} <span aria-hidden="true">·</span> Standalone topic</p><h1>{title}</h1></div><div class="lesson-heading-actions"><button class="lesson-focus-button" type="button" data-reading-focus data-focus-icon aria-label="Enter focus mode" title="Enter focus mode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.7"/></svg></button></div></div>
+        <p class="lesson-summary">{summary}</p>
+        <div class="lesson-meta"><span>{minutes} min read</span><span>Read in any order</span><span class="chapter-text-controls"><button type="button" data-reading-smaller aria-label="Decrease text size">A&#8722;</button><button type="button" data-reading-larger aria-label="Increase text size">A+</button></span></div>
+
+        <div class="objectives-card" id="learning-goals"><strong>What you’ll learn</strong><ul>{objectives.map(objective => <li><span class="check-mark" aria-hidden="true">✓</span>{objective}</li>)}</ul></div>
+
+        <div class="lesson-body">
+          {sections.map((section, index) => <section id={`topic-section-${index + 1}`} class="lesson-section"><h2>{section.heading}</h2>{section.paragraphs.map((paragraph, paragraphIndex) => domain.id === 'python' ? <GlossaryParagraph parts={glossaryParagraphs[paragraphStarts[index] + paragraphIndex]} prefix={`glossary-${index}-${paragraphIndex}`} /> : <p>{paragraph}</p>)}<NoteBlocks blocks={section.notes} prefix={`topic-${index}`} />{section.code && <StudyCode {...section.code} />}</section>)}
+
+          <section id="topic-practice" class="exercise-card topic-practice-card" aria-labelledby="topic-practice-heading">
+            <div class="check-title">Practice</div><h2 id="topic-practice-heading">Try it yourself</h2><p>{topic.exercise.prompt}</p>
+            <label class="exercise-answer-label" for="topic-practice-answer">Your answer</label><textarea id="topic-practice-answer" class="exercise-answer" rows="5" placeholder="Work through the idea in your own words or code" spellcheck="false"></textarea>
+            <details class="topic-example-answer"><summary>Reveal an example answer</summary><pre>{topic.exercise.solution}</pre></details>
+          </section>
+
+          {topic.recap && <section id="topic-recap" class="lesson-section"><h2>Remember</h2><ul class="study-note-list">{topic.recap.map(item => <li>{item}</li>)}</ul></section>}
+
+          {questions.length > 0 && <section id="topic-check" class="check-card topic-question-link"><h2>Check your understanding</h2><p>Explore {questions.length} practice questions across {domain.label}, with explanations for each answer.</p><a class="button button-outline" href={siteUrl(`/practice/?subject=${domain.id}`)}>Practice {domain.label}</a></section>}
+
+          {topic.references.length > 0 && <section id="topic-sources" class="lesson-section"><h2>Sources & further reading</h2><p>These references support the explanation and provide additional detail if you want to go deeper.</p><ul class="reading-sources">{topic.references.map(reference => <li><a href={reference.url} target="_blank" rel="noreferrer">{reference.label}<span aria-hidden="true"> ↗</span></a></li>)}</ul></section>}
+
+          <div class="reading-completion lesson-actions"><button class="button button-dark" type="button" data-reading-complete>Mark topic as read</button><p>Saved in this browser. Signed-in progress syncs to your account.</p></div>
+
+          {relatedTopics.length > 0 && <section class="related-topic-section" aria-labelledby="related-topics-heading"><div><p class="library-kicker">Explore independently</p><h2 id="related-topics-heading">Related topics in {domain.label}</h2></div><div class="related-topic-grid">{relatedTopics.map(item => <a href={siteUrl(item.href)}><span>{item.title}</span><span aria-hidden="true">→</span></a>)}</div><a class="related-topic-all" href={siteUrl(`/topics/${domain.id}/`)}>Browse every {domain.label} topic</a></section>}
+
+          {domain.relatedCourses.length > 0 && <section class="topic-course-cta"><p class="library-kicker">Want a structured path?</p><h2>Explore a guided course</h2><p>A course connects concepts in sequence, tracks progress, and gives you a project or checkpoint.</p>{domain.relatedCourses.map(course => <a href={siteUrl(`/paths/${course.slug}/`)}>{course.title} <span aria-hidden="true">→</span></a>)}</section>}
+        </div>
+      </article>
+
+      <aside class="lesson-guide topic-guide" aria-label="Topic guide">
+        <p class="lesson-guide-label">TOPIC GUIDE</p><p class="lesson-guide-meta">{minutes} min read <span aria-hidden="true">·</span> Independent note</p>
+        <nav aria-label="Jump to a section"><h2>On this page</h2><ol>{sections.map((section, index) => <li><a data-reading-section-link href={`#topic-section-${index + 1}`}>{section.heading}</a></li>)}</ol><ul class="lesson-guide-practice"><li><a data-reading-section-link href="#topic-practice">Practice</a></li>{topic.recap && <li><a data-reading-section-link href="#topic-recap">Remember</a></li>}{questions.length > 0 && <li><a data-reading-section-link href="#topic-check">Knowledge check</a></li>}{topic.references.length > 0 && <li><a data-reading-section-link href="#topic-sources">Sources</a></li>}</ul></nav>
+        <div class="topic-guide-domain"><span>SUBJECT</span><a href={siteUrl(`/topics/${domain.id}/`)}>{domain.label} topics <span aria-hidden="true">→</span></a></div>
+      </aside>
+    </div>
+  </div>
+  <script>import '../../../scripts/reading-experience'; import '../../../scripts/glossary';</script>
+</SiteLayout>

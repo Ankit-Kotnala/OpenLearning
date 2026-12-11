@@ -4,16 +4,16 @@ The reusable lesson structure and authoring standard are defined in the [course 
 
 ## Goal and scope
 
-Make lessons feel like clear study notes: explain one idea, show how it works, let the learner try it, and make revision easy. Start with Python in both the course chapters (`/courses/python/...`) and guided lessons (`/learn/...`). Use reusable components and an optional content model so other subjects can adopt the same experience after their content is reviewed. Preserve existing URLs, progress identifiers, course navigation, sign-in, and contributor placement.
+Make learning notes feel clear and useful: explain one idea, show how it works, let the learner try it, and make revision easy. Apply the shared note pattern to standalone Python topics (`/topics/python/{topic}/`) and guided course lessons (`/learn/{lesson}/`). Use reusable components while keeping each product promise clear: topics are independent notes; course lessons belong to an ordered route. Topic reading progress is separate from course completion.
 
 ## Reader experience
 
-1. **A clear opening.** Show the lesson title, a short plain-language summary, a realistic reading time, and two or three concrete learning outcomes. Keep the course navigation and existing focus control easy to find; avoid a large stack of introductory panels.
+1. **A clear opening.** Show the topic or lesson title, a short plain-language summary, a realistic reading time, and concrete learning outcomes. Topic pages show their subject and independent reading context; course pages keep course navigation and progress visible. Avoid a large stack of introductory panels.
 2. **A lesson that teaches in small steps.** Organize each lesson into sections with short paragraphs and meaningful headings. Introduce the idea, explain why it matters, demonstrate it, and discuss a common mistake or boundary. Add a short recap at the end, written by the content author.
 3. **Useful emphasis.** Use bold text sparingly for genuinely important ideas and inline code for names and expressions. Keep contextual glossary terms visually distinct from links. Definitions should be concise, accurate in context, and accessible by mouse, touch, and keyboard. Authors should explicitly select terms where automatic matching could be ambiguous. Do not decorate every occurrence.
 4. **Examples that can be understood.** Give code examples a purpose, a readable caption, a copy control, and a separate expected-output block when the output is deterministic. Explain important lines in prose immediately beside the example. Indicate interactive input, required files, errors, and Python-version assumptions where relevant. Show copy success or failure accessibly; preserve the code exactly.
 5. **Practice within the lesson.** Place a small, relevant question after a concept where it adds value, followed by clear feedback. Finish with an exercise, optional hints, and a worked solution that explains the reasoning. Do not imply that a learner must pass a question to continue. Existing course-wide practice remains available.
-6. **A useful close.** Provide a short authored recap, references to primary sources, and previous/next lesson actions. Keep saving and completion separate and accurately labelled. Do not generate generic recaps or questions from headings.
+6. **A useful close.** Provide a short authored recap and references to primary sources. A topic links to related concepts without numbering them; a course lesson may offer previous/next lesson actions. Keep saving and completion separate and accurately labelled. Do not generate generic recaps or questions from headings.
 
 ## Study notes built into each lesson
 
@@ -47,7 +47,7 @@ The final lesson should include a runnable example, its expected output, and a s
 - **First pass:** start with a concrete question and a short explanation of why the idea is useful. Connect it to prerequisites and introduce unfamiliar terms in context.
 - **During reading:** alternate explanation and example in manageable steps. Show inputs, outputs, and common mistakes close to the code. Use contextual definitions as reminders of earlier concepts.
 - **Practice:** offer an approachable quick check, a hands-on task, optional hints, and a worked solution. Explain why an answer works and why plausible alternatives fail when appropriate.
-- **Revision:** provide a concise summary and targeted links to related lessons and practice. Make it possible to revisit an exercise or solution without losing reading progress.
+- **Revision:** provide a concise summary and targeted links to related topics and practice. A course lesson may also point to its next step in the course. Make it possible to revisit an exercise or solution without losing reading progress.
 - **Confidence:** distinguish completed reading from demonstrated mastery. Avoid score pressure, unsupported difficulty claims, and promises that a lesson alone guarantees interview success.
 
 ### Teacher and contributor: explain and maintain
@@ -72,14 +72,14 @@ The final lesson should include a runnable example, its expected output, and a s
 ## Visual direction
 
 - Use the existing OpenLearning colors, quiet surfaces, and typography. Aim for an article or notebook feel with whitespace and clear hierarchy, not decorative gradients or excessive cards.
-- Keep the main reading measure comfortable on desktop; maintain a compact course outline and section navigation. Make paragraphs, headings, code, and examples easy to distinguish without coloring whole blocks unnecessarily.
+- Keep the main reading measure comfortable on desktop; use a topic guide for article sections and related concepts, and a compact ordered outline only in course lessons. Make paragraphs, headings, code, and examples easy to distinguish without coloring whole blocks unnecessarily.
 - On phones, use a single readable column, a compact contents control, comfortable touch targets, no horizontal page overflow, and horizontal scrolling only inside long code blocks. Definitions must stay inside the viewport.
 - Keep focus mode and text-size controls working. Respect reduced motion, color contrast, keyboard navigation, screen readers, and browser zoom. Essential explanations and code must remain readable without JavaScript.
 
 ## Content model and implementation
 
 - Introduce optional, typed content blocks for paragraphs with intentional emphasis or glossary references, bulleted and numbered lists, code with caption and optional output, notes and interview insights, accessible diagrams or tables, inline checks, worked exercises, and recaps. Keep existing paragraphs and lesson data valid during migration.
-- Render both existing lesson formats through shared presentation components where practical. Preserve semantic headings, lists, code, links, accessible labels, and stable section anchors. Avoid inserting untrusted HTML; render text safely.
+- Render standalone topics and guided lessons through shared presentation components where practical. Preserve semantic headings, lists, code, links, accessible labels, and stable section anchors. Avoid inserting untrusted HTML; render text safely.
 - Replace broad automatic glossary matching with author-controlled annotations for reviewed material, while maintaining a compatible fallback during migration. Never annotate code, URLs, or unrelated subjects. Audit tooltip behavior near viewport edges and inside the scrollable workspace.
 - Extend validation for optional blocks, answers, glossary references, and code/output metadata. Add meaningful tests for content rendering, malformed content, glossary interactions, copying, and progress/navigation regressions.
 - Do not claim an exercise, output, or lesson is reviewed unless it has actually been checked. Validate runnable Python examples and expected output on supported Python versions using the existing course workflow.
@@ -99,5 +99,5 @@ Keep these as separate commits so each stage can be reviewed or rolled back inde
 - A glossary definition opens and dismisses reliably by hover, focus, tap, and Escape; it does not cover content permanently, trap focus, or confuse ordinary links.
 - Copy controls copy the displayed source, announce success or failure, and do not modify examples. Expected outputs match the tested code and stated inputs/version.
 - Lists, notes, interview insights, comparisons, and recaps are authored for the specific lesson, readable with assistive technology, and useful without requiring separate handwritten notes. Interview examples make no unsupported company or frequency claims.
-- Navigation, focus mode, saved progress, sign-in, course-wide practice, contributors, and existing deep links continue to work in both lesson formats.
+- Subject browsing, related-topic links, course sequence navigation, focus mode, saved progress, sign-in, practice, contributors, and existing deep links continue to work without treating topic reading as course completion.
 - Schema validation, relevant tests, example checks, Astro diagnostics, and the production build pass. Record browser, device, Python-version, and review limitations honestly.

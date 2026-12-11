@@ -4,28 +4,28 @@ This is a maintained publishing plan, not a claim to cover every technology or t
 
 ## What learners receive
 
-The platform has three complementary paths into a subject:
+The learning catalog has three distinct levels:
 
-1. **Guided lessons**: the existing Python, web, and AI lessons, with progress, checks, exercises, and contributor links.
-2. **Subject libraries**: original starter chapters, downloadable study guides, and verified references for the broader curriculum. Community drafts are labeled as such. Every original chapter can be improved through a pull request.
-3. **Learning sequences**: sequenced module outlines with objectives, a practice task, and a primary reference. Planned topics never masquerade as finished lessons or link to an empty lesson page.
+1. **Subjects**: broad domains such as Python, Java, and AWS. Learners choose a subject before browsing its concepts.
+2. **Topics**: standalone authored notes about one concept. Each can be read independently and may include examples, practice, recap, and sources. Planned concepts remain marked as in development until their teaching content is authored.
+3. **Courses**: guided sequences with ordered lessons, progress, outcomes, and an application or checkpoint.
 
-Keep the landing page focused on search. Course discovery uses the existing topic and course lists. A subject library groups **Start reading**, **Study guides**, **Learning sequence**, and **Books & references**. Original articles use a left navigation column and section anchors; mobile layouts keep these links readable without narrowing the article.
+Study guides, practice, and projects support these products. A subject page is an index of topics; it does not have a chapter sequence or subject-wide progress. Course discovery links to the separate course catalog. Original topic pages use section navigation and related-topic links, while course lessons keep their ordered course navigation.
 
 ## Curriculum scope and order
 
-The registry covers 29 subjects, from programming and classical computer science through modern frameworks, cloud infrastructure, data engineering, machine learning, and generative AI. Each course records prerequisites, outcomes, modules, objectives, practice tasks, and primary references in `content-library/curriculum.json`. See the [generated inventory](library-inventory.md) and [expansion evidence](knowledge-expansion.md) for the exact scope and remaining gaps.
+The registry covers 29 subjects, from programming and classical computer science through modern frameworks, cloud infrastructure, data engineering, machine learning, and generative AI. The historical curriculum schema records subject outlines, concepts, objectives, practice tasks, and primary references in `content-library/curriculum.json`. Authored standalone notes are in `content-library/lesson-drafts.json`. See the [generated inventory](library-inventory.md) and [expansion evidence](knowledge-expansion.md) for the exact scope and remaining gaps.
 
 - **Programming foundations**: Python or Java/C++, then control flow, functions, collections, debugging, tests, files, and small projects. Teach OOP with examples across languages, and explain composition and interfaces alongside inheritance.
 - **Computer science foundations**: DSA, networks, and operating systems. Connect complexity to measured workloads; connect processes, memory, and sockets to code learners can inspect.
 - **Building services**: SQL and web foundations, then APIs, state, security, and deployment. Teach data integrity and failure handling before large architecture diagrams.
 - **Architecture and cloud**: system design after foundational programming, data, and networks. AWS follows the same ideas through identity, VPCs, compute, storage, observability, and cost-aware operations.
 
-These are branching prerequisites, not mandatory gates. Learners can open any topic. Course pages should explain helpful background and link to it.
+These are helpful connections, not mandatory gates. Learners can open any available topic. Course pages explain helpful background and may link to standalone topic notes.
 
 ## Standard lesson format
 
-Each promoted lesson should contain:
+Each topic note and guided course lesson should follow the shared note pattern and contain, as appropriate:
 
 1. A concrete goal and helpful prior knowledge.
 2. A short explanation of one idea, with meaningful headings.
@@ -33,7 +33,7 @@ Each promoted lesson should contain:
 4. A misconception or failure case, explaining why it happens.
 5. A knowledge check with explanatory feedback.
 6. A practical task, progressive hints, and an example solution.
-7. A recap, next lesson, references, review date, and contributor credits.
+7. A recap and references. Topic notes link to related concepts without a required order; course lessons may include the next lesson. Record review state and contributor credit accurately.
 
 Show code in copyable blocks. Do not promise that a code block runs in the browser unless a real runtime is connected. Large diagrams, long outputs, optional depth, and solutions belong behind deliberate controls or further-reading links.
 
@@ -53,7 +53,7 @@ Third-party books remain at their author/publisher URLs unless explicit distribu
 - A draft is useful teaching text but does not imply technical or learner review is complete.
 - Technical review runs examples, checks quiz answers, verifies versions, and validates external references.
 - Learner review checks prerequisites, reading flow, unclear jargon, keyboard navigation, and small screens.
-- Publication promotes a draft into the established lesson system, adds progress and next/previous links, and updates the course status honestly.
+- Publication promotes a draft into the topic catalog only after it reads as a standalone note. Course lessons stay in their ordered course and receive course progress and previous/next links.
 - Maintenance responds to corrections and checks fast-changing sources such as AWS more frequently than stable foundational topics.
 
 Publish programming and CS foundations first, then deeper projects, then advanced distributed systems and cloud labs. Prefer a coherent sequence of reviewed lessons over a large count of thin pages. Retain contributor names through promotion and credit substantive edits on the lesson.
@@ -70,4 +70,4 @@ Run the library validator, application tests, type checks, and static build befo
 
 Future work includes full lesson conversion for each roadmap, more reviewed exercises, runnable programming sandboxes, and a contributor-facing editorial queue. These features are planned; the initial resource collection does not claim to implement them.
 
-The [learning experience brief](learning-experience-brief.md) describes the implemented reading and practice workflow. Current attempts, filters, and question position save in browser storage separately for guests and each signed-in account. Correct MCQ completion and read chapters also use the existing progress service; the complete attempt history is not a cross-device assessment record.
+The [learning experience brief](learning-experience-brief.md) describes the implemented reading and practice workflow. Current attempts, filters, and question position save in browser storage separately for guests and each signed-in account. Correct MCQ completion, read topics, and completed course lessons use the existing progress service; topic reading does not advance a course.

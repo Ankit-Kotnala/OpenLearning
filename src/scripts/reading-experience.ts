@@ -1,5 +1,5 @@
 import { onPageLoad } from '../utils/page-lifecycle';
-import { readProgress, addProgressItem, setLastLibraryLesson } from './progress';
+import { readProgress, addProgressItem, setLastTopic } from './progress';
 
 onPageLoad(signal => {
   const root = document.querySelector<HTMLElement>('[data-reading-workspace]');
@@ -8,10 +8,8 @@ onPageLoad(signal => {
   const smaller = root.querySelector<HTMLButtonElement>('[data-reading-smaller]');
   const larger = root.querySelector<HTMLButtonElement>('[data-reading-larger]');
   const complete = root.querySelector<HTMLButtonElement>('[data-reading-complete]');
-  const readingUnit = root.hasAttribute('data-topic-reading') ? 'chapter' : 'lesson';
+  const readingUnit = root.hasAttribute('data-topic-reading') ? 'topic' : 'lesson';
   const progressId = root.dataset.readingProgressId ?? '';
-  const courseId = root.dataset.readingCourseId ?? '';
-  const lessonId = root.dataset.readingLessonId ?? '';
   let size = 18;
   try { const saved = Number(localStorage.getItem('openlearning:reading-size')); if (saved >= 16 && saved <= 22) size = saved; } catch { /* defaults remain readable */ }
   const resize = () => {
@@ -58,6 +56,6 @@ onPageLoad(signal => {
     signal.addEventListener('abort', () => observer.disconnect(), { once: true });
   }
   resize();
-  if (courseId && lessonId) setLastLibraryLesson(courseId, lessonId);
+  if (readingUnit === 'topic' && progressId) setLastTopic(progressId);
   renderProgress();
 });

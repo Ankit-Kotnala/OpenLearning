@@ -5,6 +5,7 @@ import {
 } from "./progress";
 
 type CloudProgress = { version: number; progress: LearnerProgress | null };
+type AccountCapabilities = { google: boolean; email: boolean; github: boolean };
 export type SyncStatus = "signed-out" | "checking" | "synced" | "saving" | "offline" | "conflict" | "expired";
 
 const rawApi = (import.meta.env.PUBLIC_API_URL ?? "").trim();
@@ -170,15 +171,16 @@ async function establishSession(sessionRequest: Promise<AccountSession>): Promis
   }
 }
 
-let capabilitiesRequest: Promise<{ google: boolean; email: boolean; github: boolean }> | undefined;
-export function accountCapabilities(): Promise<{ google: boolean; email: boolean; github: boolean }> {
-  if (!capabilitiesRequest) {
-    capabilitiesRequest = request("/api/auth").catch((error) => {
-      capabilitiesRequest = undefined;
-      throw error;
-    });
-  }
-  return capabilitiesRequest;
+let capabilitiesRequest: Promise<AccountCapabilities> | undefined;
+export function accountCapabilities(): Promise<AccountCapabilities> {
+  if (capabilitiesRequest) return capabilitiesRequest;
+
+  const pending = request<AccountCapabilities>("/api/auth").catch((error) => {
+    capabilitiesRequest = undefined;
+    throw error;
+  });
+  capabilitiesRequest = pending;
+  return pending;
 }
 
 export function signInWithGoogle(credential: string): Promise<void> {

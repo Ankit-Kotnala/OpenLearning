@@ -1,6 +1,6 @@
 import { getPath, lessons } from "./learning";
-import { starterChapters, studyGuides } from './library';
-import { courseProducts, topicProducts } from './catalog';
+import { studyGuides } from './library';
+import { courseProducts, domainProducts, topicProducts } from './catalog';
 
 // Keep the full search page and the landing-page suggestions in sync as the library grows.
 export const searchEntries = [
@@ -23,19 +23,32 @@ export const searchEntries = [
     external: false,
     search: `${path.title} ${path.category} ${path.description} ${path.skills.join(" ")}`.toLowerCase(),
   })),
-  ...topicProducts.map(topic => ({ title: topic.title, description: topic.description, type: 'Topic', href: `/topics/${topic.id}/`, context: 'Subject library · chapters in any order', external: false, search: [topic.title,topic.description, ...topic.modules.flatMap(module => module.lessons.map(lesson => lesson.title))].join(' ').toLowerCase() })),
-  ...topicProducts.flatMap(course => course.modules.flatMap(module => module.lessons.map(lesson => {
-    const chapter = starterChapters.find(item => item.courseId === course.id && item.id === lesson.id);
-    const description = chapter?.summary ?? lesson.practice;
-    return {
-      title: lesson.title,
-      description,
-      type: 'Topic chapter',
-      href: `/topics/${course.id}/${lesson.id}/`,
-      context: `${course.title} subject library · ${module.title}`,
-      external: false,
-      search: [course.title, module.title, lesson.title, description, ...lesson.objectives, lesson.practice].join(' ').toLowerCase(),
-    };
+  ...domainProducts.map(domain => ({
+    title: domain.label,
+    description: domain.description,
+    type: 'Subject',
+    href: `/topics/${domain.id}/`,
+    context: `${domain.category} · ${domain.publishedTopics.length} standalone notes`,
+    external: false,
+    search: [domain.label, domain.title, domain.category, domain.description, ...domain.publishedTopics.map(topic => topic.title), ...domain.plannedTopics.map(topic => topic.title)].join(' ').toLowerCase(),
+  })),
+  ...topicProducts.map(topic => ({
+    title: topic.title,
+    description: topic.summary,
+    type: 'Topic note',
+    href: topic.href,
+    context: `${topic.domainTitle} · Read in any order`,
+    external: false,
+    search: [topic.title, topic.summary, topic.domainTitle, ...topic.objectives, ...topic.sections.flatMap(section => [section.heading, ...section.paragraphs])].join(' ').toLowerCase(),
+  })),
+  ...domainProducts.flatMap(domain => domain.plannedTopics.map(topic => ({
+    title: topic.title,
+    description: topic.objectives.join(' · '),
+    type: 'In development',
+    href: `/topics/${domain.id}/#in-development`,
+    context: `${domain.label} · Planned concept`,
+    external: false,
+    search: [domain.label, topic.title, ...topic.objectives, topic.practice].join(' ').toLowerCase(),
   }))),
   ...studyGuides.map(guide => ({ title: guide.title, description: guide.description, type: 'PDF', href: guide.href, context: 'Downloadable study guide', external: false, search: [guide.title,guide.courseId,'pdf study guide notes download'].join(' ').toLowerCase() })),
 ];

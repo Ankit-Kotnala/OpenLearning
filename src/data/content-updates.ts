@@ -2,7 +2,7 @@
  * Public release notes for new learning material.
  * Add one record when a course or topic gains learner-facing content.
  * Update IDs are permanent because learners store which notices they have read.
- * Keep these focused on substantial additions (new chapters, practice sets,
+ * Keep these focused on substantial additions (new topic notes, practice sets,
  * projects, or guides), not routine wording and typo fixes.
  *
  * Example:

@@ -1,15 +1,15 @@
 ---
 import { siteUrl } from "../utils/paths";
 import { questionBank, studyGuides } from "../data/library";
-import { courseProducts, topicProducts } from "../data/catalog";
+import { courseProducts, domainProducts } from "../data/catalog";
 import { projects } from "../data/learning";
 
 const pathname = Astro.url.pathname;
 const isActive = (href: string) => pathname.startsWith(siteUrl(href));
-const topicCatalog = topicProducts.map((topic) => ({
-    title: topic.title,
-    detail: `${topic.category} · ${topic.modules.reduce((count, module) => count + module.lessons.length, 0)} chapters`,
-    href: `/topics/${topic.id}/`,
+const topicCatalog = domainProducts.map((domain) => ({
+    title: domain.label,
+    detail: `${domain.publishedTopics.length} notes · ${domain.plannedTopics.length} in development`,
+    href: `/topics/${domain.id}/`,
   }));
 const courseCatalog = courseProducts.map((course) => ({ title: course.title, detail: `${course.category} · ${course.duration}`, href: `/paths/${course.slug}/` }));
 
@@ -17,8 +17,8 @@ const menuItems = [
   {
     id: 'topics', href: '/topics/', label: 'Topics', eyebrow: 'Find your next idea',
     heading: 'Explore by subject',
-    description: 'Explore subject libraries through independent chapters, concepts, and practice. Start with whatever you need.',
-    cta: `Browse all ${topicCatalog.length} topics`, ctaHref: '/topics/', catalog: true,
+    description: 'Choose a subject, then open a standalone note on one concept. Read in any order, or take a guided course for a structured route.',
+    cta: `Browse all ${topicCatalog.length} subjects`, ctaHref: '/topics/', catalog: true,
     links: topicCatalog,
   },
   {

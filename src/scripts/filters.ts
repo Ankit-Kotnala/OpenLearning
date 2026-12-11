@@ -11,6 +11,7 @@ filterPages.forEach((page) => {
   const status = page.querySelector<HTMLSelectElement>("[data-filter-status]");
   const cards = [...page.querySelectorAll<HTMLElement>("[data-filter-card]")];
   const count = page.querySelector<HTMLElement>("[data-filter-count]");
+  const countLabel = page.dataset.filterCountLabel ?? "result";
   const empty = page.querySelector<HTMLElement>("[data-filter-empty]");
   const clear = page.querySelector<HTMLButtonElement>("[data-filter-clear]");
 
@@ -43,7 +44,7 @@ filterPages.forEach((page) => {
       ranked.sort((a, b) => query ? a.score - b.score || a.index - b.index : a.index - b.index);
       ranked.forEach(({ card }) => parent.append(card));
     }
-    if (count) count.textContent = `${visible} ${visible === 1 ? "result" : "results"}`;
+    if (count) count.textContent = `${visible} ${countLabel}${visible === 1 ? "" : "s"}`;
     if (empty) empty.hidden = visible !== 0;
   };
 

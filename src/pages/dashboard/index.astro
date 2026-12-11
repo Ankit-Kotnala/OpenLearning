@@ -2,14 +2,19 @@
 import { siteUrl } from "../../utils/paths";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { paths, lessons, projects } from "../../data/learning";
-import { curriculumCourses, courseQuestions } from '../../data/library';
+import { topicProducts } from '../../data/catalog';
 const model = JSON.stringify({
   paths: paths.map(({ slug, title, lessonSlugs, projectSlug, status }) => ({ slug, title, lessonSlugs, projectSlug, status })),
-  lessons: [
-    ...lessons.map(({ slug, title, duration, pathSlug }) => ({ slug, title, duration, pathSlug })),
-    ...curriculumCourses.flatMap(course => course.modules.flatMap(module => module.lessons.map(lesson => ({slug:'chapter-'+lesson.id,title:lesson.title,duration:'Topic chapter',pathSlug:'',href:`/topics/${course.id}/${lesson.id}/` })))),
-  ],
-  libraries: curriculumCourses.map(course => ({id:course.id,title:course.title,chapters:course.modules.flatMap(module=>module.lessons.map(lesson=>({id:'chapter-'+lesson.id,href:`/topics/${course.id}/${lesson.id}/`,title:lesson.title}))),questions:courseQuestions(course.id).map(question=>'mcq-'+question.id)})),
+  lessons: lessons.map(({ slug, title, duration, pathSlug }) => ({ slug, title, duration, pathSlug })),
+  topics: topicProducts.map(topic => ({
+    id: `topic-${topic.domainId}-${topic.id}`,
+    legacyId: `chapter-${topic.id}`,
+    topicId: topic.id,
+    domainId: topic.domainId,
+    domainTitle: topic.domainTitle,
+    title: topic.title,
+    href: topic.href,
+  })),
   projects: projects.map(({ slug, title }) => ({ slug, title })),
 }).replace(/</g, "\\u003c");
 ---
@@ -32,10 +37,10 @@ const model = JSON.stringify({
 
     <div class="account-conflict" data-sync-conflict hidden><h2>Progress differs on another device.</h2><p>Both copies are safe. Choose which version should be kept in your account.</p><button type="button" data-sync-cloud>Use cloud version</button><button type="button" data-sync-device>Keep this device’s version</button></div>
     <section class="resume-card" aria-labelledby="current-title">
-      <div class="resume-card-label"><span class="eyebrow" data-current-label>YOUR CURRENT COURSE</span><span class="local-save-note" data-current-save><i></i> Stored on this device</span></div>
+      <div class="resume-card-label"><span class="eyebrow" data-current-label>READY WHEN YOU ARE</span><span class="local-save-note" data-current-save><i></i> Stored on this device</span></div>
       <div class="resume-card-body">
-        <div class="resume-card-copy"><h2 id="current-title" data-current-title>Choose your first course.</h2><p data-current-description>Start with a small goal and build your knowledge one lesson at a time.</p></div>
-        <a href={siteUrl("/paths/")} class="button button-dark" data-current-link>Browse courses</a>
+        <div class="resume-card-copy"><h2 id="current-title" data-current-title>Choose a topic or course.</h2><p data-current-description>Read about one concept on its own, or follow a guided course from start to finish.</p></div>
+        <a href={siteUrl("/topics/")} class="button button-dark" data-current-link>Browse subjects</a>
       </div>
       <div class="dashboard-progress" data-current-progress hidden>
         <div class="progress-meta"><span data-current-count>0 lessons</span><span data-current-percent>0%</span></div>
@@ -44,18 +49,18 @@ const model = JSON.stringify({
     </section>
 
     <div class="dashboard-stats" aria-label="Learning totals">
-      <div><strong data-count-lessons>0</strong><span>Lessons & chapters read</span></div>
+      <div><strong data-count-lessons>0</strong><span>Lessons completed · topics read</span></div>
       <div><strong data-count-challenges>0</strong><span>Challenges completed</span></div>
       <div><strong data-count-projects>0</strong><span>Projects completed</span></div>
     </div>
 
     <div class="dashboard-columns">
       <section class="dashboard-section">
-        <div class="dashboard-section-heading"><div><p class="eyebrow">For later</p><h2>Saved lessons</h2></div><a href={siteUrl("/paths/")} class="text-link">Find a lesson</a></div>
+        <div class="dashboard-section-heading"><div><p class="eyebrow">For later</p><h2>Saved learning</h2></div><a href={siteUrl("/topics/")} class="text-link">Find a topic</a></div>
         <div class="dashboard-list" data-saved-list></div>
       </section>
       <section class="dashboard-section">
-        <div class="dashboard-section-heading"><div><p class="eyebrow">Your checkpoints</p><h2>Completed reading</h2></div><a href={siteUrl("/paths/")} class="text-link">All courses</a></div>
+        <div class="dashboard-section-heading"><div><p class="eyebrow">Your reading</p><h2>Completed lessons & topics</h2></div><a href={siteUrl("/paths/")} class="text-link">All courses</a></div>
         <div class="dashboard-list" data-completed-list></div>
       </section>
     </div>

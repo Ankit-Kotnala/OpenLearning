@@ -9,10 +9,11 @@ import type { PracticeQuestion } from '../utils/practice-model';
 import type { NoteBlock } from './note-blocks';
 
 export type CurriculumLesson = { id: string; title: string; objectives: string[]; practice: string; referenceUrls: string[]; status: 'planned' };
-export type CurriculumCourse = { id: string; title: string; category: string; level: string; description: string; prerequisites: string[]; outcomes: string[]; modules: { id: string; title: string; lessons: CurriculumLesson[] }[] };
-// Historical JSON schema names these subject libraries "courses". The aliases below
-// express their product role; see docs/standards/topics-and-courses.md.
-export type SubjectLibrary = CurriculumCourse;
+export type CurriculumDomain = { id: string; title: string; category: string; level: string; description: string; prerequisites: string[]; outcomes: string[]; modules: { id: string; title: string; lessons: CurriculumLesson[] }[] };
+// Historical JSON schema names these subject areas "courses". Keep that type as an
+// input compatibility alias, and use TopicDomain in product code.
+export type CurriculumCourse = CurriculumDomain;
+export type TopicDomain = CurriculumDomain;
 export type StarterChapter = { id: string; courseId: string; title: string; summary: string; objectives: string[]; sections: { heading: string; paragraphs: string[]; notes?: NoteBlock[]; code?: { language: string; source: string; label?: string; output?: string } }[]; recap?: string[]; exercise: { prompt: string; solution: string }; references: { label: string; url: string }[]; status: 'draft' };
 export type LearningResource = { id: string; title: string; provider: string; url: string; courseIds: string[]; kind: string; rightsNote: string; redistribution: string; licenseUrl?: string };
 export type StudyGuide = {
@@ -23,9 +24,22 @@ export type StudyGuide = {
 };
 
 const records = <T>(value: unknown, key: string): T[] => Array.isArray(value) ? value as T[] : (value as Record<string, T[]>)[key];
-export const curriculumCourses = records<CurriculumCourse>(curriculumData, 'courses');
-export const subjectLibraries: SubjectLibrary[] = curriculumCourses;
+export const topicDomains: TopicDomain[] = records<TopicDomain>(curriculumData, 'courses');
 export const starterChapters = records<StarterChapter>(draftData, 'lessons');
+// A starter chapter is an authored, self-contained note. It remains attached to
+// its subject for browsing, but is not part of a required chapter sequence.
+export type TopicNote = StarterChapter & {
+  domainId: string;
+  curriculumLesson?: CurriculumLesson;
+  moduleTitle?: string;
+};
+export const topicNotes: TopicNote[] = starterChapters.flatMap(note => {
+  const domain = topicDomains.find(item => item.id === note.courseId);
+  if (!domain) return [];
+  const module = domain.modules.find(item => item.lessons.some(lesson => lesson.id === note.id));
+  const curriculumLesson = module?.lessons.find(lesson => lesson.id === note.id);
+  return [{ ...note, domainId: domain.id, curriculumLesson, moduleTitle: module?.title }];
+});
 export const learningResources = records<LearningResource>(resourceData, 'resources');
 export const studyGuides = records<StudyGuide>(guideData, 'guides');
 // JSON imports widen nested arrays, so restore the reviewed tuple contract here.
@@ -35,8 +49,4 @@ export const questionBank = [
   ...records<PracticeQuestion>(questionData, 'questions'),
   ...expandQuestionPacks(expandedQuestionPacks),
 ];
-export const courseQuestions = (courseId: string) => questionBank.filter(question => question.courseId === courseId);
-export const courseChapters = (courseId: string) => starterChapters.filter(chapter => chapter.courseId === courseId);
-export const courseResources = (courseId: string) => learningResources.filter(resource => resource.courseIds.includes(courseId));
-export const courseGuides = (courseId: string) => studyGuides.filter(guide => guide.courseId === courseId);
-export const plannedLessonCount = (course: CurriculumCourse) => course.modules.reduce((total, module) => total + module.lessons.length, 0);
+export const questionsForDomain = (domainId: string) => questionBank.filter(question => question.courseId === domainId);

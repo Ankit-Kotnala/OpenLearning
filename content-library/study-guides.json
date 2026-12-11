@@ -23,10 +23,10 @@
       "assessmentQuestions": 16,
       "glossaryTerms": 32,
       "references": 24,
-      "bytes": 1385553,
+      "bytes": 1385352,
       "sourceSha256": "432c70502681ec88c9cf56c5e9031d0fc416b2d073edf166d33b1319268857fe",
-      "renderingSha256": "dc8c78aa3afc30a37aa21ced7d82ac691ad4a03ba1d4165902e59ee3ab4951b0",
-      "pdfSha256": "0432abbcabba59f415b31f9959ad0d59128c96ea7176ca86d923c3c485fea979"
+      "renderingSha256": "e2178ed8741e0cd032faf6a9d6090424b8366d7ef74d1018ff7834530912afa7",
+      "pdfSha256": "a5ef2e07c925d68f330635c25ef053c3456d32eb310e4f61189e560b8c2c6f2a"
     },
     {
       "id": "java-study-guide",
@@ -49,10 +49,10 @@
       "assessmentQuestions": 16,
       "glossaryTerms": 36,
       "references": 34,
-      "bytes": 1447098,
+      "bytes": 1446898,
       "sourceSha256": "583960e41bc9a652291e46b813e4ee31da9394bc67aa7b848757535d4f756f66",
-      "renderingSha256": "dc8c78aa3afc30a37aa21ced7d82ac691ad4a03ba1d4165902e59ee3ab4951b0",
-      "pdfSha256": "98a1729bd39e87277a6e0635c7a2c2f93891cd94b56506bdbce8b07ee6e1434a"
+      "renderingSha256": "e2178ed8741e0cd032faf6a9d6090424b8366d7ef74d1018ff7834530912afa7",
+      "pdfSha256": "bf13656fb4967d7643beda3e02ebe77fafd4f2042e42749b3af418572eb60fc4"
     },
     {
       "id": "cpp-study-guide",
@@ -75,10 +75,10 @@
       "assessmentQuestions": 14,
       "glossaryTerms": 30,
       "references": 20,
-      "bytes": 1264279,
+      "bytes": 1264068,
       "sourceSha256": "9e7d606e6888fe5e555a1d00adb5a57488300ae358847fbdc0af2633eedd5a7b",
-      "renderingSha256": "dc8c78aa3afc30a37aa21ced7d82ac691ad4a03ba1d4165902e59ee3ab4951b0",
-      "pdfSha256": "e0e28d934253c9c9735ceaa492f04c9d857f7f53a4ad0e7731657b80de4e78b2"
+      "renderingSha256": "e2178ed8741e0cd032faf6a9d6090424b8366d7ef74d1018ff7834530912afa7",
+      "pdfSha256": "36220b5b3310cfbbe334a8ba05dfae3fffe45d3123f9dc5447ec6c754dfe5acb"
     },
     {
       "id": "aws-study-guide",
@@ -101,10 +101,10 @@
       "assessmentQuestions": 14,
       "glossaryTerms": 45,
       "references": 29,
-      "bytes": 1333746,
+      "bytes": 1333627,
       "sourceSha256": "13fc81849e1609f9e37c938526dac3dc25d477ca280034759d600f42db4d5048",
-      "renderingSha256": "dc8c78aa3afc30a37aa21ced7d82ac691ad4a03ba1d4165902e59ee3ab4951b0",
-      "pdfSha256": "484ee81ba8862e0c24284dacfaa436d91ccda2491857548ff223f9dfda79be88"
+      "renderingSha256": "e2178ed8741e0cd032faf6a9d6090424b8366d7ef74d1018ff7834530912afa7",
+      "pdfSha256": "df81abc15a2dbff05a4799a9971c564a4b3b38b22402bca6c929c613b6a510df"
     },
     {
       "id": "system-design-study-guide",
@@ -127,10 +127,10 @@
       "assessmentQuestions": 14,
       "glossaryTerms": 42,
       "references": 26,
-      "bytes": 1313644,
+      "bytes": 1313491,
       "sourceSha256": "789c922e715ea3892a1779b4e4405b2c4642c1d54c9be51067bac7e3cfcdc000",
-      "renderingSha256": "dc8c78aa3afc30a37aa21ced7d82ac691ad4a03ba1d4165902e59ee3ab4951b0",
-      "pdfSha256": "f5796bb1a1c41dd853dac363bf0790bc218e4be7db10c80a4a2665a431acb0b3"
+      "renderingSha256": "e2178ed8741e0cd032faf6a9d6090424b8366d7ef74d1018ff7834530912afa7",
+      "pdfSha256": "7ee2107f277148c9c5d60bb5f24f0a0912c376c37eb559f21c9f4a44c4cdbeb4"
     },
     {
       "id": "oop-study-guide",
@@ -153,10 +153,10 @@
       "assessmentQuestions": 15,
       "glossaryTerms": 32,
       "references": 16,
-      "bytes": 1277264,
+      "bytes": 1277022,
       "sourceSha256": "418d727e4d462068aab75624422aeb50e292609a25548ea20ee6e6a650bf81b7",
-      "renderingSha256": "dc8c78aa3afc30a37aa21ced7d82ac691ad4a03ba1d4165902e59ee3ab4951b0",
-      "pdfSha256": "89fb7c0c6aa50ba2f42c412cfd5c967a9ef04b82bfffa93576a457c1762f1327"
+      "renderingSha256": "e2178ed8741e0cd032faf6a9d6090424b8366d7ef74d1018ff7834530912afa7",
+      "pdfSha256": "643dde74f657f4cd333ad327bf10942bf20dbc0715b90bc39a871e4136b9abf6"
     },
     {
       "id": "computer-networks-study-guide",
@@ -179,10 +179,10 @@
       "assessmentQuestions": 14,
       "glossaryTerms": 35,
       "references": 33,
-      "bytes": 1385216,
+      "bytes": 1385240,
       "sourceSha256": "1bb904b33383f3babf7f0a5acaa4f69fdc839dd4cfc340b822d1dcc86c01b00e",
-      "renderingSha256": "dc8c78aa3afc30a37aa21ced7d82ac691ad4a03ba1d4165902e59ee3ab4951b0",
-      "pdfSha256": "0e0206168a4fcbbb94309069f1157ae0683ceb87e90bbc15f07602ecf2805637"
+      "renderingSha256": "e2178ed8741e0cd032faf6a9d6090424b8366d7ef74d1018ff7834530912afa7",
+      "pdfSha256": "ce62070b3af256f264b844ad064bd497370cfafe67d6bdd91532ef28ae6a4170"
     },
     {
       "id": "operating-systems-study-guide",
@@ -205,10 +205,10 @@
       "assessmentQuestions": 14,
       "glossaryTerms": 40,
       "references": 28,
-      "bytes": 1380672,
+      "bytes": 1380676,
       "sourceSha256": "b28d329cf245e6452d4808183a1e36f0caa1db8880e571b78a47060ba8c17398",
-      "renderingSha256": "dc8c78aa3afc30a37aa21ced7d82ac691ad4a03ba1d4165902e59ee3ab4951b0",
-      "pdfSha256": "b31fbacb9c83d18c7e0e5ad5c4838b863aba6753703cb280a5e98fbc21e0ee83"
+      "renderingSha256": "e2178ed8741e0cd032faf6a9d6090424b8366d7ef74d1018ff7834530912afa7",
+      "pdfSha256": "8da9cbc9902914de2bb40f3c289cab667a4f4522496da827603718312538e778"
     }
   ]
 }

@@ -7,8 +7,8 @@ import { bindSyncControls } from "./sync-ui";
 
 type DashboardModel = {
   paths: { slug: string; title: string; lessonSlugs: string[]; projectSlug: string; status: string }[];
-  lessons: { slug: string; title: string; duration: string; pathSlug: string; href?: string }[];
-  libraries: { id: string; title: string; chapters: { id: string; title: string; href: string }[]; questions: string[] }[];
+  lessons: { slug: string; title: string; duration: string; pathSlug: string }[];
+  topics: { id: string; legacyId: string; topicId: string; domainId: string; domainTitle: string; title: string; href: string }[];
   projects: { slug: string; title: string }[];
 };
 
@@ -20,6 +20,8 @@ if (modelElement && root) {
   bindSyncControls(root, signal);
   const model = JSON.parse(modelElement.textContent ?? "{}") as DashboardModel;
   const byLesson = new Map(model.lessons.map((lesson) => [lesson.slug, lesson]));
+  const byTopic = new Map(model.topics.map((topic) => [topic.id, topic]));
+  const byLegacyTopic = new Map(model.topics.map((topic) => [topic.legacyId, topic]));
   const byProject = new Map(model.projects.map((project) => [project.slug, project]));
 
   const appendLink = (container: HTMLElement, href: string, label: string, meta = "") => {
@@ -67,12 +69,17 @@ if (modelElement && root) {
         const lesson = byLesson.get(slug);
         return lesson ? model.paths.find((path) => path.slug === lesson.pathSlug) : undefined;
       }).find(Boolean);
-    const rememberedLibrary = model.libraries.find(course => course.id === progress.lastLibraryCourse);
-    const latestChapter = [...progress.completedLessons].reverse().find(id => id.startsWith('chapter-'));
-    const inferredLibrary = model.libraries.find(course => course.chapters.some(chapter => chapter.id === latestChapter))
-      ?? model.libraries.find(course => course.questions.some(id=>progress.completedChallenges.includes(id)));
-    const currentPath = progress.lastLearningKind === 'library' ? undefined : inferredPath;
-    const currentLibrary = progress.lastLearningKind === 'library' ? rememberedLibrary ?? inferredLibrary : currentPath ? undefined : inferredLibrary;
+    const latestTopic = [...progress.completedLessons].reverse().map(id => byTopic.get(id) ?? byLegacyTopic.get(id)).find(Boolean);
+    const oldLibraryTopicId = progress.lastLibraryCourse ? progress.libraryProgress[progress.lastLibraryCourse] : undefined;
+    const rememberedOldTopic = oldLibraryTopicId
+      ? model.topics.find(topic => topic.domainId === progress.lastLibraryCourse && topic.topicId === oldLibraryTopicId)
+      : undefined;
+    const currentPath = progress.lastLearningKind === 'library' || progress.lastLearningKind === 'topic' ? undefined : inferredPath;
+    const currentTopic = progress.lastLearningKind === 'topic'
+      ? byTopic.get(progress.lastTopic ?? '') ?? latestTopic
+      : progress.lastLearningKind === 'library'
+        ? rememberedOldTopic ?? latestTopic
+        : currentPath ? undefined : latestTopic;
 
     const title = root.querySelector<HTMLElement>("[data-current-title]");
     const description = root.querySelector<HTMLElement>("[data-current-description]");
@@ -106,54 +113,53 @@ if (modelElement && root) {
       if (track) track.setAttribute("aria-valuenow", String(percent));
       if (percentText) percentText.textContent = `${percent}%`;
       if (countText) countText.textContent = `${completedCount} of ${currentPath.lessonSlugs.length} lessons`;
-    } else if (currentLibrary) {
-      const read = currentLibrary.chapters.filter(chapter=>progress.completedLessons.includes(chapter.id)).length;
-      const next = currentLibrary.chapters.find(chapter=>!progress.completedLessons.includes(chapter.id));
-      const rememberedId = progress.libraryProgress[currentLibrary.id];
-      const remembered = currentLibrary.chapters.find(chapter => chapter.id === `chapter-${rememberedId}`);
-      const resume = remembered && !progress.completedLessons.includes(remembered.id) ? remembered : undefined;
-      const target = resume ?? next ?? remembered ?? currentLibrary.chapters[0];
-      const percentage = Math.round(read / Math.max(1,currentLibrary.chapters.length) * 100);
-      if (title) title.textContent = currentLibrary.title;
-      if (label) label.textContent = 'YOUR SUBJECT LIBRARY';
-      if (description) description.textContent = target ? `Continue reading “${target.title}”.` : 'You’ve read the available chapters. Put the concepts into practice.';
-      if (link) { link.href = siteUrl(target?.href ?? `/practice/?course=${currentLibrary.id}`); link.textContent = target ? 'Resume reading' : 'Practise questions'; }
-      if (progressBox) progressBox.hidden = false;
-      if (fill) fill.style.width = percentage + '%';
-      if (track) track.setAttribute('aria-valuenow',String(percentage));
-      if (percentText) percentText.textContent = percentage + '%';
-      if (countText) countText.textContent = `${read} of ${currentLibrary.chapters.length} chapters`;
+    } else if (currentTopic) {
+      if (title) title.textContent = currentTopic.title;
+      if (label) label.textContent = 'YOUR CURRENT TOPIC';
+      if (description) description.textContent = `Pick up your standalone note in ${currentTopic.domainTitle}.`;
+      if (link) { link.href = siteUrl(currentTopic.href); link.textContent = 'Continue reading'; }
+      if (progressBox) progressBox.hidden = true;
     } else {
-      if (title) title.textContent = "Choose your first course.";
+      if (title) title.textContent = "Choose a topic or course.";
       if (label) label.textContent = "READY WHEN YOU ARE";
-      if (description) description.textContent = "Start with a small goal and build your knowledge one lesson at a time.";
-      if (link) { link.href = siteUrl("/paths/"); link.textContent = "Browse courses"; }
+      if (description) description.textContent = "Read about one concept on its own, or follow a guided course from start to finish.";
+      if (link) { link.href = siteUrl("/topics/"); link.textContent = "Browse subjects"; }
       if (progressBox) progressBox.hidden = true;
     }
 
     const countLessons = root.querySelector<HTMLElement>("[data-count-lessons]");
     const countChallenges = root.querySelector<HTMLElement>("[data-count-challenges]");
     const countProjects = root.querySelector<HTMLElement>("[data-count-projects]");
-    if (countLessons) countLessons.textContent = String(progress.completedLessons.filter((slug) => byLesson.has(slug)).length);
+    if (countLessons) countLessons.textContent = String(progress.completedLessons.filter((slug) => byLesson.has(slug) || byTopic.has(slug) || byLegacyTopic.has(slug)).length);
     if (countChallenges) countChallenges.textContent = String(progress.completedChallenges.length);
     if (countProjects) countProjects.textContent = String(progress.completedProjects.filter((slug) => byProject.has(slug)).length);
 
     const savedList = root.querySelector<HTMLElement>("[data-saved-list]");
     if (savedList) {
-      const saved = progress.savedLessons.map((slug) => byLesson.get(slug)).filter((lesson): lesson is NonNullable<typeof lesson> => Boolean(lesson));
+      const saved = progress.savedLessons.map(slug => {
+        const lesson = byLesson.get(slug);
+        if (lesson) return { title: lesson.title, href: `/learn/${lesson.slug}/`, detail: lesson.duration };
+        const topic = byTopic.get(slug) ?? byLegacyTopic.get(slug);
+        return topic ? { title: topic.title, href: topic.href, detail: `${topic.domainTitle} · Topic` } : undefined;
+      }).filter((item): item is NonNullable<typeof item> => Boolean(item));
       if (saved.length) {
         savedList.replaceChildren();
-        saved.forEach((lesson) => appendLink(savedList, lesson.href ?? `/learn/${lesson.slug}/`, lesson.title, lesson.duration));
-      } else showEmpty(savedList, "Nothing saved yet.", "Bookmark a lesson and it will be waiting here.", "/paths/", "Browse courses");
+        saved.forEach(item => appendLink(savedList, item.href, item.title, item.detail));
+      } else showEmpty(savedList, "Nothing saved yet.", "Save a lesson or topic and it will be waiting here.", "/topics/", "Browse subjects");
     }
 
     const completedList = root.querySelector<HTMLElement>("[data-completed-list]");
     if (completedList) {
-      const completed = [...progress.completedLessons].reverse().map((slug) => byLesson.get(slug)).filter((lesson): lesson is NonNullable<typeof lesson> => Boolean(lesson));
+      const completed = [...progress.completedLessons].reverse().map(slug => {
+        const lesson = byLesson.get(slug);
+        if (lesson) return { title: lesson.title, href: `/learn/${lesson.slug}/`, detail: 'Lesson completed' };
+        const topic = byTopic.get(slug) ?? byLegacyTopic.get(slug);
+        return topic ? { title: topic.title, href: topic.href, detail: `${topic.domainTitle} · Topic read` } : undefined;
+      }).filter((item): item is NonNullable<typeof item> => Boolean(item));
       if (completed.length) {
         completedList.replaceChildren();
-        completed.slice(0, 5).forEach((lesson) => appendLink(completedList, lesson.href ?? `/learn/${lesson.slug}/`, lesson.title, "Completed"));
-      } else showEmpty(completedList, "Your first checkpoint is waiting.", "Mark a lesson complete to see it here.", "/paths/", "Choose a course");
+        completed.slice(0, 5).forEach(item => appendLink(completedList, item.href, item.title, item.detail));
+      } else showEmpty(completedList, "Your reading list will grow here.", "Mark a lesson or topic as read to see it here.", "/topics/", "Choose a subject");
     }
 
     const projectList = root.querySelector<HTMLElement>("[data-project-list]");
