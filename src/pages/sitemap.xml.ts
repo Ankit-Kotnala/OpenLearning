@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
-import { curriculumCourses, studyGuides } from "../data/library";
+import { studyGuides } from "../data/library";
+import { topicProducts } from "../data/catalog";
 import { lessons, paths, projects } from "../data/learning";
 import { canonicalUrl } from "../utils/seo";
 
@@ -22,9 +23,9 @@ const contentPages = [
   ...lessons.map((lesson) => `/learn/${lesson.slug}/`),
   ...projects.map((project) => `/projects/${project.slug}/`),
   ...studyGuides.flatMap((guide) => guide.htmlHref ? [guide.htmlHref] : []),
-  ...curriculumCourses.flatMap((course) => [
-    `/courses/${course.id}/`,
-    ...course.modules.flatMap((module) => module.lessons.map((lesson) => `/courses/${course.id}/${lesson.id}/`)),
+  ...topicProducts.flatMap((topic) => [
+    `/topics/${topic.id}/`,
+    ...topic.modules.flatMap((module) => module.lessons.map((chapter) => `/topics/${topic.id}/${chapter.id}/`)),
   ]),
 ];
 

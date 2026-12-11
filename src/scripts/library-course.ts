@@ -23,7 +23,7 @@ onPageLoad(signal => {
       const done = completed.includes('chapter-' + lessonId);
       if (done) read++;
       const label = lesson.closest<HTMLElement>('[data-curriculum-topic]')?.querySelector<HTMLElement>('[data-library-lesson-status]');
-      if (label) label.textContent = done ? 'Read ✓' : label.dataset.expandedReading === 'true' ? 'Expanded reading · Ready' : 'Lesson guide · Ready';
+      if (label) label.textContent = done ? 'Read ✓' : label.dataset.expandedReading === 'true' ? 'Expanded chapter · Ready' : 'Chapter outline · Ready';
     });
     const rememberedId = progressState.libraryProgress[courseId];
     const remembered = lessons.find(lesson => lesson.dataset.libraryLesson === rememberedId);
@@ -34,10 +34,10 @@ onPageLoad(signal => {
     const action = root.querySelector<HTMLAnchorElement>('[data-library-continue]');
     if (action && target) {
       action.href = target.href;
-      action.textContent = read === lessons.length && lessons.length ? 'Review course' : started ? 'Resume course' : 'Start course';
+      action.textContent = read === lessons.length && lessons.length ? 'Review chapters' : started ? 'Resume reading' : 'Explore chapters';
     }
     const progress = root.querySelector<HTMLElement>('[data-library-progress]');
-    if (progress) progress.textContent = read ? `${read} of ${lessons.length} lessons completed` : progress.dataset.defaultText ?? 'Choose a lesson to begin.';
+    if (progress) progress.textContent = read ? `${read} of ${lessons.length} chapters read` : progress.dataset.defaultText ?? 'Choose a chapter to begin.';
   };
   const search = root.querySelector<HTMLInputElement>('[data-curriculum-search]');
   const modules = [...root.querySelectorAll<HTMLDetailsElement>('[data-curriculum-module]')];

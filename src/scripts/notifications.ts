@@ -83,16 +83,16 @@ function setFollowButton(button: HTMLButtonElement): void {
   if (!contentId.test(courseId)) return;
   const signedIn = Boolean(accountKey());
   const following = signedIn && settings.followedCourses.includes(courseId);
-  const label = following ? "Following course updates" : "Notify me about course updates";
+  const label = following ? "Following topic updates" : "Notify me about topic updates";
   button.setAttribute("aria-label", label);
   button.title = label;
   button.setAttribute("aria-pressed", String(following));
   const note = document.querySelector<HTMLElement>(`[data-follow-note="${courseId}"]`);
   if (note) note.textContent = !signedIn
-    ? "Sign in to get course update notifications."
+    ? "Sign in to get topic update notifications."
     : following
-      ? "You’ll see new lessons and practice for this course in Course updates."
-      : "Get an in-app notice when new lessons or practice are added.";
+      ? "You’ll see new chapters and practice for this topic in Learning updates."
+      : "Get an in-app notice when new chapters or practice are added.";
 }
 
 function render(): void {
@@ -103,7 +103,7 @@ function render(): void {
     countBadge.textContent = unread.length > 9 ? "9+" : String(unread.length);
     countBadge.hidden = unread.length === 0;
   }
-  if (trigger) trigger.setAttribute("aria-label", unread.length ? `Course updates, ${unread.length} unread` : "Course updates");
+  if (trigger) trigger.setAttribute("aria-label", unread.length ? `Learning updates, ${unread.length} unread` : "Learning updates");
 
   const mobileCount = document.querySelector<HTMLElement>("[data-mobile-notification-count]");
   if (mobileCount) {
@@ -121,17 +121,17 @@ function render(): void {
       const empty = document.createElement("div");
       empty.className = "notification-empty";
       const heading = document.createElement("strong");
-      heading.textContent = settings.followedCourses.length ? "No updates yet." : "Follow a course to stay in the loop.";
+      heading.textContent = settings.followedCourses.length ? "No updates yet." : "Follow a course or topic to stay in the loop.";
       const copy = document.createElement("p");
       copy.textContent = settings.followedCourses.length
-        ? "New lessons and practice will show up here when they’re published."
-        : "Choose a course and follow its updates. New learning will be easy to find here.";
+        ? "New lessons, chapters, and practice will show up here when they’re published."
+        : "Follow a course or topic. New learning will be easy to find here.";
       empty.append(heading, copy);
       if (!settings.followedCourses.length) {
         const browse = document.createElement("a");
         browse.href = siteUrl("/paths/");
         browse.className = "notification-browse";
-        browse.textContent = "Browse courses →";
+        browse.textContent = "Explore learning →";
         empty.append(browse);
       }
       list.append(empty);

@@ -3,7 +3,7 @@ import { repositoryUrl } from "../data/community";
 import { siteUrl } from "../utils/paths";
 
 const pathname = Astro.url.pathname;
-const topicRoutes = ["/topics/", "/paths/", "/courses/", "/learn/", "/practice/", "/projects/", "/search/"];
+const topicRoutes = ["/topics/", "/paths/", "/learn/", "/practice/", "/projects/", "/search/"];
 const topicsActive = topicRoutes.some((route) => pathname.startsWith(siteUrl(route)));
 const guidesActive = pathname.startsWith(siteUrl("/study-guides/"));
 const contributeActive = pathname.startsWith(siteUrl("/contribute/")) || pathname.startsWith(siteUrl("/contributors/"));

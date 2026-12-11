@@ -1,5 +1,6 @@
-import { getPath, lessons, paths, topics } from "./learning";
-import { curriculumCourses, starterChapters, studyGuides } from './library';
+import { getPath, lessons } from "./learning";
+import { starterChapters, studyGuides } from './library';
+import { courseProducts, topicProducts } from './catalog';
 
 // Keep the full search page and the landing-page suggestions in sync as the library grows.
 export const searchEntries = [
@@ -13,7 +14,7 @@ export const searchEntries = [
     external: false,
     search: [lesson.title, lesson.summary, lesson.prerequisite, ...(lesson.objectives ?? []), getPath(lesson.pathSlug)?.title, ...lesson.sections.flatMap((section) => [section.heading, ...(Array.isArray(section.body) ? section.body : [section.body])])].join(" ").toLowerCase(),
   })),
-  ...paths.map((path) => ({
+  ...courseProducts.map((path) => ({
     title: path.title,
     description: path.description,
     type: "Course",
@@ -22,25 +23,16 @@ export const searchEntries = [
     external: false,
     search: `${path.title} ${path.category} ${path.description} ${path.skills.join(" ")}`.toLowerCase(),
   })),
-  ...topics.map((topic) => ({
-    title: topic.name,
-    description: topic.description,
-    type: "Topic",
-    href: topic.courseHref ?? (topic.pathSlug ? `/paths/${topic.pathSlug}/` : topic.resource ?? "/contribute/"),
-    context: topic.courseHref ? 'Learning library' : topic.pathSlug ? topic.category : topic.resource ? "External resource" : "Coming soon · suggest this topic",
-    external: !topic.courseHref && !topic.pathSlug && Boolean(topic.resource),
-    search: `${topic.name} ${topic.category} ${topic.description}`.toLowerCase(),
-  })),
-  ...curriculumCourses.map(course => ({ title: course.title, description: course.description, type: 'Library', href: `/courses/${course.id}/`, context: 'Curriculum & references', external: false, search: [course.title,course.description, ...course.modules.flatMap(module => module.lessons.map(lesson => lesson.title))].join(' ').toLowerCase() })),
-  ...curriculumCourses.flatMap(course => course.modules.flatMap(module => module.lessons.map(lesson => {
+  ...topicProducts.map(topic => ({ title: topic.title, description: topic.description, type: 'Topic', href: `/topics/${topic.id}/`, context: 'Subject library · chapters in any order', external: false, search: [topic.title,topic.description, ...topic.modules.flatMap(module => module.lessons.map(lesson => lesson.title))].join(' ').toLowerCase() })),
+  ...topicProducts.flatMap(course => course.modules.flatMap(module => module.lessons.map(lesson => {
     const chapter = starterChapters.find(item => item.courseId === course.id && item.id === lesson.id);
     const description = chapter?.summary ?? lesson.practice;
     return {
       title: lesson.title,
       description,
-      type: chapter ? 'Chapter' : 'Course lesson',
-      href: `/courses/${course.id}/${lesson.id}/`,
-      context: `${course.title} · ${module.title}`,
+      type: 'Topic chapter',
+      href: `/topics/${course.id}/${lesson.id}/`,
+      context: `${course.title} subject library · ${module.title}`,
       external: false,
       search: [course.title, module.title, lesson.title, description, ...lesson.objectives, lesson.practice].join(' ').toLowerCase(),
     };

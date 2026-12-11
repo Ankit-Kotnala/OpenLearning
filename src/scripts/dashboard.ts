@@ -116,13 +116,13 @@ if (modelElement && root) {
       const percentage = Math.round(read / Math.max(1,currentLibrary.chapters.length) * 100);
       if (title) title.textContent = currentLibrary.title;
       if (label) label.textContent = 'YOUR SUBJECT LIBRARY';
-      if (description) description.textContent = target ? `Continue with “${target.title}”.` : 'You’ve read the available lessons. Put the concepts into practice.';
-      if (link) { link.href = siteUrl(target?.href ?? `/practice/?course=${currentLibrary.id}`); link.textContent = target ? 'Resume course' : 'Practise questions'; }
+      if (description) description.textContent = target ? `Continue reading “${target.title}”.` : 'You’ve read the available chapters. Put the concepts into practice.';
+      if (link) { link.href = siteUrl(target?.href ?? `/practice/?course=${currentLibrary.id}`); link.textContent = target ? 'Resume reading' : 'Practise questions'; }
       if (progressBox) progressBox.hidden = false;
       if (fill) fill.style.width = percentage + '%';
       if (track) track.setAttribute('aria-valuenow',String(percentage));
       if (percentText) percentText.textContent = percentage + '%';
-      if (countText) countText.textContent = `${read} of ${currentLibrary.chapters.length} lessons`;
+      if (countText) countText.textContent = `${read} of ${currentLibrary.chapters.length} chapters`;
     } else {
       if (title) title.textContent = "Choose your first course.";
       if (label) label.textContent = "READY WHEN YOU ARE";

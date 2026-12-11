@@ -11,7 +11,7 @@
  *   courseId: "python",
  *   title: "File handling: new worked examples",
  *   summary: "Practice reading, writing, and safely closing files.",
- *   href: "/courses/python/",
+ *   href: "/topics/python/",
  *   publishedAt: "2026-12-04",
  * }
  */

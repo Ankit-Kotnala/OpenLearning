@@ -1,0 +1,88 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import GlossaryParagraph from '../../../components/GlossaryParagraph.astro';
+import NoteBlocks from '../../../components/NoteBlocks.astro';
+import StudyCode from '../../../components/StudyCode.astro';
+import { annotatePythonParagraphs } from '../../../utils/python-glossary';
+import { starterChapters, curriculumCourses, courseQuestions, type CurriculumCourse, type CurriculumLesson, type StarterChapter } from '../../../data/library';
+import { siteUrl } from '../../../utils/paths';
+import { repositoryUrl } from '../../../data/community';
+import { compactCourseLabel, contextualTitle } from '../../../utils/seo';
+
+type SubjectChapterPath = { course: CurriculumCourse; lesson?: CurriculumLesson; chapter?: StarterChapter };
+export function getStaticPaths() {
+  const topics: SubjectChapterPath[] = curriculumCourses.flatMap(course => course.modules.flatMap(module => module.lessons.map(lesson => ({
+    course,
+    lesson,
+    chapter: starterChapters.find(item => item.courseId === course.id && item.id === lesson.id),
+  }))));
+  const known = new Set(topics.map(item => `${item.course.id}/${item.lesson?.id}`));
+  const additional: SubjectChapterPath[] = starterChapters.flatMap(chapter => {
+    if (known.has(`${chapter.courseId}/${chapter.id}`)) return [];
+    const course = curriculumCourses.find(item => item.id === chapter.courseId);
+    return course ? [{ course, chapter }] : [];
+  });
+  return [...topics, ...additional].map(({ course, lesson, chapter }) => ({
+    params: { topic: course.id, chapter: lesson?.id ?? chapter?.id ?? '' },
+    props: { course, lesson, chapter },
+  }));
+}
+
+const { course, lesson, chapter } = Astro.props as SubjectChapterPath;
+const courseTopics = course.modules.flatMap(module => module.lessons);
+const currentTopic = lesson ?? courseTopics.find(item => item.id === chapter?.id);
+if (!currentTopic && !chapter) throw new Error(`No course lesson found for ${course.id}`);
+const topicId = currentTopic?.id ?? chapter!.id;
+const title = chapter?.title ?? currentTopic?.title ?? course.title;
+const summary = chapter?.summary ?? `Build a clear mental model of ${title.toLowerCase()} through the chapter goals, a focused practice prompt, and its primary source.`;
+const objectives = chapter?.objectives ?? currentTopic?.objectives ?? [];
+const topicIndex = courseTopics.findIndex(item => item.id === topicId);
+const previous = topicIndex > 0 ? courseTopics[topicIndex - 1] : undefined;
+const next = topicIndex >= 0 ? courseTopics[topicIndex + 1] : undefined;
+const references = chapter?.references ?? (currentTopic?.referenceUrls ?? []).map((url, index) => ({ label: `Primary reference ${index + 1}`, url }));
+const minutes = Math.max(3, Math.ceil((chapter?.sections.flatMap(section => section.paragraphs).join(' ') ?? summary).split(/\s+/).length / 180));
+const guideStatus = chapter ? 'Expanded chapter' : 'Chapter outline';
+const paragraphStarts = chapter?.sections.map((_, index) => chapter.sections.slice(0, index).reduce((sum, section) => sum + section.paragraphs.length, 0)) ?? [];
+const glossaryParagraphs = course.id === 'python' && chapter ? annotatePythonParagraphs(chapter.sections.flatMap(section => section.paragraphs)) : [];
+---
+
+<SiteLayout title={contextualTitle(title, `${compactCourseLabel(course.id, course.title)} topic chapter`)} description={summary} breadcrumbs={[{ label: 'Topics', href: '/topics/' }, { label: course.title, href: `/topics/${course.id}/` }, { label: title }]}>
+  <div class="shell lesson-shell reading-workspace" data-reading-workspace data-topic-reading data-reading-progress-id={`chapter-${topicId}`} data-reading-course-id={course.id} data-reading-lesson-id={topicId}>
+    <div class="lesson-topline"><Breadcrumbs items={[{ label: 'Topics', href: '/topics/' }, { label: course.title, href: `/topics/${course.id}/` }, { label: title }]} /></div>
+    <div class="lesson-workspace">
+      <div class="lesson-navigation">
+        <button class="lesson-navigation-toggle" type="button" data-lesson-nav-toggle data-topic-navigation aria-controls="lesson-course-navigation" aria-expanded="true" aria-label="Collapse topic navigation" title="Collapse topic navigation" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 4v16m7-11-3 3 3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <aside id="lesson-course-navigation" class="lesson-rail" aria-label="Topic chapters">
+          <a class="lesson-rail-course" href={siteUrl(`/topics/${course.id}/`)}><span class="rail-back" aria-hidden="true">&#8592;</span><span><small>SUBJECT LIBRARY</small><strong>{course.title}</strong></span></a>
+          <div class="lesson-rail-progress"><span>{courseTopics.length} chapters</span></div>
+          <ol class="lesson-rail-list">{courseTopics.map((item, itemIndex) => <li class:list={['lesson-rail-item', { 'is-current': item.id === topicId }]}><a href={siteUrl(`/topics/${course.id}/${item.id}/`)} aria-current={item.id === topicId ? 'step' : undefined}><span class="rail-step-number">{String(itemIndex + 1).padStart(2, '0')}</span><span class="rail-step-copy"><strong>{item.title}</strong></span></a>{item.id === topicId && chapter && <ul class="lesson-section-links" aria-label="Sections in this chapter">{chapter.sections.map((section, sectionIndex) => <li><a href={`#section-${sectionIndex + 1}`}>{section.heading}</a></li>)}</ul>}</li>)}</ol>
+        </aside>
+      </div>
+      <details class="lesson-mobile-navigation"><summary><span>Topic chapters</span><span>Chapter {topicIndex + 1} of {courseTopics.length}</span></summary><a class="lesson-mobile-overview" href={siteUrl(`/topics/${course.id}/`)}>Subject library overview</a><ol class="lesson-rail-list">{courseTopics.map((item, itemIndex) => <li class:list={['lesson-rail-item', { 'is-current': item.id === topicId }]}><a href={siteUrl(`/topics/${course.id}/${item.id}/`)} aria-current={item.id === topicId ? 'step' : undefined}><span class="rail-step-number">{String(itemIndex + 1).padStart(2, '0')}</span><span class="rail-step-copy"><strong>{item.title}</strong></span></a></li>)}</ol></details>
+      <div class="lesson-content-layout"><article class="lesson-reading research-article">
+        <div class="lesson-heading-row"><div><p class="eyebrow">{course.category} <span>&#183;</span> Chapter {String(topicIndex + 1).padStart(2, '0')}</p><h1>{title}</h1></div><div class="lesson-heading-actions"><a class="lesson-edit-link" href={`${repositoryUrl}/edit/main/content-library/lesson-drafts.json`} target="_blank" rel="noreferrer">Edit chapter</a><button class="lesson-focus-button" type="button" data-reading-focus data-focus-icon aria-label="Enter focus mode" title="Enter focus mode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.7"/></svg></button></div></div>
+        <p class="lesson-summary">{summary}</p><div class="lesson-meta"><span>{minutes} min read</span><span>{guideStatus}</span><span class="chapter-text-controls"><button type="button" data-reading-smaller aria-label="Decrease text size">A&#8722;</button><button type="button" data-reading-larger aria-label="Increase text size">A+</button></span></div>
+        <div class="objectives-card" id="learning-goals"><strong>In this chapter</strong><ul>{objectives.map(objective => <li><span class="check-mark" aria-hidden="true">&#10003;</span>{objective}</li>)}</ul></div>
+        <div class="lesson-body">
+        {chapter ? <>
+          {chapter.sections.map((section,index) => <section id={`section-${index + 1}`} class="lesson-section"><h2>{section.heading}</h2>{section.paragraphs.map((paragraph, paragraphIndex) => course.id === 'python' ? <GlossaryParagraph parts={glossaryParagraphs[paragraphStarts[index] + paragraphIndex]} prefix={`glossary-${index}-${paragraphIndex}`} /> : <p>{paragraph}</p>)}<NoteBlocks blocks={section.notes} prefix={`chapter-${index}`} />{section.code && <StudyCode {...section.code} />}</section>)}
+          <section id="try-it" class="exercise-card"><div class="check-title">Practice</div><h2>Try it yourself</h2><p>{chapter.exercise.prompt}</p><details class="research-module"><summary>Show a possible solution</summary><p class="research-solution">{chapter.exercise.solution}</p></details></section>
+          {chapter.recap && <section id="recap" class="lesson-section"><h2>Remember</h2><ul class="study-note-list">{chapter.recap.map(item => <li>{item}</li>)}</ul></section>}
+        </> : <>
+          <section id="lesson-guide" class="lesson-section"><h2>Build the idea</h2><p>This chapter belongs to the {course.title} subject library. You can explore it on its own or connect it with any other chapter that interests you.</p><p>Use a small example you can inspect step by step. If a term or step feels unclear, note the exact point and compare it with the primary reference below.</p></section>
+          <section id="practice" class="exercise-card"><h2>Put it into practice</h2><p>{currentTopic?.practice ?? 'Write down one question this lesson helped you answer, then explain your reasoning in a short example.'}</p><p>Try the prompt before opening the next lesson. A brief attempt helps reveal which part you understand and which part needs another explanation.</p></section>
+        </>}
+        <section id="chapter-practice" class="check-card"><h2>Check your understanding</h2><p>Try {courseQuestions(course.id).length} questions across {course.title.toLowerCase()}. Read each explanation and revisit anything that needs another pass.</p><a class="button button-outline" href={siteUrl(`/practice/?course=${course.id}`)}>Practise this topic</a></section>
+        <section id="sources" class="lesson-section"><h2>Go to the source</h2><p>Use these primary references to check details and explore the topic further.</p><ul class="reading-sources">{references.map(reference => <li><a href={reference.url} target="_blank" rel="noreferrer">{reference.label}</a></li>)}</ul></section>
+        <div class="reading-completion lesson-actions"><button class="button button-dark" type="button" data-reading-complete>Mark chapter as read</button><p>Saved in this browser. Signed-in progress syncs to your account.</p></div>
+        <nav class="reading-next" aria-label="Continue reading">{previous ? <a href={siteUrl(`/topics/${course.id}/${previous.id}/`)}><small>Previous chapter</small><strong>{previous.title}</strong></a> : <a href={siteUrl(`/topics/${course.id}/`)}><small>Subject library</small><strong>{course.title}</strong></a>}{next ? <a href={siteUrl(`/topics/${course.id}/${next.id}/`)}><small>Next chapter</small><strong>{next.title}</strong></a> : <a href={siteUrl(`/practice/?course=${course.id}`)}><small>Keep learning</small><strong>Practise this topic</strong></a>}</nav>
+        <footer class="research-credits"><p>{chapter ? 'Original learning material · CC BY-SA 4.0. This community draft is open for review.' : 'Topic chapter guide · Start with the goals, practice prompt, and primary source.'}</p><a href={`${repositoryUrl}/edit/main/content-library/lesson-drafts.json`} target="_blank" rel="noreferrer">Improve this chapter on GitHub</a></footer>
+        </div>
+      </article>
+      <aside class="lesson-guide" aria-label="In this chapter"><p class="lesson-guide-label">CHAPTER GUIDE</p><p class="lesson-guide-meta">Chapter {topicIndex + 1} of {courseTopics.length} <span aria-hidden="true">&#183;</span> {minutes} min read</p><nav aria-label="Jump to a section"><h2>On this page</h2><ol>{chapter ? chapter.sections.map((section,index) => <li><a href={`#section-${index + 1}`}>{section.heading}</a></li>) : <li><a href="#lesson-guide">Build the idea</a></li>}</ol><ul class="lesson-guide-practice"><li><a href={chapter ? '#try-it' : '#practice'}>Practice</a></li>{chapter?.recap && <li><a href="#recap">Remember</a></li>}<li><a href="#sources">References</a></li></ul></nav>{next && <div class="lesson-guide-next"><span>UP NEXT</span><a href={siteUrl(`/topics/${course.id}/${next.id}/`)}>{next.title} &#8594;</a></div>}</aside>
+      </div>
+    </div>
+  </div>
+  <script>import '../../../scripts/reading-experience'; import '../../../scripts/lesson-navigation'; import '../../../scripts/glossary';</script>
+</SiteLayout>
