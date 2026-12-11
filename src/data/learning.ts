@@ -94,6 +94,9 @@ export const paths: LearningPath[] = [
   },
 ];
 
+// A path is the canonical guided-course product; subject libraries live in library.ts.
+export const guidedCourses = paths;
+
 const lessonModules = import.meta.glob<{ default: Lesson }>("../content/lessons/*.ts", { eager: true });
 export const lessons: Lesson[] = Object.entries(lessonModules).map(([file, module]) => {
   const lesson = module.default;
@@ -138,17 +141,19 @@ for (const lesson of lessons) {
   }
 }
 
-export const topics = [
+// Discovery suggestions are not catalog products. Catalog pages use topicProducts/
+// courseProducts from data/catalog.ts to avoid listing placeholders or duplicates.
+export const discoverySuggestions = [
   { name: "Web development", category: "Build for the web", level: "Beginner" as Level, status: "complete" as ContentStatus, description: "HTML, CSS, JavaScript, accessibility, and responsive interfaces.", resource: "https://developer.mozilla.org/en-US/docs/Learn_web_development", pathSlug: "build-your-first-web-app" },
   { name: "JavaScript", category: "Web development", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "Add interactivity to web pages using JavaScript.", resource: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide", pathSlug: "build-your-first-web-app" },
-  { name: "Java", category: "Programming languages", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "Java starter chapters, exercises, a learning sequence, and official references.", courseHref: "/courses/java/" },
-  { name: "C++", category: "Programming languages", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "Types, functions, memory, ownership, and modern C++ practices.", courseHref: "/courses/cpp/" },
-  { name: "AWS", category: "Cloud infrastructure", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "Cloud fundamentals, identity, networking, storage, and architecture.", courseHref: "/courses/aws/" },
-  { name: "System design", category: "Architecture", level: "Intermediate" as Level, status: "preview" as ContentStatus, description: "Requirements, data flow, scaling, reliability, and architectural tradeoffs.", courseHref: "/courses/system-design/" },
-  { name: "Object-oriented programming", category: "Programming foundations", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "OOP and OOPS: objects, encapsulation, composition, interfaces, and polymorphism.", courseHref: "/courses/oop/" },
-  { name: "Computer networks", category: "Computer science", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "Packets, addressing, routing, DNS, TCP, HTTP, and network troubleshooting.", courseHref: "/courses/computer-networks/" },
-  { name: "Operating systems", category: "Computer science", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "Processes, threads, scheduling, virtual memory, concurrency, and file systems.", courseHref: "/courses/operating-systems/" },
-  { name: "Data structures & algorithms", category: "Computer science", level: "Beginner" as Level, status: "curated" as ContentStatus, description: "DSA learning sequence, practice tasks, and authoritative references.", courseHref: "/courses/dsa/" },
+  { name: "Java", category: "Programming languages", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "Java reference chapters, practice, and official sources.", topicHref: "/topics/java/" },
+  { name: "C++", category: "Programming languages", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "Types, functions, memory, ownership, and modern C++ practices.", topicHref: "/topics/cpp/" },
+  { name: "AWS", category: "Cloud infrastructure", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "Cloud fundamentals, identity, networking, storage, and architecture.", topicHref: "/topics/aws/" },
+  { name: "System design", category: "Architecture", level: "Intermediate" as Level, status: "preview" as ContentStatus, description: "Requirements, data flow, scaling, reliability, and architectural tradeoffs.", topicHref: "/topics/system-design/" },
+  { name: "Object-oriented programming", category: "Programming foundations", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "OOP and OOPS: objects, encapsulation, composition, interfaces, and polymorphism.", topicHref: "/topics/oop/" },
+  { name: "Computer networks", category: "Computer science", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "Packets, addressing, routing, DNS, TCP, HTTP, and network troubleshooting.", topicHref: "/topics/computer-networks/" },
+  { name: "Operating systems", category: "Computer science", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "Processes, threads, scheduling, virtual memory, concurrency, and file systems.", topicHref: "/topics/operating-systems/" },
+  { name: "Data structures & algorithms", category: "Computer science", level: "Beginner" as Level, status: "curated" as ContentStatus, description: "DSA subject chapters, practice tasks, and authoritative references.", topicHref: "/topics/dsa/" },
   { name: "Python", category: "Python & data", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "Readable programming basics, automation, data work, and beyond.", resource: "https://docs.python.org/3/tutorial/", pathSlug: "python-and-data-foundations" },
   { name: "Data analysis", category: "Python & data", level: "Beginner" as Level, status: "curated" as ContentStatus, description: "Ask useful questions, inspect data, and communicate what you find.", resource: "https://www.kaggle.com/learn" },
   { name: "AI foundations", category: "AI & machine learning", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "Understand modern AI, its limits, evaluation, and responsible use.", resource: "https://huggingface.co/learn", pathSlug: "ai-foundations-and-applications" },

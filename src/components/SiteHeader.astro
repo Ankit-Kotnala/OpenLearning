@@ -1,66 +1,56 @@
 ---
 import { siteUrl } from "../utils/paths";
-import { curriculumCourses, courseQuestions, plannedLessonCount, questionBank, studyGuides } from "../data/library";
+import { questionBank, studyGuides } from "../data/library";
+import { courseProducts, topicProducts } from "../data/catalog";
 import { projects } from "../data/learning";
 
 const pathname = Astro.url.pathname;
-const isActive = (href: string) => pathname.startsWith(siteUrl(href)) || (href === '/paths/' && pathname.startsWith(siteUrl('/courses/')));
-const courseById = (id: string) => curriculumCourses.find((course) => course.id === id);
-const courseCard = (id: string) => {
-  const course = courseById(id);
-  if (!course) return null;
-  const chapters = plannedLessonCount(course);
-  const questions = courseQuestions(course.id).length;
-  return {
-    title: course.title,
-    detail: `${chapters} chapters · ${questions} practice ${questions === 1 ? 'question' : 'questions'}`,
-    href: `/courses/${course.id}/`,
-  };
-};
+const isActive = (href: string) => pathname.startsWith(siteUrl(href));
+const topicCatalog = topicProducts.map((topic) => ({
+    title: topic.title,
+    detail: `${topic.category} · ${topic.modules.reduce((count, module) => count + module.lessons.length, 0)} chapters`,
+    href: `/topics/${topic.id}/`,
+  }));
+const courseCatalog = courseProducts.map((course) => ({ title: course.title, detail: `${course.category} · ${course.duration}`, href: `/paths/${course.slug}/` }));
 
 const menuItems = [
   {
     id: 'topics', href: '/topics/', label: 'Topics', eyebrow: 'Find your next idea',
     heading: 'Explore by subject',
-    description: 'Browse the concepts, tools, and foundations behind the technology you use.',
-    cta: 'Browse all topics', ctaHref: '/topics/',
-    links: [
-      { title: 'Python & data', detail: 'Programming, automation, and analysis', href: '/topics/?q=Python' },
-      { title: 'Programming languages', detail: 'Java, C++, JavaScript, and more', href: '/topics/?q=Java' },
-      { title: 'Cloud & infrastructure', detail: 'AWS, DevOps, and security', href: '/topics/?q=AWS' },
-      { title: 'Computer science', detail: 'Algorithms, systems, and networks', href: '/topics/?q=computer+science' },
-    ],
+    description: 'Explore subject libraries through independent chapters, concepts, and practice. Start with whatever you need.',
+    cta: `Browse all ${topicCatalog.length} topics`, ctaHref: '/topics/', catalog: true,
+    links: topicCatalog,
   },
   {
     id: 'courses', href: '/paths/', label: 'Courses', eyebrow: 'Learn step by step',
     heading: 'Choose a course',
-    description: 'Follow a guided path or open a subject library and learn at your own pace.',
-    cta: 'Browse all courses', ctaHref: '/paths/',
-    links: ['python', 'java', 'aws', 'dsa'].map(courseCard).filter((item) => item !== null),
+    description: 'Follow an ordered set of lessons toward clear outcomes, with a project or checkpoint to apply what you learn.',
+    cta: `Browse all ${courseCatalog.length} courses`, ctaHref: '/paths/', catalog: true,
+    links: courseCatalog,
   },
   {
     id: 'practice', href: '/practice/', label: 'Practice', eyebrow: 'Make it stick',
     heading: 'Learn by doing',
     description: 'Check your understanding, work through a study guide, or practise as you follow a course.',
-    cta: 'Start practising', ctaHref: '/practice/',
+    cta: 'Start practising', ctaHref: '/practice/', catalog: false,
     links: [
       { title: 'Practice questions', detail: `${questionBank.length} questions with explanations`, href: '/practice/' },
       { title: 'Study guides', detail: `${studyGuides.length} guides for focused reading`, href: '/study-guides/' },
-      { title: 'Course exercises', detail: 'Apply ideas as you move through a course', href: '/paths/' },
+      { title: 'Course lessons', detail: 'Apply ideas as you follow a guided sequence', href: '/paths/' },
     ],
   },
   {
     id: 'projects', href: '/projects/', label: 'Projects', eyebrow: 'Build something real',
     heading: 'Turn learning into making',
     description: 'Start with a clear brief, build at your own pace, and explain the choices behind your work.',
-    cta: 'Explore all projects', ctaHref: '/projects/',
+    cta: 'Explore all projects', ctaHref: '/projects/', catalog: false,
     links: projects.slice(0, 4).map((project) => ({ title: project.title, detail: `${project.level} · ${project.time}`, href: `/projects/${project.slug}/` })),
   },
   {
     id: 'contribute', href: '/contribute/', label: 'Contribute', eyebrow: 'Learn together',
     heading: 'Help the next learner',
     description: 'A clearer sentence, a useful example, or a correction can make a lesson better for everyone.',
-    cta: 'See how to contribute', ctaHref: '/contribute/',
+    cta: 'See how to contribute', ctaHref: '/contribute/', catalog: false,
     links: [
       { title: 'Suggest an improvement', detail: 'No coding or expert status required', href: '/contribute/' },
       { title: 'Meet contributors', detail: 'See people helping the library grow', href: '/contributors/' },
@@ -80,7 +70,7 @@ const isPathActive = (href: string) => isActive(href) || (href === '/contribute/
         <button id={`nav-trigger-${item.id}`} type="button" class:list={["nav-link", { active: isPathActive(item.href) }]} aria-haspopup="dialog" aria-expanded="false" aria-controls={`nav-panel-${item.id}`} data-nav-trigger>
           {item.label}<svg class="nav-caret" aria-hidden="true" viewBox="0 0 12 12" fill="none"><path d="m2.5 4.5 3.5 3 3.5-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
-        <section class="nav-flyout" id={`nav-panel-${item.id}`} role="dialog" aria-modal="false" aria-labelledby={`nav-trigger-${item.id}`} aria-hidden="true" data-nav-panel>
+        <section class="nav-flyout" id={`nav-panel-${item.id}`} role="dialog" aria-modal="false" aria-labelledby={`nav-trigger-${item.id}`} aria-hidden="true" data-nav-panel data-nav-catalog={item.catalog || undefined}>
           <div class="nav-flyout-intro">
             <p class="nav-flyout-eyebrow">{item.eyebrow}</p>
             <h2>{item.heading}</h2>
@@ -99,12 +89,12 @@ const isPathActive = (href: string) => isActive(href) || (href === '/contribute/
     <div class="header-actions">
       <a href={siteUrl("/search/")} class="header-search" aria-label="Search the library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
       <div class="notification-center" data-notification-center hidden>
-        <button class="notification-trigger" type="button" data-notification-trigger aria-label="Course updates" aria-haspopup="true" aria-expanded="false" aria-controls="course-updates-panel">
+        <button class="notification-trigger" type="button" data-notification-trigger aria-label="Learning updates" aria-haspopup="true" aria-expanded="false" aria-controls="course-updates-panel">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="notification-count" data-notification-count hidden>0</span>
         </button>
         <section class="notification-panel" id="course-updates-panel" data-notification-panel aria-labelledby="course-updates-title" hidden>
-          <div class="notification-panel-heading"><div><p class="eyebrow">YOUR LIBRARY</p><h2 id="course-updates-title">Course updates</h2></div><button type="button" class="notification-mark-read" data-notification-mark-read hidden>Mark all read</button></div>
+          <div class="notification-panel-heading"><div><p class="eyebrow">YOUR LIBRARY</p><h2 id="course-updates-title">Learning updates</h2></div><button type="button" class="notification-mark-read" data-notification-mark-read hidden>Mark all read</button></div>
           <div class="notification-list" data-notification-list aria-live="polite"></div>
           <p class="notification-sync-note" data-notification-sync-note></p>
         </section>

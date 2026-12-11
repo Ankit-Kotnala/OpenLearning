@@ -9,7 +9,8 @@ onPageLoad(signal => {
   const setCollapsed = (collapsed: boolean) => {
     shell.classList.toggle('is-navigation-collapsed', collapsed);
     toggle.setAttribute('aria-expanded', String(!collapsed));
-    const label = collapsed ? 'Expand course navigation' : 'Collapse course navigation';
+    const area = toggle.hasAttribute('data-topic-navigation') ? 'topic' : 'course';
+    const label = collapsed ? `Expand ${area} navigation` : `Collapse ${area} navigation`;
     toggle.setAttribute('aria-label', label);
     toggle.title = label;
   };

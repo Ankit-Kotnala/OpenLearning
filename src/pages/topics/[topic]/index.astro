@@ -1,0 +1,44 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import StudyGuideCard from '../../../components/StudyGuideCard.astro';
+import ContributorCarousel from '../../../components/ContributorCarousel.astro';
+import { subjectLibraries, courseChapters, courseResources, courseGuides, courseQuestions, plannedLessonCount, type SubjectLibrary } from '../../../data/library';
+import { siteUrl } from '../../../utils/paths';
+import { courseTopicLabel } from '../../../utils/seo';
+export function getStaticPaths() { return subjectLibraries.map(topic => ({ params: { topic: topic.id }, props: { course: topic } })); }
+const { course } = Astro.props as { course: SubjectLibrary };
+const chapters = courseChapters(course.id), resources = courseResources(course.id), guides = courseGuides(course.id), questions = courseQuestions(course.id);
+const chapterCount = plannedLessonCount(course);
+const firstTopic = course.modules[0]?.lessons[0];
+const startHref = firstTopic ? siteUrl(`/topics/${course.id}/${firstTopic.id}/`) : siteUrl(`/topics/${course.id}/`);
+---
+<SiteLayout title={`${courseTopicLabel(course.id, course.title)} subject library | OpenLearning`} description={course.description} breadcrumbs={[{ label: 'Topics', href: '/topics/' }, { label: course.title }]}>
+  <div class="shell course-overview research-course" data-library-course={course.id}>
+    <Breadcrumbs items={[{ label: 'Topics', href: '/topics/' }, { label: course.title }]} />
+    <header class="course-intro research-course-intro">
+      <div class="research-course-intro-copy">
+      <div class="course-intro-kicker"><span>{course.category}</span><span class="research-status">Subject library</span></div>
+      <h1>{course.title}</h1><p class="course-description">{course.description}</p>
+      <div class="course-details"><span>{course.level}</span><span>{chapterCount} chapters</span><span>{questions.length} practice questions</span><span>{resources.length} references</span></div>
+      <div class="path-action-row"><a class="button button-lime" data-library-continue href={startHref}>Explore chapters</a><a class="button button-outline" href={siteUrl(`/practice/?course=${course.id}`)}>Practise questions</a>{course.id === 'python' && <a class="button button-outline" href={siteUrl('/paths/python-and-data-foundations/')}>Python guided course</a>}<button class="course-follow-button" type="button" data-follow-course={course.id} aria-label="Notify me about topic updates" title="Notify me about topic updates" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <p class="course-follow-note" data-follow-note={course.id} aria-live="polite">Get an in-app notice when new chapters or practice are added.</p>
+      <p class="library-reading-progress" data-library-progress data-default-text={`${chapterCount} chapters across ${course.modules.length} modules`} aria-live="polite">{chapterCount} chapters across {course.modules.length} modules</p>
+      </div>
+      <ContributorCarousel courseId={course.id} scopeTitle={course.title} productType="topic" />
+    </header>
+    <div class="research-layout">
+      <nav class="research-nav" aria-label="Topic library sections"><strong>In this library</strong><a href="#read">Topic chapters</a><a href="#practice">Practise & review</a>{guides.length > 0 && <a href="#guides">Download study guide</a>}<a href="#references">Books & references</a></nav>
+      <div class="research-main">
+        <section id="read"><h2>Topic chapters</h2><p class="research-note">Explore all {chapterCount} chapters in any order. Use this subject library to look up a concept, build context, or revise. Each chapter includes learning goals and a practice prompt; expanded reading is linked from its title.</p>
+          <label class="curriculum-search"><span>Find a chapter</span><input type="search" data-curriculum-search placeholder="Type a chapter or concept" /></label><p data-curriculum-empty hidden role="status">No matching chapters. Try another term.</p>
+          {course.modules.map((module, index) => <details class="research-module" data-curriculum-module><summary><span>{String(index + 1).padStart(2, '0')} · {module.title}</span><small>{module.lessons.length} {module.lessons.length === 1 ? 'chapter' : 'chapters'} <span aria-hidden="true">⌄</span></small></summary><ol>{module.lessons.map(lesson => { const chapter = chapters.find(item => item.id === lesson.id); return <li id={`chapter-${lesson.id}`} data-curriculum-topic data-search={[module.title, lesson.title,...lesson.objectives,lesson.practice].join(' ').toLowerCase()}><h3><a href={siteUrl(`/topics/${course.id}/${lesson.id}/`)} data-library-lesson={lesson.id} data-learning-transition={lesson.title}>{lesson.title}</a></h3>{chapter && <p>{chapter.summary}</p>}<ul>{lesson.objectives.map(objective => <li>{objective}</li>)}</ul><p><strong>Practice:</strong> {lesson.practice}</p>{lesson.referenceUrls[0] && <a href={lesson.referenceUrls[0]} target="_blank" rel="noreferrer">Read the primary reference</a>}<span class="research-planned"><small data-library-lesson-status data-expanded-reading={chapter ? 'true' : 'false'}>{chapter ? 'Expanded reading · Ready' : 'Chapter guide · Ready'}</small></span></li>; })}</ol></details>)}
+        </section>
+        <section id="practice" class="course-practice-section"><div><h2>Learn it. Check it. Try again.</h2><p>{questions.length} original questions with worked explanations and source references. Filter by difficulty, revisit mistakes, and save your attempt as you go.</p><a class="button button-outline" href={siteUrl(`/practice/?course=${course.id}`)}>Open {course.title} practice</a></div></section>
+        {guides.length > 0 && <section id="guides"><h2>In-depth study guide</h2><p class="research-note">Follow the subject from its foundations through worked examples and practice. Each guide includes its scope, version assumptions, solutions, and sources for further study.</p>{guides.map(guide => <StudyGuideCard guide={guide} courseTitle={course.title} />)}<p class="research-note"><a href={siteUrl('/study-guides/')}>Browse all study guides</a></p></section>}
+        <section id="references"><h2>Books & references</h2><p class="research-note">Free reading at the publisher or author’s site. External materials keep their own licenses.</p><div class="research-reading-heading" aria-hidden="true"><span>S.No.</span><span>Reference</span></div><ol class="research-reading-list">{resources.map(resource => <li><a class="research-resource-link" href={resource.url} target="_blank" rel="noreferrer"><strong>{resource.title}</strong><span>({resource.provider}) · {resource.kind}</span></a></li>)}</ol></section>
+      </div>
+    </div>
+  </div>
+  <script>import '../../../scripts/library-course';</script>
+</SiteLayout>

@@ -2,12 +2,10 @@
 import { siteUrl } from "../../utils/paths";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import TopicCard from "../../components/TopicCard.astro";
-import { topics as existingTopics, type Level, type ContentStatus } from "../../data/learning";
-import { curriculumCourses, courseQuestions, plannedLessonCount } from '../../data/library';
-const topics = [
-  ...curriculumCourses.map(course => ({ name: course.title, category: course.category, level: course.level as Level, status: 'preview' as ContentStatus, description: `${course.description} ${plannedLessonCount(course)} chapters · ${courseQuestions(course.id).length} practice questions.`, courseHref: `/courses/${course.id}/` })),
-  ...existingTopics.filter(topic => topic.name === 'AI foundations' || topic.name === 'Mobile development'),
-];
+import { courseQuestions, plannedLessonCount } from '../../data/library';
+import { topicProducts } from '../../data/catalog';
+import { type Level, type ContentStatus } from '../../data/learning';
+const topics = topicProducts.map(topic => ({ name: topic.title, category: topic.category, level: topic.level as Level, status: 'preview' as ContentStatus, description: `${topic.description} ${plannedLessonCount(topic)} chapters · ${courseQuestions(topic.id).length} practice questions.`, topicHref: `/topics/${topic.id}/` }));
 const categories = [...new Set(topics.map((topic) => topic.category))];
 ---
 
@@ -16,7 +14,7 @@ const categories = [...new Set(topics.map((topic) => topic.category))];
     <div class="library-heading">
       <p class="library-kicker">The library <span aria-hidden="true">/</span> Topics</p>
       <h1><span class="topics-title-desktop">Explore topics</span><span class="topics-title-mobile">Topics</span></h1>
-      <p>Find a subject, follow your curiosity, and start wherever you like.</p>
+      <p>Explore a subject library one chapter at a time, in any order. Use these pages to look up an idea, build context, or revisit what you have learned.</p>
     </div>
     <form class="library-search-line" role="search" action={siteUrl("/topics/")} method="get">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.7" cy="10.7" r="6.7" stroke="currentColor" stroke-width="1.5"/><path d="m15.7 15.7 4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>

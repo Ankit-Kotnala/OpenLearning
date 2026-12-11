@@ -1,8 +1,8 @@
 ---
 import { siteUrl } from "../utils/paths";
 
-interface Props { courseId?: string; entityId?: string; courseParam?: string; scopeTitle: string; placement?: "hero" | "inline" }
-const { courseId, entityId, courseParam, scopeTitle, placement = "hero" } = Astro.props;
+interface Props { courseId?: string; entityId?: string; courseParam?: string; scopeTitle: string; placement?: "hero" | "inline"; productType?: "topic" | "course" }
+const { courseId, entityId, courseParam, scopeTitle, placement = "hero", productType = "course" } = Astro.props;
 ---
 
 <aside
@@ -21,7 +21,7 @@ const { courseId, entityId, courseParam, scopeTitle, placement = "hero" } = Astr
       <ul class="course-contributor-set" data-carousel-clone aria-hidden="true"></ul>
     </div>
     <div class="course-contributors-empty" data-carousel-empty hidden>
-      <p>Be the first to contribute to this course.</p>
+      <p>Be the first to contribute to this {productType}.</p>
       <a href={siteUrl("/contribute/")}>Get involved <span aria-hidden="true">→</span></a>
     </div>
   </div>

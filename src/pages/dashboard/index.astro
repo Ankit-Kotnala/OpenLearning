@@ -7,9 +7,9 @@ const model = JSON.stringify({
   paths: paths.map(({ slug, title, lessonSlugs, projectSlug, status }) => ({ slug, title, lessonSlugs, projectSlug, status })),
   lessons: [
     ...lessons.map(({ slug, title, duration, pathSlug }) => ({ slug, title, duration, pathSlug })),
-    ...curriculumCourses.flatMap(course => course.modules.flatMap(module => module.lessons.map(lesson => ({slug:'chapter-'+lesson.id,title:lesson.title,duration:'Course lesson',pathSlug:'',href:`/courses/${course.id}/${lesson.id}/` })))),
+    ...curriculumCourses.flatMap(course => course.modules.flatMap(module => module.lessons.map(lesson => ({slug:'chapter-'+lesson.id,title:lesson.title,duration:'Topic chapter',pathSlug:'',href:`/topics/${course.id}/${lesson.id}/` })))),
   ],
-  libraries: curriculumCourses.map(course => ({id:course.id,title:course.title,chapters:course.modules.flatMap(module=>module.lessons.map(lesson=>({id:'chapter-'+lesson.id,href:`/courses/${course.id}/${lesson.id}/`,title:lesson.title}))),questions:courseQuestions(course.id).map(question=>'mcq-'+question.id)})),
+  libraries: curriculumCourses.map(course => ({id:course.id,title:course.title,chapters:course.modules.flatMap(module=>module.lessons.map(lesson=>({id:'chapter-'+lesson.id,href:`/topics/${course.id}/${lesson.id}/`,title:lesson.title}))),questions:courseQuestions(course.id).map(question=>'mcq-'+question.id)})),
   projects: projects.map(({ slug, title }) => ({ slug, title })),
 }).replace(/</g, "\\u003c");
 ---

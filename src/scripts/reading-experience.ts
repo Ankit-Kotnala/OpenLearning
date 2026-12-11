@@ -8,6 +8,7 @@ onPageLoad(signal => {
   const smaller = root.querySelector<HTMLButtonElement>('[data-reading-smaller]');
   const larger = root.querySelector<HTMLButtonElement>('[data-reading-larger]');
   const complete = root.querySelector<HTMLButtonElement>('[data-reading-complete]');
+  const readingUnit = root.hasAttribute('data-topic-reading') ? 'chapter' : 'lesson';
   const progressId = root.dataset.readingProgressId ?? '';
   const courseId = root.dataset.readingCourseId ?? '';
   const lessonId = root.dataset.readingLessonId ?? '';
@@ -38,7 +39,9 @@ onPageLoad(signal => {
   const renderProgress = () => {
     if (!complete) return;
     const done = readProgress().completedLessons.includes(progressId);
-    complete.disabled = done; complete.textContent = done ? 'Lesson read ✓' : 'Mark lesson as read';
+    complete.disabled = done;
+    const capitalizedUnit = `${readingUnit[0].toUpperCase()}${readingUnit.slice(1)}`;
+    complete.textContent = done ? `${capitalizedUnit} read ✓` : `Mark ${readingUnit} as read`;
   };
   complete?.addEventListener('click', () => { if (progressId) addProgressItem('completedLessons', progressId); renderProgress(); });
   window.addEventListener('dishastack:progress-change', renderProgress, { signal });

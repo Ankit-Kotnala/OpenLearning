@@ -13,11 +13,11 @@ const courseTopics = course.modules.flatMap(module => module.lessons);
 const activeTopicId = lesson?.id ?? chapter?.id;
 ---
 
-<nav class="reading-navigation" aria-label="Course contents">
-  <a class="reading-course-back" href={siteUrl(`/courses/${course.id}/`)}>{course.title} overview</a>
+<nav class="reading-navigation" aria-label="Topic library contents">
+  <a class="reading-course-back" href={siteUrl(`/topics/${course.id}/`)}>{course.title} subject library</a>
   {course.modules.map(module => <div class="reading-navigation-module">
     <strong>{module.title}</strong>
-    {module.lessons.map(topic => <a class="reading-chapter-link" href={siteUrl(`/courses/${course.id}/${topic.id}/`)} aria-current={topic.id === activeTopicId ? 'page' : undefined}>
+    {module.lessons.map(topic => <a class="reading-chapter-link" href={siteUrl(`/topics/${course.id}/${topic.id}/`)} aria-current={topic.id === activeTopicId ? 'page' : undefined}>
       <span>{String(courseTopics.findIndex(item => item.id === topic.id) + 1).padStart(2,'0')}</span>{topic.title}
     </a>)}
   </div>)}
@@ -28,10 +28,10 @@ const activeTopicId = lesson?.id ?? chapter?.id;
     {chapter.recap && <a class="reading-section-link" data-reading-section-link href="#recap">Remember</a>}
     <a class="reading-section-link" data-reading-section-link href="#sources">References</a>
   </> : <>
-    <strong>In this lesson</strong>
+    <strong>In this chapter</strong>
     <a class="reading-section-link" data-reading-section-link href="#learning-goals">Learning goals</a>
     <a class="reading-section-link" data-reading-section-link href="#practice">Practice</a>
     <a class="reading-section-link" data-reading-section-link href="#sources">References</a>
   </>}
-  <a class="reading-practice-link" href={siteUrl(`/practice/?course=${course.id}`)}>Practise this subject</a>
+  <a class="reading-practice-link" href={siteUrl(`/practice/?course=${course.id}`)}>Practise this topic</a>
 </nav>

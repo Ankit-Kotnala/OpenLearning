@@ -50,10 +50,10 @@ function entityHref(item: Contribution): string | null {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.entityId)) return null;
   if (item.entityType === "lesson") return siteUrl(`/learn/${item.entityId}/`);
   const course = item.courseIds.find((id) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id));
-  if (item.entityType === "chapter" && course) return siteUrl(`/courses/${course}/${item.entityId}/`);
-  if (item.entityType === "course") return siteUrl(`/courses/${item.entityId}/`);
+  if (item.entityType === "chapter" && course) return siteUrl(`/topics/${course}/${item.entityId}/`);
+  if (item.entityType === "course") return siteUrl(`/topics/${item.entityId}/`);
   if (item.entityType === "practice" && course) return siteUrl(`/practice/?course=${encodeURIComponent(course)}`);
-  if (course) return siteUrl(`/courses/${course}/`);
+  if (course) return siteUrl(`/topics/${course}/`);
   return item.entityType === "platform" ? siteUrl("/") : null;
 }
 

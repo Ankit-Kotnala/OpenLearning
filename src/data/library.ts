@@ -10,6 +10,9 @@ import type { NoteBlock } from './note-blocks';
 
 export type CurriculumLesson = { id: string; title: string; objectives: string[]; practice: string; referenceUrls: string[]; status: 'planned' };
 export type CurriculumCourse = { id: string; title: string; category: string; level: string; description: string; prerequisites: string[]; outcomes: string[]; modules: { id: string; title: string; lessons: CurriculumLesson[] }[] };
+// Historical JSON schema names these subject libraries "courses". The aliases below
+// express their product role; see docs/standards/topics-and-courses.md.
+export type SubjectLibrary = CurriculumCourse;
 export type StarterChapter = { id: string; courseId: string; title: string; summary: string; objectives: string[]; sections: { heading: string; paragraphs: string[]; notes?: NoteBlock[]; code?: { language: string; source: string; label?: string; output?: string } }[]; recap?: string[]; exercise: { prompt: string; solution: string }; references: { label: string; url: string }[]; status: 'draft' };
 export type LearningResource = { id: string; title: string; provider: string; url: string; courseIds: string[]; kind: string; rightsNote: string; redistribution: string; licenseUrl?: string };
 export type StudyGuide = {
@@ -21,6 +24,7 @@ export type StudyGuide = {
 
 const records = <T>(value: unknown, key: string): T[] => Array.isArray(value) ? value as T[] : (value as Record<string, T[]>)[key];
 export const curriculumCourses = records<CurriculumCourse>(curriculumData, 'courses');
+export const subjectLibraries: SubjectLibrary[] = curriculumCourses;
 export const starterChapters = records<StarterChapter>(draftData, 'lessons');
 export const learningResources = records<LearningResource>(resourceData, 'resources');
 export const studyGuides = records<StudyGuide>(guideData, 'guides');
