@@ -91,8 +91,8 @@ function setFollowButton(button: HTMLButtonElement): void {
   if (note) note.textContent = !signedIn
     ? "Sign in to get topic update notifications."
     : following
-      ? "You’ll see new chapters and practice for this topic in Learning updates."
-      : "Get an in-app notice when new chapters or practice are added.";
+      ? "You’ll see new topic notes and practice for this subject in Learning updates."
+      : "Get an in-app notice when new topic notes or practice are added.";
 }
 
 function render(): void {
@@ -124,7 +124,7 @@ function render(): void {
       heading.textContent = settings.followedCourses.length ? "No updates yet." : "Follow a course or topic to stay in the loop.";
       const copy = document.createElement("p");
       copy.textContent = settings.followedCourses.length
-        ? "New lessons, chapters, and practice will show up here when they’re published."
+        ? "New course lessons, topic notes, and practice will show up here when they’re published."
         : "Follow a course or topic. New learning will be easy to find here.";
       empty.append(heading, copy);
       if (!settings.followedCourses.length) {

@@ -86,8 +86,11 @@ onPageLoad((signal) => {
     try { stored = JSON.parse(localStorage.getItem(storageKey()) || '{}') ?? {}; storageAvailable = true; } catch { storageAvailable = false; }
     if (typeof stored !== 'object' || Array.isArray(stored)) stored = {};
     answers = restoreAnswers(stored.answers, questions);
-    const queryCourse = new URLSearchParams(location.search).get('course');
-    subject.value = permitted(subject, queryCourse ?? stored.filters?.courseId);
+    const query = new URLSearchParams(location.search);
+    // `course` was the old public name for a subject filter. Keep accepting it
+    // in old links, while all current links and controls use the subject model.
+    const querySubject = query.get('subject') ?? query.get('course');
+    subject.value = permitted(subject, querySubject ?? stored.filters?.courseId);
     difficulty.value = permitted(difficulty, stored.filters?.difficulty);
     mode.value = permitted(mode, stored.filters?.mode);
     filters = { courseId: subject.value, difficulty: difficulty.value, mode: mode.value };

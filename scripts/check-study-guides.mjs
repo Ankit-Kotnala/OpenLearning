@@ -51,8 +51,8 @@ try {
     for (const [, fragment] of sourceHtml.matchAll(/\bhref="#([^"]+)"/g)) ensure(destinations.has(fragment), id + ': missing internal destination #' + fragment);
     ensure((sourceHtml.match(/class="guide-diagram"/g) ?? []).length === metrics.diagrams, id + ': missing rendered diagrams');
     ensure((sourceHtml.match(/<article class="chapter"/g) ?? []).length === metrics.chapters, id + ': missing rendered chapters');
-    ensure(sourceHtml.includes('https://ankit-kotnala.github.io/OpenLearning/courses/' + id + '/'), id + ': missing platform course link');
-    ensure(sourceHtml.includes('https://ankit-kotnala.github.io/OpenLearning/practice/?course=' + id), id + ': missing platform practice link');
+    ensure(sourceHtml.includes('https://ankit-kotnala.github.io/OpenLearning/topics/' + id + '/'), id + ': missing subject topics link');
+    ensure(sourceHtml.includes('https://ankit-kotnala.github.io/OpenLearning/practice/?subject=' + id), id + ': missing subject practice link');
     verified.push({ courseId: id, pages, ...metrics, bytes: pdf.length, documentOutline, taggedStructure });
   }
   const totals = verified.reduce((sum, guide) => {

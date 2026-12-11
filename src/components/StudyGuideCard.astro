@@ -44,7 +44,7 @@ const sourceUrl = guide.sourcePath?.startsWith('study-guides/books/')
   <div class="guide-actions">
     <a class="guide-action guide-action-primary" href={siteUrl(guide.href)} download data-astro-reload>Download PDF{size && <span class="guide-file-size">{size}</span>}</a>
     {guide.htmlHref && <a class="guide-action guide-action-secondary" href={siteUrl(guide.htmlHref)} data-astro-reload>Read online</a>}
-    {showCourseLink && <a class="guide-course-link" href={siteUrl(`/topics/${guide.courseId}/`)}>Open subject library</a>}
+    {showCourseLink && <a class="guide-course-link" href={siteUrl(`/topics/${guide.courseId}/`)}>Browse related topics</a>}
   </div>
   {sourceUrl && <p class="guide-contribution"><a href={sourceUrl} target="_blank" rel="noreferrer">Improve this guide on GitHub</a><span>Original text · {guide.license === 'CC-BY-SA-4.0' ? 'CC BY-SA 4.0' : guide.license}</span></p>}
 </article>

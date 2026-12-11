@@ -2,8 +2,9 @@ import { readSession } from "./auth-state";
 
 export type LearnerProgress = {
   lastLesson?: string;
+  lastTopic?: string;
   lastLibraryCourse?: string;
-  lastLearningKind?: "path" | "library";
+  lastLearningKind?: "path" | "library" | "topic";
   startedPaths: string[];
   pathProgress: Record<string, string>;
   libraryProgress: Record<string, string>;
@@ -86,7 +87,7 @@ export function readAccountProgress(id: string): LearnerProgress {
 
 export function hasGuestProgress(): boolean {
   const progress = readGuestProgress();
-  return Boolean(progress.lastLesson || progress.startedPaths.length || progress.completedLessons.length
+  return Boolean(progress.lastLesson || progress.lastTopic || progress.startedPaths.length || progress.completedLessons.length
     || progress.savedLessons.length || progress.completedChallenges.length || progress.completedProjects.length
     || Object.keys(progress.pathProgress).length || Object.keys(progress.libraryProgress).length
     || Object.keys(progress.projectChecks).length || Object.keys(progress.reflections).length);
@@ -106,6 +107,7 @@ export function importGuestProgress(): boolean {
   }
   writeProgress({
     lastLesson: current.lastLesson ?? guest.lastLesson,
+    lastTopic: current.lastTopic ?? guest.lastTopic,
     lastLibraryCourse: current.lastLibraryCourse ?? guest.lastLibraryCourse,
     lastLearningKind: current.lastLearningKind ?? guest.lastLearningKind,
     startedPaths: union(current.startedPaths, guest.startedPaths),
@@ -165,8 +167,9 @@ function sanitizeProgress(value: unknown): LearnerProgress {
   };
   return {
     lastLesson: typeof record.lastLesson === "string" ? record.lastLesson : undefined,
+    lastTopic: typeof record.lastTopic === "string" && slug.test(record.lastTopic) ? record.lastTopic : undefined,
     lastLibraryCourse: typeof record.lastLibraryCourse === "string" && slug.test(record.lastLibraryCourse) ? record.lastLibraryCourse : undefined,
-    lastLearningKind: record.lastLearningKind === "path" || record.lastLearningKind === "library" ? record.lastLearningKind : undefined,
+    lastLearningKind: record.lastLearningKind === "path" || record.lastLearningKind === "library" || record.lastLearningKind === "topic" ? record.lastLearningKind : undefined,
     startedPaths: stringArray(record.startedPaths),
     pathProgress: slugMap(record.pathProgress),
     libraryProgress: slugMap(record.libraryProgress),
@@ -227,6 +230,14 @@ export function setLastLibraryLesson(courseId: string, lessonSlug: string): void
   progress.lastLibraryCourse = courseId;
   progress.libraryProgress[courseId] = lessonSlug;
   progress.lastLearningKind = "library";
+  if (changed) writeProgress(progress);
+}
+
+export function setLastTopic(topicProgressId: string): void {
+  const progress = readProgress();
+  const changed = progress.lastTopic !== topicProgressId || progress.lastLearningKind !== "topic";
+  progress.lastTopic = topicProgressId;
+  progress.lastLearningKind = "topic";
   if (changed) writeProgress(progress);
 }
 

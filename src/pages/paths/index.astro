@@ -31,7 +31,7 @@ const availableCourses = courseProducts.filter(course => course.status === 'comp
     </div>
     <div class="course-list path-grid course-catalog">{courseProducts.map((path) => <PathCard path={path} />)}</div>
     <div class="library-empty" data-filter-empty hidden><h2>No courses found.</h2><p>Try a broader search or clear the filters.</p><button type="button" data-filter-clear>Clear filters</button></div>
-    <p class="library-note course-preview-note">Courses are sequenced learning journeys. For flexible, chapter-by-chapter reference, browse <a href={siteUrl('/topics/')}>Topics</a>.</p>
+    <p class="library-note course-preview-note">Courses are sequenced learning journeys. To read one concept on its own, browse <a href={siteUrl('/topics/')}>Subjects and standalone topics</a>.</p>
   </section>
   <script>import "../../scripts/filters.ts";</script>
 </SiteLayout>

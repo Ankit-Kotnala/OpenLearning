@@ -16,7 +16,7 @@ Help a learner find a subject, understand the next useful step, read without dis
 ## Course discovery
 
 - One searchable catalog with subject/category and readiness filters, clear reading and practice counts, and descriptive rows.
-- Keep guided courses recognizable. Subject libraries expose starter chapters, MCQs, module plans, PDFs, and references.
+- Keep guided courses recognizable as ordered learning journeys. Subject pages group independent topic notes, practice, study guides, and references without becoming course outlines.
 - Provide a direct start/continue action when reading is available, and a useful reference/practice path when a course is still being authored.
 
 ## Reading experience
@@ -29,7 +29,7 @@ Help a learner find a subject, understand the next useful step, read without dis
 
 ## Practice experience
 
-- Build an original MCQ bank across the subject library, with a topic, difficulty, four plausible options, one correct answer, explanation, and primary references per question.
+- Build an original MCQ bank across subject areas, with a topic, difficulty, four plausible options, one correct answer, explanation, and primary references per question.
 - Use native labeled radio controls, keyboard operation, explicit Check answer, feedback after submission, next/previous controls, and clear score/progress.
 - Let learners choose a subject and difficulty, review missed questions, and retry. Do not reveal the correct answer before submission or count retries repeatedly as new mastered questions.
 - Save successful question completions using the existing progress model; keep a current practice session in per-account browser storage and report storage limitations honestly.

@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { studyGuides } from "../data/library";
-import { topicProducts } from "../data/catalog";
+import { domainProducts, topicProducts } from "../data/catalog";
 import { lessons, paths, projects } from "../data/learning";
 import { canonicalUrl } from "../utils/seo";
 
@@ -23,10 +23,8 @@ const contentPages = [
   ...lessons.map((lesson) => `/learn/${lesson.slug}/`),
   ...projects.map((project) => `/projects/${project.slug}/`),
   ...studyGuides.flatMap((guide) => guide.htmlHref ? [guide.htmlHref] : []),
-  ...topicProducts.flatMap((topic) => [
-    `/topics/${topic.id}/`,
-    ...topic.modules.flatMap((module) => module.lessons.map((chapter) => `/topics/${topic.id}/${chapter.id}/`)),
-  ]),
+  ...domainProducts.map(domain => `/topics/${domain.id}/`),
+  ...topicProducts.map(topic => topic.href),
 ];
 
 const escapeXml = (value: string) => value

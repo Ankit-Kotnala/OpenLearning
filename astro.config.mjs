@@ -2,11 +2,18 @@ import { defineConfig } from "astro/config";
 import { readFileSync } from "node:fs";
 
 const curriculum = JSON.parse(readFileSync(new URL("./content-library/curriculum.json", import.meta.url), "utf8"));
-const legacyTopicRedirects = Object.fromEntries(curriculum.courses.flatMap((topic) => [
-  [`/courses/${topic.id}/`, { destination: `/topics/${topic.id}/`, status: 301 }],
-  ...topic.modules.flatMap((module) => module.lessons.map((chapter) => [
-    `/courses/${topic.id}/${chapter.id}/`,
-    { destination: `/topics/${topic.id}/${chapter.id}/`, status: 301 },
+const authoredNotes = JSON.parse(readFileSync(new URL("./content-library/lesson-drafts.json", import.meta.url), "utf8"));
+const authoredTopicIds = new Set(authoredNotes.lessons.map((note) => `${note.courseId}/${note.id}`));
+const legacyTopicRedirects = Object.fromEntries(curriculum.courses.flatMap((domain) => [
+  [`/courses/${domain.id}/`, { destination: `/topics/${domain.id}/`, status: 301 }],
+  ...domain.modules.flatMap((module) => module.lessons.map((topic) => [
+    `/courses/${domain.id}/${topic.id}/`,
+    {
+      destination: authoredTopicIds.has(`${domain.id}/${topic.id}`)
+        ? `/topics/${domain.id}/${topic.id}/`
+        : `/topics/${domain.id}/#in-development`,
+      status: 301,
+    },
   ])),
 ]));
 
