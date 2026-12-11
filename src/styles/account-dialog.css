@@ -115,18 +115,23 @@
 .account-dialog-google {
   display: grid;
   place-items: center;
-  width: 100%;
+  width: 52px;
   height: 52px;
+  max-width: 52px;
   overflow: hidden;
   border-radius: 9px;
 }
-.account-dialog-google > div { width: 100% !important; height: 52px !important; display: grid !important; place-items: center !important; }
-.account-dialog-google iframe { display: block; border: 0; }
+/* Google renders inside a cross-origin iframe; size that frame as well as its host. */
+.account-dialog-google > div { display: grid !important; place-items: center !important; width: 52px !important; max-width: 52px !important; height: 52px !important; }
+.account-dialog-google iframe { display: block; width: 52px !important; max-width: 52px !important; height: 52px !important; border: 0; }
 .account-dialog-social-placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
+  flex: 0 0 52px;
+  width: 52px;
+  min-width: 52px;
+  max-width: 52px;
   height: 52px;
   padding: 0;
   color: #263646;
@@ -144,6 +149,10 @@
 .account-dialog-github {
   display: grid;
   place-items: center;
+  justify-self: center;
+  width: 52px;
+  min-width: 52px;
+  max-width: 52px;
 }
 .account-dialog-github svg { width: 27px; height: 27px; }
 
