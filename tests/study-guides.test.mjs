@@ -67,8 +67,8 @@ test('rendered books have unique destinations, complete internal links, and corr
     assert.equal((html.match(/class="guide-diagram"/g) ?? []).length, metrics.diagrams, book.courseId);
     assert.equal((html.match(/<svg\b/g) ?? []).length, metrics.diagrams, book.courseId);
     for (const chapter of book.chapters) assert.ok(destinations.has(chapter.id), chapter.id);
-    assert.ok(html.includes('https://ankit-kotnala.github.io/OpenLearning/courses/' + book.courseId + '/'), book.courseId);
-    assert.ok(html.includes('https://ankit-kotnala.github.io/OpenLearning/practice/?course=' + book.courseId), book.courseId);
+    assert.ok(html.includes('https://ankit-kotnala.github.io/OpenLearning/topics/' + book.courseId + '/'), book.courseId);
+    assert.ok(html.includes('https://ankit-kotnala.github.io/OpenLearning/practice/?subject=' + book.courseId), book.courseId);
     assert.ok(html.includes('href="' + book.courseId + '-study-guide.pdf"'), book.courseId);
     assert.ok(destinations.has('solution-manual') && destinations.has('assessment-answers') && destinations.has('references'), book.courseId);
   }
