@@ -2,9 +2,9 @@ name: Check Python course examples
 
 on:
   pull_request:
-    branches: [main]
+    branches: [development, main]
   push:
-    branches: [main]
+    branches: [development, main]
   workflow_dispatch:
 
 permissions:

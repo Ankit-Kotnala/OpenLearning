@@ -2,7 +2,7 @@ name: Check contributions
 
 on:
   pull_request:
-    branches: [main]
+    branches: [development, main]
 
 permissions:
   contents: read
