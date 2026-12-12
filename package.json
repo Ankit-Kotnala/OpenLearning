@@ -16,13 +16,16 @@
     "library:inventory": "node scripts/library-inventory.mjs",
     "guides:generate": "node scripts/generate-study-guides.mjs",
     "guides:check": "node scripts/check-study-guides.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "deploy:cloudflare": "wrangler deploy",
+    "cloudflare:check": "wrangler deploy --dry-run"
   },
   "dependencies": {
     "astro": "^7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "typescript": "^5.8.2"
+    "typescript": "^5.8.2",
+    "wrangler": "4.135.0"
   }
 }

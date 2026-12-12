@@ -27,3 +27,12 @@ jobs:
           PUBLIC_REPOSITORY_URL: https://github.com/${{ github.repository }}
           PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
           PUBLIC_GOOGLE_CLIENT_ID: ${{ vars.PUBLIC_GOOGLE_CLIENT_ID }}
+      - name: Build Cloudflare site
+        run: npm run build
+        env:
+          SITE_URL: https://openlearning.ankit-kotnala12.workers.dev
+          PUBLIC_REPOSITORY_URL: https://github.com/${{ github.repository }}
+          PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
+          PUBLIC_GOOGLE_CLIENT_ID: ${{ vars.PUBLIC_GOOGLE_CLIENT_ID }}
+      - name: Validate Cloudflare Worker bundle
+        run: npm run cloudflare:check
