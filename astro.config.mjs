@@ -20,7 +20,7 @@ const legacyTopicRedirects = Object.fromEntries(curriculum.courses.flatMap((doma
 export default defineConfig({
   output: "static",
   trailingSlash: "always",
-  site: process.env.SITE_URL || "https://ankit-kotnala.github.io",
+  site: process.env.SITE_URL || "https://openlearning.ankit-kotnala12.workers.dev",
   base: process.env.DISHASTACK_BASE || "/",
   redirects: legacyTopicRedirects,
 });
