@@ -110,8 +110,8 @@
 .account-dialog-divider::before, .account-dialog-divider::after { flex: 1; height: 1px; background: #e2e6ea; content: ""; }
 .account-dialog-divider-social { margin: 20px 0 11px; }
 .account-dialog-divider-email { margin: 17px 0 13px; }
-.account-dialog-providers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 12px; width: 100%; }
-.account-dialog-provider { display: grid; place-items: center; min-width: 0; height: 52px; }
+.account-dialog-providers { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; }
+.account-dialog-provider { display: grid; flex: 0 0 52px; place-items: center; width: 52px; min-width: 0; height: 52px; }
 .account-dialog-google {
   display: grid;
   place-items: center;
@@ -149,7 +149,7 @@
 .account-dialog-github {
   display: grid;
   place-items: center;
-  justify-self: center;
+  flex: 0 0 52px;
   width: 52px;
   min-width: 52px;
   max-width: 52px;
