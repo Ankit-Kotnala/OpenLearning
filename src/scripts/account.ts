@@ -1,7 +1,7 @@
 import { onPageLoad } from "../utils/page-lifecycle";
 import { readSession } from "./auth-state";
 import { hasGuestProgress, importGuestProgress, readSyncMeta } from "./progress";
-import { accountCapabilities, beginGitHubSignIn, googleConfigured, googleClientId, readSyncStatus, signInWithGoogle, signOut, takeGitHubAuthNotice } from "./cloud-sync";
+import { beginGitHubSignIn, googleConfigured, googleClientId, readSyncStatus, signInWithGoogle, signOut, takeGitHubAuthNotice } from "./cloud-sync";
 import { bindSyncControls } from "./sync-ui";
 
 declare global {
@@ -10,7 +10,6 @@ declare global {
       accounts: { id: {
         initialize(options: { client_id: string; callback: (result: { credential: string }) => void }): void;
         renderButton(element: HTMLElement, options: Record<string, string | number>): void;
-        prompt(): void;
         disableAutoSelect(): void;
       } };
     };
@@ -57,21 +56,10 @@ function setupAccount(root: HTMLElement, signal: AbortSignal) {
   let taglineSwap: number | undefined;
   let accountIsOpen = !root.hasAttribute("data-account-lazy");
   let tokenFlow = false;
-  let googleAvailable = false;
   let githubSignInPending = false;
   let githubPendingTimer: number | undefined;
-  let capabilitiesPromise: ReturnType<typeof accountCapabilities> | undefined;
   let googleInitialization: Promise<void> | undefined;
   let googleButtonPromise: Promise<void> | undefined;
-  const getCapabilities = () => {
-    if (!capabilitiesPromise) {
-      capabilitiesPromise = accountCapabilities().catch((error) => {
-        capabilitiesPromise = undefined;
-        throw error;
-      });
-    }
-    return capabilitiesPromise;
-  };
   bindSyncControls(root, signal);
 
   const stopTagline = () => {
@@ -143,29 +131,24 @@ function setupAccount(root: HTMLElement, signal: AbortSignal) {
   githubButton?.addEventListener("click", () => {
     if (githubSignInPending || !githubButton) return;
     setGitHubPending(true);
-    if (message) message.textContent = "Checking GitHub sign-in…";
-    void getCapabilities().then((capabilities) => {
-      if (signal.aborted) return;
-      if (!capabilities.github) throw new Error("GitHub sign-in is not enabled.");
-      if (message) message.textContent = "Connecting to GitHub…";
+    if (message) message.textContent = "Connecting to GitHub…";
+    try {
       beginGitHubSignIn();
-    }).catch(() => {
+    } catch {
       setGitHubPending(false);
       if (message) message.textContent = "GitHub sign-in is unavailable. Please try again later.";
-    });
+    }
   }, { signal });
   googlePlaceholder?.addEventListener("click", () => {
-    if (message) message.textContent = "Connecting to Google…";
-    void getCapabilities().then(async (capabilities) => {
-      if (signal.aborted) return;
-      googleAvailable = Boolean(googleConfigured && capabilities.google);
-      if (!googleAvailable) throw new Error("Google sign-in is not enabled.");
-      await renderGoogleButton();
-      if (signal.aborted || !window.google?.accounts.id) return;
-      window.google.accounts.id.prompt();
-      if (message) message.textContent = "Choose your Google account to continue.";
+    if (!googleConfigured) {
+      if (message) message.textContent = "Google sign-in is not configured for this site.";
+      return;
+    }
+    if (message) message.textContent = "Preparing Google sign-in…";
+    void renderGoogleButton().then(() => {
+      if (!signal.aborted && message) message.textContent = "Google sign-in is ready. Select the Google button to continue.";
     }).catch(() => {
-      if (!signal.aborted && message) message.textContent = "Google sign-in is unavailable. Please try again later.";
+      if (!signal.aborted && message) message.textContent = "Google sign-in could not load. Check your connection and try again.";
     });
   }, { signal });
   window.addEventListener("pageshow", (event) => {
@@ -234,27 +217,20 @@ function setupAccount(root: HTMLElement, signal: AbortSignal) {
     return googleButtonPromise;
   }
 
-  let providersPromise: Promise<void> | undefined;
-  const prepareProviders = () => {
-    if (!providersPromise) {
-      providersPromise = getCapabilities().then(async (capabilities) => {
-        if (signal.aborted) return;
-        googleAvailable = Boolean(googleConfigured && capabilities.google);
-        if (googleAvailable) await prepareGoogle();
-      }).catch((error) => {
-        providersPromise = undefined;
-        googleAvailable = false;
-        throw error;
-      });
-    }
-    return providersPromise;
+  const prewarmProviders = () => {
+    if (googleConfigured) void prepareGoogle().catch(() => {});
   };
-  const prewarmProviders = () => { void prepareProviders().catch(() => {}); };
   const mountProviders = () => {
     if (!button) return;
-    void prepareProviders().then(async () => {
-      if (!signal.aborted && googleAvailable) await renderGoogleButton();
-    }).catch(() => { /* The local logo remains available if the provider is offline. */ });
+    if (!googleConfigured) {
+      if (googlePlaceholder) {
+        googlePlaceholder.disabled = true;
+        googlePlaceholder.setAttribute("aria-label", "Google sign-in is not configured");
+        googlePlaceholder.title = "Google sign-in is not configured";
+      }
+      return;
+    }
+    void renderGoogleButton().catch(() => { /* Keep the local logo visible if Google cannot load. */ });
   };
 
   if (root.hasAttribute("data-account-lazy")) {
