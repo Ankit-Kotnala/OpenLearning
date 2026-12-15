@@ -111,50 +111,48 @@
 .account-dialog-divider-social { margin: 20px 0 11px; }
 .account-dialog-divider-email { margin: 17px 0 13px; }
 .account-dialog-providers { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; }
-.account-dialog-provider { display: grid; flex: 0 0 52px; place-items: center; width: 52px; min-width: 0; height: 52px; }
+.account-dialog-provider { display: grid; flex: 0 0 40px; place-items: center; width: 40px; min-width: 0; height: 40px; }
 .account-dialog-google {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  max-width: 52px;
+  width: 40px;
+  height: 40px;
+  max-width: 40px;
   overflow: hidden;
-  border-radius: 9px;
+  border-radius: 4px;
 }
-/* Google renders inside a cross-origin iframe; size that frame as well as its host. */
-.account-dialog-google > div { display: grid !important; place-items: center !important; width: 52px !important; max-width: 52px !important; height: 52px !important; }
-.account-dialog-google iframe { display: block; width: 52px !important; max-width: 52px !important; height: 52px !important; border: 0; }
+/* The large Google icon button draws its own 40px surface. */
 .account-dialog-social-placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 52px;
-  width: 52px;
-  min-width: 52px;
-  max-width: 52px;
-  height: 52px;
+  flex: 0 0 40px;
+  width: 40px;
+  min-width: 40px;
+  max-width: 40px;
+  height: 40px;
   padding: 0;
   color: #263646;
   background: #fff;
   border: 1px solid #d3dbe2;
-  border-radius: 9px;
+  border-radius: 4px;
   cursor: pointer;
   transition: background-color .14s ease, border-color .14s ease, transform .14s ease;
 }
 .account-dialog-social-placeholder:hover { background: #f5f7f9; border-color: #aab7c2; transform: translateY(-1px); }
 .account-dialog-social-placeholder:active { transform: translateY(0); }
-.account-dialog-google-placeholder svg { width: 27px; height: 27px; }
+.account-dialog-google-placeholder svg { width: 18px; height: 18px; }
 .account-dialog-unavailable p, .account-dialog-message { margin: 10px 0 0; color: var(--account-muted); font-size: .83rem; line-height: 1.5; }
 .account-dialog-message:empty { display: none; }
 .account-dialog-github {
   display: grid;
   place-items: center;
-  flex: 0 0 52px;
-  width: 52px;
-  min-width: 52px;
-  max-width: 52px;
+  flex: 0 0 40px;
+  width: 40px;
+  min-width: 40px;
+  max-width: 40px;
 }
-.account-dialog-github svg { width: 27px; height: 27px; }
+.account-dialog-github svg { width: 20px; height: 20px; }
 
 .account-dialog-email { min-width: 0; margin: 0; padding: 0; border: 0; }
 .account-dialog-mode { display: flex; gap: 24px; margin: 0 0 16px; border-bottom: 1px solid var(--account-line); }
@@ -241,7 +239,6 @@
 
 @media (max-width: 760px) {
   .account-dialog { width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; border-radius: 18px; }
-  .account-dialog-provider, .account-dialog-google, .account-dialog-google > div, .account-dialog-social-placeholder { height: 52px; }
   .account-dialog-close { width: 44px; height: 44px; }
   .account-dialog-content { padding: 14px 22px 22px; }
   .account-panel { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 18px 4px 4px; }
