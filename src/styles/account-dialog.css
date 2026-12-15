@@ -120,8 +120,11 @@
   max-width: 40px;
   overflow: hidden;
   border-radius: 4px;
+  transition: transform .14s ease;
 }
 /* The large Google icon button draws its own 40px surface. */
+.account-dialog-google:hover { transform: translateY(-1px); }
+.account-dialog-google:active { transform: translateY(0); }
 .account-dialog-social-placeholder {
   display: flex;
   align-items: center;
@@ -141,6 +144,7 @@
 }
 .account-dialog-social-placeholder:hover { background: #f5f7f9; border-color: #aab7c2; transform: translateY(-1px); }
 .account-dialog-social-placeholder:active { transform: translateY(0); }
+.account-dialog-google-placeholder:hover { transform: none; }
 .account-dialog-google-placeholder svg { width: 18px; height: 18px; }
 .account-dialog-unavailable p, .account-dialog-message { margin: 10px 0 0; color: var(--account-muted); font-size: .83rem; line-height: 1.5; }
 .account-dialog-message:empty { display: none; }
@@ -264,5 +268,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .account-dialog::backdrop, .account-dialog button, .account-dialog-input, .account-dialog-context h3 { transition: none; }
+  .account-dialog::backdrop, .account-dialog button, .account-dialog-google, .account-dialog-input, .account-dialog-context h3 { transition: none; }
 }
