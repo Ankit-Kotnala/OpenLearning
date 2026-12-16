@@ -14,6 +14,7 @@ const payload = JSON.stringify(questionBank).replace(/</g, '\\u003c');
   <div class="practice-empty" data-practice-empty hidden><h2>No questions in this set</h2><p>Try another difficulty or choose all questions. Missed questions appear after you check an answer.</p><button type="button" class="button button-outline" data-practice-show-all>Show all questions</button></div>
   <section class="practice-question" data-practice-content hidden aria-label="Practice question">
     <div class="practice-question-top"><span data-practice-position></span><span data-practice-topic></span></div>
+    <p class="lesson-rights" data-practice-rights hidden></p>
     <div class="practice-score-line"><span data-practice-score></span><span data-practice-completed hidden>Previously completed</span></div>
     <form data-practice-answer-form>
       <fieldset class="practice-options" data-practice-fieldset><legend data-practice-prompt></legend><div data-practice-options></div></fieldset>

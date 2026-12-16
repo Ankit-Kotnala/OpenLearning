@@ -44,6 +44,9 @@ onPageLoad((signal) => {
     const score = practiceScore(queue, answers);
     el<HTMLElement>('position').textContent = 'Question ' + (index + 1) + ' of ' + queue.length;
     el<HTMLElement>('topic').textContent = question.topic + ' · ' + question.difficulty;
+    const rights = el<HTMLElement>('rights');
+    rights.textContent = question.publication?.rightsNotice ?? '';
+    rights.hidden = !question.publication;
     el<HTMLElement>('score').textContent = score.correct + ' correct · ' + score.answered + ' answered in this set';
     prompt.textContent = question.prompt; prompt.tabIndex = -1;
     const lines = question.prompt.split('\n');

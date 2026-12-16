@@ -8,6 +8,7 @@ import { annotatePythonParagraphs } from '../../../utils/python-glossary';
 import { domainProducts, topicProducts } from '../../../data/catalog';
 import { questionsForDomain } from '../../../data/library';
 import { siteUrl } from '../../../utils/paths';
+import { githubProfileUrl, readingIssueUrl } from '../../../data/community';
 
 type TopicPath = { domain: (typeof domainProducts)[number]; topic: (typeof topicProducts)[number] };
 export function getStaticPaths() {
@@ -34,8 +35,10 @@ const glossaryParagraphs = domain.id === 'python' ? annotatePythonParagraphs(sec
     <div class="lesson-topline"><Breadcrumbs items={[{ label: 'Topics', href: '/topics/' }, { label: domain.label, href: `/topics/${domain.id}/` }, { label: title }]} /></div>
     <div class="topic-reading-layout">
       <article class="lesson-reading research-article topic-note-article">
-        <div class="lesson-heading-row"><div><p class="eyebrow">{domain.label} <span aria-hidden="true">·</span> Standalone topic</p><h1>{title}</h1></div><div class="lesson-heading-actions"><button class="lesson-focus-button" type="button" data-reading-focus data-focus-icon aria-label="Enter focus mode" title="Enter focus mode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.7"/></svg></button></div></div>
+        <div class="lesson-heading-row"><div><p class="eyebrow">{domain.label} <span aria-hidden="true">·</span> Standalone topic</p><h1>{title}</h1></div><div class="lesson-heading-actions"><a class="lesson-edit-link" href={readingIssueUrl(title, siteUrl(topic.href))} target="_blank" rel="noreferrer">Suggest an improvement</a><button class="lesson-focus-button" type="button" data-reading-focus data-focus-icon aria-label="Enter focus mode" title="Enter focus mode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.7"/></svg></button></div></div>
         <p class="lesson-summary">{summary}</p>
+        {topic.publication && <p class="lesson-rights">{topic.publication.rightsNotice}</p>}
+        {topic.publication && topic.contributors && topic.contributors.length > 0 && <p class="lesson-rights">Contributors: {topic.contributors.map((person, index) => <>{index > 0 && ', '}<a href={githubProfileUrl(person.github)} target="_blank" rel="noreferrer">{person.name}</a></>)}</p>}
         <div class="lesson-meta"><span>{minutes} min read</span><span>Read in any order</span><span class="chapter-text-controls"><button type="button" data-reading-smaller aria-label="Decrease text size">A&#8722;</button><button type="button" data-reading-larger aria-label="Increase text size">A+</button></span></div>
 
         <div class="objectives-card" id="learning-goals"><strong>What you’ll learn</strong><ul>{objectives.map(objective => <li><span class="check-mark" aria-hidden="true">✓</span>{objective}</li>)}</ul></div>
