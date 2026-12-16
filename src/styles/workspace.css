@@ -850,6 +850,7 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 .lesson-guide { display: none; }
 .lesson-shell .lesson-heading-row h1 { color: #222f3c; font-size: clamp(2rem, 3.5vw, 2.8rem); letter-spacing: -.04em; line-height: 1.15; }
 .lesson-shell .lesson-summary { max-width: 66ch; color: #4c5661; font-size: 1.0625rem; line-height: 1.7; }
+.lesson-shell .lesson-rights { margin: 8px 0; color: #5c6873; font-size: .8125rem; line-height: 1.5; }
 .lesson-shell .lesson-meta { color: #616c78; }
 .lesson-shell .lesson-body { max-width: none; }
 .lesson-shell .lesson-section p, .lesson-shell .lesson-section .study-note-list { max-width: 75ch; }

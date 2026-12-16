@@ -12,7 +12,7 @@ const titleFor = (domainId: string) => domainProducts.find(domain => domain.id =
     <div class="library-heading">
       <p class="library-kicker">The library <span aria-hidden="true">/</span> Study guides</p>
       <h1>Stay with a subject.</h1>
-      <p>Work through a connected explanation, from the first mental model to a practical application. Read online or keep a PDF for focused, offline study.</p>
+      <p>Work through a connected explanation, from the first mental model to a practical application. Read online, with PDFs available for selected guides.</p>
     </div>
     <p class="guide-scope">These guides provide a substantial first pass through each subject’s foundations, with diagrams, worked examples, exercises and explained answers. Each guide states its scope and version assumptions; focused concepts continue through standalone topic notes.</p>
     <form class="library-search-line" role="search" action={siteUrl('/study-guides/')} method="get">
@@ -27,7 +27,7 @@ const titleFor = (domainId: string) => domainProducts.find(domain => domain.id =
     </div>
     <div class="guide-library-list">{studyGuides.map(guide => <StudyGuideCard guide={guide} courseTitle={titleFor(guide.courseId)} headingLevel="h2" showCourseLink filterable />)}</div>
     <div class="library-empty" data-filter-empty hidden><h2>No matching guides.</h2><p>Try a subject name or clear your filters.</p><button type="button" data-filter-clear>Clear filters</button></div>
-    <p class="guide-library-note">Original OpenLearning explanations are available under CC BY-SA 4.0; original code uses MIT. External reading and video links retain their own terms. You can suggest clearer explanations or corrections through each guide’s source.</p>
+    <p class="guide-library-note">Existing open guides are available under CC BY-SA 4.0; original code uses MIT. Other guides show their own terms. External reading and video links retain their own terms.</p>
   </section>
   <script>import '../../scripts/filters';</script>
 </SiteLayout>

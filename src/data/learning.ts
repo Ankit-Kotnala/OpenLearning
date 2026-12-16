@@ -1,3 +1,5 @@
+import privateRelease from 'virtual:openlearning-private-content';
+
 export type ContentStatus = "complete" | "preview" | "curated" | "coming-soon";
 export type Level = "Beginner" | "Intermediate" | "Advanced";
 
@@ -20,6 +22,7 @@ export type Lesson = {
   sources?: { label: string; url: string }[];
   contributors?: Contributor[];
   lastReviewed?: string;
+  publication?: { source: 'private'; rightsNotice: string };
 };
 
 export type LearningPath = {
@@ -38,6 +41,8 @@ export type LearningPath = {
   projectSlug: string;
   lessonSlugs: string[];
   nextStep: string;
+  subjectIds?: string[];
+  publication?: { source: 'private'; rightsNotice: string };
 };
 
 export const paths: LearningPath[] = [
@@ -94,11 +99,24 @@ export const paths: LearningPath[] = [
   },
 ];
 
+const approvedPrivateCourses = privateRelease.courses as LearningPath[];
+for (const course of approvedPrivateCourses) {
+  if (paths.some(path => path.slug === course.slug)) throw new Error(`Private course ${course.slug} duplicates a public course.`);
+  paths.push(course);
+}
+const approvedPrivateLessons = privateRelease.lessons as Lesson[];
+for (const lesson of approvedPrivateLessons) {
+  const path = paths.find(item => item.slug === lesson.pathSlug);
+  if (!path) throw new Error(`Private lesson ${lesson.slug} needs an existing course.`);
+  if (path.lessonSlugs.includes(lesson.slug)) throw new Error(`Private lesson ${lesson.slug} duplicates a public lesson.`);
+  path.lessonSlugs.push(lesson.slug);
+}
+
 // A path is the canonical guided-course product; subject and topic records live in library.ts.
 export const guidedCourses = paths;
 
 const lessonModules = import.meta.glob<{ default: Lesson }>("../content/lessons/*.ts", { eager: true });
-export const lessons: Lesson[] = Object.entries(lessonModules).map(([file, module]) => {
+const publicLessons: Lesson[] = Object.entries(lessonModules).map(([file, module]) => {
   const lesson = module.default;
   const expectedSlug = file.split("/").pop()?.replace(/\.ts$/, "");
   if (!lesson || lesson.slug !== expectedSlug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(lesson.slug)) {
@@ -126,6 +144,11 @@ export const lessons: Lesson[] = Object.entries(lessonModules).map(([file, modul
   }
   return lesson;
 });
+
+export const lessons: Lesson[] = [...publicLessons, ...approvedPrivateLessons];
+if (new Set(lessons.map(lesson => lesson.slug)).size !== lessons.length) {
+  throw new Error('Public and private lessons must have distinct slugs.');
+}
 
 for (const path of paths) {
   if (new Set(path.lessonSlugs).size !== path.lessonSlugs.length) throw new Error(`Course ${path.slug} lists a lesson more than once.`);
@@ -167,11 +190,23 @@ export const discoverySuggestions = [
   { name: "Git & collaboration", category: "Foundations", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "Keep a history of your work and collaborate with confidence.", resource: "https://git-scm.com/doc", pathSlug: "build-your-first-web-app" },
 ];
 
-export const projects = [
+type Project = { slug: string; title: string; pathSlug: string; status: ContentStatus; level: Level; time: string; description: string; skills: string[]; requirements: string[]; reflection: string[]; publication?: { source: 'private'; rightsNotice: string } };
+export const projects: Project[] = [
   { slug: "personal-homepage", title: "A homepage that tells your story", pathSlug: "build-your-first-web-app", status: "complete" as ContentStatus, level: "Beginner", time: "2–4 hours", description: "Create a responsive personal homepage with a clear introduction, one project, and a way to get in touch.", skills: ["HTML", "CSS", "JavaScript", "Accessibility"], requirements: ["Use semantic headings and sections", "Adapt the layout for small screens", "Include one interactive detail", "Write a short README with a project description"], reflection: ["What part of the page are you most proud of?", "What did you change after testing on a smaller screen?"] },
   { slug: "data-story-preview", title: "Find a story in a small dataset", pathSlug: "python-and-data-foundations", status: "preview" as ContentStatus, level: "Beginner", time: "Coming soon", description: "Ask a clear question, inspect a small dataset, and explain one useful pattern.", skills: ["Python", "Data"], requirements: ["Choose a question", "Summarize the data", "Explain one finding"] , reflection: ["What surprised you?", "What would you collect next?"]},
   { slug: "ai-feature-map-preview", title: "Map a useful AI feature", pathSlug: "ai-foundations-and-applications", status: "preview" as ContentStatus, level: "Beginner", time: "Coming soon", description: "Describe where a model could help, what it should not decide, and how you would check its output.", skills: ["AI literacy", "Evaluation"], requirements: ["Name the user problem", "Describe the input and output", "Add a human check"] , reflection: ["What could go wrong?", "What evidence would build trust?"]},
 ];
+
+for (const project of privateRelease.projects as Project[]) {
+  if (projects.some(item => item.slug === project.slug)) throw new Error(`Private project ${project.slug} duplicates a public project.`);
+  if (!paths.some(path => path.slug === project.pathSlug)) throw new Error(`Private project ${project.slug} needs an existing course.`);
+  projects.push(project);
+}
+for (const course of approvedPrivateCourses) {
+  if (!projects.some(project => project.slug === course.projectSlug && project.pathSlug === course.slug)) {
+    throw new Error(`Private course ${course.slug} needs its own project.`);
+  }
+}
 
 export const statusLabels: Record<ContentStatus, string> = {
   complete: "Starter course", preview: "Preview", curated: "Curated resources", "coming-soon": "Coming soon",

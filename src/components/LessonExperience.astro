@@ -2,7 +2,7 @@
 import { siteUrl } from "../utils/paths";
 import type { Lesson, LearningPath } from "../data/learning";
 import { lessons } from "../data/learning";
-import { lessonEditUrl } from "../data/community";
+import { githubProfileUrl, lessonEditUrl, readingIssueUrl } from "../data/community";
 import Breadcrumbs from "./Breadcrumbs.astro";
 import CodeExample from "./CodeExample.astro";
 import GlossaryParagraph from "./GlossaryParagraph.astro";
@@ -63,9 +63,11 @@ const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotat
     <article class="lesson-reading" data-lesson data-lesson-slug={lesson.slug} data-lesson-path-slug={path.slug} data-answer-index={lesson.check?.answer} data-answer-feedback={lesson.check?.feedback}>
       <div class="lesson-heading-row">
         <div><p class="eyebrow">{path.category} <span>·</span> Lesson {String(index + 1).padStart(2, "0")}</p><h1>{lesson.title}</h1></div>
-        <div class="lesson-heading-actions"><a class="lesson-edit-link" href={lessonEditUrl(lesson.slug)} target="_blank" rel="noreferrer">Edit lesson</a><button class="save-button" type="button" data-save-lesson={lesson.slug} aria-pressed="false">Save lesson</button><button class="lesson-focus-button" type="button" data-reading-focus data-focus-icon aria-label="Enter focus mode" title="Enter focus mode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+        <div class="lesson-heading-actions"><a class="lesson-edit-link" href={lesson.publication ? readingIssueUrl(lesson.title, siteUrl(`/learn/${lesson.slug}/`)) : lessonEditUrl(lesson.slug)} target="_blank" rel="noreferrer">{lesson.publication ? 'Suggest an improvement' : 'Edit lesson'}</a><button class="save-button" type="button" data-save-lesson={lesson.slug} aria-pressed="false">Save lesson</button><button class="lesson-focus-button" type="button" data-reading-focus data-focus-icon aria-label="Enter focus mode" title="Enter focus mode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
       </div>
       <p class="lesson-summary">{lesson.summary}</p>
+      {lesson.publication && <p class="lesson-rights">{lesson.publication.rightsNotice}</p>}
+      {lesson.publication && lesson.contributors && lesson.contributors.length > 0 && <p class="lesson-rights">Contributors: {lesson.contributors.map((person, index) => <>{index > 0 && ', '}<a href={githubProfileUrl(person.github)} target="_blank" rel="noreferrer">{person.name}</a></>)}</p>}
       <div class="lesson-meta"><span>{lesson.duration}</span><span>Progress saves on this device</span></div>
       {lesson.objectives && lesson.objectives.length > 0 && <div class="objectives-card"><strong>In this lesson</strong><ul>{lesson.objectives.map((objective) => <li><span class="check-mark" aria-hidden="true">✓</span>{objective}</li>)}</ul></div>}
       {lesson.prerequisite && <p class="detail-note lesson-prerequisite"><strong>Helpful background:</strong> {lesson.prerequisite}</p>}

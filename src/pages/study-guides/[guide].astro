@@ -1,0 +1,33 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import NoteBlocks from '../../components/NoteBlocks.astro';
+import StudyCode from '../../components/StudyCode.astro';
+import { privateStudyGuides, type PrivateStudyGuide } from '../../data/library';
+import { githubProfileUrl, readingIssueUrl } from '../../data/community';
+import { siteUrl } from '../../utils/paths';
+
+export function getStaticPaths() {
+  return privateStudyGuides.map(guide => ({ params: { guide: guide.id }, props: { guide } }));
+}
+const { guide } = Astro.props as { guide: PrivateStudyGuide };
+---
+<SiteLayout title={`${guide.title} | OpenLearning`} description={guide.description} breadcrumbs={[{ label: 'Study guides', href: '/study-guides/' }, { label: guide.title }]}>
+  <div class="shell lesson-shell reading-workspace">
+    <div class="lesson-topline"><Breadcrumbs items={[{ label: 'Study guides', href: '/study-guides/' }, { label: guide.title }]} /></div>
+    <div class="topic-reading-layout">
+      <article class="lesson-reading research-article topic-note-article">
+        <div class="lesson-heading-row"><div><p class="eyebrow">Study guide</p><h1>{guide.title}</h1></div><div class="lesson-heading-actions"><a class="lesson-edit-link" href={readingIssueUrl(guide.title, siteUrl(guide.htmlHref))} target="_blank" rel="noreferrer">Suggest an improvement</a></div></div>
+        <p class="lesson-summary">{guide.description}</p>
+        <p class="lesson-rights">{guide.publication.rightsNotice}</p>
+        {guide.contributors.length > 0 && <p class="lesson-rights">Contributors: {guide.contributors.map((person, index) => <>{index > 0 && ', '}<a href={githubProfileUrl(person.github)} target="_blank" rel="noreferrer">{person.name}</a></>)}</p>}
+        <div class="lesson-body">
+          {guide.sections.map((section, index) => <section id={`guide-section-${index + 1}`} class="lesson-section"><h2>{section.heading}</h2>{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}<NoteBlocks blocks={section.notes} prefix={`guide-${index}`} />{section.code && <StudyCode {...section.code} />}</section>)}
+          <section class="lesson-section"><h2>Sources &amp; further reading</h2><ul class="reading-sources">{guide.references.map(reference => <li><a href={reference.url} target="_blank" rel="noreferrer">{reference.label}<span aria-hidden="true"> ↗</span></a></li>)}</ul></section>
+        </div>
+      </article>
+      <aside class="lesson-guide topic-guide" aria-label="Study guide contents"><p class="lesson-guide-label">STUDY GUIDE</p><nav aria-label="Jump to a section"><h2>On this page</h2><ol>{guide.sections.map((section, index) => <li><a data-reading-section-link href={`#guide-section-${index + 1}`}>{section.heading}</a></li>)}</ol></nav><div class="topic-guide-domain"><a href={siteUrl('/study-guides/')}>All study guides <span aria-hidden="true">→</span></a></div></aside>
+    </div>
+  </div>
+  <script>import '../../scripts/glossary';</script>
+</SiteLayout>

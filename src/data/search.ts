@@ -50,5 +50,5 @@ export const searchEntries = [
     external: false,
     search: [domain.label, topic.title, ...topic.objectives, topic.practice].join(' ').toLowerCase(),
   }))),
-  ...studyGuides.map(guide => ({ title: guide.title, description: guide.description, type: 'PDF', href: guide.href, context: 'Downloadable study guide', external: false, search: [guide.title,guide.courseId,'pdf study guide notes download'].join(' ').toLowerCase() })),
+  ...studyGuides.map(guide => ({ title: guide.title, description: guide.description, type: guide.href ? 'PDF' : 'Guide', href: guide.href ?? guide.htmlHref!, context: guide.href ? 'Downloadable study guide' : 'Read online', external: false, search: [guide.title, guide.courseId, 'study guide notes'].join(' ').toLowerCase() })),
 ];
