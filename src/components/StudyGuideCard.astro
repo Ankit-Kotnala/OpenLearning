@@ -1,7 +1,7 @@
 ---
 import type { StudyGuide } from '../data/library';
 import { siteUrl } from '../utils/paths';
-import { repositoryUrl, repositoryBranch } from '../data/community';
+import { readingIssueUrl, repositoryUrl, repositoryBranch } from '../data/community';
 
 interface Props {
   guide: StudyGuide;
@@ -35,18 +35,19 @@ const sourceUrl = guide.sourcePath?.startsWith('study-guides/books/')
   <div class="guide-edition"><span>OpenLearning study guide</span>{guide.edition && <span>Edition {guide.edition}</span>}</div>
   <Heading class="guide-title">{guide.title}</Heading>
   <p class="guide-description">{guide.description}</p>
-  <dl class="guide-metrics" aria-label="Guide contents">{metrics.map(metric => <div><dt>{metric.label}</dt><dd>{number.format(metric.value)}</dd></div>)}</dl>
+  {metrics.length > 0 && <dl class="guide-metrics" aria-label="Guide contents">{metrics.map(metric => <div><dt>{metric.label}</dt><dd>{number.format(metric.value)}</dd></div>)}</dl>}
   {(guide.words || guide.workedExamples || guide.assessmentQuestions) && <p class="guide-details">{[
     guide.words ? `${number.format(guide.words)} words of explanations and practice` : undefined,
     guide.workedExamples ? `${guide.workedExamples} worked examples` : undefined,
     guide.assessmentQuestions ? `${guide.assessmentQuestions} review questions` : undefined,
   ].filter(Boolean).join(' · ')}</p>}
   <div class="guide-actions">
-    <a class="guide-action guide-action-primary" href={siteUrl(guide.href)} download data-astro-reload>Download PDF{size && <span class="guide-file-size">{size}</span>}</a>
+    {guide.href && <a class="guide-action guide-action-primary" href={siteUrl(guide.href)} download data-astro-reload>Download PDF{size && <span class="guide-file-size">{size}</span>}</a>}
     {guide.htmlHref && <a class="guide-action guide-action-secondary" href={siteUrl(guide.htmlHref)} data-astro-reload>Read online</a>}
     {showCourseLink && <a class="guide-course-link" href={siteUrl(`/topics/${guide.courseId}/`)}>Browse related topics</a>}
   </div>
   {sourceUrl && <p class="guide-contribution"><a href={sourceUrl} target="_blank" rel="noreferrer">Improve this guide on GitHub</a><span>Original text · {guide.license === 'CC-BY-SA-4.0' ? 'CC BY-SA 4.0' : guide.license}</span></p>}
+  {guide.publication && guide.htmlHref && <p class="guide-contribution"><a href={readingIssueUrl(guide.title, siteUrl(guide.htmlHref))} target="_blank" rel="noreferrer">Suggest an improvement</a><span>{guide.publication.rightsNotice}</span></p>}
 </article>
 
 <style>

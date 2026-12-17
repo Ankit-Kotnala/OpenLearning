@@ -63,7 +63,7 @@ export const domainProducts = topicDomains.map(domain => {
   const plannedTopics = lessons
     .filter(lesson => !publishedIds.has(lesson.id))
     .map(lesson => ({ ...lesson, domainId: domain.id }));
-  const relatedCourses = courseProducts.filter(course => courseDomains[course.slug]?.includes(domain.id));
+  const relatedCourses = courseProducts.filter(course => (course.subjectIds ?? courseDomains[course.slug])?.includes(domain.id));
   return {
     ...domain,
     label: domainLabels[domain.id] ?? domain.title,

@@ -4,6 +4,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import { repositoryUrl, contributionGuideUrl } from "../../data/community";
 
 const issueUrl = `${repositoryUrl}/issues/new`;
+const contentRequestUrl = `${repositoryUrl}/issues/new?${new URLSearchParams({ title: 'Request to contribute learning content', body: 'Which subject would you like to help with?\n\nWhat kind of contribution do you have in mind?\n\nThis issue is public. Please do not include private drafts or personal information.' }).toString()}`;
 const contentLicenseUrl = `${repositoryUrl}/blob/main/CONTENT_LICENSE.md`;
 ---
 
@@ -62,7 +63,9 @@ const contentLicenseUrl = `${repositoryUrl}/blob/main/CONTENT_LICENSE.md`;
       <details class="contribution-details">
         <summary>What happens after I contribute?</summary>
         <div>
-          <p>Suggestions and changes are reviewed on GitHub. You can open an issue with an idea, or edit a lesson and submit a pull request. Maintainers may ask questions before merging a change.</p>
+          <p>Suggestions are reviewed on GitHub. Issues are public, so please do not post private drafts or personal information. You can submit a pull request for public source or ask maintainers how to help with privately maintained material.</p>
+          <p>To propose a larger contribution, sign in to GitHub and request to help. A maintainer will discuss the work, the contribution terms, and any access needed before you submit a private draft.</p>
+          <a href={contentRequestUrl} target="_blank" rel="noreferrer">Request to contribute learning content <span aria-hidden="true">↗</span></a>
           <p>If you want credit, add your name and GitHub handle to the lesson. Published lesson credits also appear in the <a href={siteUrl("/contributors/")}>contributor directory</a>.</p>
           <a href={contributionGuideUrl} target="_blank" rel="noreferrer">Read the contribution guide <span aria-hidden="true">↗</span></a>
         </div>
@@ -71,7 +74,7 @@ const contentLicenseUrl = `${repositoryUrl}/blob/main/CONTENT_LICENSE.md`;
       <details class="contribution-details">
         <summary>How is contributed work shared?</summary>
         <div>
-          <p>OpenLearning’s platform code uses the MIT License. Original learning content uses CC BY-SA 4.0. Only submit work you created or have permission to share.</p>
+          <p>OpenLearning’s platform code uses the MIT License. Existing open learning content uses CC BY-SA 4.0. Some future material may have different terms shown on its page. Only submit work you created or have permission to share, and agree on its terms before contributing privately.</p>
           <p class="contribution-license-links"><a href={`${repositoryUrl}/blob/main/LICENSE`} target="_blank" rel="noreferrer">Read the code license <span aria-hidden="true">↗</span></a><a href={contentLicenseUrl} target="_blank" rel="noreferrer">Read the learning content license <span aria-hidden="true">↗</span></a></p>
         </div>
       </details>

@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "example-release",
+  "topics": [
+    {
+      "id": "example-private-topic",
+      "courseId": "python",
+      "title": "Example private topic",
+      "summary": "A synthetic example showing the approved topic format.",
+      "objectives": [
+        "Understand the example"
+      ],
+      "sections": [
+        {
+          "heading": "An idea",
+          "paragraphs": [
+            "This is public example content used by automated checks."
+          ]
+        },
+        {
+          "heading": "Apply it",
+          "paragraphs": [
+            "Follow the idea with an example."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Explain the idea.",
+        "solution": "Describe it in your own words."
+      },
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/"
+        }
+      ],
+      "contributors": [
+        {
+          "name": "Example contributor",
+          "github": "example"
+        }
+      ],
+      "publication": {
+        "approved": true,
+        "rightsCleared": true,
+        "rightsNotice": "Example notice: reuse requires permission.",
+        "reviewedBy": "private-reviewer-fixture-marker"
+      }
+    }
+  ],
+  "courses": [
+    {
+      "slug": "example-private-course",
+      "title": "Example private course",
+      "eyebrow": "An example course",
+      "description": "Synthetic course content used in checks.",
+      "level": "Beginner",
+      "duration": "1 lesson \u00b7 5 minutes",
+      "category": "Python",
+      "status": "preview",
+      "accent": "blue",
+      "skills": [
+        "Python"
+      ],
+      "outcomes": [
+        "Read an example"
+      ],
+      "prerequisite": "None.",
+      "projectSlug": "example-private-project",
+      "nextStep": "Try the project.",
+      "subjectIds": [
+        "python"
+      ],
+      "publication": {
+        "approved": true,
+        "rightsCleared": true,
+        "rightsNotice": "Example course notice.",
+        "reviewedBy": "private-reviewer-fixture-marker"
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "slug": "example-private-lesson",
+      "pathSlug": "example-private-course",
+      "title": "Example private lesson",
+      "duration": "5 min",
+      "summary": "A synthetic lesson for checking the publishing pipeline.",
+      "sections": [
+        {
+          "heading": "An example",
+          "body": [
+            "This example is safe to publish."
+          ]
+        }
+      ],
+      "contributors": [
+        {
+          "name": "Example contributor",
+          "github": "example"
+        }
+      ],
+      "publication": {
+        "approved": true,
+        "rightsCleared": true,
+        "rightsNotice": "Example lesson notice.",
+        "reviewedBy": "private-reviewer-fixture-marker"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "slug": "example-private-project",
+      "pathSlug": "example-private-course",
+      "title": "Example private project",
+      "status": "preview",
+      "level": "Beginner",
+      "time": "10 min",
+      "description": "A synthetic project brief.",
+      "skills": [
+        "Python"
+      ],
+      "requirements": [
+        "Try the example"
+      ],
+      "reflection": [
+        "What did you learn?"
+      ],
+      "publication": {
+        "approved": true,
+        "rightsCleared": true,
+        "rightsNotice": "Example project notice.",
+        "reviewedBy": "private-reviewer-fixture-marker"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "example-private-question",
+      "courseId": "python",
+      "topic": "Example",
+      "difficulty": "Beginner",
+      "prompt": "Which answer is an example?",
+      "options": [
+        {
+          "id": "a",
+          "text": "This one"
+        },
+        {
+          "id": "b",
+          "text": "Another"
+        },
+        {
+          "id": "c",
+          "text": "A third"
+        },
+        {
+          "id": "d",
+          "text": "A fourth"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "The first answer is the example.",
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/"
+        }
+      ],
+      "publication": {
+        "approved": true,
+        "rightsCleared": true,
+        "rightsNotice": "Example question notice.",
+        "reviewedBy": "private-reviewer-fixture-marker"
+      }
+    }
+  ],
+  "guides": [
+    {
+      "id": "example-private-guide",
+      "courseId": "python",
+      "title": "Example private guide",
+      "description": "A synthetic read-only study guide.",
+      "sections": [
+        {
+          "heading": "First idea",
+          "paragraphs": [
+            "This is a public example of a guide."
+          ]
+        },
+        {
+          "heading": "Second idea",
+          "paragraphs": [
+            "Continue with another explanation."
+          ]
+        }
+      ],
+      "references": [
+        {
+          "label": "Python documentation",
+          "url": "https://docs.python.org/3/"
+        }
+      ],
+      "contributors": [
+        {
+          "name": "Example contributor",
+          "github": "example"
+        }
+      ],
+      "publication": {
+        "approved": true,
+        "rightsCleared": true,
+        "rightsNotice": "Example guide notice.",
+        "reviewedBy": "private-reviewer-fixture-marker"
+      }
+    }
+  ]
+}

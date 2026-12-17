@@ -18,6 +18,16 @@ export function lessonIssueUrl(slug: string, title: string): string {
   return `${repositoryUrl}/issues/new?${params.toString()}`;
 }
 
+/** Suggestions are public GitHub issues; do not include private source material. */
+export function readingIssueUrl(title: string, page: string): string {
+  const absolutePage = new URL(page, import.meta.env.SITE || 'https://openlearning.ankit-kotnala12.workers.dev').href;
+  const params = new URLSearchParams({
+    title: `Improve: ${title}`,
+    body: `Page: ${absolutePage}\n\nWhat should we improve?\n\nPlease do not include private drafts or personal information in this public issue.`,
+  });
+  return `${repositoryUrl}/issues/new?${params.toString()}`;
+}
+
 export function githubProfileUrl(handle: string): string {
   const normalized = handle.replace(/^@/, "");
   return /^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(normalized)

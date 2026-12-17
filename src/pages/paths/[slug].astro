@@ -25,6 +25,7 @@ const pathLessons = path.lessonSlugs.map((slug) => lessons.find((lesson) => less
         <div class="course-intro-kicker"><span>{path.category}</span><StatusBadge status={path.status} /></div>
         <h1>{path.title}</h1>
         <p class="course-description">{path.description}</p>
+        {path.publication && <p class="lesson-rights">{path.publication.rightsNotice}</p>}
         <div class="course-details"><span>{path.level}</span><span>{path.duration}</span></div>
         <PathActions path={path} />
       </div>

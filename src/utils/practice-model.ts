@@ -2,6 +2,7 @@ export type PracticeQuestion = {
   id: string; courseId: string; topic: string; difficulty: 'Beginner' | 'Intermediate' | 'Advanced';
   prompt: string; options: { id: string; text: string }[]; answerId: string; explanation: string;
   references: { label: string; url: string }[]; status: string;
+  publication?: { source: 'private'; rightsNotice: string };
 };
 export type PracticeAnswers = Record<string, { optionId: string; correct: boolean }>;
 export type PracticeFilters = { courseId: string; difficulty: string; mode: string };

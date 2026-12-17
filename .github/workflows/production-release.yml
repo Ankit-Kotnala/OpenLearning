@@ -1,0 +1,96 @@
+name: Publish approved content to Cloudflare
+
+on:
+  workflow_dispatch:
+    inputs:
+      content_revision:
+        description: Full commit SHA of the reviewed private content release on its main branch
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm ci --prefix server
+      - run: npm run check
+      - run: npm test
+      - run: npm test --prefix server
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    steps:
+      - name: Checkout reviewed platform code
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      # Install public dependencies before giving this job access to private content.
+      - run: npm ci
+      - name: Validate release settings and private repository visibility
+        env:
+          CONTENT_REPOSITORY: ${{ vars.PRIVATE_CONTENT_REPOSITORY }}
+          CONTENT_REVISION: ${{ inputs.content_revision }}
+          DEPLOY_KEY_PRESENT: ${{ secrets.PRIVATE_CONTENT_DEPLOY_KEY != '' }}
+        run: |
+          set -euo pipefail
+          [[ "$CONTENT_REPOSITORY" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || { echo 'Set PRIVATE_CONTENT_REPOSITORY to owner/repository.' >&2; exit 1; }
+          [[ "$CONTENT_REVISION" =~ ^[0-9a-f]{40}$ ]] || { echo 'Use the full lowercase content commit SHA.' >&2; exit 1; }
+          [[ "$DEPLOY_KEY_PRESENT" == true ]] || { echo 'Set the read-only PRIVATE_CONTENT_DEPLOY_KEY secret.' >&2; exit 1; }
+          # A public repository returns 200; private repositories and missing
+          # repositories return 404. Checkout below verifies it actually exists.
+          status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "https://api.github.com/repos/$CONTENT_REPOSITORY")"
+          [[ "$status" == 404 ]] || { echo 'Cannot verify that the content repository is private.' >&2; exit 1; }
+      - name: Checkout approved private release
+        uses: actions/checkout@v6
+        with:
+          repository: ${{ vars.PRIVATE_CONTENT_REPOSITORY }}
+          ssh-key: ${{ secrets.PRIVATE_CONTENT_DEPLOY_KEY }}
+          ref: main
+          path: .private-content
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify approved commit
+        env:
+          CONTENT_REVISION: ${{ inputs.content_revision }}
+        run: |
+          set -euo pipefail
+          [[ "$(git -C .private-content rev-parse HEAD)" == "$CONTENT_REVISION" ]] || { echo 'The reviewed SHA must match the private repository main branch.' >&2; exit 1; }
+      - name: Build with approved release
+        run: npm run build
+        env:
+          OPENLEARNING_REQUIRE_PRIVATE_RELEASE: '1'
+          OPENLEARNING_PRIVATE_RELEASE: ${{ github.workspace }}/.private-content/release.json
+          SITE_URL: https://openlearning.ankit-kotnala12.workers.dev
+          PUBLIC_REPOSITORY_URL: https://github.com/${{ github.repository }}
+          PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
+          PUBLIC_GOOGLE_CLIENT_ID: ${{ vars.PUBLIC_GOOGLE_CLIENT_ID }}
+      - name: Deploy the reviewed build
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
