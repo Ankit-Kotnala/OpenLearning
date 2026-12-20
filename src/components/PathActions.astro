@@ -7,6 +7,7 @@ const { path } = Astro.props;
 const firstLesson = path.lessonSlugs[0];
 ---
 
+{path.status === "coming-soon" ? <p class="course-locked-note" role="status">🔒 This course and its lessons are locked while the content is being prepared.</p> : <>
 <div data-path-actions data-path-slug={path.slug} data-path-status={path.status} data-project-slug={path.projectSlug} data-lesson-slugs={path.lessonSlugs.join(",")}>
   <div data-path-progress-view hidden style="max-width:380px;margin-top:17px"><ProgressBar value={0} label={`0 of ${path.lessonSlugs.length} lessons`} /></div>
   <div class="path-action-row">
@@ -15,6 +16,7 @@ const firstLesson = path.lessonSlugs[0];
   </div>
   <p class="path-complete-note" data-path-complete-note hidden>{path.status === "preview" ? "You’ve completed the available lessons. This course can keep growing with community contributions." : "You’ve completed the lessons in this starter course. Your project is the next step."}</p>
 </div>
+ </>}
 
 <script>
   import "../scripts/progress-ui.ts";

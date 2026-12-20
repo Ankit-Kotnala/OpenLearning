@@ -5,7 +5,7 @@ import { courseProducts, domainProducts, topicProducts } from './catalog';
 // Keep the full search page and the landing-page suggestions in sync as the library grows.
 export const searchEntries = [
   {title:'Study guides',description:'Illustrated technology books with worked examples, exercises, solutions, and video references.',type:'Library',href:'/study-guides/',context:'Read online or download PDF',external:false,search:'study guides pdf books illustrated diagrams offline download notes'},
-  ...lessons.map((lesson) => ({
+  ...lessons.filter((lesson) => getPath(lesson.pathSlug)?.status !== "coming-soon").map((lesson) => ({
     title: lesson.title,
     description: lesson.summary,
     type: "Lesson",
@@ -14,7 +14,7 @@ export const searchEntries = [
     external: false,
     search: [lesson.title, lesson.summary, lesson.prerequisite, ...(lesson.objectives ?? []), getPath(lesson.pathSlug)?.title, ...lesson.sections.flatMap((section) => [section.heading, ...(Array.isArray(section.body) ? section.body : [section.body])])].join(" ").toLowerCase(),
   })),
-  ...courseProducts.map((path) => ({
+  ...courseProducts.filter((path) => path.status !== "coming-soon").map((path) => ({
     title: path.title,
     description: path.description,
     type: "Course",

@@ -19,9 +19,9 @@ const publicPages = [
 ];
 
 const contentPages = [
-  ...paths.map((path) => `/paths/${path.slug}/`),
-  ...lessons.map((lesson) => `/learn/${lesson.slug}/`),
-  ...projects.map((project) => `/projects/${project.slug}/`),
+  ...paths.filter((path) => path.status !== "coming-soon").map((path) => `/paths/${path.slug}/`),
+  ...lessons.filter((lesson) => paths.find((path) => path.slug === lesson.pathSlug)?.status !== "coming-soon").map((lesson) => `/learn/${lesson.slug}/`),
+  ...projects.filter((project) => paths.find((path) => path.slug === project.pathSlug)?.status !== "coming-soon").map((project) => `/projects/${project.slug}/`),
   ...studyGuides.flatMap((guide) => guide.htmlHref ? [guide.htmlHref] : []),
   ...domainProducts.map(domain => `/topics/${domain.id}/`),
   ...topicProducts.map(topic => topic.href),

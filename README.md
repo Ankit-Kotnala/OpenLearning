@@ -6,7 +6,9 @@
   <p>
     <a href="https://github.com/Ankit-Kotnala/OpenLearning/stargazers"><img src="https://img.shields.io/github/stars/Ankit-Kotnala/OpenLearning?style=flat&label=Stars" alt="GitHub stars" /></a>
     <a href="https://github.com/Ankit-Kotnala/OpenLearning/graphs/contributors"><img src="https://img.shields.io/github/contributors/Ankit-Kotnala/OpenLearning?style=flat&label=Contributors" alt="GitHub contributors" /></a>
+    <a href="https://openlearning.ankit-kotnala12.workers.dev"><img src="https://img.shields.io/badge/Live%20site-OpenLearning-31536A?style=flat" alt="Visit OpenLearning" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/github/license/Ankit-Kotnala/OpenLearning?style=flat&label=Code%20license" alt="MIT license" /></a>
+    <a href="CONTENT_LICENSE.md"><img src="https://img.shields.io/badge/Content%20license-CC%20BY--SA%204.0-805AD5?style=flat" alt="Learning content license: CC BY-SA 4.0" /></a>
   </p>
   <p>
     <a href="https://github.com/Ankit-Kotnala/OpenLearning/issues">Suggest an improvement</a> ·

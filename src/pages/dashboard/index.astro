@@ -4,8 +4,8 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import { paths, lessons, projects } from "../../data/learning";
 import { topicProducts } from '../../data/catalog';
 const model = JSON.stringify({
-  paths: paths.map(({ slug, title, lessonSlugs, projectSlug, status }) => ({ slug, title, lessonSlugs, projectSlug, status })),
-  lessons: lessons.map(({ slug, title, duration, pathSlug }) => ({ slug, title, duration, pathSlug })),
+  paths: paths.filter((path) => path.status !== "coming-soon").map(({ slug, title, lessonSlugs, projectSlug, status }) => ({ slug, title, lessonSlugs, projectSlug, status })),
+  lessons: lessons.filter((lesson) => paths.find((path) => path.slug === lesson.pathSlug)?.status !== "coming-soon").map(({ slug, title, duration, pathSlug }) => ({ slug, title, duration, pathSlug })),
   topics: topicProducts.map(topic => ({
     id: `topic-${topic.domainId}-${topic.id}`,
     legacyId: `chapter-${topic.id}`,
@@ -15,7 +15,7 @@ const model = JSON.stringify({
     title: topic.title,
     href: topic.href,
   })),
-  projects: projects.map(({ slug, title }) => ({ slug, title })),
+  projects: projects.filter((project) => paths.find((path) => path.slug === project.pathSlug)?.status !== "coming-soon").map(({ slug, title }) => ({ slug, title })),
 }).replace(/</g, "\\u003c");
 ---
 

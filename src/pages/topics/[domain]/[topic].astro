@@ -62,7 +62,7 @@ const glossaryParagraphs = domain.id === 'python' ? annotatePythonParagraphs(sec
 
           {relatedTopics.length > 0 && <section class="related-topic-section" aria-labelledby="related-topics-heading"><div><p class="library-kicker">Explore independently</p><h2 id="related-topics-heading">Related topics in {domain.label}</h2></div><div class="related-topic-grid">{relatedTopics.map(item => <a href={siteUrl(item.href)}><span>{item.title}</span><span aria-hidden="true">→</span></a>)}</div><a class="related-topic-all" href={siteUrl(`/topics/${domain.id}/`)}>Browse every {domain.label} topic</a></section>}
 
-          {domain.relatedCourses.length > 0 && <section class="topic-course-cta"><p class="library-kicker">Want a structured path?</p><h2>Explore a guided course</h2><p>A course connects concepts in sequence, tracks progress, and gives you a project or checkpoint.</p>{domain.relatedCourses.map(course => <a href={siteUrl(`/paths/${course.slug}/`)}>{course.title} <span aria-hidden="true">→</span></a>)}</section>}
+          {domain.relatedCourses.length > 0 && <section class="topic-course-cta"><p class="library-kicker">Want a structured path?</p><h2>Explore a guided course</h2><p>A course connects concepts in sequence, tracks progress, and gives you a project or checkpoint.</p>{domain.relatedCourses.map(course => course.status === 'coming-soon' ? <span class="course-locked-note" aria-label={`${course.title}, coming soon`}>🔒 {course.title} · Coming soon</span> : <a href={siteUrl(`/paths/${course.slug}/`)}>{course.title} <span aria-hidden="true">→</span></a>)}</section>}
         </div>
       </article>
 
