@@ -1,6 +1,9 @@
 <div align="center">
-  <img src="public/favicon.svg" width="72" height="72" alt="OpenLearning logo" />
-  <h1>OpenLearning</h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/openlearning-wordmark-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="public/openlearning-wordmark-light.svg" />
+    <img src="public/openlearning-wordmark-light.svg" width="650" alt="OpenLearning" />
+  </picture>
   <p><strong>Learn deeply. Help the next person.</strong></p>
   <p>A free, open-source technology library built one useful explanation at a time.</p>
   <p>
