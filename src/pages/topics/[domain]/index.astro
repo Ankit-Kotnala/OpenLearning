@@ -32,7 +32,7 @@ const questions = questionsForDomain(domain.id);
 
     {domain.relatedCourses.length > 0 && <section class="subject-course-links" aria-label="Guided courses related to this subject">
       <div><p class="library-kicker">Want a guided route?</p><h2>Build your understanding step by step.</h2><p>Courses connect concepts in a deliberate sequence and include checkpoints or a project.</p></div>
-      <div class="subject-course-list">{domain.relatedCourses.map(course => course.status === 'coming-soon' ? <span class="subject-course-locked" aria-label={`${course.title}, coming soon`}><span><strong>{course.title}</strong><small>{course.duration} · Coming soon</small></span><span aria-hidden="true">🔒</span></span> : <a href={siteUrl(`/paths/${course.slug}/`)} data-learning-transition={course.title}><span><strong>{course.title}</strong><small>{course.duration} · {course.status === 'complete' ? 'Ready to start' : 'Preview'}</small></span><span aria-hidden="true">→</span></a>)}</div>
+      <div class="subject-course-list">{domain.relatedCourses.map(course => course.status !== 'complete' ? <span class="subject-course-locked" aria-label={`${course.title}, coming soon`}><span><strong>{course.title}</strong><small>Coming soon · in development</small></span><span aria-hidden="true">🔒</span></span> : <a href={siteUrl(`/paths/${course.slug}/`)} data-learning-transition={course.title}><span><strong>{course.title}</strong><small>{course.duration} · Ready to start</small></span><span aria-hidden="true">→</span></a>)}</div>
     </section>}
 
     <section class="subject-topics-section" aria-labelledby="subject-topics-heading">
