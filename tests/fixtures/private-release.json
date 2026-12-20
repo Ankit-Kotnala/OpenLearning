@@ -55,7 +55,7 @@
       "eyebrow": "An example course",
       "description": "Synthetic course content used in checks.",
       "level": "Beginner",
-      "duration": "1 lesson · 5 minutes",
+      "duration": "1 lesson \u00b7 5 minutes",
       "category": "Python",
       "status": "complete",
       "accent": "blue",
