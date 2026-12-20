@@ -25,8 +25,12 @@ roots.forEach((root) => {
     const link = result.querySelector<HTMLAnchorElement>("[data-goal-link]");
     if (title) title.textContent = option.dataset.title ?? "";
     if (description) description.textContent = option.dataset.description ?? "";
-    if (context) context.textContent = `A good first step · ${level} · ${time}`;
-    if (link) link.href = siteUrl(`/paths/${option.dataset.slug}/`);
+    const comingSoon = option.dataset.status === "coming-soon";
+    if (context) context.textContent = comingSoon ? "Coming soon" : `A good first step · ${level} · ${time}`;
+    if (link) {
+      link.href = siteUrl(comingSoon ? "/paths/" : `/paths/${option.dataset.slug}/`);
+      link.textContent = comingSoon ? "Browse available courses" : "View path";
+    }
     result.hidden = false;
   });
 

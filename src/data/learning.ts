@@ -84,11 +84,11 @@ export const paths: LearningPath[] = [
     slug: "ai-foundations-and-applications",
     title: "AI foundations & applications",
     eyebrow: "Understand before you build",
-    description: "Learn what modern AI systems can and cannot do, then map the pieces of a small AI-powered product. This path is a preview.",
+    description: "This course is being developed. The first AI lesson, guided sequence, and project are not ready to publish yet.",
     level: "Beginner",
-    duration: "Preview · 1 lesson",
+    duration: "Coming soon · course in development",
     category: "AI & machine learning",
-    status: "preview",
+    status: "coming-soon",
     accent: "violet",
     skills: ["AI literacy", "Prompting", "Evaluation"],
     outcomes: ["Explain the difference between a model and an application", "Spot a reason to verify an AI answer", "Describe a safe, useful AI feature"],
@@ -194,7 +194,7 @@ type Project = { slug: string; title: string; pathSlug: string; status: ContentS
 export const projects: Project[] = [
   { slug: "personal-homepage", title: "A homepage that tells your story", pathSlug: "build-your-first-web-app", status: "complete" as ContentStatus, level: "Beginner", time: "2–4 hours", description: "Create a responsive personal homepage with a clear introduction, one project, and a way to get in touch.", skills: ["HTML", "CSS", "JavaScript", "Accessibility"], requirements: ["Use semantic headings and sections", "Adapt the layout for small screens", "Include one interactive detail", "Write a short README with a project description"], reflection: ["What part of the page are you most proud of?", "What did you change after testing on a smaller screen?"] },
   { slug: "data-story-preview", title: "Find a story in a small dataset", pathSlug: "python-and-data-foundations", status: "preview" as ContentStatus, level: "Beginner", time: "Coming soon", description: "Ask a clear question, inspect a small dataset, and explain one useful pattern.", skills: ["Python", "Data"], requirements: ["Choose a question", "Summarize the data", "Explain one finding"] , reflection: ["What surprised you?", "What would you collect next?"]},
-  { slug: "ai-feature-map-preview", title: "Map a useful AI feature", pathSlug: "ai-foundations-and-applications", status: "preview" as ContentStatus, level: "Beginner", time: "Coming soon", description: "Describe where a model could help, what it should not decide, and how you would check its output.", skills: ["AI literacy", "Evaluation"], requirements: ["Name the user problem", "Describe the input and output", "Add a human check"] , reflection: ["What could go wrong?", "What evidence would build trust?"]},
+  { slug: "ai-feature-map-preview", title: "Map a useful AI feature", pathSlug: "ai-foundations-and-applications", status: "coming-soon" as ContentStatus, level: "Beginner", time: "Coming soon", description: "Describe where a model could help, what it should not decide, and how you would check its output.", skills: ["AI literacy", "Evaluation"], requirements: ["Name the user problem", "Describe the input and output", "Add a human check"] , reflection: ["What could go wrong?", "What evidence would build trust?"]},
 ];
 
 for (const project of privateRelease.projects as Project[]) {

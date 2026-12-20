@@ -26,7 +26,7 @@ const availableCourses = courseProducts.filter(course => course.status === 'comp
     <div class="library-filters">
       <label><span>Area</span><select data-filter-category aria-label="Filter by area"><option value="all">All areas</option>{categories.map(category=><option>{category}</option>)}</select></label>
       <label><span>Level</span><select data-filter-level aria-label="Filter by level"><option value="all">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
-      <label><span>Availability</span><select data-filter-status aria-label="Filter by content status"><option value="all">All courses</option><option value="complete">Complete</option><option value="preview">Previews</option></select></label>
+      <label><span>Availability</span><select data-filter-status aria-label="Filter by content status"><option value="all">All courses</option><option value="complete">Complete</option><option value="preview">Previews</option><option value="coming-soon">Coming soon</option></select></label>
       <span data-filter-count role="status" aria-live="polite">{courseProducts.length} results</span>
     </div>
     <div class="course-list path-grid course-catalog">{courseProducts.map((path) => <PathCard path={path} />)}</div>

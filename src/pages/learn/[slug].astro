@@ -5,7 +5,7 @@ import { getPath, lessons, type Lesson } from "../../data/learning";
 import { contextualTitle, pathTopicLabel } from "../../utils/seo";
 
 export function getStaticPaths() {
-  return lessons.map((lesson) => ({ params: { slug: lesson.slug }, props: { lesson } }));
+  return lessons.filter((lesson) => getPath(lesson.pathSlug)?.status !== "coming-soon").map((lesson) => ({ params: { slug: lesson.slug }, props: { lesson } }));
 }
 
 const { lesson } = Astro.props as { lesson: Lesson };

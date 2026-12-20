@@ -1329,6 +1329,8 @@ body .site-header { background: #fff; border-bottom: 0; box-shadow: none; backdr
 .subject-course-links p:not(.library-kicker), .subject-practice-link p:not(.library-kicker) { max-width: 65ch; margin: 0; color: #5d6a76; font-size: .9rem; line-height: 1.65; }
 .subject-course-list { display: grid; gap: 8px; }
 .subject-course-list a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 15px; color: #314b62; background: #fff; border: 1px solid #dce3e8; border-radius: 7px; text-decoration: none; }
+.subject-course-locked { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 15px; color: #69767b; background: #f6f7f7; border: 1px solid #dce3e8; border-radius: 7px; }
+.subject-course-locked > span:first-child { display: grid; gap: 4px; }
 .subject-course-list a:hover { border-color: #aebdca; }
 .subject-course-list a > span:first-child { display: grid; gap: 4px; }
 .subject-course-list small { color: #6a7884; font-size: .75rem; }
