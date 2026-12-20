@@ -8,7 +8,7 @@ import { getPath, projects } from "../../data/learning";
 import { contextualTitle } from "../../utils/seo";
 
 export function getStaticPaths() {
-  return projects.filter((project) => getPath(project.pathSlug)?.status !== "coming-soon").map((project) => ({ params: { slug: project.slug }, props: { project } }));
+  return projects.filter((project) => getPath(project.pathSlug)?.status === "complete").map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 
 const { project } = Astro.props as { project: (typeof projects)[number] };
