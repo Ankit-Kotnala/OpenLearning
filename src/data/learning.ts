@@ -67,11 +67,11 @@ export const paths: LearningPath[] = [
     slug: "python-and-data-foundations",
     title: "Python and data foundations",
     eyebrow: "Make data useful",
-    description: "Learn Python from the basics, practice with examples, and build a small data summary. The full project brief is still in development.",
+    description: "This course is being developed. Its lessons and project are not ready to publish as a complete guided course yet.",
     level: "Beginner",
-    duration: "13 lessons · about 3 hours",
+    duration: "Coming soon · course in development",
     category: "Python & data",
-    status: "preview",
+    status: "coming-soon",
     accent: "blue",
     skills: ["Python", "Data", "Problem solving"],
     outcomes: ["Read and write small Python programs", "Use conditionals, loops, functions, and collections", "Handle common errors and work with text files", "Summarize and explain a small dataset"],
@@ -99,7 +99,9 @@ export const paths: LearningPath[] = [
   },
 ];
 
-const approvedPrivateCourses = privateRelease.courses as LearningPath[];
+const approvedPrivateCourses = (privateRelease.courses as LearningPath[]).map((course) =>
+  course.status === "complete" ? course : { ...course, status: "coming-soon" as const },
+);
 for (const course of approvedPrivateCourses) {
   if (paths.some(path => path.slug === course.slug)) throw new Error(`Private course ${course.slug} duplicates a public course.`);
   paths.push(course);
@@ -193,7 +195,7 @@ export const discoverySuggestions = [
 type Project = { slug: string; title: string; pathSlug: string; status: ContentStatus; level: Level; time: string; description: string; skills: string[]; requirements: string[]; reflection: string[]; publication?: { source: 'private'; rightsNotice: string } };
 export const projects: Project[] = [
   { slug: "personal-homepage", title: "A homepage that tells your story", pathSlug: "build-your-first-web-app", status: "complete" as ContentStatus, level: "Beginner", time: "2–4 hours", description: "Create a responsive personal homepage with a clear introduction, one project, and a way to get in touch.", skills: ["HTML", "CSS", "JavaScript", "Accessibility"], requirements: ["Use semantic headings and sections", "Adapt the layout for small screens", "Include one interactive detail", "Write a short README with a project description"], reflection: ["What part of the page are you most proud of?", "What did you change after testing on a smaller screen?"] },
-  { slug: "data-story-preview", title: "Find a story in a small dataset", pathSlug: "python-and-data-foundations", status: "preview" as ContentStatus, level: "Beginner", time: "Coming soon", description: "Ask a clear question, inspect a small dataset, and explain one useful pattern.", skills: ["Python", "Data"], requirements: ["Choose a question", "Summarize the data", "Explain one finding"] , reflection: ["What surprised you?", "What would you collect next?"]},
+  { slug: "data-story-preview", title: "Find a story in a small dataset", pathSlug: "python-and-data-foundations", status: "coming-soon" as ContentStatus, level: "Beginner", time: "Coming soon", description: "Ask a clear question, inspect a small dataset, and explain one useful pattern.", skills: ["Python", "Data"], requirements: ["Choose a question", "Summarize the data", "Explain one finding"] , reflection: ["What surprised you?", "What would you collect next?"]},
   { slug: "ai-feature-map-preview", title: "Map a useful AI feature", pathSlug: "ai-foundations-and-applications", status: "coming-soon" as ContentStatus, level: "Beginner", time: "Coming soon", description: "Describe where a model could help, what it should not decide, and how you would check its output.", skills: ["AI literacy", "Evaluation"], requirements: ["Name the user problem", "Describe the input and output", "Add a human check"] , reflection: ["What could go wrong?", "What evidence would build trust?"]},
 ];
 

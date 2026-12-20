@@ -3,7 +3,7 @@ import { siteUrl } from "../../utils/paths";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import StatusBadge from "../../components/StatusBadge.astro";
 import { projects, getPath } from "../../data/learning";
-const visibleProjects = projects.filter((project) => getPath(project.pathSlug)?.status !== "coming-soon");
+const visibleProjects = projects.filter((project) => getPath(project.pathSlug)?.status === "complete");
 ---
 
 <SiteLayout title="Free Coding Projects & Practice | OpenLearning" description="Build practical projects in web development, Python, data, and AI. Each free project brief includes skills, requirements, and reflection prompts.">
