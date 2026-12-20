@@ -41,6 +41,17 @@ GitHub’s contributor gallery reflects repository history. For lesson-by-lesson
 
 Course coverage is growing. Pages identify preview content, and external resources retain their own terms.
 
+## How it fits together
+
+<div align="center">
+  <img src="docs/assets/openlearning-architecture.gif" alt="OpenLearning architecture: lessons, curriculum, and resources feed a static Astro frontend. Learners use the site and save progress in their browser. An optional Node.js account API connects to MongoDB for cross-device progress sync." width="100%" />
+  <p><a href="docs/assets/openlearning-architecture.png">View the non-animated diagram</a></p>
+</div>
+
+1. **Content to site:** Lessons, curriculum, questions, and study guides become part of the Astro learning library.
+2. **Learn in your browser:** Explore the site and keep your progress locally, with no account required.
+3. **Sync when you sign in:** The optional account API connects to MongoDB to save progress across devices.
+
 ## Run locally
 
 Requires Node.js 22.22 or newer and npm.
