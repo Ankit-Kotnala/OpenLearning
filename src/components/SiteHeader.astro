@@ -11,7 +11,7 @@ const topicCatalog = domainProducts.map((domain) => ({
     detail: `${domain.publishedTopics.length} notes · ${domain.plannedTopics.length} in development`,
     href: `/topics/${domain.id}/`,
   }));
-const courseCatalog = courseProducts.map((course) => ({ title: course.title, detail: `${course.category} · ${course.duration}`, href: `/paths/${course.slug}/` }));
+const courseCatalog = courseProducts.filter((course) => course.status !== "coming-soon").map((course) => ({ title: course.title, detail: `${course.category} · ${course.duration}`, href: `/paths/${course.slug}/` }));
 
 const menuItems = [
   {

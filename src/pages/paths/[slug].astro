@@ -9,7 +9,7 @@ import ContributorCarousel from "../../components/ContributorCarousel.astro";
 import { getProject, lessons, paths, type LearningPath } from "../../data/learning";
 
 export function getStaticPaths() {
-  return paths.map((path) => ({ params: { slug: path.slug }, props: { path } }));
+  return paths.filter((path) => path.status !== "coming-soon").map((path) => ({ params: { slug: path.slug }, props: { path } }));
 }
 
 const { path } = Astro.props as { path: LearningPath };
