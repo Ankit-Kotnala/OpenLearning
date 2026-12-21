@@ -46,6 +46,12 @@ export type LearningPath = {
   publication?: { source: 'private'; rightsNotice: string };
 };
 
+const pythonLessonSlugs = [
+  "python-first-steps", "python-setup-and-running", "python-variables-and-types", "python-strings-and-input",
+  "python-conditionals", "python-loops", "python-functions", "python-lists", "python-dictionaries",
+  "python-sets-basics", "python-classes-basics", "python-errors-and-exceptions", "python-files", "python-modules",
+  "python-reading-csv", "python-reading-json", "python-unit-testing", "python-command-line-arguments", "python-data-summary",
+];
 const javaLessonSlugs = topicDomains.find(domain => domain.id === "java")!.modules.flatMap(module => module.lessons.map(lesson => lesson.id));
 
 export const paths: LearningPath[] = [
@@ -70,18 +76,18 @@ export const paths: LearningPath[] = [
     slug: "python-and-data-foundations",
     title: "Python and data foundations",
     eyebrow: "Make data useful",
-    description: "This course is being developed. Its lessons and project are not ready to publish as a complete guided course yet.",
+    description: "Start with Python basics, then explore data files, testing, databases and practical tools before building a small data project.",
     level: "Beginner",
-    duration: "Coming soon · course in development",
+    duration: `${pythonLessonSlugs.length} lessons · about 5–6 hours`,
     category: "Python & data",
-    status: "coming-soon",
+    status: "complete",
     accent: "blue",
-    skills: ["Python", "Data", "Problem solving"],
-    outcomes: ["Read and write small Python programs", "Use conditionals, loops, functions, and collections", "Handle common errors and work with text files", "Summarize and explain a small dataset"],
-    prerequisite: "No Python experience needed.",
+    skills: ["Python", "Data", "Testing", "Problem solving"],
+    outcomes: ["Read and write Python programs using functions and collections", "Handle errors and work with CSV and JSON files", "Test and debug a small program", "Build and explain a data summary"],
+    prerequisite: "No Python experience needed. The lessons use Python 3; a local installation is useful for file, command-line and project work.",
     projectSlug: "data-story-preview",
-    lessonSlugs: ["python-first-steps", "python-setup-and-running", "python-variables-and-types", "python-strings-and-input", "python-conditionals", "python-loops", "python-functions", "python-lists", "python-dictionaries", "python-errors-and-exceptions", "python-files", "python-modules", "python-data-summary"],
-    nextStep: "Practice with the lessons, then explore the data project idea.",
+    lessonSlugs: pythonLessonSlugs,
+    nextStep: "Complete the lessons, practise with Python questions, and build the data summary project.",
   },
   {
     slug: "java-programming-foundations",
@@ -228,11 +234,35 @@ export const discoverySuggestions = [
   { name: "Git & collaboration", category: "Foundations", level: "Beginner" as Level, status: "preview" as ContentStatus, description: "Keep a history of your work and collaborate with confidence.", resource: "https://git-scm.com/doc", pathSlug: "build-your-first-web-app" },
 ];
 
-type Project = { slug: string; title: string; pathSlug: string; status: ContentStatus; level: Level; time: string; description: string; skills: string[]; requirements: string[]; reflection: string[]; publication?: { source: 'private'; rightsNotice: string } };
+type Project = {
+  slug: string; title: string; pathSlug: string; status: ContentStatus; level: Level; time: string;
+  description: string; skills: string[]; requirements: string[]; reflection: string[];
+  steps?: { title: string; body: string }[];
+  sample?: { language: string; label: string; source: string; output: string };
+  solution?: { href: string; instructions: string; label: string };
+  resources?: { label: string; url: string }[];
+  publication?: { source: 'private'; rightsNotice: string };
+};
 export const projects: Project[] = [
   { slug: "personal-homepage", title: "A homepage that tells your story", pathSlug: "build-your-first-web-app", status: "complete" as ContentStatus, level: "Beginner", time: "2–4 hours", description: "Create a responsive personal homepage with a clear introduction, one project, and a way to get in touch.", skills: ["HTML", "CSS", "JavaScript", "Accessibility"], requirements: ["Use semantic headings and sections", "Adapt the layout for small screens", "Include one interactive detail", "Write a short README with a project description"], reflection: ["What part of the page are you most proud of?", "What did you change after testing on a smaller screen?"] },
   { slug: "java-library-tracker", title: "Build a library tracker", pathSlug: "java-programming-foundations", status: "complete" as ContentStatus, level: "Beginner", time: "Self-paced", description: "Build a small Java program to track library items and practice modeling, collections, validation, and testing.", skills: ["Java", "Classes", "Collections", "Testing"], requirements: ["Model a library item with a class", "Store and list items using a collection", "Support adding and finding items", "Handle invalid input and test typical and boundary cases", "Document how to compile and run the program"], reflection: ["How did you choose responsibilities for your classes?", "Which edge case changed your design?"] },
-  { slug: "data-story-preview", title: "Find a story in a small dataset", pathSlug: "python-and-data-foundations", status: "coming-soon" as ContentStatus, level: "Beginner", time: "Coming soon", description: "Ask a clear question, inspect a small dataset, and explain one useful pattern.", skills: ["Python", "Data"], requirements: ["Choose a question", "Summarize the data", "Explain one finding"] , reflection: ["What surprised you?", "What would you collect next?"]},
+  {
+    slug: "data-story-preview", title: "Find a story in a small dataset", pathSlug: "python-and-data-foundations", status: "complete", level: "Beginner", time: "2–4 hours",
+    description: "Build a Python program that reads a weekly reading log, checks its data, and explains how much time was spent reading.",
+    skills: ["Python", "CSV", "Functions", "Testing"],
+    steps: [
+      { title: "Create the data file", body: "Save the sample below as reading.csv in your project folder. Use Python 3 and run your script from that folder so it can find the file." },
+      { title: "Read and validate each row", body: "Use csv.DictReader with UTF-8 and newline=''. Require a non-empty day and a whole, non-negative number of minutes. Skip invalid rows and print a clear warning for each; report a missing file or missing column instead of showing a successful summary." },
+      { title: "Summarize the valid days", body: "Put the calculation in a function. Print the number of valid days, total minutes, average minutes, and the day with the most minutes. For ties, choose the first day in the file. If there are no valid days, report that there is no data instead of dividing by zero." },
+      { title: "Test the edges", body: "Check the sample result, a header-only file, a missing or empty file, a missing column, a zero-minute day, a negative or non-numeric value, and a tie for the highest value. Confirm invalid rows are reported and excluded." },
+      { title: "Explain your result", body: "Write a README with the Python version, the command to run your program, the sample result, and one sentence describing a limitation of the data. A four-day example cannot establish a long-term trend." },
+    ],
+    sample: { language: "csv", label: "reading.csv", source: "day,minutes\nMonday,20\nTuesday,40\nWednesday,30\nThursday,10", output: "Valid days: 4\nTotal minutes: 100\nAverage minutes: 25.0\nMost: Tuesday (40 minutes)" },
+    solution: { href: "/examples/python/reading-log.py", instructions: "Try the checklist first, then compare your approach with this example. Save the program beside reading.csv and run python3 reading-log.py reading.csv (or py reading-log.py reading.csv on Windows).", label: "Download the example Python program" },
+    requirements: ["Read the CSV file and validate its columns and rows", "Report invalid rows and handle missing or empty data", "Calculate the total, average and highest day from valid rows", "Test normal, empty, invalid and tied inputs", "Write a README with run instructions and one finding"],
+    reflection: ["What did the data show, and what could it not tell you?", "Which input case changed the way you wrote your program?"],
+    resources: [{ label: "Python: reading CSV files", url: "https://docs.python.org/3/library/csv.html" }, { label: "Python: unittest", url: "https://docs.python.org/3/library/unittest.html" }],
+  },
   { slug: "ai-feature-map-preview", title: "Map a useful AI feature", pathSlug: "ai-foundations-and-applications", status: "coming-soon" as ContentStatus, level: "Beginner", time: "Coming soon", description: "Describe where a model could help, what it should not decide, and how you would check its output.", skills: ["AI literacy", "Evaluation"], requirements: ["Name the user problem", "Describe the input and output", "Add a human check"] , reflection: ["What could go wrong?", "What evidence would build trust?"]},
 ];
 

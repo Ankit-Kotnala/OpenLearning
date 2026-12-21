@@ -37,19 +37,38 @@ const approvedJavaRelease = {
   ],
 };
 
+// One-time approval for the six new guided Python lessons in this release.
+// Each file is pinned; new notes, questions, or other files remain guarded.
+const approvedPythonRelease = {
+  base: 'a1b323e4335195084b58e5bbddbfa531f0d53ca7',
+  files: {
+    'src/content/lessons/python-sets-basics.ts': 'c3f896c75a29e02f5e0a40c62b88813dd617f6ddbf24d7314230b58580804406',
+    'src/content/lessons/python-classes-basics.ts': '36ac37470a87684c9ebf224c4eb89dee50742f880baea2a0794004e46ed81600',
+    'src/content/lessons/python-reading-csv.ts': 'e39bf14715d3bd29c47a7399671aca03683cca45c14a35ed8252e70789efcbb8',
+    'src/content/lessons/python-reading-json.ts': '22700001400d88ce56f6d407b73e49d4842efc390b987af2648d5cee049633bc',
+    'src/content/lessons/python-unit-testing.ts': '316bc662ea56da7cf441b35ea54a0b6a2a18d530438432bd57ac1da5d54f374e',
+    'src/content/lessons/python-command-line-arguments.ts': '86c52604df4f5924909dc73ba2a202edcfe21c61ec35a0247f50d4a79305b810',
+  },
+  allowed: [
+    'python-sets-basics', 'python-classes-basics', 'python-reading-csv',
+    'python-reading-json', 'python-unit-testing', 'python-command-line-arguments',
+  ].map(id => `new public content file: src/content/lessons/${id}.ts`),
+};
+
 // The optional manifest allows regression tests to exercise the same logic
 // against isolated fixture files, without changing the production approval.
-export function filterApprovedPublicAdditions(problems, base, cwd, approval = approvedJavaRelease) {
-  if (base !== approval.base) return problems;
+export function filterApprovedPublicAdditions(problems, base, cwd, approval) {
+  const release = approval ?? [approvedJavaRelease, approvedPythonRelease].find(item => item.base === base);
+  if (!release || base !== release.base) return problems;
   try {
-    for (const [path, expected] of Object.entries(approval.files)) {
+    for (const [path, expected] of Object.entries(release.files)) {
       const actual = createHash('sha256').update(readFileSync(join(cwd, path))).digest('hex');
       if (actual !== expected) return problems;
     }
   } catch {
     return problems;
   }
-  const approved = new Set(approval.allowed);
+  const approved = new Set(release.allowed);
   return problems.filter(problem => !approved.has(problem));
 }
 

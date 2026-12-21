@@ -3,7 +3,7 @@ import type { Lesson } from "../../data/learning";
 const lesson: Lesson = {
   slug: "python-data-summary",
   pathSlug: "python-and-data-foundations",
-  title: "Build a small data summary",
+  title: "Build a Data Summary",
   duration: "20 min",
   summary:
     "Combine lists, dictionaries, loops, and functions to answer a question about a small dataset.",

@@ -3,7 +3,7 @@ import type { Lesson } from "../../data/learning";
 const lesson: Lesson = {
   slug: "python-setup-and-running",
   pathSlug: "python-and-data-foundations",
-  title: "Set up and run Python",
+  title: "Install and Run Python",
   duration: "12 min",
   summary:
     "Find a Python interpreter, run a file, and understand the difference between Python and your terminal.",

@@ -3,7 +3,7 @@ import type { Lesson } from "../../data/learning";
 const lesson: Lesson = {
   slug: "python-functions",
   pathSlug: "python-and-data-foundations",
-  title: "Functions and return values",
+  title: "Functions and Return Values",
   duration: "18 min",
   summary:
     "Give a reusable operation a name, pass it inputs, and return a result.",

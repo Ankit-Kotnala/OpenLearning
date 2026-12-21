@@ -3,7 +3,7 @@ import type { Lesson } from "../../data/learning";
 const lesson: Lesson = {
   slug: "python-strings-and-input",
   pathSlug: "python-and-data-foundations",
-  title: "Strings and input",
+  title: "Strings and User Input",
   duration: "15 min",
   summary: "Work with text, format messages, and receive input from a user.",
   objectives: [

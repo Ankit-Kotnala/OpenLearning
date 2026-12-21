@@ -3,7 +3,7 @@ import type { Lesson } from "../../data/learning";
 const lesson: Lesson = {
   slug: "python-errors-and-exceptions",
   pathSlug: "python-and-data-foundations",
-  title: "Understand errors and exceptions",
+  title: "Errors and Exceptions",
   duration: "14 min",
   summary:
     "Read an error message and handle an expected failure without hiding unrelated problems.",

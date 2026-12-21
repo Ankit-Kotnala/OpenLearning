@@ -3,7 +3,7 @@ import type { Lesson } from "../../data/learning";
 const lesson: Lesson = {
   slug: "python-modules",
   pathSlug: "python-and-data-foundations",
-  title: "Modules and the standard library",
+  title: "Modules and the Standard Library",
   duration: "14 min",
   summary:
     "Import reusable code and use a module from Python's standard library.",

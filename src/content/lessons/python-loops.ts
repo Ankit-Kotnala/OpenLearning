@@ -3,7 +3,7 @@ import type { Lesson } from "../../data/learning";
 const lesson: Lesson = {
   slug: "python-loops",
   pathSlug: "python-and-data-foundations",
-  title: "Repeat work with loops",
+  title: "For and While Loops",
   duration: "15 min",
   summary: "Use for and while loops to repeat work and keep track of results.",
   objectives: [

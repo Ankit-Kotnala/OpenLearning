@@ -6,7 +6,7 @@
     {
       "id": "python-names-values-and-types",
       "courseId": "python",
-      "title": "Names, values, and types",
+      "title": "Python Variables and Data Types",
       "summary": "Understand assignment by following which value each name refers to.",
       "objectives": [
         "Trace assignment and reassignment",
@@ -105,7 +105,7 @@
     {
       "id": "python-functions-and-return-values",
       "courseId": "python",
-      "title": "Functions and return values",
+      "title": "Python Functions and Return Values",
       "summary": "Separate reusable calculation from displaying a result.",
       "objectives": [
         "Define a function with parameters",
@@ -180,7 +180,7 @@
     {
       "id": "java-jdk-compilation-and-execution",
       "courseId": "java",
-      "title": "From Java source to a running program",
+      "title": "How to Run a Java Program",
       "summary": "Follow source code, compilation, bytecode, and the Java runtime.",
       "objectives": [
         "Distinguish the JDK and JVM",
@@ -250,7 +250,7 @@
     {
       "id": "java-classes-and-constructors",
       "courseId": "java",
-      "title": "Classes that start in a valid state",
+      "title": "Java Classes and Constructors",
       "summary": "Model a small Java object around responsibilities and invariants.",
       "objectives": [
         "Distinguish a class and an object",
@@ -2516,7 +2516,7 @@
     {
       "id": "python-generators-and-iteration",
       "courseId": "python",
-      "title": "Generators make the next value when it is needed",
+      "title": "How Python Generators Work",
       "summary": "Trace suspension, exhaustion, and the difference between a recipe and a stored collection.",
       "objectives": [
         "Explain what calling a generator function creates",
@@ -2589,7 +2589,7 @@
     {
       "id": "java-collections-and-contracts",
       "courseId": "java",
-      "title": "Choose collections by the contract your data needs",
+      "title": "Choosing Java Collections",
       "summary": "Compare ordered entries, uniqueness, and key-based lookup before choosing an implementation.",
       "objectives": [
         "Distinguish List, Set, and Map semantics",
@@ -2732,7 +2732,7 @@
     {
       "id": "python-run-your-first-program",
       "courseId": "python",
-      "title": "Run your first program",
+      "title": "Running Your First Python Program",
       "summary": "Install Python, run a script, and read the result.",
       "objectives": [
         "Distinguish the interpreter, terminal, and source file",
@@ -2801,7 +2801,7 @@
     {
       "id": "python-strings-and-user-input",
       "courseId": "python",
-      "title": "Strings and user input",
+      "title": "Python Strings and User Input",
       "summary": "Read text, convert it deliberately, and format useful messages.",
       "objectives": [
         "Explain that input returns text",
@@ -2870,7 +2870,7 @@
     {
       "id": "python-decisions-and-comparisons",
       "courseId": "python",
-      "title": "Decisions and comparisons",
+      "title": "Python If Statements and Comparisons",
       "summary": "Make decisions with clear conditions and check the boundaries.",
       "objectives": [
         "Trace if, elif, and else",
@@ -2944,7 +2944,7 @@
     {
       "id": "python-loops-and-accumulation",
       "courseId": "python",
-      "title": "Loops and accumulation",
+      "title": "Python Loops and Counters",
       "summary": "Repeat work predictably and trace a running total.",
       "objectives": [
         "Repeat work predictably and trace a running total."
@@ -3005,7 +3005,7 @@
     {
       "id": "python-lists-tuples-and-dictionaries",
       "courseId": "python",
-      "title": "Lists, tuples, and dictionaries",
+      "title": "Python Lists, Tuples and Dictionaries",
       "summary": "Choose and update collections with an accurate model of references.",
       "objectives": [
         "Choose and update collections with an accurate model of references."
@@ -3066,7 +3066,7 @@
     {
       "id": "python-sets-and-comprehensions",
       "courseId": "python",
-      "title": "Sets and comprehensions",
+      "title": "Python Sets and Comprehensions",
       "summary": "Remove duplicates and transform collections while keeping intent clear.",
       "objectives": [
         "Remove duplicates and transform collections while keeping intent clear."
@@ -3127,7 +3127,7 @@
     {
       "id": "python-exceptions-and-tracebacks",
       "courseId": "python",
-      "title": "Exceptions and tracebacks",
+      "title": "Python Errors and Exceptions",
       "summary": "Identify failures and handle only errors your program can address.",
       "objectives": [
         "Identify failures and handle only errors your program can address."
@@ -3188,7 +3188,7 @@
     {
       "id": "python-files-and-context-managers",
       "courseId": "python",
-      "title": "Files and context managers",
+      "title": "Reading and Writing Files in Python",
       "summary": "Read and write text while managing resource lifetime and failure.",
       "objectives": [
         "Use explicit encodings and explain read, append, and write modes"
@@ -3253,7 +3253,7 @@
     {
       "id": "python-modules-and-environments",
       "courseId": "python",
-      "title": "Modules and environments",
+      "title": "Python Modules and Virtual Environments",
       "summary": "Package small responsibilities without hiding startup or dependency assumptions.",
       "objectives": [
         "Distinguish standard-library imports and third-party dependencies"
@@ -3316,7 +3316,7 @@
     {
       "id": "python-tests-and-debugging",
       "courseId": "python",
-      "title": "Tests and debugging",
+      "title": "Testing and Debugging Python",
       "summary": "Build evidence around contracts rather than around implementation details.",
       "objectives": [
         "Choose normal, empty, invalid, and boundary examples"
@@ -3379,7 +3379,7 @@
     {
       "id": "python-classes-and-data-models",
       "courseId": "python",
-      "title": "Classes and data models",
+      "title": "Python Classes and Objects",
       "summary": "Use classes when they improve the domain model and keep rules close to state.",
       "objectives": [
         "Represent state and behavior with a small class"
@@ -3442,7 +3442,7 @@
     {
       "id": "python-csv-and-json-data",
       "courseId": "python",
-      "title": "CSV and JSON data",
+      "title": "Working with CSV and JSON in Python",
       "summary": "Parse structured data and validate its fields before using it.",
       "objectives": [
         "Read structured records and validate expected fields"
@@ -3507,7 +3507,7 @@
     {
       "id": "python-command-line-tools",
       "courseId": "python",
-      "title": "Command-line tools",
+      "title": "Python Command-Line Programs",
       "summary": "Build a command-line interface around reusable application logic.",
       "objectives": [
         "Separate argument parsing from application logic"
@@ -3572,7 +3572,7 @@
     {
       "id": "python-mini-project-data-summary",
       "courseId": "python",
-      "title": "Mini project: data summary",
+      "title": "Python Project: Data Summary",
       "summary": "Connect parsing, validation, calculation, errors and testing in one complete program.",
       "objectives": [
         "Combine functions, collections, files, and tests in one program"
@@ -3655,7 +3655,7 @@
     {
       "id": "python-type-hints-and-readable-contracts",
       "courseId": "python",
-      "title": "Type hints and readable contracts",
+      "title": "Python Type Hints",
       "summary": "Use annotations to describe expectations and validate values at runtime.",
       "objectives": [
         "Explain what type annotations document and what they do not enforce automatically"
@@ -3720,7 +3720,7 @@
     {
       "id": "python-iterators-and-generators",
       "courseId": "python",
-      "title": "Iterators and generators",
+      "title": "Python Iterators and Generators",
       "summary": "Choose eagerly stored results or progressive computation deliberately.",
       "objectives": [
         "Explain lazy iteration and one-pass consumption"
@@ -3783,7 +3783,7 @@
     {
       "id": "python-packaging-and-documentation",
       "courseId": "python",
-      "title": "Packaging and documentation",
+      "title": "Packaging and Documenting Python Projects",
       "summary": "Organize, document, and prepare a reproducible Python project.",
       "objectives": [
         "Describe a reproducible project environment and usage instructions"
@@ -3860,7 +3860,7 @@
     {
       "id": "python-function-arguments-and-decorators",
       "courseId": "python",
-      "title": "Function arguments and decorators",
+      "title": "Python Function Arguments and Decorators",
       "summary": "Use Python’s calling conventions and understand how wrappers change behavior.",
       "objectives": [
         "Use Python’s calling conventions and understand how wrappers change behavior."
@@ -3922,7 +3922,7 @@
     {
       "id": "python-pattern-matching",
       "courseId": "python",
-      "title": "Pattern matching",
+      "title": "Python Match and Case Statements",
       "summary": "Recognize structural matching and avoid confusing captures with comparisons.",
       "objectives": [
         "Recognize structural matching and avoid confusing captures with comparisons."
@@ -3984,7 +3984,7 @@
     {
       "id": "python-object-protocols",
       "courseId": "python",
-      "title": "Objects, inheritance, and protocols",
+      "title": "Python Objects, Inheritance and Special Methods",
       "summary": "Use composition, inheritance, and Python’s object protocols deliberately.",
       "objectives": [
         "Use composition, inheritance, and Python’s object protocols deliberately."
@@ -4046,7 +4046,7 @@
     {
       "id": "python-bytes-and-regular-expressions",
       "courseId": "python",
-      "title": "Bytes, Unicode, and regular expressions",
+      "title": "Python Text, Bytes and Regular Expressions",
       "summary": "Work with text boundaries and use regular expressions with care.",
       "objectives": [
         "Work with text boundaries and use regular expressions with care."
@@ -4108,7 +4108,7 @@
     {
       "id": "python-sqlite-transactions",
       "courseId": "python",
-      "title": "SQLite and transactions",
+      "title": "Using SQLite Databases in Python",
       "summary": "Store structured records safely using parameters and transaction boundaries.",
       "objectives": [
         "Store structured records safely using parameters and transaction boundaries."
@@ -4170,7 +4170,7 @@
     {
       "id": "python-http-and-security",
       "courseId": "python",
-      "title": "HTTP, networking, and security",
+      "title": "Python HTTP Requests and URL Safety",
       "summary": "Use external services while setting explicit trust and failure boundaries.",
       "objectives": [
         "Use external services while setting explicit trust and failure boundaries."
@@ -4232,7 +4232,7 @@
     {
       "id": "python-concurrency-and-async",
       "courseId": "python",
-      "title": "Concurrency and async",
+      "title": "Python Threads and Async",
       "summary": "Choose threads, processes, or async I/O and manage cancellation and shared state.",
       "objectives": [
         "Choose threads, processes, or async I/O and manage cancellation and shared state."
@@ -4294,7 +4294,7 @@
     {
       "id": "python-version-compatibility",
       "courseId": "python",
-      "title": "Python versions and modern features",
+      "title": "Python Versions and Compatibility",
       "summary": "Choose a supported interpreter and assess version-specific features before adoption.",
       "objectives": [
         "Choose a supported interpreter and assess version-specific features before adoption."
@@ -4356,7 +4356,7 @@
     {
       "id": "python-dates-numbers-and-randomness",
       "courseId": "python",
-      "title": "Dates, precision, and randomness",
+      "title": "Python Dates, Decimals and Random Numbers",
       "summary": "Choose appropriate representations for time, decimal values, and randomness.",
       "objectives": [
         "Choose appropriate representations for time, decimal values, and randomness."
@@ -4422,7 +4422,7 @@
     {
       "id": "python-logging-and-performance",
       "courseId": "python",
-      "title": "Logging, profiling, and maintenance",
+      "title": "Python Logging and Performance",
       "summary": "Diagnose programs safely and measure a real performance question.",
       "objectives": [
         "Diagnose programs safely and measure a real performance question."
@@ -4488,7 +4488,7 @@
     {
       "id": "python-sorting-and-collections-toolkit",
       "courseId": "python",
-      "title": "Sorting and the collections toolkit",
+      "title": "Python Sorting and Collection Tools",
       "summary": "Choose sorting keys and collection types for practical data transformations.",
       "objectives": [
         "Choose sorting keys and collection types for practical data transformations."
@@ -4550,7 +4550,7 @@
     {
       "id": "python-exception-chaining-and-groups",
       "courseId": "python",
-      "title": "Exception chaining and groups",
+      "title": "Python Exception Causes and Groups",
       "summary": "Add useful failure context while preserving original causes.",
       "objectives": [
         "Add useful failure context while preserving original causes."
@@ -4612,7 +4612,7 @@
     {
       "id": "python-custom-context-managers",
       "courseId": "python",
-      "title": "Custom context managers",
+      "title": "Creating Python Context Managers",
       "summary": "Manage resource lifetime with contextmanager and predictable cleanup.",
       "objectives": [
         "Manage resource lifetime with contextmanager and predictable cleanup."
@@ -4674,7 +4674,7 @@
     {
       "id": "python-typing-protocols-and-generics",
       "courseId": "python",
-      "title": "Type protocols and generics",
+      "title": "Python Type Hints: Protocols and Generics",
       "summary": "Describe reusable interfaces while keeping runtime validation explicit.",
       "objectives": [
         "Describe reusable interfaces while keeping runtime validation explicit."
@@ -4736,7 +4736,7 @@
     {
       "id": "python-testing-mocks-and-fixtures",
       "courseId": "python",
-      "title": "Testing with fixtures and mocks",
+      "title": "Python Testing: Mocks and Fixtures",
       "summary": "Test application boundaries without relying on real external services.",
       "objectives": [
         "Test application boundaries without relying on real external services."
@@ -4798,7 +4798,7 @@
     {
       "id": "java-variables-and-primitive-types",
       "courseId": "java",
-      "title": "Variables and primitive types",
+      "title": "Java Variables and Data Types",
       "summary": "Use typed variables to represent values and reason about conversions before storing a result.",
       "objectives": [
         "Choose suitable primitive types",
@@ -4876,7 +4876,7 @@
     {
       "id": "java-control-flow-and-methods",
       "courseId": "java",
-      "title": "Control flow and methods",
+      "title": "Java If Statements, Loops and Methods",
       "summary": "Trace decisions and loops, then place a calculation behind a named method with a clear contract.",
       "objectives": [
         "Trace if and loop conditions",
@@ -5113,7 +5113,7 @@
     {
       "id": "java-arrays-and-strings",
       "courseId": "java",
-      "title": "Arrays and strings",
+      "title": "Java Arrays and Strings",
       "summary": "An array holds a fixed number of values of one type. Its length is set at creation; indexes run from zero through length - 1. Access outside that range throws ArrayIndexOutOfBoundsException.",
       "objectives": [
         "Distinguish array indexing and immutable String values",
@@ -5178,7 +5178,7 @@
     {
       "id": "java-encapsulation-and-validation",
       "courseId": "java",
-      "title": "Encapsulation and validation",
+      "title": "Java Private Fields and Encapsulation",
       "summary": "An invariant is a condition an object must maintain, such as capacity being nonnegative. The object that owns the state should validate every way that state changes.",
       "objectives": [
         "Keep invariants inside the object that owns its state",
@@ -5246,7 +5246,7 @@
     {
       "id": "java-interfaces-and-polymorphism",
       "courseId": "java",
-      "title": "Interfaces and polymorphism",
+      "title": "Java Interfaces and Polymorphism",
       "summary": "An interface names operations that implementations must provide. Callers can depend on that contract rather than on one concrete implementation.",
       "objectives": [
         "Program against a contract with multiple implementations",
@@ -5315,7 +5315,7 @@
     {
       "id": "java-inheritance-and-composition",
       "courseId": "java",
-      "title": "Inheritance and composition",
+      "title": "Java Inheritance and Composition",
       "summary": "Inheritance expresses a subtype relationship: a derived instance must be usable wherever the base contract is expected. Reusing code alone does not justify inheritance.",
       "objectives": [
         "Evaluate reuse through delegation before extending a class",
@@ -5384,7 +5384,7 @@
     {
       "id": "java-lists-sets-and-maps",
       "courseId": "java",
-      "title": "Lists, sets, and maps",
+      "title": "Java Lists, Sets and Maps",
       "summary": "A List preserves positional order and permits duplicates. A Set represents unique elements according to its equality rules. A Map associates keys with values.",
       "objectives": [
         "Select a collection according to duplicates, order, and key lookup",
@@ -5453,7 +5453,7 @@
     {
       "id": "java-generics-and-type-safety",
       "courseId": "java",
-      "title": "Generics and type safety",
+      "title": "Java Generics",
       "summary": "Generics let a class or method express relationships between types. List<String> accepts String values and returns String values without a caller cast.",
       "objectives": [
         "Explain type parameters and avoid unchecked raw collections",
@@ -5522,7 +5522,7 @@
     {
       "id": "java-exceptions-and-resource-handling",
       "courseId": "java",
-      "title": "Exceptions and resource handling",
+      "title": "Java Exceptions and Resource Handling",
       "summary": "An exception represents an exceptional outcome. Checked exceptions such as IOException must be caught or declared; unchecked exceptions usually indicate invalid arguments or programming errors.",
       "objectives": [
         "Distinguish expected failures and use try-with-resources",
@@ -5591,7 +5591,7 @@
     {
       "id": "java-streams-and-lambdas",
       "courseId": "java",
-      "title": "Streams and lambdas",
+      "title": "Java Streams and Lambda Expressions",
       "summary": "A stream pipeline starts with a source, applies intermediate operations such as filter and map, and ends with a terminal operation such as toList or count.",
       "objectives": [
         "Read a stream pipeline and compare it with a loop",
@@ -5661,7 +5661,7 @@
     {
       "id": "java-packages-and-project-structure",
       "courseId": "java",
-      "title": "Packages and project structure",
+      "title": "Java Packages and Project Structure",
       "summary": "Packages organize types and avoid name collisions. A package declaration appears at the start of a source file, before imports. Directory layout should match the package structure used by your build.",
       "objectives": [
         "Organize code into coherent packages with clear dependencies",
@@ -5726,7 +5726,7 @@
     {
       "id": "java-testing-and-debugging",
       "courseId": "java",
-      "title": "Testing and debugging",
+      "title": "Testing and Debugging Java",
       "summary": "A useful test specifies an input and expected observable result. Cover normal examples, boundaries, and invalid input, not only the implementation steps.",
       "objectives": [
         "Design deterministic tests around behavior and edge cases",
@@ -5792,7 +5792,7 @@
     {
       "id": "java-concurrency-foundations",
       "courseId": "java",
-      "title": "Concurrency foundations",
+      "title": "Java Threads and Concurrency",
       "summary": "Concurrency allows tasks to make progress independently. A thread is one execution path; an executor can manage a pool of threads for submitted tasks.",
       "objectives": [
         "Distinguish shared state, tasks, and synchronization needs",
@@ -5858,7 +5858,7 @@
     {
       "id": "java-mini-project-library-tracker",
       "courseId": "java",
-      "title": "Mini project: library tracker",
+      "title": "Java Project: Library Tracker",
       "summary": "Build a command-line tracker that can add a title, list items, borrow an available copy, and return a borrowed copy. Specify what happens for missing titles and invalid counts.",
       "objectives": [
         "Combine classes, collections, persistence, and tests",
@@ -5922,7 +5922,7 @@
     {
       "id": "java-records-and-immutable-data",
       "courseId": "java",
-      "title": "Records and immutable data",
+      "title": "Java Records and Immutable Data",
       "summary": "A record declares a compact data carrier. Java supplies accessors, a canonical constructor, equals, hashCode, and toString based on its components.",
       "objectives": [
         "Describe value-oriented data carriers and the limits of shallow immutability",
@@ -5987,7 +5987,7 @@
     {
       "id": "java-database-access-with-jdbc",
       "courseId": "java",
-      "title": "Database access with JDBC",
+      "title": "Connecting Java to a Database (JDBC)",
       "summary": "JDBC provides interfaces for connecting to a database, executing SQL, and reading results. A suitable driver and a configured database are required.",
       "objectives": [
         "Separate parameterized SQL, connection lifetime, and transaction boundaries",
@@ -6056,7 +6056,7 @@
     {
       "id": "java-jvm-observation",
       "courseId": "java",
-      "title": "JVM observation",
+      "title": "Monitoring the Java Virtual Machine (JVM)",
       "summary": "Heap usage, garbage collection activity, thread state, and request latency describe different parts of a running system. A high heap reading by itself does not prove a leak.",
       "objectives": [
         "Distinguish heap use, garbage collection, threads, and application latency",
@@ -6125,7 +6125,7 @@
     {
       "id": "java-files-and-text-io",
       "courseId": "java",
-      "title": "Files and text I/O",
+      "title": "Reading and Writing Files in Java",
       "summary": "Read and write text safely with paths, character sets, and bounded resource use.",
       "objectives": [
         "Read and write text safely with paths, character sets, and bounded resource use.",
@@ -6183,7 +6183,7 @@
     {
       "id": "java-date-time-and-zones",
       "courseId": "java",
-      "title": "Dates, times, and time zones",
+      "title": "Java Dates, Times and Time Zones",
       "summary": "Choose appropriate java.time types and handle calendar changes explicitly.",
       "objectives": [
         "Choose appropriate java.time types and handle calendar changes explicitly.",
@@ -6242,7 +6242,7 @@
     {
       "id": "java-enums-and-switch",
       "courseId": "java",
-      "title": "Enums and switch expressions",
+      "title": "Java Enums and Switch",
       "summary": "Model a closed set of named choices and handle each case.",
       "objectives": [
         "Model a closed set of named choices and handle each case.",
@@ -6300,7 +6300,7 @@
     {
       "id": "java-equality-and-hashing",
       "courseId": "java",
-      "title": "Equality, hashing, and ordering",
+      "title": "Java Equality, Hashing and Sorting",
       "summary": "Understand value equality and the contracts used by Java collections.",
       "objectives": [
         "Understand value equality and the contracts used by Java collections.",
@@ -6358,7 +6358,7 @@
     {
       "id": "java-http-client",
       "courseId": "java",
-      "title": "HTTP clients and service boundaries",
+      "title": "Making HTTP Requests in Java",
       "summary": "Send an HTTP request and reason about response status, timeouts, and untrusted data.",
       "objectives": [
         "Send an HTTP request and reason about response status, timeouts, and untrusted data.",
@@ -6416,7 +6416,7 @@
     {
       "id": "java-build-tools-and-dependencies",
       "courseId": "java",
-      "title": "Build tools and dependency management",
+      "title": "Java Build Tools and Dependencies",
       "summary": "Explain repeatable Java builds, dependency scopes, and version selection.",
       "objectives": [
         "Explain repeatable Java builds, dependency scopes, and version selection.",
@@ -6474,7 +6474,7 @@
     {
       "id": "java-decimal-precision",
       "courseId": "java",
-      "title": "Decimal arithmetic and precision",
+      "title": "Java Decimal Numbers and BigDecimal",
       "summary": "Represent money and decimal rounding with an explicit policy.",
       "objectives": [
         "Represent money and decimal rounding with an explicit policy.",
@@ -6534,7 +6534,7 @@
     {
       "id": "java-regular-expressions",
       "courseId": "java",
-      "title": "Regular expressions and text validation",
+      "title": "Java Regular Expressions",
       "summary": "Match structured text deliberately and distinguish search from full validation.",
       "objectives": [
         "Match structured text deliberately and distinguish search from full validation.",
@@ -6592,7 +6592,7 @@
     {
       "id": "java-optional-and-null",
       "courseId": "java",
-      "title": "Optional, null, and absence",
+      "title": "Handling Null with Java Optional",
       "summary": "Model an absent result and avoid confusing absence with an error.",
       "objectives": [
         "Model an absent result and avoid confusing absence with an error.",
@@ -6650,7 +6650,7 @@
     {
       "id": "java-executors-and-futures",
       "courseId": "java",
-      "title": "Executors and futures",
+      "title": "Java Thread Pools, Executors and Futures",
       "summary": "Coordinate background tasks, shutdown, results, and interruption.",
       "objectives": [
         "Coordinate background tasks, shutdown, results, and interruption.",
@@ -6709,7 +6709,7 @@
     {
       "id": "java-modules-and-annotations",
       "courseId": "java",
-      "title": "Modules and annotations",
+      "title": "Java Modules and Annotations",
       "summary": "Describe Java modules and use annotations without assuming they change runtime behavior.",
       "objectives": [
         "Describe Java modules and use annotations without assuming they change runtime behavior.",
