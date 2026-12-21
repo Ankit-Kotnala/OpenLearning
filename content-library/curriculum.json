@@ -716,18 +716,6 @@
                 "https://dev.java/learn/"
               ],
               "status": "planned"
-            },
-            {
-              "id": "java-mini-project-library-tracker",
-              "title": "Mini project: library tracker",
-              "objectives": [
-                "Combine classes, collections, persistence, and tests"
-              ],
-              "practice": "Create a small library tracker with a documented input format.",
-              "referenceUrls": [
-                "https://dev.java/learn/"
-              ],
-              "status": "planned"
             }
           ],
           "status": "planned"
@@ -786,6 +774,157 @@
                 "Choose collection behavior by ordering, equality, mutability, and operation needs"
               ],
               "practice": "Compare a list, set, and map using duplicate records and mutable keys.",
+              "referenceUrls": [
+                "https://dev.java/learn/"
+              ],
+              "status": "planned"
+            }
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "java-8-practical-java-apis",
+          "title": "Practical Java APIs and projects",
+          "lessons": [
+            {
+              "id": "java-files-and-text-io",
+              "title": "Files and text I/O",
+              "objectives": [
+                "Read and write text safely with paths, character sets, and bounded resource use."
+              ],
+              "practice": "Why is a buffered reader preferable to readString for a very large file?",
+              "referenceUrls": [
+                "https://dev.java/learn/java-io/reading-writing/buffered-text/"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "java-date-time-and-zones",
+              "title": "Dates, times, and time zones",
+              "objectives": [
+                "Choose appropriate java.time types and handle calendar changes explicitly."
+              ],
+              "practice": "Which type best represents a birthday without a time or time zone?",
+              "referenceUrls": [
+                "https://dev.java/learn/date-time/"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "java-enums-and-switch",
+              "title": "Enums and switch expressions",
+              "objectives": [
+                "Model a closed set of named choices and handle each case."
+              ],
+              "practice": "Why is an enum often clearer than an integer for loan status?",
+              "referenceUrls": [
+                "https://dev.java/learn/classes-objects/enums/"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "java-equality-and-hashing",
+              "title": "Equality, hashing, and ordering",
+              "objectives": [
+                "Understand value equality and the contracts used by Java collections."
+              ],
+              "practice": "What must hold for two objects that are equal according to equals?",
+              "referenceUrls": [
+                "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "java-http-client",
+              "title": "HTTP clients and service boundaries",
+              "objectives": [
+                "Send an HTTP request and reason about response status, timeouts, and untrusted data."
+              ],
+              "practice": "Why should a client inspect the status code after receiving a response?",
+              "referenceUrls": [
+                "https://docs.oracle.com/en/java/javase/17/docs/api/java.net.http/java/net/http/HttpClient.html"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "java-build-tools-and-dependencies",
+              "title": "Build tools and dependency management",
+              "objectives": [
+                "Explain repeatable Java builds, dependency scopes, and version selection."
+              ],
+              "practice": "Why declare a test framework as a test-scoped dependency?",
+              "referenceUrls": [
+                "https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "java-decimal-precision",
+              "title": "Decimal arithmetic and precision",
+              "objectives": [
+                "Represent money and decimal rounding with an explicit policy."
+              ],
+              "practice": "Why use a string when constructing a BigDecimal from a user-entered price?",
+              "referenceUrls": [
+                "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "java-regular-expressions",
+              "title": "Regular expressions and text validation",
+              "objectives": [
+                "Match structured text deliberately and distinguish search from full validation."
+              ],
+              "practice": "Why does find differ from matches when validating an entire input?",
+              "referenceUrls": [
+                "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/regex/Pattern.html"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "java-optional-and-null",
+              "title": "Optional, null, and absence",
+              "objectives": [
+                "Model an absent result and avoid confusing absence with an error."
+              ],
+              "practice": "When is orElseGet preferable to orElse?",
+              "referenceUrls": [
+                "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "java-executors-and-futures",
+              "title": "Executors and futures",
+              "objectives": [
+                "Coordinate background tasks, shutdown, results, and interruption."
+              ],
+              "practice": "What does a Future timeout guarantee about the background task?",
+              "referenceUrls": [
+                "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutorService.html"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "java-modules-and-annotations",
+              "title": "Modules and annotations",
+              "objectives": [
+                "Describe Java modules and use annotations without assuming they change runtime behavior."
+              ],
+              "practice": "What does @Override help the compiler check?",
+              "referenceUrls": [
+                "https://dev.java/learn/modules/intro/"
+              ],
+              "status": "planned"
+            },
+            {
+              "id": "java-mini-project-library-tracker",
+              "title": "Mini project: library tracker",
+              "objectives": [
+                "Combine classes, collections, persistence, and tests"
+              ],
+              "practice": "Create a small library tracker with a documented input format.",
               "referenceUrls": [
                 "https://dev.java/learn/"
               ],

@@ -208,7 +208,8 @@
           ],
           "code": {
             "language": "java",
-            "source": "public class Hello {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, OpenLearning!\");\n    }\n}\n// Save as Hello.java, then run: javac Hello.java\n// Start the compiled class with: java Hello"
+            "source": "public class Hello {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, OpenLearning!\");\n    }\n}\n// Save as Hello.java, then run: javac Hello.java\n// Start the compiled class with: java Hello",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
           }
         },
         {
@@ -2609,7 +2610,8 @@
           ],
           "code": {
             "language": "java",
-            "source": "import java.util.HashMap;\nimport java.util.Map;\n\nclass Titles {\n    public static void main(String[] args) {\n        Map<String, String> titles = new HashMap<>();\n        titles.put(\"lesson-A\", \"Intro\");\n        titles.put(\"lesson-A\", \"Introduction\");\n        System.out.println(titles.size());  // 1\n        System.out.println(titles.get(\"lesson-A\"));  // Introduction\n    }\n}"
+            "source": "import java.util.HashMap;\nimport java.util.Map;\n\nclass Titles {\n    public static void main(String[] args) {\n        Map<String, String> titles = new HashMap<>();\n        titles.put(\"lesson-A\", \"Intro\");\n        titles.put(\"lesson-A\", \"Introduction\");\n        System.out.println(titles.size());  // 1\n        System.out.println(titles.get(\"lesson-A\"));  // Introduction\n    }\n}",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
           }
         },
         {
@@ -5104,6 +5106,1660 @@
         {
           "label": "IAM policies and permissions",
           "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-arrays-and-strings",
+      "courseId": "java",
+      "title": "Arrays and strings",
+      "summary": "An array holds a fixed number of values of one type. Its length is set at creation; indexes run from zero through length - 1. Access outside that range throws ArrayIndexOutOfBoundsException.",
+      "objectives": [
+        "Distinguish array indexing and immutable String values",
+        "Apply the concept in a small Java example",
+        "Evaluate boundary cases and explain the result"
+      ],
+      "sections": [
+        {
+          "heading": "Fixed-size sequences",
+          "paragraphs": [
+            "An array holds a fixed number of values of one type. Its length is set at creation; indexes run from zero through length - 1. Access outside that range throws ArrayIndexOutOfBoundsException.",
+            "Create an array with new int[3] to allocate three integer slots, initially zero. You can also write int[] scores = {4, 8, 2}. Unlike a list, an array cannot grow; create another array if you need a different size."
+          ]
+        },
+        {
+          "heading": "Strings are immutable",
+          "paragraphs": [
+            "A String represents text and cannot be changed in place. Methods such as toLowerCase return a new String. Use equals to compare content; == compares object references.",
+            "Use text.length() for the number of UTF-16 code units, but array.length for the number of array slots. Both are commonly confused because one is a method and the other is a field. A null reference is different from an empty string."
+          ]
+        },
+        {
+          "heading": "Count deliberately",
+          "paragraphs": [
+            "Iterate from index zero while the index is less than length. An empty string has length zero, so the loop naturally performs no iterations.",
+            "For a vowel counter, convert a copy of the input to lower case with Locale.ROOT to avoid locale-dependent casing for ASCII letters. Check each character against the five lowercase English vowels. Punctuation contributes nothing to the count."
+          ],
+          "code": {
+            "language": "java",
+            "label": "Vowels.java",
+            "source": "public class Vowels {\n    public static void main(String[] args) {\n        String text = \"Java\".toLowerCase(java.util.Locale.ROOT);\n        int count = 0;\n        for (int i = 0; i < text.length(); i++) {\n            if (\"aeiou\".indexOf(text.charAt(i)) >= 0) count++;\n        }\n        System.out.println(count);\n    }\n}",
+            "output": "2"
+          }
+        },
+        {
+          "heading": "Understand characters",
+          "paragraphs": [
+            "charAt accesses UTF-16 code units, not necessarily a complete Unicode character. For this exercise restrict input to English letters; use codePoints when full Unicode code points matter.",
+            "An emoji may occupy two UTF-16 code units, so a char is not always a whole human-perceived character. Even a Unicode code point may be part of a larger grapheme. The right unit depends on the requirements."
+          ]
+        },
+        {
+          "heading": "Test boundaries",
+          "paragraphs": [
+            "Test an empty string, text without vowels, mixed case, and repeated vowels. Decide explicitly whether accented letters are included before implementing a broader definition.",
+            "Trace \"Java\": j is skipped, a is counted, v is skipped, and a is counted again. Also test \"\" and \"xyz\" for zero, and \"AE\" for two. Explain any assumptions about accented letters in your documentation."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Count English vowels in \"Ae!\" and in an empty string.",
+        "solution": "The counts are 2 and 0. Lowercase first; an empty string causes no loop iterations."
+      },
+      "references": [
+        {
+          "label": "Dev.java tutorials",
+          "url": "https://dev.java/learn/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-encapsulation-and-validation",
+      "courseId": "java",
+      "title": "Encapsulation and validation",
+      "summary": "An invariant is a condition an object must maintain, such as capacity being nonnegative. The object that owns the state should validate every way that state changes.",
+      "objectives": [
+        "Keep invariants inside the object that owns its state",
+        "Apply the concept in a small Java example",
+        "Evaluate boundary cases and explain the result"
+      ],
+      "sections": [
+        {
+          "heading": "Own the invariant",
+          "paragraphs": [
+            "An invariant is a condition an object must maintain, such as capacity being nonnegative. The object that owns the state should validate every way that state changes.",
+            "For a booking, a capacity of zero can be valid even though no seats are available. A negative capacity cannot represent a real count. State the rule clearly before writing constructors and update methods."
+          ]
+        },
+        {
+          "heading": "Keep state private",
+          "paragraphs": [
+            "A private field prevents callers from directly bypassing checks. A public operation can accept a request, validate it, and update the field only when valid.",
+            "Private fields do not automatically make an object safe. If a getter returns its actual mutable list, a caller can still modify that list. Copy mutable input on the way in and choose a safe representation on the way out."
+          ]
+        },
+        {
+          "heading": "Validate before changing",
+          "paragraphs": [
+            "Reject invalid input before mutation so a failed operation leaves the previous state intact. IllegalArgumentException is suitable when a caller supplies an invalid argument.",
+            "The order of operations matters: check newCapacity first, then assign it. If validation fails after assignment, the exception may leave the object in an invalid state. A constructor should enforce the same rule as later updates."
+          ],
+          "code": {
+            "language": "java",
+            "source": "private int capacity;\npublic void changeCapacity(int newCapacity) {\n    if (newCapacity < 0) throw new IllegalArgumentException(\"capacity must be nonnegative\");\n    capacity = newCapacity;\n}",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
+          }
+        },
+        {
+          "heading": "Expose meaningful operations",
+          "paragraphs": [
+            "Prefer an operation like changeCapacity over a public mutable field. Avoid exposing mutable internal collections directly; return a copy or an unmodifiable view as appropriate.",
+            "An operation may have more than one constraint. If existing reservations must fit within a new capacity, check that the new value is at least the reservation count as well as nonnegative. Name and document these domain rules."
+          ]
+        },
+        {
+          "heading": "Test invariants",
+          "paragraphs": [
+            "Test zero, a positive value, and a negative value. Also verify that the original capacity remains unchanged after a rejected update.",
+            "Write a test that starts with capacity five, attempts an update to minus one, expects the exception, and checks capacity is still five. Then check valid updates and any rule involving existing reservations."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "A booking has capacity 5. What happens after changeCapacity(-1)?",
+        "solution": "The method throws IllegalArgumentException before assignment, so capacity remains 5."
+      },
+      "references": [
+        {
+          "label": "Dev.java tutorials",
+          "url": "https://dev.java/learn/"
+        },
+        {
+          "label": "Dev.java: objects and encapsulation",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-interfaces-and-polymorphism",
+      "courseId": "java",
+      "title": "Interfaces and polymorphism",
+      "summary": "An interface names operations that implementations must provide. Callers can depend on that contract rather than on one concrete implementation.",
+      "objectives": [
+        "Program against a contract with multiple implementations",
+        "Apply the concept in a small Java example",
+        "Evaluate boundary cases and explain the result"
+      ],
+      "sections": [
+        {
+          "heading": "Define a contract",
+          "paragraphs": [
+            "An interface names operations that implementations must provide. Callers can depend on that contract rather than on one concrete implementation.",
+            "A sender contract can be used by a booking service without making the service responsible for SMTP configuration or a console. This division makes it possible to replace the delivery mechanism independently."
+          ]
+        },
+        {
+          "heading": "Provide implementations",
+          "paragraphs": [
+            "A class implements an interface and supplies its methods. Multiple implementations can satisfy the same contract in different ways while honoring its documented behavior.",
+            "An implementation may be a console sender for development and an email sender for production. Both need to provide the declared method, but their side effects and failure conditions need careful documentation."
+          ]
+        },
+        {
+          "heading": "Dispatch at runtime",
+          "paragraphs": [
+            "A variable declared with an interface type can refer to any compatible implementation. Calling its method dispatches to the implementation of the actual object.",
+            "The static type determines which methods are available at compile time. The actual object determines which implementation runs when an overridden instance method is invoked. This is dynamic dispatch."
+          ],
+          "code": {
+            "language": "java",
+            "source": "interface Sender { void send(String message); }\nclass ConsoleSender implements Sender {\n    public void send(String message) { System.out.println(message); }\n}\nSender sender = new ConsoleSender();\nsender.send(\"Ready\");",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
+          }
+        },
+        {
+          "heading": "Specify behavior",
+          "paragraphs": [
+            "Document what a method accepts, returns, and does on failure. The compiler checks signatures, but cannot prove that an implementation fulfills every behavioral promise.",
+            "For example, specify whether a null message is accepted and whether send means queued or delivered. If failures are possible, make the error behavior part of the contract rather than silently ignoring it."
+          ]
+        },
+        {
+          "heading": "Test the boundary",
+          "paragraphs": [
+            "Use a simple fake sender in a test to record messages without contacting an external service. Test each real implementation separately at its boundary.",
+            "A fake is useful for testing the service because it can store messages in memory. Separately test a real adapter with a controlled external dependency; a fake cannot prove that network integration works.",
+            "When a new sender is added, callers using the interface should not need to change. If the new sender has stricter limits, expose those limits in a compatible contract rather than surprising existing callers."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "How could you test a service that accepts Sender without sending a real email?",
+        "solution": "Pass a fake Sender that records the message, then assert the recorded value. Test the real email adapter separately."
+      },
+      "references": [
+        {
+          "label": "Dev.java tutorials",
+          "url": "https://dev.java/learn/"
+        },
+        {
+          "label": "Dev.java: object-oriented programming",
+          "url": "https://dev.java/learn/language/oop/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-inheritance-and-composition",
+      "courseId": "java",
+      "title": "Inheritance and composition",
+      "summary": "Inheritance expresses a subtype relationship: a derived instance must be usable wherever the base contract is expected. Reusing code alone does not justify inheritance.",
+      "objectives": [
+        "Evaluate reuse through delegation before extending a class",
+        "Apply the concept in a small Java example",
+        "Evaluate boundary cases and explain the result"
+      ],
+      "sections": [
+        {
+          "heading": "Distinguish relationships",
+          "paragraphs": [
+            "Inheritance expresses a subtype relationship: a derived instance must be usable wherever the base contract is expected. Reusing code alone does not justify inheritance.",
+            "A subclass may override behavior, but callers relying on the base class still need its promises to hold. A subclass that unexpectedly rejects valid base-class inputs can make a seemingly safe substitution fail."
+          ]
+        },
+        {
+          "heading": "Delegate behavior",
+          "paragraphs": [
+            "Composition gives an object a collaborator and delegates a focused operation to it. A report can receive a formatter rather than inherit from one.",
+            "A formatter is a useful collaborator because formatting is a responsibility distinct from assembling a report. The report can pass its content to a formatter and return the formatted result without knowing its internal algorithm."
+          ]
+        },
+        {
+          "heading": "Inject dependencies",
+          "paragraphs": [
+            "Accept an interface in a constructor so production code can provide one implementation and tests can provide a predictable fake. Validate required dependencies at creation.",
+            "Constructor injection makes a required collaborator visible and prevents an incompletely configured report. Rejecting null early gives a more useful error than waiting until a later render call fails."
+          ],
+          "code": {
+            "language": "java",
+            "source": "interface Formatter { String format(String text); }\nclass Report {\n    private final Formatter formatter;\n    Report(Formatter formatter) { this.formatter = java.util.Objects.requireNonNull(formatter); }\n    String render(String text) { return formatter.format(text); }\n}",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
+          }
+        },
+        {
+          "heading": "Watch coupling",
+          "paragraphs": [
+            "Inheritance couples a subclass to base-class behavior and change. Composition still creates a dependency, but an explicit interface can keep responsibilities narrower.",
+            "Composition is not automatically free from coupling: changing the interface still affects its implementations. Keep the interface small, document input and output, and avoid exposing more behavior than the report actually uses."
+          ]
+        },
+        {
+          "heading": "Choose using behavior",
+          "paragraphs": [
+            "Ask whether the subtype truly honors the parent contract, and whether changing formatting should require changing report identity. Test alternate implementations against the same contract.",
+            "Test that a report calls a predictable formatter and uses its result. Then try a second formatter without modifying Report. Inheritance remains appropriate for real subtype relationships with compatible behavior.",
+            "A formatter can also be a lambda because the example interface has one abstract method. Use a named implementation when its configuration or behavior deserves a clear name and dedicated tests."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "How can a report switch from plain text to uppercase formatting?",
+        "solution": "Supply a different Formatter implementation, for example text -> text.toUpperCase(java.util.Locale.ROOT), to the constructor."
+      },
+      "references": [
+        {
+          "label": "Dev.java tutorials",
+          "url": "https://dev.java/learn/"
+        },
+        {
+          "label": "Dev.java: inheritance",
+          "url": "https://dev.java/learn/inheritance/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-lists-sets-and-maps",
+      "courseId": "java",
+      "title": "Lists, sets, and maps",
+      "summary": "A List preserves positional order and permits duplicates. A Set represents unique elements according to its equality rules. A Map associates keys with values.",
+      "objectives": [
+        "Select a collection according to duplicates, order, and key lookup",
+        "Apply the concept in a small Java example",
+        "Evaluate boundary cases and explain the result"
+      ],
+      "sections": [
+        {
+          "heading": "Choose by contract",
+          "paragraphs": [
+            "A List preserves positional order and permits duplicates. A Set represents unique elements according to its equality rules. A Map associates keys with values.",
+            "A shopping basket can need a list because the same item may appear more than once and position matters. A set fits a unique collection of tags; a map fits looking up a count for each word."
+          ]
+        },
+        {
+          "heading": "Choose ordering explicitly",
+          "paragraphs": [
+            "Do not assume all implementations iterate in the same order. ArrayList preserves list order; HashMap does not promise a particular iteration order. Choose an ordered implementation when required.",
+            "HashSet and HashMap do not promise insertion-order iteration. LinkedHashSet and LinkedHashMap retain insertion order, while sorted variants use their ordering rules. Pick based on the documented requirement rather than a single observed run."
+          ]
+        },
+        {
+          "heading": "Count with a map",
+          "paragraphs": [
+            "A frequency map uses each word as a key and the number of appearances as its value. merge can add one to an existing count or initialize a missing key.",
+            "The expression counts.merge(word, 1, Integer::sum) inserts one for a new word and adds one to the existing value otherwise. An explicit getOrDefault followed by put expresses the same idea and can be easier to trace."
+          ],
+          "code": {
+            "language": "java",
+            "label": "WordCounts.java",
+            "source": "import java.util.HashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class WordCounts {\n    public static void main(String[] args) {\n        Map<String, Integer> counts = new HashMap<>();\n        for (String word : List.of(\"red\", \"blue\", \"red\")) {\n            counts.merge(word, 1, Integer::sum);\n        }\n        System.out.println(counts.get(\"red\"));\n    }\n}",
+            "output": "2"
+          }
+        },
+        {
+          "heading": "Normalize thoughtfully",
+          "paragraphs": [
+            "Decide whether capitalization and punctuation matter before counting. Normalize consistently using a specified locale when rules require it.",
+            "For case-insensitive English examples, lowercasing with Locale.ROOT is a predictable starting point. Real word segmentation and language-sensitive matching require a more carefully specified approach than splitting on a single space."
+          ]
+        },
+        {
+          "heading": "Check edge cases",
+          "paragraphs": [
+            "Test empty input, repeated words, capitalization, and punctuation. Map keys rely on equals and hashCode, so avoid mutating a key in a way that changes its equality while stored.",
+            "For an empty input the map should be empty. For repeated input, verify the count instead of relying on printed map order. If a mutable key changes its hash or equality after insertion, lookups can fail unexpectedly."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What are the counts for [\"a\", \"b\", \"a\"]?",
+        "solution": "The map associates a with 2 and b with 1. Iteration order depends on the chosen implementation."
+      },
+      "references": [
+        {
+          "label": "Dev.java tutorials",
+          "url": "https://dev.java/learn/"
+        },
+        {
+          "label": "Dev.java: collections framework",
+          "url": "https://dev.java/learn/api/collections-and-streams/collections-framework/intro/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-generics-and-type-safety",
+      "courseId": "java",
+      "title": "Generics and type safety",
+      "summary": "Generics let a class or method express relationships between types. List<String> accepts String values and returns String values without a caller cast.",
+      "objectives": [
+        "Explain type parameters and avoid unchecked raw collections",
+        "Apply the concept in a small Java example",
+        "Evaluate boundary cases and explain the result"
+      ],
+      "sections": [
+        {
+          "heading": "Parameterize types",
+          "paragraphs": [
+            "Generics let a class or method express relationships between types. List<String> accepts String values and returns String values without a caller cast.",
+            "The type parameter is a placeholder used in declarations. Repository<String> and Repository<Integer> express different compile-time contracts even though the class definition is written only once."
+          ]
+        },
+        {
+          "heading": "Avoid raw types",
+          "paragraphs": [
+            "A raw List bypasses useful compile-time checks and can lead to unchecked warnings and failures later. Specify a type argument for your own collection declarations.",
+            "Raw collections can accept mixed values without a useful compiler error. A later cast may fail far away from the insertion that caused the problem. Eliminate raw-type warnings rather than hiding them with an unchecked suppression."
+          ]
+        },
+        {
+          "heading": "Build a typed container",
+          "paragraphs": [
+            "A repository parameterized by T can store and return values of the same declared type. The compiler rejects an incompatible insertion at the call site.",
+            "In the example, all returns a snapshot using List.copyOf. Subsequent additions to the repository do not change that snapshot, and the caller cannot add to it. List.copyOf rejects null elements, so document or validate that rule."
+          ],
+          "code": {
+            "language": "java",
+            "source": "class Repository<T> {\n    private final java.util.List<T> items = new java.util.ArrayList<>();\n    void add(T item) { items.add(item); }\n    java.util.List<T> all() { return java.util.List.copyOf(items); }\n}",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
+          }
+        },
+        {
+          "heading": "Understand limits",
+          "paragraphs": [
+            "Java implements generics with type erasure. Type arguments are not generally available as distinct runtime classes, and primitive type arguments require wrappers such as Integer.",
+            "Because type parameters cannot be primitive types, use List<Integer> rather than List<int>. Boxing converts between int and Integer where appropriate, but a null Integer cannot be safely unboxed to int."
+          ]
+        },
+        {
+          "heading": "Design the API",
+          "paragraphs": [
+            "Accept the narrowest operations needed and return a defensive copy when exposing internal mutable data. Test both ordinary use and empty results.",
+            "Consider whether a repository should allow duplicate elements, nulls, or updates. Generics enforce the element type, not those behavioral rules. Add explicit checks and tests for the constraints your application needs.",
+            "List.copyOf is shallow: if a stored object is mutable, the caller may still change that object. An immutable domain type or a deeper copy may be needed when isolation is a requirement."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why does Repository<String> reject add(42)?",
+        "solution": "The type parameter T is String, so add expects a String. The incompatible int argument is rejected at compile time."
+      },
+      "references": [
+        {
+          "label": "Dev.java tutorials",
+          "url": "https://dev.java/learn/"
+        },
+        {
+          "label": "Dev.java: type erasure",
+          "url": "https://dev.java/learn/generics/type-erasure/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-exceptions-and-resource-handling",
+      "courseId": "java",
+      "title": "Exceptions and resource handling",
+      "summary": "An exception represents an exceptional outcome. Checked exceptions such as IOException must be caught or declared; unchecked exceptions usually indicate invalid arguments or programming errors.",
+      "objectives": [
+        "Distinguish expected failures and use try-with-resources",
+        "Apply the concept in a small Java example",
+        "Evaluate boundary cases and explain the result"
+      ],
+      "sections": [
+        {
+          "heading": "Make failures explicit",
+          "paragraphs": [
+            "An exception represents an exceptional outcome. Checked exceptions such as IOException must be caught or declared; unchecked exceptions usually indicate invalid arguments or programming errors.",
+            "A missing file is a reasonable input failure for a file reader, while an invalid index often signals a bug in program logic. The appropriate response depends on the boundary and requirements rather than the exception name alone."
+          ]
+        },
+        {
+          "heading": "Close resources reliably",
+          "paragraphs": [
+            "Use try-with-resources with AutoCloseable resources. Java closes them when the block exits, including when an exception occurs.",
+            "A try-with-resources header declares resources that implement AutoCloseable. Multiple resources are closed in reverse declaration order. If closing also fails, Java can attach that failure as a suppressed exception."
+          ]
+        },
+        {
+          "heading": "Report actionable context",
+          "paragraphs": [
+            "Catch exceptions at a boundary that can decide what to do. Include the path and a useful message, and retain the cause when passing an error upward.",
+            "Paths and exception messages can contain sensitive details. Provide useful context to the appropriate logs or user while following the application’s privacy rules, and avoid exposing internal stack traces to untrusted users."
+          ],
+          "code": {
+            "language": "java",
+            "source": "try (var reader = java.nio.file.Files.newBufferedReader(path)) {\n    System.out.println(reader.readLine());\n} catch (java.io.IOException e) {\n    System.err.println(\"Could not read \" + path + \": \" + e.getMessage());\n}",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
+          }
+        },
+        {
+          "heading": "Avoid silent recovery",
+          "paragraphs": [
+            "Do not catch a broad exception and continue as though the read succeeded. Distinguish a missing file from an empty file and decide whether retrying is appropriate.",
+            "An empty file can return null from readLine without throwing an exception. Handle that case separately from an IOException. Catching an error and returning an empty result without explanation can hide data loss."
+          ]
+        },
+        {
+          "heading": "Exercise failure paths",
+          "paragraphs": [
+            "Test a readable file, an empty file, and a missing file. File contents and permissions differ across environments, so use temporary files for repeatable tests.",
+            "A test should create its own temporary file and clean it up. Verify that a missing path produces the intended error and that a valid empty file is treated according to the documented behavior.",
+            "If the caller can recover, allow the exception to propagate with its cause. If the application cannot continue, display a clear message and terminate with an appropriate failure status rather than claiming success."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What happens to the reader if readLine throws IOException?",
+        "solution": "The try-with-resources statement closes the reader before control enters the catch block."
+      },
+      "references": [
+        {
+          "label": "Dev.java tutorials",
+          "url": "https://dev.java/learn/"
+        },
+        {
+          "label": "Dev.java: handling exceptions",
+          "url": "https://dev.java/learn/exceptions/catching-handling/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-streams-and-lambdas",
+      "courseId": "java",
+      "title": "Streams and lambdas",
+      "summary": "A stream pipeline starts with a source, applies intermediate operations such as filter and map, and ends with a terminal operation such as toList or count.",
+      "objectives": [
+        "Read a stream pipeline and compare it with a loop",
+        "Apply the concept in a small Java example",
+        "Evaluate boundary cases and explain the result"
+      ],
+      "sections": [
+        {
+          "heading": "Describe a pipeline",
+          "paragraphs": [
+            "A stream pipeline starts with a source, applies intermediate operations such as filter and map, and ends with a terminal operation such as toList or count.",
+            "The source might be a collection, an array, or another stream producer. Filter retains matching items; map transforms each retained value. A terminal operation collects or summarizes the result."
+          ]
+        },
+        {
+          "heading": "Use small functions",
+          "paragraphs": [
+            "A lambda supplies behavior, such as a predicate that tests each item. Keep it readable and avoid changing shared state while processing a stream.",
+            "The expression name -> name.startsWith(\"A\") is a predicate. It accepts a name and produces a boolean. A method reference can be concise, but a longer lambda is clearer when it explains a nontrivial transformation."
+          ]
+        },
+        {
+          "heading": "Understand evaluation",
+          "paragraphs": [
+            "Intermediate operations are lazy: they do not process the source until a terminal operation runs. A stream is consumed by a terminal operation and cannot be reused.",
+            "In the example no names are examined until toList runs. Once that terminal operation completes, construct a fresh stream for another pipeline instead of attempting to use the consumed stream again."
+          ],
+          "code": {
+            "language": "java",
+            "label": "Names.java",
+            "source": "import java.util.List;\nimport java.util.Locale;\n\npublic class Names {\n    public static void main(String[] args) {\n        var names = List.of(\"Ada\", \"Bo\", \"Amy\");\n        var selected = names.stream()\n            .filter(name -> name.startsWith(\"A\"))\n            .map(name -> name.toUpperCase(Locale.ROOT))\n            .toList();\n        System.out.println(selected);\n    }\n}",
+            "output": "[ADA, AMY]"
+          }
+        },
+        {
+          "heading": "Compare with a loop",
+          "paragraphs": [
+            "A loop can express the same selection and transformation. Choose whichever is clearer for the team and the task; streams do not automatically improve performance.",
+            "An equivalent loop would create a result list, test each name, and add the transformed value when it matches. Both approaches can be correct; prefer the version that makes the requirements obvious."
+          ]
+        },
+        {
+          "heading": "Test outcomes",
+          "paragraphs": [
+            "Test an empty list, no matches, and several matches. Do not rely on side effects or incidental execution order, especially with parallel streams.",
+            "The example preserves encounter order for the ordered source and uses Locale.ROOT for predictable uppercase conversion. For parallel processing, shared mutable accumulators require special care; use appropriate collectors instead.",
+            "The list produced by Stream.toList is unmodifiable. If a later step needs to add elements, create a new mutable ArrayList from the result rather than assuming the collected list can be modified."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What does the pipeline produce for [\"Bo\"]?",
+        "solution": "An empty list: the filter removes Bo before the map operation."
+      },
+      "references": [
+        {
+          "label": "Dev.java tutorials",
+          "url": "https://dev.java/learn/"
+        },
+        {
+          "label": "Dev.java: processing streams",
+          "url": "https://dev.java/learn/api/streams/map-filter-reduce/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-packages-and-project-structure",
+      "courseId": "java",
+      "title": "Packages and project structure",
+      "summary": "Packages organize types and avoid name collisions. A package declaration appears at the start of a source file, before imports. Directory layout should match the package structure used by your build.",
+      "objectives": [
+        "Organize code into coherent packages with clear dependencies",
+        "Apply the concept in a small Java example",
+        "Evaluate boundary cases and explain the result"
+      ],
+      "sections": [
+        {
+          "heading": "Group related code",
+          "paragraphs": [
+            "Packages organize types and avoid name collisions. A package declaration appears at the start of a source file, before imports. Directory layout should match the package structure used by your build.",
+            "For package example.library, a conventional source tree places Main.java under src/example/library. The class name remains Main, while its fully qualified name is example.library.Main."
+          ]
+        },
+        {
+          "heading": "Separate responsibilities",
+          "paragraphs": [
+            "A model represents domain concepts, a service coordinates operations, and a command-line entry point handles interaction. Dependency direction should make the domain independent of console input.",
+            "A console adapter can translate text into service calls and display the result. The service should work without reading System.in so its rules can be tested directly and later reused by another interface."
+          ]
+        },
+        {
+          "heading": "Control visibility",
+          "paragraphs": [
+            "Use public only for types and operations that must cross package boundaries. Package-private access is useful for implementation details within a package.",
+            "Package-private members are visible within their package but not to unrelated packages. Keep fields private where invariants matter, and expose a small public interface for code that truly needs to cross the boundary."
+          ],
+          "code": {
+            "language": "java",
+            "source": "package example.library;\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Library tracker\");\n    }\n}\n// javac -d out src/example/library/Main.java\n// java -cp out example.library.Main",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
+          }
+        },
+        {
+          "heading": "Compile consistently",
+          "paragraphs": [
+            "Use a build tool or documented javac commands to compile all required source files and set the output directory. Run a packaged main class by its fully qualified name.",
+            "The -d option tells javac where to write generated class files, including package directories. The -cp option tells the java launcher where to find those classes. Commands must run from the documented project root."
+          ]
+        },
+        {
+          "heading": "Document the project",
+          "paragraphs": [
+            "Record the JDK version, build and run commands, input format, and tests in a README. A fresh checkout is a useful test of these instructions.",
+            "A build tool can manage compilation, dependencies, and tests as the project grows. Whether you use one or the JDK commands directly, keep generated files out of source directories and explain the workflow.",
+            "For a larger project, separate test sources from application sources and establish package names that describe responsibilities. Keep a single authoritative set of commands so a new contributor can reproduce the build."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Where should a class that reads console commands belong?",
+        "solution": "Place it at the application boundary, separate from the domain model and service logic."
+      },
+      "references": [
+        {
+          "label": "Dev.java tutorials",
+          "url": "https://dev.java/learn/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-testing-and-debugging",
+      "courseId": "java",
+      "title": "Testing and debugging",
+      "summary": "A useful test specifies an input and expected observable result. Cover normal examples, boundaries, and invalid input, not only the implementation steps.",
+      "objectives": [
+        "Design deterministic tests around behavior and edge cases",
+        "Apply the concept in a small Java example",
+        "Evaluate boundary cases and explain the result"
+      ],
+      "sections": [
+        {
+          "heading": "Start with behavior",
+          "paragraphs": [
+            "A useful test specifies an input and expected observable result. Cover normal examples, boundaries, and invalid input, not only the implementation steps.",
+            "For a price calculation, an ordinary case checks a representative result. Boundary cases include zero and maximum discount, while invalid cases check how the code handles a negative price or a percentage above the supported range."
+          ]
+        },
+        {
+          "heading": "Make tests repeatable",
+          "paragraphs": [
+            "Avoid depending on current time, network services, or shared mutable data. Supply controlled dependencies and use temporary files where persistence is involved.",
+            "If behavior depends on a clock, pass in a clock or time source that a test controls. For file operations, create a temporary file for each test. Isolation reduces failures caused by execution order or another developer’s environment."
+          ]
+        },
+        {
+          "heading": "Reproduce before changing",
+          "paragraphs": [
+            "Record expected and actual results, then reduce the input to a small failing example. Read the first relevant stack frame and inspect values around the failure.",
+            "When a test fails, inspect the exact input and the expected and actual values. Use a debugger or small diagnostic output to observe intermediate state, then remove temporary diagnostics after the issue is understood.",
+            "Multiplying using long avoids overflowing an int intermediate for valid nonnegative int prices and percentages up to 100. Integer division rounds the discount down to a whole unit; document that choice and test a price that does not divide evenly as well as a value near Integer.MAX_VALUE."
+          ],
+          "code": {
+            "language": "java",
+            "source": "static int discount(int price, int percent) {\n    if (price < 0 || percent < 0 || percent > 100) throw new IllegalArgumentException();\n    return (int) (price - (long) price * percent / 100);\n}\n// Check discount(100, 20) == 80, discount(100, 0) == 100.",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
+          }
+        },
+        {
+          "heading": "Test the fix",
+          "paragraphs": [
+            "Add a regression test that fails for the bug and passes after the fix. Run related tests as well to detect accidental changes to other behavior.",
+            "For integer currency, specify how fractional results are rounded before writing expected values. The example uses integer arithmetic and truncates the discount portion. Large values can overflow int, so production code needs an appropriate numeric range."
+          ]
+        },
+        {
+          "heading": "Use assertions carefully",
+          "paragraphs": [
+            "Java assert statements require -ea to run. A test framework can provide structured assertions and reporting; document how to run the tests in either case.",
+            "After fixing a defect, a regression test protects the behavior that was previously wrong. A test should remain meaningful if the internal implementation is reorganized but the public behavior is unchanged.",
+            "Also verify that rejected input leaves any existing state intact. Small, independent tests should explain the expected behavior in their names and should fail with a message that identifies the affected case."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Which boundary cases should a discount test include?",
+        "solution": "Test 0 and 100 percent, zero price, negative values, and a percentage above 100; define rounding behavior for fractional results."
+      },
+      "references": [
+        {
+          "label": "Dev.java tutorials",
+          "url": "https://dev.java/learn/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-concurrency-foundations",
+      "courseId": "java",
+      "title": "Concurrency foundations",
+      "summary": "Concurrency allows tasks to make progress independently. A thread is one execution path; an executor can manage a pool of threads for submitted tasks.",
+      "objectives": [
+        "Distinguish shared state, tasks, and synchronization needs",
+        "Apply the concept in a small Java example",
+        "Evaluate boundary cases and explain the result"
+      ],
+      "sections": [
+        {
+          "heading": "Tasks and threads",
+          "paragraphs": [
+            "Concurrency allows tasks to make progress independently. A thread is one execution path; an executor can manage a pool of threads for submitted tasks.",
+            "A single-core system can interleave work between tasks; multiple cores can also execute tasks simultaneously. The important question is which data can be accessed by more than one task and how those accesses are coordinated."
+          ]
+        },
+        {
+          "heading": "Shared state can race",
+          "paragraphs": [
+            "An increment is a read, calculation, and write, not a single guaranteed atomic operation. Two threads can read the same old value and lose an update.",
+            "For counter++ both threads might read 0, compute 1, and write 1. The result is one rather than two even though both increments ran. This is a race caused by an interleaving of non-atomic operations."
+          ]
+        },
+        {
+          "heading": "Coordinate access",
+          "paragraphs": [
+            "A synchronized block can guard a shared invariant, while AtomicInteger provides atomic operations for a single counter. All accesses must follow the same synchronization strategy.",
+            "AtomicInteger.incrementAndGet performs an atomic update on that counter. For an invariant involving several fields, one atomic counter alone is not enough: protect the whole operation with a common lock or redesign the state."
+          ],
+          "code": {
+            "language": "java",
+            "label": "Counter.java",
+            "source": "import java.util.concurrent.atomic.AtomicInteger;\n\npublic class Counter {\n    public static void main(String[] args) throws InterruptedException {\n        var counter = new AtomicInteger();\n        Runnable task = () -> counter.incrementAndGet();\n        Thread a = new Thread(task);\n        Thread b = new Thread(task);\n        a.start(); b.start();\n        a.join(); b.join();\n        System.out.println(counter.get());\n    }\n}",
+            "output": "2"
+          }
+        },
+        {
+          "heading": "Wait for completion",
+          "paragraphs": [
+            "Submitting a task does not mean it has finished. Use Future.get or another coordination mechanism before relying on results, and shut down an executor when it is no longer needed.",
+            "In the example, join waits for each thread before the main thread prints the counter. Without waiting, main may observe a value before both tasks have run. InterruptedException must be handled or declared."
+          ]
+        },
+        {
+          "heading": "Design for simplicity",
+          "paragraphs": [
+            "Prefer independent tasks and immutable data where possible. Test concurrency but do not assume a passing stress test proves all interleavings are safe.",
+            "Use a bounded executor when managing many tasks instead of creating an unbounded number of threads. Decide how failures and cancellation are reported, and always arrange a shutdown when the executor is no longer needed.",
+            "For a real service, also consider timeouts and what happens when a task fails. A completed task may have failed, so inspect its result rather than assuming completion implies success."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why can counter++ lose an update when two threads run it?",
+        "solution": "Both threads can read the same old value and each write old + 1. Atomic increment or consistent locking prevents that race."
+      },
+      "references": [
+        {
+          "label": "Dev.java tutorials",
+          "url": "https://dev.java/learn/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-mini-project-library-tracker",
+      "courseId": "java",
+      "title": "Mini project: library tracker",
+      "summary": "Build a command-line tracker that can add a title, list items, borrow an available copy, and return a borrowed copy. Specify what happens for missing titles and invalid counts.",
+      "objectives": [
+        "Combine classes, collections, persistence, and tests",
+        "Apply the concept in a small Java example",
+        "Evaluate boundary cases and explain the result"
+      ],
+      "sections": [
+        {
+          "heading": "Define the behavior",
+          "paragraphs": [
+            "Build a command-line tracker that can add a title, list items, borrow an available copy, and return a borrowed copy. Specify what happens for missing titles and invalid counts.",
+            "Start by writing example commands and their expected responses. Decide whether titles are unique and how the user identifies an item. These decisions affect lookup, persistence, and how helpful error messages can be."
+          ]
+        },
+        {
+          "heading": "Model the invariant",
+          "paragraphs": [
+            "Keep a title and total and available copy counts in a library item. Enforce 0 <= available <= total. Borrow decreases available only when positive; return increases it only below total.",
+            "For two total copies and one available copy, one is currently borrowed. Returning another copy is valid, but returning once available equals total is not. An unsuccessful action should leave the item unchanged."
+          ]
+        },
+        {
+          "heading": "Organize and persist",
+          "paragraphs": [
+            "Store items in a collection behind a service. Choose and document a file format, encoding, and escaping rules. Load at startup and save deliberately; report malformed data instead of silently losing it.",
+            "A simple format can use one record per line, but separators inside titles must be escaped or prohibited explicitly. Write to a temporary file and replace the original only after a successful write if your platform and requirements support it."
+          ],
+          "code": {
+            "language": "java",
+            "source": "boolean borrow() {\n    if (available == 0) return false;\n    available--;\n    return true;\n}",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
+          }
+        },
+        {
+          "heading": "Test the workflow",
+          "paragraphs": [
+            "Test adding, borrowing the last copy, rejecting another borrow, returning, rejecting an extra return, and save/load round trips. Use a temporary file so tests do not overwrite user data.",
+            "Test malformed lines as well as valid round trips. Keep file handling behind an interface so domain rules can be tested in memory, and use a temporary directory for tests involving actual files."
+          ]
+        },
+        {
+          "heading": "Deliver a runnable project",
+          "paragraphs": [
+            "Document JDK requirements and build, run, and test commands. Include a sample session and known limitations. Try the instructions in a clean directory before sharing.",
+            "A sample session should show adding a title, borrowing, listing the resulting count, and exiting. A README should explain the data file location and how to rebuild and run the application on the chosen JDK."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "An item has one available copy. What should two consecutive borrow calls return?",
+        "solution": "The first returns true and changes available to zero; the second returns false and leaves the count at zero."
+      },
+      "references": [
+        {
+          "label": "Dev.java tutorials",
+          "url": "https://dev.java/learn/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-records-and-immutable-data",
+      "courseId": "java",
+      "title": "Records and immutable data",
+      "summary": "A record declares a compact data carrier. Java supplies accessors, a canonical constructor, equals, hashCode, and toString based on its components.",
+      "objectives": [
+        "Describe value-oriented data carriers and the limits of shallow immutability",
+        "Apply the concept in a small Java example",
+        "Evaluate boundary cases and explain the result"
+      ],
+      "sections": [
+        {
+          "heading": "Describe values",
+          "paragraphs": [
+            "A record declares a compact data carrier. Java supplies accessors, a canonical constructor, equals, hashCode, and toString based on its components.",
+            "Records are suitable for data whose identity is its component values. Their generated equals and hashCode use those components, which makes them convenient for comparing well-defined values in tests."
+          ]
+        },
+        {
+          "heading": "Validate construction",
+          "paragraphs": [
+            "A compact constructor can reject invalid state before the record is created. A record component reference cannot be reassigned after construction.",
+            "In a compact constructor, parameter names are available directly. Validate title before initialization completes, and assign a defensive copy back to the tags parameter so the generated field receives that copy."
+          ]
+        },
+        {
+          "heading": "Understand shallow immutability",
+          "paragraphs": [
+            "A final reference can still point to a mutable list. Without defensive copying, callers can change the list after constructing the record and alter its apparent contents.",
+            "An unmodifiable list prevents adding or removing through that list, but it does not make mutable elements immutable. If elements themselves can change, copy them too or use immutable element types."
+          ],
+          "code": {
+            "language": "java",
+            "source": "record Event(String title, java.util.List<String> tags) {\n    Event {\n        if (title == null || title.isBlank()) throw new IllegalArgumentException(\"title required\");\n        tags = java.util.List.copyOf(tags);\n    }\n}",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
+          }
+        },
+        {
+          "heading": "Copy at the boundary",
+          "paragraphs": [
+            "List.copyOf creates an unmodifiable snapshot of the supplied collection and rejects null elements. Choose an appropriate copying strategy for nested mutable elements too.",
+            "List.copyOf takes a snapshot rather than a live view of the supplied list. If null tags are meaningful to the domain, define and implement a different policy; the standard copy operation rejects them."
+          ]
+        },
+        {
+          "heading": "Test value semantics",
+          "paragraphs": [
+            "Test validation, equality, and mutation of the original list after construction. Be careful using mutable values as map keys because changed equality can break lookups.",
+            "Create a record from a mutable list, modify the original list, and confirm the record’s tags remain unchanged. Also check that blank titles are rejected and equal records compare equal when their components are equal.",
+            "Records do not make every object graph deeply immutable. Their components may reference mutable data, so review both constructor inputs and accessor results against the guarantees the application actually requires."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why copy tags in the constructor?",
+        "solution": "Without the copy, a caller could mutate the original list and change the record’s contents after construction."
+      },
+      "references": [
+        {
+          "label": "Dev.java tutorials",
+          "url": "https://dev.java/learn/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-database-access-with-jdbc",
+      "courseId": "java",
+      "title": "Database access with JDBC",
+      "summary": "JDBC provides interfaces for connecting to a database, executing SQL, and reading results. A suitable driver and a configured database are required.",
+      "objectives": [
+        "Separate parameterized SQL, connection lifetime, and transaction boundaries",
+        "Apply the concept in a small Java example",
+        "Evaluate boundary cases and explain the result"
+      ],
+      "sections": [
+        {
+          "heading": "Use a connection boundary",
+          "paragraphs": [
+            "JDBC provides interfaces for connecting to a database, executing SQL, and reading results. A suitable driver and a configured database are required.",
+            "A connection represents a session with the database. Credentials and URLs should come from configuration appropriate to the deployment; keep secrets out of committed source and example output."
+          ]
+        },
+        {
+          "heading": "Parameterize values",
+          "paragraphs": [
+            "PreparedStatement binds values through placeholders instead of concatenating input into SQL. SQL identifiers generally cannot be supplied as value parameters; choose them from a trusted allowlist.",
+            "Bind each placeholder with the matching type and one-based parameter index. Parameter binding separates values from SQL syntax and avoids treating a supplied value as a fragment of the SQL command."
+          ]
+        },
+        {
+          "heading": "Define a transaction",
+          "paragraphs": [
+            "For related updates, disable auto-commit, execute the statements, and commit only after all succeed. Roll back on failure and propagate or report the error. Restore connection state when reusing pooled connections.",
+            "Transaction scope must cover every related update. For example, decrement available stock and record a loan together, then commit. On an exception, attempt rollback and preserve the original failure for diagnosis."
+          ],
+          "code": {
+            "language": "java",
+            "source": "try (var statement = connection.prepareStatement(\n        \"UPDATE books SET available = ? WHERE id = ?\")) {\n    statement.setInt(1, 3);\n    statement.setLong(2, 42L);\n    int updated = statement.executeUpdate();\n    if (updated != 1) throw new IllegalStateException(\"Book not found\");\n}",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
+          }
+        },
+        {
+          "heading": "Close resources",
+          "paragraphs": [
+            "Close result sets, statements, and connections with try-with-resources. A pool may return a logical connection to the pool when closed.",
+            "Try-with-resources works well for Connection, PreparedStatement, and ResultSet. Connection pooling changes the cost of obtaining connections, but application code should still close the borrowed handle promptly."
+          ]
+        },
+        {
+          "heading": "Test against real behavior",
+          "paragraphs": [
+            "Use an isolated test database with known fixtures to test rollback, constraints, and missing rows. SQL dialect and isolation behavior can vary by database.",
+            "An update count of zero can mean no matching row, which is different from a successful update of one row. Test the behavior for missing IDs, constraint violations, and partial failures against the database you deploy.",
+            "Do not hold a transaction open while waiting for user input or a remote service unless the application has a carefully designed reason. Long transactions can increase contention and make failures harder to recover."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "How should two related updates be handled if the second fails?",
+        "solution": "Run both in a transaction, roll back when the second fails, and commit only if both succeed."
+      },
+      "references": [
+        {
+          "label": "Dev.java tutorials",
+          "url": "https://dev.java/learn/"
+        },
+        {
+          "label": "Oracle: JDBC transactions",
+          "url": "https://docs.oracle.com/javase/tutorial/jdbc/basics/transactions.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-jvm-observation",
+      "courseId": "java",
+      "title": "JVM observation",
+      "summary": "Heap usage, garbage collection activity, thread state, and request latency describe different parts of a running system. A high heap reading by itself does not prove a leak.",
+      "objectives": [
+        "Distinguish heap use, garbage collection, threads, and application latency",
+        "Apply the concept in a small Java example",
+        "Evaluate boundary cases and explain the result"
+      ],
+      "sections": [
+        {
+          "heading": "Separate signals",
+          "paragraphs": [
+            "Heap usage, garbage collection activity, thread state, and request latency describe different parts of a running system. A high heap reading by itself does not prove a leak.",
+            "The heap stores many Java objects, while threads carry execution and may be runnable, blocked, or waiting. Garbage collection reclaims objects that are no longer reachable; application latency measures the user-visible effect."
+          ]
+        },
+        {
+          "heading": "Establish a baseline",
+          "paragraphs": [
+            "Record workload, JVM version, heap settings, latency percentiles, allocation rate, and garbage collection behavior over time. Compare similar traffic before and after a change.",
+            "A useful baseline includes request volume and operation mix because a busier workload can allocate more objects. Measure after warmup and compare the same interval and traffic pattern rather than isolated snapshots."
+          ]
+        },
+        {
+          "heading": "Form a hypothesis",
+          "paragraphs": [
+            "A rising post-GC live set under comparable load may suggest retained objects, but caches and workload changes are alternative explanations. Investigate with appropriate profiling tools.",
+            "The post-collection live set is the heap still occupied after collection. If it grows continuously under a stable workload, inspect retained objects and their paths to roots, while considering caches and deliberately retained data."
+          ],
+          "code": {
+            "language": "java",
+            "source": "// Observation plan (not executable):\n// 1. Compare post-GC live heap under similar traffic.\n// 2. Correlate GC pauses, allocation rate, and latency.\n// 3. Inspect retained objects if growth persists.",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
+          }
+        },
+        {
+          "heading": "Inspect threads",
+          "paragraphs": [
+            "Thread dumps can reveal blocked or waiting threads, but a single snapshot is incomplete. Compare multiple snapshots and application metrics to understand duration and impact.",
+            "Thread dumps identify where threads were at the instant of collection. Several dumps over time can distinguish a persistent bottleneck from a brief wait. Correlate them with throughput and external dependency latency."
+          ]
+        },
+        {
+          "heading": "Protect diagnostic data",
+          "paragraphs": [
+            "Heap dumps and logs can contain sensitive application data. Limit access, handle them according to your organization’s policies, and consider collection overhead in production.",
+            "Profilers and heap dumps can add overhead or contain tokens and personal data. Follow access and retention rules, and choose a collection strategy appropriate to the environment before collecting diagnostic artifacts.",
+            "Change one variable at a time when testing a performance hypothesis. Record the measurement method and compare it to the original baseline so the team can distinguish an improvement from ordinary workload variation."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Memory rises during a traffic spike. Does this alone prove a leak?",
+        "solution": "No. Compare post-GC live heap and workload over time; normal allocation, caches, or increased traffic may explain the rise."
+      },
+      "references": [
+        {
+          "label": "Dev.java tutorials",
+          "url": "https://dev.java/learn/"
+        },
+        {
+          "label": "Oracle: JVM monitoring and management",
+          "url": "https://docs.oracle.com/en/java/javase/17/management/overview-java-se-monitoring-and-management.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-files-and-text-io",
+      "courseId": "java",
+      "title": "Files and text I/O",
+      "summary": "Read and write text safely with paths, character sets, and bounded resource use.",
+      "objectives": [
+        "Read and write text safely with paths, character sets, and bounded resource use.",
+        "Explain important tradeoffs and test boundary cases"
+      ],
+      "sections": [
+        {
+          "heading": "Locate a file",
+          "paragraphs": [
+            "A Path describes a location; creating one does not create or open a file. A relative path is resolved against the process working directory, which may differ between an IDE and a terminal. Paths are platform aware, so use resolve to join components rather than assembling separators by hand. For an example program, print the absolute path when diagnosing a missing file."
+          ]
+        },
+        {
+          "heading": "Read text deliberately",
+          "paragraphs": [
+            "Files.readString is convenient for small files, while a buffered reader lets a program process lines incrementally. Specify UTF-8 when reading and writing so the format is predictable across environments. Reading the entire file into memory is a poor choice for an unbounded or very large input. A line is text without its line terminator, not a fixed number of bytes."
+          ]
+        },
+        {
+          "heading": "Close resources",
+          "paragraphs": [
+            "Open a BufferedReader in a try-with-resources statement. Java closes it when the block exits, including when reading throws an exception. Catch an IOException where the application can add useful context or recover; otherwise declare or propagate it to a caller that can decide. Avoid catching an error only to print a message and continue as though the file were valid."
+          ],
+          "code": {
+            "language": "java",
+            "source": "try (var reader = java.nio.file.Files.newBufferedReader(path, java.nio.charset.StandardCharsets.UTF_8)) {\n    String line;\n    while ((line = reader.readLine()) != null) System.out.println(line);\n}",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
+          }
+        },
+        {
+          "heading": "Write with care",
+          "paragraphs": [
+            "Files.writeString can create or replace a file according to the open options supplied. Replacing existing content is different from appending and can destroy data, so state the intended behavior before calling it. For important updates consider a temporary file and an appropriate move after writing; atomic move support depends on the file system. Do not promise an atomic operation without handling its failure."
+          ]
+        },
+        {
+          "heading": "Test boundaries",
+          "paragraphs": [
+            "Exercise a small known UTF-8 fixture, an empty file, a missing file, and a file that cannot be read. Use a temporary directory in tests so examples do not modify a learner’s real documents. A file path supplied by another person is untrusted input; check how the application constrains accessible locations, including symbolic links when relevant. Verify output by reading the resulting bytes or text."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why is a buffered reader preferable to readString for a very large file?",
+        "solution": "A buffered reader can process the file incrementally instead of storing the complete text in memory."
+      },
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://dev.java/learn/java-io/reading-writing/buffered-text/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-date-time-and-zones",
+      "courseId": "java",
+      "title": "Dates, times, and time zones",
+      "summary": "Choose appropriate java.time types and handle calendar changes explicitly.",
+      "objectives": [
+        "Choose appropriate java.time types and handle calendar changes explicitly.",
+        "Explain important tradeoffs and test boundary cases"
+      ],
+      "sections": [
+        {
+          "heading": "Choose a meaning",
+          "paragraphs": [
+            "A date such as a birthday has a different meaning from a moment in global time. LocalDate represents a calendar date without a time or zone; LocalDateTime adds a clock time but still does not identify a unique instant. Instant represents a point on the timeline. Select the type from the business meaning, not from whichever formatting method looks convenient."
+          ]
+        },
+        {
+          "heading": "Use a region zone",
+          "paragraphs": [
+            "A ZoneId such as Asia/Kolkata identifies a region’s time rules. An offset such as +05:30 is a difference from UTC at a particular moment; it is not a complete history of a region’s rules. ZonedDateTime combines local date and time with a region and resolves using its zone rules. Rules can change, so use a maintained runtime and avoid hard-coding assumptions."
+          ]
+        },
+        {
+          "heading": "Model calendar arithmetic",
+          "paragraphs": [
+            "Period represents date-based amounts such as months and days; Duration represents a time-based amount measured in seconds and nanoseconds. A calendar day in a region can differ from 24 elapsed hours when clocks change. Adding one day to a zoned appointment and adding 24 hours can therefore produce different local times. Decide whether the requirement follows the calendar or elapsed time."
+          ],
+          "code": {
+            "language": "java",
+            "label": "DueDate.java",
+            "source": "import java.time.LocalDate;\n\npublic class DueDate {\n    public static void main(String[] args) {\n        LocalDate due = LocalDate.of(2026, 1, 31);\n        System.out.println(due.plusMonths(1));\n    }\n}",
+            "output": "2026-02-28"
+          }
+        },
+        {
+          "heading": "Parse and format",
+          "paragraphs": [
+            "DateTimeFormatter parses and formats text using explicit patterns or standard ISO formatters. A parsed value is not automatically in the user’s time zone, and ambiguous or nonexistent local times near clock changes require a policy. Keep storage and display separate: for an event that already happened, storing an instant and rendering it in the viewer’s zone is often suitable."
+          ]
+        },
+        {
+          "heading": "Make tests repeatable",
+          "paragraphs": [
+            "Inject a Clock into code that needs the current time instead of calling the system clock throughout the program. A fixed clock gives tests a stable instant; include cases at midnight and around a daylight-saving transition where appropriate. A due date can use LocalDate directly when the rule is based on a calendar date, without inventing a misleading time of day."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Which type best represents a birthday without a time or time zone?",
+        "solution": "LocalDate represents a calendar date without a time or zone."
+      },
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://dev.java/learn/date-time/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-enums-and-switch",
+      "courseId": "java",
+      "title": "Enums and switch expressions",
+      "summary": "Model a closed set of named choices and handle each case.",
+      "objectives": [
+        "Model a closed set of named choices and handle each case.",
+        "Explain important tradeoffs and test boundary cases"
+      ],
+      "sections": [
+        {
+          "heading": "Name the valid choices",
+          "paragraphs": [
+            "An enum describes a fixed set of named constants. A loan status such as AVAILABLE, ON_LOAN, and LOST is clearer than unrelated integers or unrestricted strings, because a variable of that type can express only its declared constants or null. Enum constants are objects, and an enum can also declare fields, methods, and constructors when the values need associated behavior."
+          ]
+        },
+        {
+          "heading": "Compare and branch",
+          "paragraphs": [
+            "Compare enum constants using ==, which checks the identity of the unique constant. A switch expression can translate a status into a message or a permitted action. The compiler requires switch expressions to be exhaustive: cover the constants explicitly or provide a suitable default. For a statement switch, understand the syntax used; older colon cases can fall through unless execution is terminated."
+          ]
+        },
+        {
+          "heading": "Represent transitions",
+          "paragraphs": [
+            "A finite set of labels does not automatically enforce a valid transition between them. A library item should not be returned when it is already available, for example. Put transition validation in the method that owns the state, and test both allowed and rejected moves. A switch can make the policy visible, but it should not be duplicated independently across several callers."
+          ],
+          "code": {
+            "language": "java",
+            "source": "enum Status { AVAILABLE, ON_LOAN, LOST }\nStatus status = Status.AVAILABLE;\nSystem.out.println(status == Status.AVAILABLE);",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
+          }
+        },
+        {
+          "heading": "Handle external input",
+          "paragraphs": [
+            "When a status arrives from a file or network, validate the text at the boundary. Enum.valueOf expects the declared constant name and throws for an unknown value; calling it blindly makes malformed input an application error. Decide how casing, whitespace, and future unknown values should be handled. Return a useful validation message without exposing internal implementation details to an end user."
+          ]
+        },
+        {
+          "heading": "Consider change",
+          "paragraphs": [
+            "Adding an enum constant can affect exhaustive switches and stored representations. Saving ordinal values is fragile because changing the declaration order can change their meaning. Prefer a stable explicit code when a value must be persisted or exchanged, and document its mapping. Test each current status and an unknown external code so that behavior remains predictable when a new value is introduced."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why is an enum often clearer than an integer for loan status?",
+        "solution": "The enum names the permitted choices and makes accidental unrelated integers a type error."
+      },
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://dev.java/learn/classes-objects/enums/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-equality-and-hashing",
+      "courseId": "java",
+      "title": "Equality, hashing, and ordering",
+      "summary": "Understand value equality and the contracts used by Java collections.",
+      "objectives": [
+        "Understand value equality and the contracts used by Java collections.",
+        "Explain important tradeoffs and test boundary cases"
+      ],
+      "sections": [
+        {
+          "heading": "Identity and equality",
+          "paragraphs": [
+            "For reference values, == asks whether two references point to the same object; it does not generally compare their contents. equals can define a meaningful notion of value equality for a class. String implements value equality, so two distinct String objects containing the same characters can be equal. For a potentially null reference, Objects.equals safely handles null on either side."
+          ]
+        },
+        {
+          "heading": "Follow the contract",
+          "paragraphs": [
+            "A correct equals implementation must be reflexive, symmetric, transitive, and consistent while the values involved remain unchanged; a non-null value is not equal to null. Choose the fields that define the domain identity of the object and use them consistently. An ISBN might identify a book edition, but it does not necessarily identify a particular physical copy in a library."
+          ]
+        },
+        {
+          "heading": "Respect hash collections",
+          "paragraphs": [
+            "HashMap and HashSet use hashCode together with equals. Equal objects must have equal hash codes, though unequal objects may share a hash code. Override hashCode whenever overriding equals and include the same equality fields. A collision is allowed and resolved by the collection; a broken equal-hash contract can make an apparently present key impossible to find through an equal lookup object."
+          ],
+          "code": {
+            "language": "java",
+            "source": "String a = new String(\"Java\");\nString b = new String(\"Java\");\nSystem.out.println(a.equals(b)); // true",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
+          }
+        },
+        {
+          "heading": "Avoid mutable keys",
+          "paragraphs": [
+            "Changing fields used by equals or hashCode while an object is a map key or set element can make lookups behave unexpectedly. Prefer immutable key values, or remove the object before changing a key field and add it again afterward. Records provide component-based equality and hashing, but a record is only shallowly immutable if its components refer to mutable objects."
+          ]
+        },
+        {
+          "heading": "Define ordering carefully",
+          "paragraphs": [
+            "Comparable defines a natural ordering through compareTo; Comparator provides a separate ordering policy. Sorting by title alone can return zero for different books with the same title, so consider a stable tie-breaker where distinct ordering matters. Sorted sets and maps use their ordering to determine whether entries compare as the same position. Test equal values, unequal values, null policy, and ordering ties."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What must hold for two objects that are equal according to equals?",
+        "solution": "They must have the same hashCode; unequal objects may still share a hash code."
+      },
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-http-client",
+      "courseId": "java",
+      "title": "HTTP clients and service boundaries",
+      "summary": "Send an HTTP request and reason about response status, timeouts, and untrusted data.",
+      "objectives": [
+        "Send an HTTP request and reason about response status, timeouts, and untrusted data.",
+        "Explain important tradeoffs and test boundary cases"
+      ],
+      "sections": [
+        {
+          "heading": "Represent a request",
+          "paragraphs": [
+            "The standard java.net.http API separates a reusable HttpClient from an HttpRequest and its HttpResponse. Build a request from a URI, choose the method, and select a body handler appropriate to the response. The body is external data even when the server is familiar. Keep networking at a boundary so the rest of the application can work with validated domain values."
+          ]
+        },
+        {
+          "heading": "Handle responses",
+          "paragraphs": [
+            "A successful network exchange does not mean the application operation succeeded. Inspect the HTTP status code before interpreting the body; a 404 and a 500 may need different messages or recovery. A body handler that reads a whole response into a String is convenient for small responses but can consume substantial memory on large input. Set reasonable limits for your application."
+          ]
+        },
+        {
+          "heading": "Set time limits",
+          "paragraphs": [
+            "Configure connection and request timeouts according to the service and user experience. Network calls can fail with I/O errors or be interrupted; do not silently turn these failures into an empty successful result. If catching InterruptedException at a boundary that cannot propagate it, restore the thread interrupt status before returning or translating the failure. Use asynchronous APIs only when the application benefits from their added coordination."
+          ],
+          "code": {
+            "language": "java",
+            "source": "var request = java.net.http.HttpRequest.newBuilder(uri)\n    .timeout(java.time.Duration.ofSeconds(5)).GET().build();\n// Send with a configured HttpClient and inspect response.statusCode().",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
+          }
+        },
+        {
+          "heading": "Treat input as untrusted",
+          "paragraphs": [
+            "Validate service URLs and response data before using them. Avoid logging credentials, authorization headers, or sensitive response bodies. Use HTTPS when appropriate and rely on properly configured certificate verification. Retrying a request needs an explicit policy: repeating a non-idempotent operation may create duplicate changes. Limit retry count and wait between attempts rather than repeatedly overwhelming an unhealthy service."
+          ]
+        },
+        {
+          "heading": "Test without the internet",
+          "paragraphs": [
+            "Wrap the network call behind a small interface or use a local test server so tests do not depend on a public endpoint. Cover success, an error status, invalid response data, and a timeout or connection failure. Give each test a bounded duration. Keep examples configurable and never commit real tokens; configuration and secrets belong outside source control."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why should a client inspect the status code after receiving a response?",
+        "solution": "A response can arrive successfully while the server reports a failed operation, such as a 404 or 500."
+      },
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.net.http/java/net/http/HttpClient.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-build-tools-and-dependencies",
+      "courseId": "java",
+      "title": "Build tools and dependency management",
+      "summary": "Explain repeatable Java builds, dependency scopes, and version selection.",
+      "objectives": [
+        "Explain repeatable Java builds, dependency scopes, and version selection.",
+        "Explain important tradeoffs and test boundary cases"
+      ],
+      "sections": [
+        {
+          "heading": "Automate the workflow",
+          "paragraphs": [
+            "Compiling one source file by hand is useful for learning the compiler, but a multi-file project also needs a consistent way to compile, run tests, and package an application. Build tools such as Maven and Gradle describe these steps in project files. A teammate should be able to follow the README and reproduce the same workflow without guessing a sequence of local IDE clicks."
+          ]
+        },
+        {
+          "heading": "Declare dependencies",
+          "paragraphs": [
+            "A dependency supplies code your project uses. Declare its coordinates and version explicitly using the project’s chosen build system rather than copying an unknown jar into a source folder. Some dependencies are needed only to compile or run tests; use the appropriate scope or configuration so test libraries do not become accidental runtime requirements. Consult the documentation for the selected tool and version."
+          ]
+        },
+        {
+          "heading": "Understand transitive dependencies",
+          "paragraphs": [
+            "A library may depend on other libraries, which are transitive dependencies of your project. A build tool resolves these into a dependency graph and may select among conflicting versions according to its own rules. Inspect the graph when behavior differs from expectations. A successful compilation does not prove that the chosen dependencies are appropriate, compatible, or maintained."
+          ],
+          "code": {
+            "language": "java",
+            "source": "// Example Maven command, run from the directory containing pom.xml:\n// mvn test",
+            "label": "Illustrative Java 17 example (may require surrounding code)"
+          }
+        },
+        {
+          "heading": "Make builds reproducible",
+          "paragraphs": [
+            "Record the supported JDK version, build-tool version, and commands for a clean build. A project wrapper can provide a consistent tool version, but its scripts and distribution still need to be obtained and verified from a trusted source. Pin versions according to team policy and review dependency updates. Avoid checking credentials, local caches, or machine-specific absolute paths into the repository."
+          ]
+        },
+        {
+          "heading": "Run and investigate tests",
+          "paragraphs": [
+            "A clean build should compile sources, run automated tests, and report failures with useful context. Run the project’s documented commands locally and in continuous integration. If tests differ between machines, compare the Java version, dependency graph, working directory, environment, and locale before changing code. Keep tests independent of real network services and production databases unless an explicitly configured integration test requires them."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why declare a test framework as a test-scoped dependency?",
+        "solution": "It is needed to compile and run tests, but typically should not be required by the production application."
+      },
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-decimal-precision",
+      "courseId": "java",
+      "title": "Decimal arithmetic and precision",
+      "summary": "Represent money and decimal rounding with an explicit policy.",
+      "objectives": [
+        "Represent money and decimal rounding with an explicit policy.",
+        "Explain tradeoffs and test important cases"
+      ],
+      "sections": [
+        {
+          "heading": "Choose a representation",
+          "paragraphs": [
+            "Binary floating point types are useful for many calculations, but many decimal fractions do not have an exact binary representation. This can make a printed result surprise someone expecting exact decimal arithmetic. For money, consider integer minor units with clear currency rules, or BigDecimal for explicit decimal calculations. Neither choice eliminates the need to specify rounding and overflow behavior."
+          ]
+        },
+        {
+          "heading": "Construct carefully",
+          "paragraphs": [
+            "BigDecimal constructed from a decimal string preserves the intended decimal value. Constructing directly from a double captures that double’s existing binary approximation, which may not be the decimal value a person wrote. BigDecimal.valueOf(double) uses the canonical string representation of the double but cannot recover decimal precision already lost in earlier calculations. Keep user-entered decimal text as text until validation and conversion."
+          ]
+        },
+        {
+          "heading": "Apply rounding",
+          "paragraphs": [
+            "A division can produce a nonterminating decimal expansion, so an exact divide call may throw ArithmeticException. Supply an appropriate scale and RoundingMode where the business rule permits rounding. Decide when rounding occurs: rounding each line item before summing can differ from rounding only the final total. Write that rule down and use examples agreed by the people who own the calculation."
+          ],
+          "code": {
+            "language": "java",
+            "label": "PriceTotal.java",
+            "source": "import java.math.BigDecimal;\n\npublic class PriceTotal {\n    public static void main(String[] args) {\n        BigDecimal price = new BigDecimal(\"19.95\");\n        BigDecimal total = price.multiply(new BigDecimal(\"3\"));\n        System.out.println(total);\n    }\n}",
+            "output": "59.85"
+          }
+        },
+        {
+          "heading": "Compare values",
+          "paragraphs": [
+            "BigDecimal.compareTo compares numeric values, while equals also considers scale: 2.0 and 2.00 compare numerically equal but are not equal according to equals. This distinction matters in sets, maps, and tests. Do not switch between equality definitions without a reason. Currency conversion additionally needs a trusted rate, effective time, currency units, and a documented policy for unavailable rates."
+          ]
+        },
+        {
+          "heading": "Test boundaries",
+          "paragraphs": [
+            "Test zero, negative amounts where permitted, halfway rounding cases, nonterminating division, and totals across multiple items. Test values near any configured upper limit. Include the currency with the amount rather than assuming every currency has two minor digits. Display formatting is separate from arithmetic; a formatted string should not silently become the source of truth for a later calculation.",
+            "Document whether tax is calculated before or after applying a discount."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why use a string when constructing a BigDecimal from a user-entered price?",
+        "solution": "It preserves the decimal value expressed in the text instead of first converting through an inexact binary double."
+      },
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-regular-expressions",
+      "courseId": "java",
+      "title": "Regular expressions and text validation",
+      "summary": "Match structured text deliberately and distinguish search from full validation.",
+      "objectives": [
+        "Match structured text deliberately and distinguish search from full validation.",
+        "Explain tradeoffs and test important cases"
+      ],
+      "sections": [
+        {
+          "heading": "Describe a pattern",
+          "paragraphs": [
+            "A regular expression describes a set of text patterns. In Java, Pattern compiles an expression and Matcher applies it to an input. A character class such as [0-9] describes one digit; a quantifier such as {4} repeats it four times. Start with the smallest rule the application actually requires rather than attempting to encode a complex domain specification in one expression."
+          ]
+        },
+        {
+          "heading": "Match or search",
+          "paragraphs": [
+            "Matcher.matches asks whether the whole input matches the pattern. Matcher.find searches for a matching subsequence, so it can succeed even when extra text surrounds the match. Choose deliberately: validating a four-digit code is different from finding a four-digit sequence inside a sentence. Anchors can express boundaries within a regex, but they do not replace understanding which Matcher operation is used."
+          ]
+        },
+        {
+          "heading": "Account for Java strings",
+          "paragraphs": [
+            "A regular expression written inside a Java string is interpreted twice: first as a Java string literal, then as a regex. A backslash needed by the regex must itself be escaped in the source string. A compiled Pattern can be reused; create a separate Matcher for each input because Matcher maintains matching state. Prefer a simple string method when it expresses the rule clearly."
+          ],
+          "code": {
+            "language": "java",
+            "label": "Illustrative Java 17 fragment",
+            "source": "var pattern = java.util.regex.Pattern.compile(\"[0-9]{4}\");\nSystem.out.println(pattern.matcher(\"2026\").matches()); // true"
+          }
+        },
+        {
+          "heading": "Constrain untrusted input",
+          "paragraphs": [
+            "Validation should include a length limit and a clear allowed format before expensive work. Some patterns can take unexpectedly long on particular input, especially with ambiguous nested repetition and backtracking. Avoid such constructions and test adversarial long inputs. A matching string is not necessarily a valid business value: a date-shaped string may still contain an impossible calendar date and should be parsed with a date API."
+          ]
+        },
+        {
+          "heading": "Test representative cases",
+          "paragraphs": [
+            "Test an expected value, empty text, too-short and too-long input, extra prefixes or suffixes, and the characters the rule explicitly allows. Include non-ASCII input if the product supports it. If parsing a structured format such as email or JSON, use a suitable parser or existing library instead of claiming that a short regex covers every valid case."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why does find differ from matches when validating an entire input?",
+        "solution": "find can match a subsequence; matches requires the entire input to match."
+      },
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/regex/Pattern.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-optional-and-null",
+      "courseId": "java",
+      "title": "Optional, null, and absence",
+      "summary": "Model an absent result and avoid confusing absence with an error.",
+      "objectives": [
+        "Model an absent result and avoid confusing absence with an error.",
+        "Explain tradeoffs and test important cases"
+      ],
+      "sections": [
+        {
+          "heading": "Model a missing result",
+          "paragraphs": [
+            "A method that searches for an item may not find one, and the caller needs an explicit way to handle that outcome. Optional is a container that can hold a non-null value or be empty. A return type of Optional<Book> communicates possible absence at the method boundary. It does not automatically explain why a value is absent or represent every possible failure."
+          ]
+        },
+        {
+          "heading": "Handle both outcomes",
+          "paragraphs": [
+            "Use operations such as map, filter, ifPresent, or orElse when they make the result clear. orElseThrow can express that absence violates a caller’s requirement. Calling get without checking whether a value exists can throw NoSuchElementException, recreating an implicit failure. A database timeout is different from an item not found; do not discard the error and return an empty result as though the lookup succeeded."
+          ]
+        },
+        {
+          "heading": "Know eager evaluation",
+          "paragraphs": [
+            "Arguments to a method are evaluated before the method call. Therefore orElse(expensiveDefault()) evaluates the default expression even when the Optional contains a value. orElseGet takes a supplier and computes the fallback only when needed. This difference matters for expensive operations and side effects. Keep fallback behavior straightforward enough that a reader can predict which code will execute."
+          ],
+          "code": {
+            "language": "java",
+            "label": "Illustrative Java 17 fragment",
+            "source": "var title = java.util.Optional.<String>empty();\nSystem.out.println(title.orElse(\"Untitled\"));"
+          }
+        },
+        {
+          "heading": "Protect boundaries",
+          "paragraphs": [
+            "Optional.of rejects null, while ofNullable turns null into an empty Optional. This can help adapt an older API, but it should not hide a violated invariant. Never return null in place of an Optional: callers would need to check both the container and its content. Validate incoming data and choose clear contracts for null parameters and return values."
+          ]
+        },
+        {
+          "heading": "Keep the model simple",
+          "paragraphs": [
+            "Optional is most useful for expressing a possibly absent return value. It is not a substitute for exceptions, validation messages, or a domain type that explains different outcomes. Avoid layering several Optional wrappers or forcing it into every field merely to eliminate null syntax. Test a present result, an absent result, a lazy fallback, and a genuine failure from the underlying operation."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "When is orElseGet preferable to orElse?",
+        "solution": "When the fallback is expensive or has side effects and should be evaluated only for an empty Optional."
+      },
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-executors-and-futures",
+      "courseId": "java",
+      "title": "Executors and futures",
+      "summary": "Coordinate background tasks, shutdown, results, and interruption.",
+      "objectives": [
+        "Coordinate background tasks, shutdown, results, and interruption.",
+        "Explain tradeoffs and test important cases"
+      ],
+      "sections": [
+        {
+          "heading": "Separate tasks from threads",
+          "paragraphs": [
+            "An ExecutorService accepts tasks and manages their execution, separating the work to perform from the threads that run it. A fixed thread pool can limit the number of active workers. Submit a Callable when a task returns a result or may throw a checked exception; submit a Runnable for work with no return value. A pool size is a policy choice informed by workload, resource limits, and measurements."
+          ]
+        },
+        {
+          "heading": "Collect results",
+          "paragraphs": [
+            "submit returns a Future that represents a pending result. Calling get waits for completion and can report interruption or wrap a task failure in ExecutionException. A timed get bounds how long the caller waits, but a timeout does not automatically guarantee the task has stopped. Decide whether to cancel it, and make task code cooperate with interruption where appropriate."
+          ]
+        },
+        {
+          "heading": "Close the lifecycle",
+          "paragraphs": [
+            "In Java 17, shut down an ExecutorService explicitly when it is no longer needed. shutdown rejects new tasks and lets submitted tasks finish; awaitTermination waits for a bounded period. If tasks remain, shutdownNow requests interruption but cannot forcibly stop code that ignores it. Put cleanup in finally and preserve interruption when translating an InterruptedException at a boundary."
+          ],
+          "code": {
+            "language": "java",
+            "label": "Illustrative Java 17 fragment",
+            "source": "var pool = java.util.concurrent.Executors.newFixedThreadPool(2);\ntry {\n    var result = pool.submit(() -> 2 + 2);\n    System.out.println(result.get());\n} finally { pool.shutdown(); }"
+          }
+        },
+        {
+          "heading": "Control shared state",
+          "paragraphs": [
+            "A thread pool does not make mutable data safe. Avoid sharing mutable state between tasks where possible; otherwise use appropriate synchronization or thread-safe structures and maintain invariants across operations. Queue size, incoming work rate, and slow external services affect memory and responsiveness. A fixed worker count alone does not guarantee that queued work is bounded."
+          ]
+        },
+        {
+          "heading": "Test predictable behavior",
+          "paragraphs": [
+            "Use deterministic coordination utilities or injected executors instead of sleeping for arbitrary intervals in tests. Cover a successful result, an exception, timeout behavior, and shutdown. Do not assume tasks run in submission order unless the chosen executor and application contract guarantee the behavior you need. Record what the caller can observe rather than depending on scheduling timing.",
+            "Make sure tests release resources even when an assertion fails."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What does a Future timeout guarantee about the background task?",
+        "solution": "It bounds the wait for that get call; it does not by itself guarantee the task has stopped."
+      },
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutorService.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "java-modules-and-annotations",
+      "courseId": "java",
+      "title": "Modules and annotations",
+      "summary": "Describe Java modules and use annotations without assuming they change runtime behavior.",
+      "objectives": [
+        "Describe Java modules and use annotations without assuming they change runtime behavior.",
+        "Explain tradeoffs and test important cases"
+      ],
+      "sections": [
+        {
+          "heading": "Organize a module",
+          "paragraphs": [
+            "A Java module groups packages and declares dependencies and exports in module-info.java. A requires directive names another module needed by the current module; exports makes a package accessible to other modules under the module system’s rules. Packages not exported remain strongly encapsulated from ordinary access by other modules. This is a stronger boundary than relying only on package names and project conventions."
+          ]
+        },
+        {
+          "heading": "Distinguish class path and module path",
+          "paragraphs": [
+            "Traditional applications can continue using the class path, while modular applications place named modules on a module path. A jar’s structure and module descriptor affect how it is resolved. Moving an existing application to modules can expose assumptions about reflection, dependency names, and package visibility. Start with a small working build, then introduce module boundaries and test the actual launch command."
+          ]
+        },
+        {
+          "heading": "Understand annotations",
+          "paragraphs": [
+            "An annotation attaches metadata to a declaration or type use. For example, @Override tells the compiler that a method is intended to override a superclass or interface method; an incompatible signature becomes a compilation error. An annotation alone does not add arbitrary behavior. Compilers, annotation processors, frameworks, or reflection must interpret a particular annotation for it to have an effect."
+          ],
+          "code": {
+            "language": "java",
+            "label": "Illustrative Java 17 fragment",
+            "source": "module example.app {\n    requires java.net.http;\n    exports example.app;\n}"
+          }
+        },
+        {
+          "heading": "Know retention and targets",
+          "paragraphs": [
+            "An annotation type can specify where it is allowed with @Target and how long it is retained with @Retention. SOURCE retention is discarded by the compiler, CLASS is recorded in class files but not required to be available through reflection, and RUNTIME supports runtime reflection. Select the narrowest target and retention needed. Verify the tooling’s behavior rather than assuming every annotation is visible at runtime."
+          ]
+        },
+        {
+          "heading": "Test boundaries",
+          "paragraphs": [
+            "Compile a small two-module example and confirm that a consumer cannot access a package that is not exported. Add an @Override method with an intentional signature error and observe the compiler diagnostic. For an annotation processor or reflective framework, include a focused integration test because source-level compilation alone cannot prove the metadata is discovered at the intended stage."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What does @Override help the compiler check?",
+        "solution": "It checks that the annotated method actually overrides or implements a compatible inherited method."
+      },
+      "references": [
+        {
+          "label": "Official documentation",
+          "url": "https://dev.java/learn/modules/intro/"
         }
       ],
       "status": "draft"

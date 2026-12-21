@@ -48,6 +48,7 @@ const courseLabels: Record<string, string> = {
 
 const pathLabels: Record<string, string> = {
   "python-and-data-foundations": "Python",
+  "java-programming-foundations": "Java",
   "build-your-first-web-app": "Web development",
   "ai-foundations-and-applications": "AI foundations",
 };

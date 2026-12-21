@@ -1,4 +1,5 @@
 import privateRelease from 'virtual:openlearning-private-content';
+import { starterChapters, topicDomains } from './library';
 
 export type ContentStatus = "complete" | "preview" | "curated" | "coming-soon";
 export type Level = "Beginner" | "Intermediate" | "Advanced";
@@ -45,6 +46,8 @@ export type LearningPath = {
   publication?: { source: 'private'; rightsNotice: string };
 };
 
+const javaLessonSlugs = topicDomains.find(domain => domain.id === "java")!.modules.flatMap(module => module.lessons.map(lesson => lesson.id));
+
 export const paths: LearningPath[] = [
   {
     slug: "build-your-first-web-app",
@@ -79,6 +82,24 @@ export const paths: LearningPath[] = [
     projectSlug: "data-story-preview",
     lessonSlugs: ["python-first-steps", "python-setup-and-running", "python-variables-and-types", "python-strings-and-input", "python-conditionals", "python-loops", "python-functions", "python-lists", "python-dictionaries", "python-errors-and-exceptions", "python-files", "python-modules", "python-data-summary"],
     nextStep: "Practice with the lessons, then explore the data project idea.",
+  },
+  {
+    slug: "java-programming-foundations",
+    title: "Java programming foundations",
+    eyebrow: "Build with Java",
+    description: "Explore Java fundamentals, object-oriented design, collections, and application boundaries in this community draft. Use a local JDK for complete programs and build a library tracker; some examples are illustrative fragments.",
+    level: "Beginner",
+    duration: `${javaLessonSlugs.length} lessons · self-paced`,
+    category: "Programming languages",
+    status: "complete",
+    accent: "blue",
+    skills: ["Java", "Object-oriented programming", "Collections", "Testing"],
+    outcomes: ["Compile and run Java programs", "Model data with classes and interfaces", "Use collections and handle errors", "Build and test a small library tracker"],
+    prerequisite: "Basic computer use; no Java experience needed.",
+    projectSlug: "java-library-tracker",
+    lessonSlugs: javaLessonSlugs,
+    nextStep: "Build a library tracker and practice the concepts with Java questions.",
+    subjectIds: ["java"],
   },
   {
     slug: "ai-foundations-and-applications",
@@ -147,7 +168,22 @@ const publicLessons: Lesson[] = Object.entries(lessonModules).map(([file, module
   return lesson;
 });
 
-export const lessons: Lesson[] = [...publicLessons, ...approvedPrivateLessons];
+// The Java guided course uses the same authored chapters as the standalone notes,
+// retaining a single source for corrections and examples.
+const javaCourse = paths.find(path => path.slug === "java-programming-foundations")!;
+const javaLessons: Lesson[] = javaCourse.lessonSlugs.map(slug => {
+  const chapter = starterChapters.find(item => item.courseId === "java" && item.id === slug);
+  if (!chapter) throw new Error(`Java course needs an authored chapter for ${slug}.`);
+  return {
+    slug, pathSlug: javaCourse.slug, title: chapter.title, duration: "Self-paced",
+    summary: chapter.summary, objectives: chapter.objectives,
+    sections: chapter.sections.map(section => ({ heading: section.heading, body: section.paragraphs, notes: section.notes, code: section.code && { ...section.code, label: section.code.label ?? "Example" } })),
+    recap: chapter.recap,
+    exercise: { ...chapter.exercise, hints: [] }, sources: chapter.references,
+    contributors: chapter.contributors,
+  };
+});
+export const lessons: Lesson[] = [...publicLessons, ...javaLessons, ...approvedPrivateLessons];
 if (new Set(lessons.map(lesson => lesson.slug)).size !== lessons.length) {
   throw new Error('Public and private lessons must have distinct slugs.');
 }
@@ -195,6 +231,7 @@ export const discoverySuggestions = [
 type Project = { slug: string; title: string; pathSlug: string; status: ContentStatus; level: Level; time: string; description: string; skills: string[]; requirements: string[]; reflection: string[]; publication?: { source: 'private'; rightsNotice: string } };
 export const projects: Project[] = [
   { slug: "personal-homepage", title: "A homepage that tells your story", pathSlug: "build-your-first-web-app", status: "complete" as ContentStatus, level: "Beginner", time: "2–4 hours", description: "Create a responsive personal homepage with a clear introduction, one project, and a way to get in touch.", skills: ["HTML", "CSS", "JavaScript", "Accessibility"], requirements: ["Use semantic headings and sections", "Adapt the layout for small screens", "Include one interactive detail", "Write a short README with a project description"], reflection: ["What part of the page are you most proud of?", "What did you change after testing on a smaller screen?"] },
+  { slug: "java-library-tracker", title: "Build a library tracker", pathSlug: "java-programming-foundations", status: "complete" as ContentStatus, level: "Beginner", time: "Self-paced", description: "Build a small Java program to track library items and practice modeling, collections, validation, and testing.", skills: ["Java", "Classes", "Collections", "Testing"], requirements: ["Model a library item with a class", "Store and list items using a collection", "Support adding and finding items", "Handle invalid input and test typical and boundary cases", "Document how to compile and run the program"], reflection: ["How did you choose responsibilities for your classes?", "Which edge case changed your design?"] },
   { slug: "data-story-preview", title: "Find a story in a small dataset", pathSlug: "python-and-data-foundations", status: "coming-soon" as ContentStatus, level: "Beginner", time: "Coming soon", description: "Ask a clear question, inspect a small dataset, and explain one useful pattern.", skills: ["Python", "Data"], requirements: ["Choose a question", "Summarize the data", "Explain one finding"] , reflection: ["What surprised you?", "What would you collect next?"]},
   { slug: "ai-feature-map-preview", title: "Map a useful AI feature", pathSlug: "ai-foundations-and-applications", status: "coming-soon" as ContentStatus, level: "Beginner", time: "Coming soon", description: "Describe where a model could help, what it should not decide, and how you would check its output.", skills: ["AI literacy", "Evaluation"], requirements: ["Name the user problem", "Describe the input and output", "Add a human check"] , reflection: ["What could go wrong?", "What evidence would build trust?"]},
 ];
