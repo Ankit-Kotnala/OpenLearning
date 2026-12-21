@@ -11,7 +11,11 @@ const topicCatalog = domainProducts.map((domain) => ({
     detail: `${domain.publishedTopics.length} notes · ${domain.plannedTopics.length} in development`,
     href: `/topics/${domain.id}/`,
   }));
-const courseCatalog = courseProducts.filter((course) => course.status === "complete").map((course) => ({ title: course.title, detail: `${course.category} · ${course.duration}`, href: `/paths/${course.slug}/` }));
+const courseCatalog = courseProducts.map((course) => ({
+  title: course.title,
+  detail: course.status === "complete" ? `${course.category} · ${course.duration}` : "Coming soon",
+  href: course.status === "complete" ? `/paths/${course.slug}/` : undefined,
+}));
 
 const menuItems = [
   {
@@ -78,10 +82,12 @@ const isPathActive = (href: string) => isActive(href) || (href === '/contribute/
             <a class="nav-flyout-cta" href={siteUrl(item.ctaHref)}>{item.cta}<span aria-hidden="true">→</span></a>
           </div>
           <div class="nav-flyout-links">
-            {item.links.map((link) => <a class="nav-flyout-link" href={siteUrl(link.href)}>
+            {item.links.map((link) => link.href ? <a class="nav-flyout-link" href={siteUrl(link.href)}>
               <span class="nav-flyout-link-copy"><strong>{link.title}</strong><small>{link.detail}</small></span>
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </a>)}
+            </a> : <div class="nav-flyout-link nav-flyout-link-unavailable">
+              <span class="nav-flyout-link-copy"><strong>{link.title}</strong><small>{link.detail}</small></span>
+            </div>)}
           </div>
         </section>
       </div>)}
