@@ -73,7 +73,28 @@ test('a reviewed private release and Java course build without publishing review
     const readPage = path => readFile(join(out, path), 'utf8');
     // Both public and private routes share one build: parallel Astro builds in
     // the same checkout would otherwise race over .astro/.prerender.
-    assert.match(await readPage('paths/index.html'), /href="\/paths\/java-programming-foundations\/"/);
+    const coursesPage = await readPage('paths/index.html');
+    assert.match(coursesPage, /href="\/paths\/java-programming-foundations\/"/);
+    const menu = coursesPage.split('id="nav-panel-courses"')[1]?.split('</section>')[0];
+    assert.ok(menu, 'course navigation menu is rendered');
+    const cards = [...coursesPage.matchAll(/<article class="path-card[^>]* data-title="([^"]+)"[^>]* data-status="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+    const menuEntries = [...menu.matchAll(/<(a|div) class="nav-flyout-link(?: nav-flyout-link-unavailable)?"(?: href="([^"]+)")?><span class="nav-flyout-link-copy"><strong>(.*?)<\/strong><small>(.*?)<\/small>/g)];
+    assert.ok(cards.length >= 4, 'the course catalogue includes the public courses');
+    assert.equal(menuEntries.length, cards.length, 'every course appears in the navigation');
+    assert.ok(menu.includes(`Browse all ${cards.length} courses`));
+    for (const [, title, status, card] of cards) {
+      const entry = menuEntries.find(([, , , name]) => name === title);
+      assert.ok(entry, `navigation is missing ${title}`);
+      if (status === 'complete') {
+        assert.equal(entry[1], 'a', `${title} should link to its course`);
+        assert.ok(entry[2] && card.includes(`href="${entry[2]}"`), `${title} should link to the same page as its card`);
+      } else {
+        assert.equal(entry[1], 'div', `${title} should not link to an unavailable page`);
+        assert.equal(entry[4], 'Coming soon', `${title} should show its availability`);
+      }
+    }
+    assert.ok(menu.includes('Python and data foundations'));
+    assert.ok(menu.includes('AI foundations &amp; applications'));
     const javaCourse = await readPage('paths/java-programming-foundations/index.html');
     const javaLessons = curriculum.find(course => course.id === 'java').modules.flatMap(module => module.lessons);
     for (const { id } of javaLessons) {
