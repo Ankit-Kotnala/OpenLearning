@@ -11,18 +11,20 @@ const javaAvailable = spawnSync('javac', ['-version'], { encoding: 'utf8' }).sta
 
 test('Java chapter examples compile and produce their documented output', { skip: !javaAvailable && 'JDK is not installed' }, async () => {
   const { drafts } = await loadLibrary();
-  for (const id of ['java-variables-and-primitive-types', 'java-control-flow-and-methods']) {
-    const chapter = drafts.find(item => item.id === id);
-    const example = chapter.sections.find(section => section.code)?.code;
-    assert.ok(example?.label.endsWith('.java') && typeof example.output === 'string', id);
+  const examples = drafts.filter(item => item.courseId === 'java')
+    .flatMap(chapter => chapter.sections
+      .filter(section => section.code?.label?.endsWith('.java') && typeof section.code.output === 'string')
+      .map(section => ({ id: chapter.id, example: section.code })));
+  assert.ok(examples.length >= 2, 'Expected executable Java chapter examples');
+  for (const { id, example } of examples) {
     const directory = mkdtempSync(join(tmpdir(), 'openlearning-java-'));
     try {
       writeFileSync(join(directory, example.label), example.source);
       const compiled = spawnSync('javac', [example.label], { cwd: directory, encoding: 'utf8' });
-      assert.equal(compiled.status, 0, compiled.stderr);
+      assert.equal(compiled.status, 0, `${id}: ${compiled.stderr}`);
       const result = spawnSync('java', [example.label.slice(0, -5)], { cwd: directory, encoding: 'utf8' });
-      assert.equal(result.status, 0, result.stderr);
-      assert.equal(result.stdout.replace(/\r\n/g, '\n').trimEnd(), example.output.trimEnd());
+      assert.equal(result.status, 0, `${id}: ${result.stderr}`);
+      assert.equal(result.stdout.replace(/\r\n/g, '\n').trimEnd(), example.output.trimEnd(), id);
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }

@@ -3,11 +3,11 @@ export const repositoryBranch = "main";
 export const contributionGuideUrl = `${repositoryUrl}/blob/${repositoryBranch}/CONTRIBUTING.md`;
 
 export function lessonSourceUrl(slug: string): string {
-  return `${repositoryUrl}/blob/${repositoryBranch}/src/content/lessons/${encodeURIComponent(slug)}.ts`;
+  return slug.startsWith("java-") ? `${repositoryUrl}/blob/${repositoryBranch}/content-library/lesson-drafts.json` : `${repositoryUrl}/blob/${repositoryBranch}/src/content/lessons/${encodeURIComponent(slug)}.ts`;
 }
 
 export function lessonEditUrl(slug: string): string {
-  return `${repositoryUrl}/edit/${repositoryBranch}/src/content/lessons/${encodeURIComponent(slug)}.ts`;
+  return slug.startsWith("java-") ? `${repositoryUrl}/edit/${repositoryBranch}/content-library/lesson-drafts.json` : `${repositoryUrl}/edit/${repositoryBranch}/src/content/lessons/${encodeURIComponent(slug)}.ts`;
 }
 
 export function lessonIssueUrl(slug: string, title: string): string {

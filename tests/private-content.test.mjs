@@ -61,7 +61,7 @@ async function filesBelow(dir) {
   return nested.flat();
 }
 
-test('a reviewed private release builds reader pages without publishing its review records', { timeout: 120000 }, async () => {
+test('a reviewed private release and Java course build without publishing review records', { timeout: 120000 }, async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'ol-private-build-'));
   try {
     const release = join(tmp, 'release.json'), out = join(tmp, 'site');
@@ -71,6 +71,22 @@ test('a reviewed private release builds reader pages without publishing its revi
     const build = spawnSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--outDir', out], { cwd: root, env, encoding: 'utf8', timeout: 90000, maxBuffer: 4 * 1024 * 1024 });
     assert.equal(build.status, 0, (build.stderr || build.stdout).slice(-4000));
     const readPage = path => readFile(join(out, path), 'utf8');
+    // Both public and private routes share one build: parallel Astro builds in
+    // the same checkout would otherwise race over .astro/.prerender.
+    assert.match(await readPage('paths/index.html'), /href="\/paths\/java-programming-foundations\/"/);
+    const javaCourse = await readPage('paths/java-programming-foundations/index.html');
+    const javaLessons = curriculum.find(course => course.id === 'java').modules.flatMap(module => module.lessons);
+    for (const { id } of javaLessons) {
+      assert.ok(javaCourse.includes(`/learn/${id}/`), `course must link ${id}`);
+      const javaLesson = await readPage(`learn/${id}/index.html`);
+      assert.ok(javaLesson.includes('java-programming-foundations'), id);
+      assert.ok(javaLesson.includes(`/topics/java/${id}/`), `standalone topic link for ${id}`);
+      assert.ok(javaLesson.includes('/practice/?subject=java'), `Java practice link for ${id}`);
+    }
+    assert.match(javaCourse, /\/projects\/java-library-tracker\//);
+    assert.match(await readPage('projects/java-library-tracker/index.html'), /library tracker/i);
+    assert.match(await readPage('topics/java/index.html'), /\/paths\/java-programming-foundations\//);
+    assert.match(await readPage('practice/index.html'), /Java/);
     const topic = await readPage('topics/python/example-private-topic/index.html');
     assert.match(topic, /Example private topic/);
     assert.match(topic, /Example notice: reuse requires permission/);
