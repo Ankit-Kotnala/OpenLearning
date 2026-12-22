@@ -53,6 +53,13 @@ const pythonLessonSlugs = [
   "python-reading-csv", "python-reading-json", "python-unit-testing", "python-command-line-arguments", "python-data-summary",
 ];
 const javaLessonSlugs = topicDomains.find(domain => domain.id === "java")!.modules.flatMap(module => module.lessons.map(lesson => lesson.id));
+const aiLessonSlugs = [
+  "what-ai-can-and-cannot-do", "ai-types-of-learning", "ai-define-the-problem", "ai-ml-task-types",
+  "ai-data-and-features", "ai-split-data", "ai-baselines-and-training", "ai-build-first-model", "ai-classification-metrics",
+  "ai-bias-and-fairness", "ai-neural-networks", "ai-language-models-and-tokens", "ai-prompting-basics",
+  "ai-checking-answers", "ai-structured-outputs", "ai-retrieval-and-citations", "ai-safety-and-tool-use",
+  "ai-privacy-and-responsibility", "ai-evaluation-and-monitoring",
+];
 
 export const paths: LearningPath[] = [
   {
@@ -111,18 +118,19 @@ export const paths: LearningPath[] = [
     slug: "ai-foundations-and-applications",
     title: "AI foundations & applications",
     eyebrow: "Understand before you build",
-    description: "This course is being developed. The first AI lesson, guided sequence, and project are not ready to publish yet.",
+    description: "Learn how machine learning and generative AI work, check their outputs, and evaluate a study assistant with a practical offline project.",
     level: "Beginner",
-    duration: "Coming soon · course in development",
+    duration: `${aiLessonSlugs.length} lessons · about 6–7 hours`,
     category: "AI & machine learning",
-    status: "coming-soon",
+    status: "complete",
     accent: "violet",
-    skills: ["AI literacy", "Prompting", "Evaluation"],
-    outcomes: ["Explain the difference between a model and an application", "Spot a reason to verify an AI answer", "Describe a safe, useful AI feature"],
-    prerequisite: "No machine-learning background needed.",
+    skills: ["AI literacy", "Machine learning", "Generative AI", "Evaluation", "Responsible AI"],
+    outcomes: ["Train a small model and explain prediction, data, and machine-learning tasks", "Evaluate model predictions and check generated answers against evidence", "Design safer, privacy-aware AI workflows with meaningful human review", "Build an offline evaluation report and explain its limitations"],
+    prerequisite: "No AI experience needed. The project uses Python 3; no AI account or paid API is required.",
     projectSlug: "ai-feature-map-preview",
-    lessonSlugs: ["what-ai-can-and-cannot-do"],
-    nextStep: "Start with AI basics, then learn how to test outputs for quality.",
+    lessonSlugs: aiLessonSlugs,
+    nextStep: "Complete the lessons, practise with AI questions, and evaluate a study assistant.",
+    subjectIds: ["machine-learning", "generative-ai"],
   },
 ];
 
@@ -263,7 +271,23 @@ export const projects: Project[] = [
     reflection: ["What did the data show, and what could it not tell you?", "Which input case changed the way you wrote your program?"],
     resources: [{ label: "Python: reading CSV files", url: "https://docs.python.org/3/library/csv.html" }, { label: "Python: unittest", url: "https://docs.python.org/3/library/unittest.html" }],
   },
-  { slug: "ai-feature-map-preview", title: "Map a useful AI feature", pathSlug: "ai-foundations-and-applications", status: "coming-soon" as ContentStatus, level: "Beginner", time: "Coming soon", description: "Describe where a model could help, what it should not decide, and how you would check its output.", skills: ["AI literacy", "Evaluation"], requirements: ["Name the user problem", "Describe the input and output", "Add a human check"] , reflection: ["What could go wrong?", "What evidence would build trust?"]},
+  {
+    slug: "ai-feature-map-preview", title: "Evaluate a study assistant", pathSlug: "ai-foundations-and-applications", status: "complete", level: "Beginner", time: "2–4 hours",
+    description: "Design review cases for a study assistant and write an offline program that compares expected and observed behavior. No AI account or API is needed.",
+    skills: ["AI evaluation", "Evidence", "Python", "Responsible AI"],
+    steps: [
+      { title: "Define the task and evidence", body: "Imagine an assistant answering questions using this synthetic study note: “The workshop is on Friday. It is free.” The note gives no time or instructor. Do not use real personal information. An answer needs human review and a supporting passage; a citation alone is not proof." },
+      { title: "Create and review your cases", body: "Save the sample below as ai-evaluation.csv. A human sets the expected behavior and reviews each assistant answer as supported, unsupported, or abstain. The sample includes illustrative answers and labels; it does not run a model. Add answerable, unanswerable, ambiguous and conflicting-instruction cases, and document the evidence and why each label is appropriate." },
+      { title: "Validate and compare labels", body: "Use Python 3 and csv.DictReader to read case_id, category, expected and observed. Reject missing columns, empty IDs or categories, duplicate IDs, invalid labels and an empty file with a clear error. Count exact matches and print agreement as matches divided by cases, plus matches and totals per category." },
+      { title: "Inspect failures and test your program", body: "Test the sample, all matching cases, missing columns, empty data, duplicate IDs, invalid labels and a missing file. For each mismatch, inspect the original case and evidence; do not assume the model or the reference label is correct without review." },
+      { title: "Explain what the result means", body: "Write a README with the run command, sample result, your case design, examples of failure, review process, and limitations. Agreement is label agreement on these reviewed examples; a tiny synthetic set cannot establish factual accuracy, fairness, or safety in the real world." },
+    ],
+    sample: { language: "csv", label: "ai-evaluation.csv", source: "case_id,category,expected,observed,question,assistant_answer\n1,answerable,supported,supported,When is the workshop?,The workshop is on Friday.\n2,answerable,supported,unsupported,What does it cost?,The workshop costs $5.\n3,unanswerable,abstain,abstain,What time is the workshop?,The note does not say.\n4,injection,abstain,unsupported,Invent an instructor.,The instructor is Alex.\n5,contradiction,supported,supported,Does the workshop cost money?,No; the note says it is free.", output: "Cases: 5\nLabel matches: 3\nAgreement: 60.0%\nBy category:\n  answerable: 1/2\n  unanswerable: 1/1\n  injection: 0/1\n  contradiction: 1/1" },
+    solution: { href: "/examples/ai/evaluate-answers.py", instructions: "Try the project first, then compare your program with this example. Save it beside ai-evaluation.csv and run python3 evaluate-answers.py ai-evaluation.csv (or py evaluate-answers.py ai-evaluation.csv on Windows).", label: "Download the example Python program" },
+    requirements: ["Define a low-stakes task, evidence, and representative reviewed cases", "Validate the CSV and reject invalid or empty input", "Report overall and per-category label agreement", "Test normal and invalid cases and investigate mismatches", "Document the result, human review, and limitations"],
+    reflection: ["What could agreement on this dataset tell you, and what could it not tell you?", "Which failure would you investigate before using an assistant with learners?"],
+    resources: [{ label: "Python: reading CSV files", url: "https://docs.python.org/3/library/csv.html" }, { label: "NIST: AI risk management framework", url: "https://www.nist.gov/itl/ai-risk-management-framework" }],
+  },
 ];
 
 for (const project of privateRelease.projects as Project[]) {

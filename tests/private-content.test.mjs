@@ -95,6 +95,42 @@ test('public courses and a reviewed private release build without publishing rev
     }
     assert.ok(menu.includes('Python and data foundations'));
     assert.ok(menu.includes('AI foundations &amp; applications'));
+    const aiCard = cards.find(([, title]) => title === 'AI foundations &amp; applications');
+    assert.equal(aiCard?.[2], 'complete', 'AI foundations is available in the catalogue');
+    const aiCourse = await readPage('paths/ai-foundations-and-applications/index.html');
+    const aiList = aiCourse.match(/data-path-slug="ai-foundations-and-applications"[^>]*data-lesson-slugs="([^"]+)"/);
+    assert.ok(aiList, 'AI course exposes ordered lessons for progress tracking');
+    const aiSlugs = aiList[1].split(',');
+    assert.equal(aiSlugs.length, 19);
+    assert.equal(new Set(aiSlugs).size, aiSlugs.length);
+    const aiAnswerPositions = new Set();
+    for (const [index, id] of aiSlugs.entries()) {
+      assert.ok(aiCourse.includes(`/learn/${id}/`), `AI course must link ${id}`);
+      const aiLesson = await readPage(`learn/${id}/index.html`);
+      assert.ok(aiLesson.includes(`data-lesson-slug="${id}"`), id);
+      assert.ok(aiLesson.includes('data-answer-choice='), `${id} needs a knowledge check`);
+      const answerPosition = aiLesson.match(/data-answer-index="(\d+)"/);
+      assert.ok(answerPosition, `${id} must expose its answer for the interactive check`);
+      aiAnswerPositions.add(answerPosition[1]);
+      assert.ok(aiLesson.includes('data-show-hint='), `${id} needs exercise hints`);
+      assert.ok(aiLesson.includes('data-toggle-solution'), `${id} needs a worked answer`);
+      assert.ok(aiLesson.includes('id="lesson-references-heading"'), `${id} needs visible references`);
+      assert.ok(aiLesson.includes('/practice/?subject=machine-learning'), `${id} needs ML practice`);
+      assert.ok(aiLesson.includes('/practice/?subject=generative-ai'), `${id} needs generative AI practice`);
+      if (index < aiSlugs.length - 1) assert.ok(aiLesson.includes(`/learn/${aiSlugs[index + 1]}/`), `${id} needs next lesson navigation`);
+      else assert.ok(aiLesson.includes('/projects/ai-feature-map-preview/'), 'last AI lesson links to the project');
+    }
+    assert.equal(aiAnswerPositions.size, 3, 'correct answers vary across the available positions');
+    const modelLesson = await readPage('learn/ai-build-first-model/index.html');
+    assert.ok(modelLesson.includes('Model accuracy: 2/3'));
+    assert.ok(modelLesson.includes('Always-short baseline: 2/3'));
+    assert.ok(modelLesson.includes('/examples/ai/first-classifier.py'));
+    const aiProject = await readPage('projects/ai-feature-map-preview/index.html');
+    assert.ok(aiProject.includes('data-project-status="complete"'));
+    assert.ok(aiProject.includes('Agreement: 60.0%'));
+    assert.ok(aiProject.includes('/examples/ai/evaluate-answers.py'));
+    assert.ok((await readPage('topics/machine-learning/index.html')).includes('/paths/ai-foundations-and-applications/'));
+    assert.ok((await readPage('topics/generative-ai/index.html')).includes('/paths/ai-foundations-and-applications/'));
     const pythonCard = cards.find(([, title]) => title === 'Python and data foundations');
     assert.equal(pythonCard?.[2], 'complete', 'Python is available in the course catalogue');
     const pythonCourse = await readPage('paths/python-and-data-foundations/index.html');
