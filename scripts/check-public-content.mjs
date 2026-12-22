@@ -164,10 +164,81 @@ const approvedCoursesExpansion = {
   ],
 };
 
+// One-time approval for the reviewed C++ course, topics, and practice.
+// Pin the base and exact source files; unrelated public additions remain guarded.
+const approvedCppRelease = {
+  base: 'c9eddd82cf723a58b616f8ff4cf2c0c305ad77fe',
+  files: {
+    'content-library/lesson-drafts.json': 'a1a224ac119852350eb1256ebb054ee4acf3c1cb9d2cf5b9146c7523d67d94b1',
+    'content-library/question-expansions.json': '232fd0c40c31e932d033b9f4622e26203efae14e5b03b68cb505786503d19e2d',
+    'public/examples/cpp/text-index.cpp': 'b2a307449dc7f7490ee6f2a9f099a1863401f817bbed9bbdccc4115f8cfa3302',
+    'src/components/LessonExperience.astro': '3a002bfb46a657e1d6ce46ec9b2b8887ecad9856ecb0c57595a9b67550faf8cc',
+    'src/content/lessons/cpp-course-algorithms.ts': '90fa40c336aef434fb0e68d6e0ee49fa3d959bd6969b959a3a4f46ae056c1722',
+    'src/content/lessons/cpp-course-build-test.ts': '0a1bc6f3746aeb941d1744aed954f0ddbb2b94185946152cce41bb2ccc37c7a3',
+    'src/content/lessons/cpp-course-classes.ts': '38383d372f19636ee4c20965ed8e0e79241c001e806c84ab21b33b68352622dc',
+    'src/content/lessons/cpp-course-control-flow.ts': '7428175ff70e4f062e01efd51b32264c216dba0b20e38c305f3649f3d8700156',
+    'src/content/lessons/cpp-course-copy-move.ts': 'af32bb200741c9dc1384d835d4dfa15d6d5f65bb8b7e1612c5c3f1da6d3e8a8c',
+    'src/content/lessons/cpp-course-errors-files.ts': 'fbe006758611edfce76faf59a3c25a10f6cfa119b226231f3af41e638958b6e1',
+    'src/content/lessons/cpp-course-first-program.ts': 'd42d56dd3a081c3807143f3241dd620f1485e4480c5e63408e9914bb425ba916',
+    'src/content/lessons/cpp-course-functions.ts': '27f1e80a00b5eefca97a844a6c3f99d19a92175944b83894b95c36e7b66d5a9c',
+    'src/content/lessons/cpp-course-iteration.ts': 'ab2b234cb13f2b01821707f95e5f44df47cd0b914e0f47b24bc1a3cb0187dac2',
+    'src/content/lessons/cpp-course-maps.ts': '3b80440e3a6329ebe2790fe65cd189969e0d4e497d9470bf5fdee931b44a4a40',
+    'src/content/lessons/cpp-course-ownership.ts': '3dbfb9e9fde0e65d47af82d6dd246fef93e430ff2037bb16b2ecd25c6e8ae944',
+    'src/content/lessons/cpp-course-project.ts': '156712c688911130425463bee1a81989f671fb130de49aae29352b652a99e04c',
+    'src/content/lessons/cpp-course-smart-pointers.ts': '928f2b5738195cb144d42deb89df336a1c3dc8c0a1975c4bb06826c942d89102',
+    'src/content/lessons/cpp-course-strings.ts': 'b2bc5212a3a23fe00f25f319f0a654ced89862b5912462551a1de6d233034dbc',
+    'src/content/lessons/cpp-course-templates.ts': 'f5b87ccd702177d84c726952dd722e7834b25a659ea48dedd29cdf00f59c2195',
+    'src/content/lessons/cpp-course-threads.ts': 'bf2efe0dd541864926fff1c9cdd7c236fc2c1252c5bb9e0bee69fb63775a4fad',
+    'src/content/lessons/cpp-course-values.ts': '9f09cbc375dd2ee051ed4ec4e67cc14db2e879cb0b2cd0385d314efc61cea891',
+    'src/content/lessons/cpp-course-vectors.ts': '5bc8017596b86b3a646189fc77d9a6cee157beea003cd82e627505b588bf599f',
+    'src/data/learning.ts': '5b4759541f979f295601b24d5f35f48e9e0048b7e88602176546fd901c4d1647',
+  },
+  allowed: [
+    'new public content file: src/content/lessons/cpp-course-algorithms.ts',
+    'new public content file: src/content/lessons/cpp-course-build-test.ts',
+    'new public content file: src/content/lessons/cpp-course-classes.ts',
+    'new public content file: src/content/lessons/cpp-course-control-flow.ts',
+    'new public content file: src/content/lessons/cpp-course-copy-move.ts',
+    'new public content file: src/content/lessons/cpp-course-errors-files.ts',
+    'new public content file: src/content/lessons/cpp-course-first-program.ts',
+    'new public content file: src/content/lessons/cpp-course-functions.ts',
+    'new public content file: src/content/lessons/cpp-course-iteration.ts',
+    'new public content file: src/content/lessons/cpp-course-maps.ts',
+    'new public content file: src/content/lessons/cpp-course-ownership.ts',
+    'new public content file: src/content/lessons/cpp-course-project.ts',
+    'new public content file: src/content/lessons/cpp-course-smart-pointers.ts',
+    'new public content file: src/content/lessons/cpp-course-strings.ts',
+    'new public content file: src/content/lessons/cpp-course-templates.ts',
+    'new public content file: src/content/lessons/cpp-course-threads.ts',
+    'new public content file: src/content/lessons/cpp-course-values.ts',
+    'new public content file: src/content/lessons/cpp-course-vectors.ts',
+    'new public lessons record: cpp-compilation-and-a-first-program',
+    'new public lessons record: cpp-types-and-initialization',
+    'new public lessons record: cpp-control-flow-and-functions',
+    'new public lessons record: cpp-strings-and-vectors',
+    'new public lessons record: cpp-iterators-and-range-loops',
+    'new public lessons record: cpp-algorithms-and-lambdas',
+    'new public lessons record: cpp-associative-containers',
+    'new public lessons record: cpp-smart-pointers',
+    'new public lessons record: cpp-classes-and-invariants',
+    'new public lessons record: cpp-copy-and-move-semantics',
+    'new public lessons record: cpp-errors-and-exceptions',
+    'new public lessons record: cpp-templates-and-generic-code',
+    'new public lessons record: cpp-build-tools-and-sanitizers',
+    'new public lessons record: cpp-mini-project-text-index',
+    'new public lessons record: cpp-header-and-source-organization',
+    'new public lessons record: cpp-concurrency-and-data-races',
+    'new public lessons record: cpp-api-ownership-review',
+    'new public course or project: cpp-programming-foundations',
+    'new public course or project: cpp-text-index',
+    'new public practice questions for cpp',
+  ],
+};
+
 // The optional manifest allows regression tests to exercise the same logic
 // against isolated fixture files, without changing the production approval.
 export function filterApprovedPublicAdditions(problems, base, cwd, approval) {
-  const release = approval ?? [approvedJavaRelease, approvedPythonRelease, approvedAiRelease, approvedCoursesExpansion].find(item => item.base === base);
+  const release = approval ?? [approvedJavaRelease, approvedPythonRelease, approvedAiRelease, approvedCoursesExpansion, approvedCppRelease].find(item => item.base === base);
   if (!release || base !== release.base) return problems;
   try {
     for (const [path, expected] of Object.entries(release.files)) {

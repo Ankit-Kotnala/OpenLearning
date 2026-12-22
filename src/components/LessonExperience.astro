@@ -86,6 +86,7 @@ const usePythonEditor = path.slug === 'python-and-data-foundations';
         {lesson.exercise && <section id="lesson-practice" class:list={['exercise-card', { 'python-practice': usePythonEditor }]} aria-labelledby="lesson-practice-heading">
           <div class="check-title">Practice</div>
           <h2 id="lesson-practice-heading">Try it yourself</h2><p class="practice-prompt">{lesson.exercise.prompt}</p>
+          {path.slug === "cpp-programming-foundations" && <p>Use a local C++17 compiler to run the programs. This answer box is for notes and does not execute code.</p>}
           {path.slug === "java-programming-foundations" && <p>Use a local JDK to run complete programs; some examples are fragments that need surrounding code. This answer box is for notes and does not run or check code.</p>}
           {usePythonEditor ? <div class="practice-editor" data-python-editor data-lesson-id={lesson.slug} data-python-check={lesson.slug === 'python-variables-and-types' ? 'book-output' : undefined}>
             <div class="practice-editor-frame"><div class="practice-editor-heading"><label for="lesson-practice-answer"><span aria-hidden="true">●</span> Python</label><span>main.py</span></div>
@@ -104,6 +105,7 @@ const usePythonEditor = path.slug === 'python-and-data-foundations';
         {lesson.recap && <section id="lesson-recap" class="lesson-section"><h2>Remember</h2><ul class="study-note-list">{lesson.recap.map(item => <li>{item}</li>)}</ul></section>}
         {path.slug === "java-programming-foundations" && <p><a href={siteUrl(`/topics/java/${lesson.slug}/`)}>Read this as a standalone Java topic</a> · <a href={siteUrl("/practice/?subject=java")}>Explore practice questions</a></p>}
         {path.slug === "build-your-first-web-app" && <p><a href={siteUrl("/practice/?subject=web-development")}>Practise web questions</a> · <a href={siteUrl("/practice/?subject=javascript-typescript")}>Practise JavaScript questions</a> · <a href={siteUrl("/practice/?subject=git-linux")}>Practise Git questions</a></p>}
+        {path.slug === "cpp-programming-foundations" && <p><a href={siteUrl("/topics/cpp/")}>Explore C++ topics</a> · <a href={siteUrl("/practice/?subject=cpp")}>Practise C++ questions</a></p>}
         {path.slug === "python-and-data-foundations" && <p><a href={siteUrl("/topics/python/")}>Explore Python topics</a> · <a href={siteUrl("/practice/?subject=python")}>Explore Python practice questions</a></p>}
         {lesson.slug === "ai-build-first-model" && <p><a href={siteUrl("/examples/ai/first-classifier.py")} download>Download the Python model example</a></p>}
         {path.slug === "ai-foundations-and-applications" && <p><a href={siteUrl("/practice/?subject=machine-learning")}>Practise machine learning questions</a> · <a href={siteUrl("/practice/?subject=generative-ai")}>Practise generative AI questions</a></p>}

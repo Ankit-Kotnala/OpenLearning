@@ -54,6 +54,11 @@ const pythonLessonSlugs = [
   "python-reading-csv", "python-reading-json", "python-unit-testing", "python-command-line-arguments", "python-data-summary",
 ];
 const javaLessonSlugs = topicDomains.find(domain => domain.id === "java")!.modules.flatMap(module => module.lessons.map(lesson => lesson.id));
+const cppLessonSlugs = [
+  "cpp-course-first-program", "cpp-course-values", "cpp-course-control-flow", "cpp-course-functions", "cpp-course-strings", "cpp-course-vectors",
+  "cpp-course-iteration", "cpp-course-algorithms", "cpp-course-maps", "cpp-course-classes", "cpp-course-ownership", "cpp-course-copy-move",
+  "cpp-course-smart-pointers", "cpp-course-errors-files", "cpp-course-templates", "cpp-course-build-test", "cpp-course-threads", "cpp-course-project",
+];
 const aiLessonSlugs = [
   "what-ai-can-and-cannot-do", "ai-types-of-learning", "ai-define-the-problem", "ai-ml-task-types", "ai-models-and-algorithms",
   "ai-data-and-features", "ai-data-preparation", "ai-split-data", "ai-cross-validation", "ai-baselines-and-training", "ai-loss-and-optimization",
@@ -119,6 +124,24 @@ export const paths: LearningPath[] = [
     lessonSlugs: javaLessonSlugs,
     nextStep: "Build a library tracker and practice the concepts with Java questions.",
     subjectIds: ["java"],
+  },
+  {
+    slug: "cpp-programming-foundations",
+    title: "C++ programming foundations",
+    eyebrow: "Build with modern C++",
+    description: "Learn C++17 fundamentals, standard containers, ownership, error handling, and testing while building a command-line text index.",
+    level: "Beginner",
+    duration: `${cppLessonSlugs.length} lessons · about 6–9 hours`,
+    category: "Programming languages",
+    status: "complete",
+    accent: "blue",
+    skills: ["C++", "Standard library", "Ownership", "Testing"],
+    outcomes: ["Compile and run C++17 programs", "Use strings, vectors, maps, and algorithms safely", "Explain object lifetime, ownership, and error handling", "Build and test a command-line text index"],
+    prerequisite: "Basic computer use; some programming experience is helpful. A local C++17 compiler is needed to run the examples.",
+    projectSlug: "cpp-text-index",
+    lessonSlugs: cppLessonSlugs,
+    nextStep: "Complete the lessons, practise C++ questions, and build the text index.",
+    subjectIds: ["cpp"],
   },
   {
     slug: "ai-foundations-and-applications",
@@ -293,6 +316,23 @@ export const projects: Project[] = [
     requirements: ["Model and validate a library item", "Add, list, and search items", "Borrow and return items without invalid transitions", "Handle invalid input and test normal and boundary cases", "Document how to compile, run, and test the program"],
     reflection: ["How did you choose responsibilities for your classes?", "Which edge case changed your design?"],
     resources: [{ label: "Dev.java: language and API tutorials", url: "https://dev.java/learn/" }, { label: "Java: collections", url: "https://dev.java/learn/api/collections-and-streams/collections-framework/" }],
+  },
+  {
+    slug: "cpp-text-index", title: "Build a text index", pathSlug: "cpp-programming-foundations", status: "complete", level: "Beginner", time: "3–5 hours",
+    description: "Build a C++17 command-line program that counts words in a file, reports errors, and prints a deterministic result.",
+    skills: ["C++", "Files", "Strings", "Maps", "Testing"],
+    steps: [
+      { title: "Define the input and word rule", body: "Accept exactly one file path. For this introductory project, a word is a sequence of ASCII letters or digits. Convert ASCII uppercase letters to lowercase and treat other bytes as separators. This rule is not Unicode word segmentation." },
+      { title: "Read and count", body: "Open the file with an owning file stream, check that it opened, and read incrementally. Accumulate each word and increment its count in a map. Flush any buffered word when the file ends without a separator." },
+      { title: "Handle errors and print results", body: "Report invalid arguments or an unreadable file with a nonzero exit status. Check for read errors before reporting success. Print each word and count in key order; for an empty or punctuation-only file print No words found." },
+      { title: "Compile and test", body: "Compile with a C++17 compiler and warnings, for example c++ -std=c++17 -Wall -Wextra -Wpedantic text-index.cpp -o text-index. Test the sample, mixed case, digits, punctuation, an empty file, a missing file, no arguments, and a final word without a newline." },
+      { title: "Explain your choices", body: "Write a README with build and run commands, sample output, tests, error behavior, and the ASCII limitation. Describe who owns the file and data. A Unicode-aware extension needs a suitable library and a separately documented contract." },
+    ],
+    sample: { language: "text", label: "sample.txt", source: "Hello, hello!\nC++ is fun.", output: "c: 1\nfun: 1\nhello: 2\nis: 1" },
+    solution: { href: "/examples/cpp/text-index.cpp", instructions: "Try your own version first. Compile this example with c++ -std=c++17 -Wall -Wextra -Wpedantic text-index.cpp -o text-index and run ./text-index sample.txt. Command syntax may differ on Windows.", label: "Download the example C++ program" },
+    requirements: ["Define and document the word and case rules", "Read a file and count words using standard containers", "Handle invalid arguments, missing files, and empty input", "Test normal and boundary cases", "Document how to build, run, and test the program"],
+    reflection: ["Which ownership choices simplified cleanup?", "What does the ASCII word rule miss?"],
+    resources: [{ label: "C++ reference: containers", url: "https://en.cppreference.com/w/cpp/container.html" }, { label: "C++ Core Guidelines: resources", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-resource" }],
   },
   {
     slug: "data-story-preview", title: "Find a story in a small dataset", pathSlug: "python-and-data-foundations", status: "complete", level: "Beginner", time: "2–4 hours",
