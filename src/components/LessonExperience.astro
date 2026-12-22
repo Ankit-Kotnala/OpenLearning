@@ -103,6 +103,7 @@ const usePythonEditor = path.slug === 'python-and-data-foundations';
         </section>}
         {lesson.recap && <section id="lesson-recap" class="lesson-section"><h2>Remember</h2><ul class="study-note-list">{lesson.recap.map(item => <li>{item}</li>)}</ul></section>}
         {path.slug === "java-programming-foundations" && <p><a href={siteUrl(`/topics/java/${lesson.slug}/`)}>Read this as a standalone Java topic</a> · <a href={siteUrl("/practice/?subject=java")}>Explore practice questions</a></p>}
+        {path.slug === "build-your-first-web-app" && <p><a href={siteUrl("/practice/?subject=web-development")}>Practise web questions</a> · <a href={siteUrl("/practice/?subject=javascript-typescript")}>Practise JavaScript questions</a> · <a href={siteUrl("/practice/?subject=git-linux")}>Practise Git questions</a></p>}
         {path.slug === "python-and-data-foundations" && <p><a href={siteUrl("/topics/python/")}>Explore Python topics</a> · <a href={siteUrl("/practice/?subject=python")}>Explore Python practice questions</a></p>}
         {lesson.slug === "ai-build-first-model" && <p><a href={siteUrl("/examples/ai/first-classifier.py")} download>Download the Python model example</a></p>}
         {path.slug === "ai-foundations-and-applications" && <p><a href={siteUrl("/practice/?subject=machine-learning")}>Practise machine learning questions</a> · <a href={siteUrl("/practice/?subject=generative-ai")}>Practise generative AI questions</a></p>}

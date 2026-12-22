@@ -1,5 +1,6 @@
 import privateRelease from 'virtual:openlearning-private-content';
 import { starterChapters, topicDomains } from './library';
+import { javaLessonChecks } from './java-lesson-checks';
 
 export type ContentStatus = "complete" | "preview" | "curated" | "coming-soon";
 export type Level = "Beginner" | "Intermediate" | "Advanced";
@@ -54,11 +55,16 @@ const pythonLessonSlugs = [
 ];
 const javaLessonSlugs = topicDomains.find(domain => domain.id === "java")!.modules.flatMap(module => module.lessons.map(lesson => lesson.id));
 const aiLessonSlugs = [
-  "what-ai-can-and-cannot-do", "ai-types-of-learning", "ai-define-the-problem", "ai-ml-task-types",
-  "ai-data-and-features", "ai-split-data", "ai-baselines-and-training", "ai-build-first-model", "ai-classification-metrics",
-  "ai-bias-and-fairness", "ai-neural-networks", "ai-language-models-and-tokens", "ai-prompting-basics",
-  "ai-checking-answers", "ai-structured-outputs", "ai-retrieval-and-citations", "ai-safety-and-tool-use",
-  "ai-privacy-and-responsibility", "ai-evaluation-and-monitoring",
+  "what-ai-can-and-cannot-do", "ai-types-of-learning", "ai-define-the-problem", "ai-ml-task-types", "ai-models-and-algorithms",
+  "ai-data-and-features", "ai-data-preparation", "ai-split-data", "ai-cross-validation", "ai-baselines-and-training", "ai-loss-and-optimization",
+  "ai-build-first-model", "ai-classification-metrics", "ai-regression-evaluation", "ai-bias-and-fairness", "ai-neural-networks",
+  "ai-embeddings-and-similarity", "ai-transformers-and-attention", "ai-language-models-and-tokens", "ai-adapting-language-models",
+  "ai-generation-settings", "ai-prompting-basics", "ai-checking-answers", "ai-structured-outputs", "ai-retrieval-and-citations", "ai-retrieval-pipeline",
+  "ai-safety-and-tool-use", "ai-agents-and-workflows", "ai-privacy-and-responsibility", "ai-evaluation-and-monitoring", "ai-deployment-and-cost",
+];
+const webLessonSlugs = [
+  "web-and-the-browser", "web-html-document", "semantic-html", "web-links-and-images", "web-css-basics", "css-layout", "web-responsive-flexbox",
+  "web-javascript-fundamentals", "javascript-interaction", "web-dom-and-state", "web-fetch-and-http", "accessible-forms", "git-and-debugging", "web-testing-and-publishing",
 ];
 
 export const paths: LearningPath[] = [
@@ -68,7 +74,7 @@ export const paths: LearningPath[] = [
     eyebrow: "The web, from the ground up",
     description: "Learn how the browser works, build a responsive page, add interaction, and share a project you can keep improving.",
     level: "Beginner",
-    duration: "6 lessons · about 3 hours",
+    duration: `${webLessonSlugs.length} lessons · about 5–6 hours`,
     category: "Web development",
     status: "complete",
     accent: "lime",
@@ -76,7 +82,7 @@ export const paths: LearningPath[] = [
     outcomes: ["Explain how a browser requests a page", "Structure and style a responsive web page", "Add a small interaction with JavaScript", "Share your work with a clear README"],
     prerequisite: "None. You can start with a browser and curiosity.",
     projectSlug: "personal-homepage",
-    lessonSlugs: ["web-and-the-browser", "semantic-html", "css-layout", "javascript-interaction", "accessible-forms", "git-and-debugging"],
+    lessonSlugs: webLessonSlugs,
     nextStep: "Build a small page about something you care about.",
   },
   {
@@ -120,7 +126,7 @@ export const paths: LearningPath[] = [
     eyebrow: "Understand before you build",
     description: "Learn how machine learning and generative AI work, check their outputs, and evaluate a study assistant with a practical offline project.",
     level: "Beginner",
-    duration: `${aiLessonSlugs.length} lessons · about 6–7 hours`,
+    duration: `${aiLessonSlugs.length} lessons · about 10–12 hours`,
     category: "AI & machine learning",
     status: "complete",
     accent: "violet",
@@ -188,12 +194,14 @@ const javaCourse = paths.find(path => path.slug === "java-programming-foundation
 const javaLessons: Lesson[] = javaCourse.lessonSlugs.map(slug => {
   const chapter = starterChapters.find(item => item.courseId === "java" && item.id === slug);
   if (!chapter) throw new Error(`Java course needs an authored chapter for ${slug}.`);
+  const practice = javaLessonChecks[slug];
+  if (!practice) throw new Error(`Java course needs a knowledge check and hints for ${slug}.`);
   return {
     slug, pathSlug: javaCourse.slug, title: chapter.title, duration: "Self-paced",
     summary: chapter.summary, objectives: chapter.objectives,
     sections: chapter.sections.map(section => ({ heading: section.heading, body: section.paragraphs, notes: section.notes, code: section.code && { ...section.code, label: section.code.label ?? "Example" } })),
     recap: chapter.recap,
-    exercise: { ...chapter.exercise, hints: [] }, sources: chapter.references,
+    check: practice.check, exercise: { ...chapter.exercise, hints: practice.hints }, sources: chapter.references,
     contributors: chapter.contributors,
   };
 });
@@ -252,8 +260,40 @@ type Project = {
   publication?: { source: 'private'; rightsNotice: string };
 };
 export const projects: Project[] = [
-  { slug: "personal-homepage", title: "A homepage that tells your story", pathSlug: "build-your-first-web-app", status: "complete" as ContentStatus, level: "Beginner", time: "2–4 hours", description: "Create a responsive personal homepage with a clear introduction, one project, and a way to get in touch.", skills: ["HTML", "CSS", "JavaScript", "Accessibility"], requirements: ["Use semantic headings and sections", "Adapt the layout for small screens", "Include one interactive detail", "Write a short README with a project description"], reflection: ["What part of the page are you most proud of?", "What did you change after testing on a smaller screen?"] },
-  { slug: "java-library-tracker", title: "Build a library tracker", pathSlug: "java-programming-foundations", status: "complete" as ContentStatus, level: "Beginner", time: "Self-paced", description: "Build a small Java program to track library items and practice modeling, collections, validation, and testing.", skills: ["Java", "Classes", "Collections", "Testing"], requirements: ["Model a library item with a class", "Store and list items using a collection", "Support adding and finding items", "Handle invalid input and test typical and boundary cases", "Document how to compile and run the program"], reflection: ["How did you choose responsibilities for your classes?", "Which edge case changed your design?"] },
+  {
+    slug: "personal-homepage", title: "A homepage that tells your story", pathSlug: "build-your-first-web-app", status: "complete", level: "Beginner", time: "2–4 hours",
+    description: "Create and test a responsive personal homepage with semantic content, a small interaction, and a clear README.",
+    skills: ["HTML", "CSS", "JavaScript", "Accessibility"],
+    steps: [
+      { title: "Plan content and create your page", body: "Create a folder and an index.html file. Add a doctype, language, character set, viewport, title, header, navigation, main content, and footer. Introduce yourself without including information you do not want to share." },
+      { title: "Add a project and responsive styling", body: "Use headings and sections to describe a project. Add CSS in a style element or separate stylesheet. Use flexible widths and a grid or flex layout that works on narrow screens without horizontal scrolling." },
+      { title: "Add an accessible interaction", body: "Use a native button to show and hide a short tip. Keep its text, aria-expanded value, and the controlled element’s hidden state in sync. A link is for navigation; a button is for an action." },
+      { title: "Test with a keyboard and at different sizes", body: "Open the page in a browser. Tab through links and buttons, check the focus indicator, and activate the button with Enter and Space. Test a narrow screen and a wide screen, headings, readable contrast, and any images’ alternative text." },
+      { title: "Explain and share deliberately", body: "Write a README with what the page does, how to open it, how you tested it, and one improvement. Use Git for a local checkpoint. Publish only if you choose a hosting service and are comfortable sharing the page content." },
+    ],
+    sample: { language: "html", label: "A starting point for index.html", source: "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>My journal</title></head>\n<body><main><h1>My learning journal</h1><p>Welcome to my first page.</p></main></body>\n</html>", output: "The browser shows a page titled My journal with a heading and a welcome paragraph." },
+    solution: { href: "/examples/web/index.html", instructions: "Build your own version first, then download this single-file example and open it in a browser. The example keeps its HTML, CSS, and JavaScript together so you can inspect each part.", label: "Download the example homepage" },
+    requirements: ["Use semantic landmarks, headings, and meaningful content", "Adapt the layout for narrow and wide screens", "Include an accessible interactive detail", "Test keyboard use and describe your checks", "Write a README with run instructions and an improvement"],
+    reflection: ["What part of the page are you most proud of?", "What changed after keyboard and narrow-screen testing?"],
+    resources: [{ label: "MDN: learn web development", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development" }, { label: "W3C: accessibility tutorials", url: "https://www.w3.org/WAI/tutorials/" }],
+  },
+  {
+    slug: "java-library-tracker", title: "Build a library tracker", pathSlug: "java-programming-foundations", status: "complete", level: "Beginner", time: "3–5 hours",
+    description: "Build and test an in-memory Java library tracker that adds, finds, borrows, and returns items.",
+    skills: ["Java", "Classes", "Collections", "Validation", "Testing"],
+    steps: [
+      { title: "Set up the program", body: "Install JDK 17 or later. Create LibraryTracker.java, compile with javac LibraryTracker.java, and start it with java LibraryTracker. The example stores items in memory, so they reset when the program ends." },
+      { title: "Model items and add them", body: "Give each item an ID, title, and availability. Store items in a collection. Reject blank IDs or titles and duplicate IDs; state clearly whether ID matching is case-insensitive." },
+      { title: "List and find items", body: "Add commands to list all items and search titles. Show whether each item is available or borrowed. Report an empty collection, an empty search, and no matches clearly." },
+      { title: "Borrow and return", body: "Look up an item by ID. Borrow only an available item and return only a borrowed item. A missing ID or repeated operation must report an error without corrupting the item’s state." },
+      { title: "Test and document", body: "Test adding and finding an item, duplicate and blank inputs, unknown IDs, repeated borrow and return, invalid commands, and end-of-input. Write a README with JDK version, compile and run commands, test cases, and the in-memory storage limitation." },
+    ],
+    sample: { language: "text", label: "Commands to try", source: "add\nB1\nClean Code\nborrow\nB1\nlist\nreturn\nB1\nquit", output: "Commands: add, list, find, borrow, return, quit\n> ID: Title: Added: B1 - Clean Code [available]\n> ID: Borrowed: B1 - Clean Code [borrowed]\n> B1 - Clean Code [borrowed]\n> ID: Returned: B1 - Clean Code [available]\n> Goodbye." },
+    solution: { href: "/examples/java/LibraryTracker.java", instructions: "Try building the tracker first, then download this example. Compile it with javac LibraryTracker.java and run java LibraryTracker with JDK 17 or later.", label: "Download the example Java program" },
+    requirements: ["Model and validate a library item", "Add, list, and search items", "Borrow and return items without invalid transitions", "Handle invalid input and test normal and boundary cases", "Document how to compile, run, and test the program"],
+    reflection: ["How did you choose responsibilities for your classes?", "Which edge case changed your design?"],
+    resources: [{ label: "Dev.java: language and API tutorials", url: "https://dev.java/learn/" }, { label: "Java: collections", url: "https://dev.java/learn/api/collections-and-streams/collections-framework/" }],
+  },
   {
     slug: "data-story-preview", title: "Find a story in a small dataset", pathSlug: "python-and-data-foundations", status: "complete", level: "Beginner", time: "2–4 hours",
     description: "Build a Python program that reads a weekly reading log, checks its data, and explains how much time was spent reading.",

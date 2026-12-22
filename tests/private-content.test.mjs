@@ -95,13 +95,25 @@ test('public courses and a reviewed private release build without publishing rev
     }
     assert.ok(menu.includes('Python and data foundations'));
     assert.ok(menu.includes('AI foundations &amp; applications'));
+    const webCourse = await readPage('paths/build-your-first-web-app/index.html');
+    const webList = webCourse.match(/data-path-slug="build-your-first-web-app"[^>]*data-lesson-slugs="([^"]+)"/);
+    assert.ok(webList, 'web course exposes lessons for progress');
+    const webSlugs = webList[1].split(',');
+    assert.equal(webSlugs.length, 14);
+    for (const id of webSlugs) {
+      const webLesson = await readPage(`learn/${id}/index.html`);
+      assert.ok(webCourse.includes(`/learn/${id}/`), `web course links ${id}`);
+      assert.ok(webLesson.includes('data-answer-choice='), `${id} needs a check`);
+      assert.ok(webLesson.includes('data-toggle-solution'), `${id} needs a worked answer`);
+      assert.ok(webLesson.includes('/practice/?subject=web-development'), `${id} needs practice links`);
+    }
     const aiCard = cards.find(([, title]) => title === 'AI foundations &amp; applications');
     assert.equal(aiCard?.[2], 'complete', 'AI foundations is available in the catalogue');
     const aiCourse = await readPage('paths/ai-foundations-and-applications/index.html');
     const aiList = aiCourse.match(/data-path-slug="ai-foundations-and-applications"[^>]*data-lesson-slugs="([^"]+)"/);
     assert.ok(aiList, 'AI course exposes ordered lessons for progress tracking');
     const aiSlugs = aiList[1].split(',');
-    assert.equal(aiSlugs.length, 19);
+    assert.equal(aiSlugs.length, 31);
     assert.equal(new Set(aiSlugs).size, aiSlugs.length);
     const aiAnswerPositions = new Set();
     for (const [index, id] of aiSlugs.entries()) {
@@ -168,10 +180,18 @@ test('public courses and a reviewed private release build without publishing rev
       const javaLesson = await readPage(`learn/${id}/index.html`);
       assert.ok(javaLesson.includes('java-programming-foundations'), id);
       assert.ok(javaLesson.includes(`/topics/java/${id}/`), `standalone topic link for ${id}`);
+      assert.ok(javaLesson.includes('data-answer-choice='), `${id} needs a knowledge check`);
+      assert.ok(javaLesson.includes('data-show-hint='), `${id} needs exercise hints`);
       assert.ok(javaLesson.includes('/practice/?subject=java'), `Java practice link for ${id}`);
     }
     assert.match(javaCourse, /\/projects\/java-library-tracker\//);
-    assert.match(await readPage('projects/java-library-tracker/index.html'), /library tracker/i);
+    const javaProject = await readPage('projects/java-library-tracker/index.html');
+    assert.match(javaProject, /library tracker/i);
+    assert.ok(javaProject.includes('/examples/java/LibraryTracker.java'));
+    assert.ok(javaProject.includes('Borrowed: B1 - Clean Code'));
+    const webProject = await readPage('projects/personal-homepage/index.html');
+    assert.ok(webProject.includes('/examples/web/index.html'));
+    assert.ok(webProject.includes('How to build it'));
     assert.match(await readPage('topics/java/index.html'), /\/paths\/java-programming-foundations\//);
     assert.match(await readPage('practice/index.html'), /Java/);
     const topic = await readPage('topics/python/example-private-topic/index.html');

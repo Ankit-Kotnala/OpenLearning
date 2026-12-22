@@ -99,10 +99,75 @@ const approvedAiRelease = {
   ],
 };
 
+// One-time approval for this reviewed guided-course and practice expansion.
+// The base and exact reviewed files are pinned; unrelated additions remain guarded.
+const approvedCoursesExpansion = {
+  base: 'e2a1887c1b1cbb51c76c33d6307f1e958a4476eb',
+  files: {
+    'content-library/question-expansions.json': 'c89dc0e8639d2bab7515c841beedcde63693ea9ca3e17baa49fa3bd0085b575d',
+    'public/examples/java/LibraryTracker.java': '7c4b2428ba25c7500ad9664dd4e14d8fd947fbe32eb86095fe7a67040fcc554a',
+    'public/examples/web/index.html': '8d5113e8aa9398cfcf1b7696aecfa8e792d1c06bf79893df04f91a6eb2ee434b',
+    'src/components/LessonExperience.astro': '278fd9bda31700de055a233bbfc2b76a2a0620932c1a675aec44ae7a779167f0',
+    'src/components/ProjectCompletion.astro': 'd91b7ed9a857611b01d4d3a4cb4148f7fd5dd6b87210f5c61e3916c64386ec76',
+    'src/content/lessons/accessible-forms.ts': '645fc2d9a80aa35d00df3d375ff28789ed4ed1e7372e513544c98033ab6dc424',
+    'src/content/lessons/ai-adapting-language-models.ts': '49653438626d59085007bfcf46d0bd93ca3a2f3844e07e3728c0816a8041ea28',
+    'src/content/lessons/ai-agents-and-workflows.ts': '3ba00c518a6501dafb9f6f9a2e2b4ed70d78a6c269f021b48a9c6adca49b35a4',
+    'src/content/lessons/ai-cross-validation.ts': '95633e487db05cba861fe2a7108b1a0bdf06b6d9ed02b0694b7e358f77a7d03e',
+    'src/content/lessons/ai-data-preparation.ts': '76d2de3b95e4cf0a046f49b9771dab0ae02e1396be669306a61e6c65a6ecb9b4',
+    'src/content/lessons/ai-deployment-and-cost.ts': '15d072c80782a7b25c204bd1e2840d652951160be08407662a91c5673c1939d2',
+    'src/content/lessons/ai-embeddings-and-similarity.ts': '99141a80d1717d282c319570fbb8b095edd393df40fd22cd285fad1a6cfc8e2a',
+    'src/content/lessons/ai-generation-settings.ts': 'daf789e242f41ad23e16ef6797547fc5aca48903b92a7ffc9f0f17d25dc2d0f0',
+    'src/content/lessons/ai-loss-and-optimization.ts': '1b80f03cc8720579e8e49112ca8ee460506423de567463b4a5181b3171d3b7c2',
+    'src/content/lessons/ai-models-and-algorithms.ts': '68735eba4526fc63a151aee6482ff836382d46555eb9ddf534d6ee64b517eb9d',
+    'src/content/lessons/ai-regression-evaluation.ts': '9ef0e00dbb66a1f90fe540f24328c60c70e6529272769c836879096c6127cbc3',
+    'src/content/lessons/ai-retrieval-pipeline.ts': '9267d497e9a61769e9302db54e6d1010c7d1ae40ea3933925f0959bb35c2ce73',
+    'src/content/lessons/ai-transformers-and-attention.ts': 'f27bfc0804c5e6c5356571f93594c9ddd9ea94f9b77e2fccb82aa014743b85f7',
+    'src/content/lessons/web-css-basics.ts': '04ef3d5d3b77ad8321c2578ae7076f6317a6b8745a2e54c92b5d8673e8e4b620',
+    'src/content/lessons/web-dom-and-state.ts': '5856b8d09eecaa6a08ce44509b9fce55e2b57e07fb223efa7bd47bd579b56ba0',
+    'src/content/lessons/web-fetch-and-http.ts': '64c74af0fae2b2a19ca528c1350caac57731905b78836b80fd4f75d67837e6bc',
+    'src/content/lessons/web-html-document.ts': '8c843f53a71df07bdc4cf8cfba7e1e5708a69def9d0fff97bfa817a877d1e17f',
+    'src/content/lessons/web-javascript-fundamentals.ts': 'e9fae131f9110ad96a5c06ce4d58f7f1fe91496272d36aa3209ead84fbb3574b',
+    'src/content/lessons/web-links-and-images.ts': '5c58a65a5c857b05283a16f8fbc4731f6a6ae43706d0a3f1685d1a06c90ee11a',
+    'src/content/lessons/web-responsive-flexbox.ts': '9b59a2b7910f935881ffe9ca4b64bd3ee7db5120bcf7949dbef80b0734ac5746',
+    'src/content/lessons/web-testing-and-publishing.ts': '8fd57352c8715b7ddf851fe30945f371909790ba64dbaf8edbfb66c390cd34bd',
+    'src/data/java-lesson-checks.ts': 'bf988ec049709e944daf160aa1f273ba98e4f1b86703ac6fdd83a35fb94bce39',
+    'src/data/learning.ts': 'dd877c45fecc8ff04eb8f68e233b0f88ade6ba8feaebea93c4978d65a196bd1b',
+  },
+  allowed: [
+    'new public content file: src/content/lessons/ai-adapting-language-models.ts',
+    'new public content file: src/content/lessons/ai-agents-and-workflows.ts',
+    'new public content file: src/content/lessons/ai-cross-validation.ts',
+    'new public content file: src/content/lessons/ai-data-preparation.ts',
+    'new public content file: src/content/lessons/ai-deployment-and-cost.ts',
+    'new public content file: src/content/lessons/ai-embeddings-and-similarity.ts',
+    'new public content file: src/content/lessons/ai-generation-settings.ts',
+    'new public content file: src/content/lessons/ai-loss-and-optimization.ts',
+    'new public content file: src/content/lessons/ai-models-and-algorithms.ts',
+    'new public content file: src/content/lessons/ai-regression-evaluation.ts',
+    'new public content file: src/content/lessons/ai-retrieval-pipeline.ts',
+    'new public content file: src/content/lessons/ai-transformers-and-attention.ts',
+    'new public content file: src/content/lessons/web-css-basics.ts',
+    'new public content file: src/content/lessons/web-dom-and-state.ts',
+    'new public content file: src/content/lessons/web-fetch-and-http.ts',
+    'new public content file: src/content/lessons/web-html-document.ts',
+    'new public content file: src/content/lessons/web-javascript-fundamentals.ts',
+    'new public content file: src/content/lessons/web-links-and-images.ts',
+    'new public content file: src/content/lessons/web-responsive-flexbox.ts',
+    'new public content file: src/content/lessons/web-testing-and-publishing.ts',
+    'new public practice questions for generative-ai',
+    'new public practice questions for git-linux',
+    'new public practice questions for java',
+    'new public practice questions for javascript-typescript',
+    'new public practice questions for machine-learning',
+    'new public practice questions for python',
+    'new public practice questions for web-development',
+  ],
+};
+
 // The optional manifest allows regression tests to exercise the same logic
 // against isolated fixture files, without changing the production approval.
 export function filterApprovedPublicAdditions(problems, base, cwd, approval) {
-  const release = approval ?? [approvedJavaRelease, approvedPythonRelease, approvedAiRelease].find(item => item.base === base);
+  const release = approval ?? [approvedJavaRelease, approvedPythonRelease, approvedAiRelease, approvedCoursesExpansion].find(item => item.base === base);
   if (!release || base !== release.base) return problems;
   try {
     for (const [path, expected] of Object.entries(release.files)) {
