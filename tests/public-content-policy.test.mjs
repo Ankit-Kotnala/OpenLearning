@@ -98,6 +98,8 @@ test('stacked release approval accepts only the identical base tree and exact fi
     };
     const problems = [...approval.allowed, 'new public lessons record: unrelated'];
     assert.deepEqual(filterApprovedPublicAdditions(problems, sameTreeCommit, dir, approval), problems.slice(1));
+    const multipleTrees = { ...approval, baseTree: undefined, baseTrees: ['0'.repeat(40), baseTree] };
+    assert.deepEqual(filterApprovedPublicAdditions(problems, sameTreeCommit, dir, multipleTrees), problems.slice(1));
     const otherRelease = { ...approval, files: { 'src/approved.txt': '0'.repeat(64) } };
     assert.deepEqual(filterApprovedPublicAdditions(problems, base, dir, [otherRelease, approval]), problems.slice(1));
     await writeFile(join(dir, 'src/approved.txt'), 'tampered source');
@@ -106,6 +108,7 @@ test('stacked release approval accepts only the identical base tree and exact fi
     git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '-qm', 'different tree');
     await writeFile(join(dir, 'src/approved.txt'), 'approved source');
     assert.deepEqual(filterApprovedPublicAdditions(problems, git('rev-parse', 'HEAD'), dir, approval), problems);
+    assert.deepEqual(filterApprovedPublicAdditions(problems, git('rev-parse', 'HEAD'), dir, multipleTrees), problems);
     assert.deepEqual(filterApprovedPublicAdditions(problems, 'f'.repeat(40), dir, approval), problems);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });

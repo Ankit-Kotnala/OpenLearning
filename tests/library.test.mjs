@@ -110,6 +110,17 @@ test('system design covers every planned topic and provides a varied practice se
   assert.ok(new Set(questions.map(question => question.topic)).size >= 15);
 });
 
+test('object-oriented design covers every planned topic and provides varied practice', async () => {
+  const library = await loadLibrary();
+  const plans = library.plans.filter(plan => plan.courseId === 'oop');
+  const notes = new Set(library.drafts.filter(note => note.courseId === 'oop').map(note => note.id));
+  assert.equal(notes.size, 18);
+  for (const plan of plans) assert.ok(notes.has(plan.id.slice('oop:'.length)), `${plan.id} needs authored reading`);
+  const questions = library.questions.filter(question => question.courseId === 'oop');
+  assert.ok(questions.length >= 86);
+  assert.ok(new Set(questions.map(question => question.topic)).size >= 18);
+});
+
 test('content mirror cleanup refuses to drop collections without explicit confirmation', () => {
   const env = { ...process.env };
   delete env.MONGODB_URI;

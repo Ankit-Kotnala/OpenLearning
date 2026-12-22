@@ -10012,6 +10012,1194 @@
         }
       ],
       "status": "draft"
+    },
+    {
+      "id": "oop-state-behavior-and-identity",
+      "courseId": "oop",
+      "title": "Object-Oriented Design: Objects, State and Identity",
+      "summary": "Describe an object by its state, behavior, and identity.",
+      "objectives": [
+        "Describe an object by its state, behavior, and identity.",
+        "Apply the concept to a small lending model"
+      ],
+      "sections": [
+        {
+          "heading": "Identify the object",
+          "paragraphs": [
+            "A class describes how a family of objects behaves; an instance is a particular object created from that class. Two copies of the same book can have the same title while remaining distinct library copies. Each copy can have a different borrower and availability."
+          ]
+        },
+        {
+          "heading": "Separate state and behavior",
+          "paragraphs": [
+            "State describes information held by the object at a point in time. Behavior describes operations the object offers, such as borrowing or returning a copy. Choose operations around responsibilities and rules instead of making a class for every noun in a problem statement."
+          ]
+        },
+        {
+          "heading": "Distinguish identity and value",
+          "paragraphs": [
+            "An entity can retain its identity while its fields change: copy C-1 is the same copy after it is returned. A value such as a due date is typically compared by its contents. The appropriate equality rule depends on the domain and language."
+          ]
+        },
+        {
+          "heading": "Trace an interaction",
+          "paragraphs": [
+            "A library service may look up a copy and ask it to borrow. The copy checks its current state before updating it. Trace both the successful interaction and the case where the copy is already on loan; show which object owns each decision."
+          ]
+        },
+        {
+          "heading": "Check the design",
+          "paragraphs": [
+            "Ask whether the object has a clear purpose, whether its fields are needed for that purpose, and whether its operations preserve the stated rules. Objects are a design tool, not proof that a program is maintainable; simple functions or values can be better for some tasks."
+          ]
+        },
+        {
+          "heading": "Follow two objects",
+          "paragraphs": [
+            "Create copy C-1 and copy C-2 with the same title. Borrow C-1 for member A and leave C-2 available. The title values match, but an operation on C-1 must not silently change C-2. This simple example helps distinguish an instance from the class definition and from values shared between instances. The library can find either copy by its own ID."
+          ]
+        },
+        {
+          "heading": "Review data ownership",
+          "paragraphs": [
+            "The copy needs its own active-loan state, while a library collection needs a mapping from copy IDs to copies. A due-date policy can be shared if its contract permits it. Explain which object creates or receives the policy, and test two copies independently before assuming their behavior is isolated."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Two copies share a title; one is borrowed. Why are they not necessarily the same entity?",
+        "solution": "Each physical copy has its own identity and borrowing state even when their title values match."
+      },
+      "references": [
+        {
+          "label": "Python: classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Dev.java: objects and classes",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "oop-constructors-and-lifecycle",
+      "courseId": "oop",
+      "title": "Object-Oriented Design: Construct Valid Objects",
+      "summary": "Establish valid state and manage an object’s lifecycle.",
+      "objectives": [
+        "Establish valid state and manage an object’s lifecycle.",
+        "Apply the concept to a small lending model"
+      ],
+      "sections": [
+        {
+          "heading": "Start with valid state",
+          "paragraphs": [
+            "Construction establishes the minimum information an object needs to perform its responsibility. A library copy needs an identifier, a title, and a policy for setting a due date in the accompanying project. Reject blank identifiers before making the copy usable."
+          ]
+        },
+        {
+          "heading": "Require real dependencies",
+          "paragraphs": [
+            "When behavior depends on a clock, a policy, or a data source, pass that collaborator explicitly when appropriate. A caller can then select an implementation, and tests can supply a predictable example. Do not add an abstraction unless it clarifies a genuine boundary."
+          ]
+        },
+        {
+          "heading": "Consider ownership",
+          "paragraphs": [
+            "Decide whether the object owns a resource, borrows it, or receives a value. Memory management and resource cleanup differ between languages. A Python object becoming unreachable does not by itself provide a portable, timely cleanup policy for an open file."
+          ]
+        },
+        {
+          "heading": "Avoid partial construction",
+          "paragraphs": [
+            "Validate required inputs before publishing the object to other code. A failed constructor should report the problem rather than return an apparently usable instance with missing required state. Avoid unnecessary network calls or irreversible side effects during construction."
+          ]
+        },
+        {
+          "heading": "Review transitions",
+          "paragraphs": [
+            "Construction is one transition, not the entire lifecycle. Document when an object is active, closed, returned, or otherwise unavailable. Test initial state, invalid inputs, normal use, and invalid repeated operations."
+          ]
+        },
+        {
+          "heading": "Work through a failed setup",
+          "paragraphs": [
+            "Suppose a caller attempts to create a copy with an empty title. The constructor can validate the text and raise a clear error before returning an instance. The caller should not receive a copy that later fails only because a required title was missing. Test blank strings, non-string values, and valid inputs with surrounding whitespace if trimming is part of the contract."
+          ]
+        },
+        {
+          "heading": "Plan later lifecycle steps",
+          "paragraphs": [
+            "After creation, a copy can be borrowed and returned many times. Those transitions need validation even though the initial state was valid. If a future version owns a file or database connection, add a documented close or context-management boundary; do not infer timely cleanup merely from garbage collection."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "How can construction make a required due-date dependency explicit?",
+        "solution": "Accept the policy as a required constructor argument, validate the other required values, and document the policy contract."
+      },
+      "references": [
+        {
+          "label": "Python: classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Dev.java: objects and classes",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "oop-value-objects-and-entities",
+      "courseId": "oop",
+      "title": "Object-Oriented Design: Values and Entities",
+      "summary": "Choose equality and mutability according to meaning.",
+      "objectives": [
+        "Choose equality and mutability according to meaning.",
+        "Apply the concept to a small lending model"
+      ],
+      "sections": [
+        {
+          "heading": "Recognize an entity",
+          "paragraphs": [
+            "An entity is distinguished by an identity that matters across changes. A physical copy can change borrower or condition while remaining the same copy. Its identifier should be stable and unique within the intended boundary."
+          ]
+        },
+        {
+          "heading": "Recognize a value",
+          "paragraphs": [
+            "A date or a money amount often represents a value: two instances with the same meaningful components can be interchangeable. For money, the currency is part of the meaning; a numeric amount alone is not a complete representation."
+          ]
+        },
+        {
+          "heading": "Make equality intentional",
+          "paragraphs": [
+            "Programming languages provide different defaults for equality and identity. In Python, is checks whether two references refer to the same object; == invokes equality behavior. Do not assume those operations answer the same domain question."
+          ]
+        },
+        {
+          "heading": "Control mutation",
+          "paragraphs": [
+            "Immutable value objects are easier to share because callers cannot change their components in place. Immutability can be shallow if a value contains a mutable list or dictionary, so inspect nested fields and avoid exposing mutable internals."
+          ]
+        },
+        {
+          "heading": "Apply the distinction",
+          "paragraphs": [
+            "A completed loan can be represented as an immutable record of member, checkout, due, and return dates. A library copy remains an entity whose current active loan changes. Test equality and lifecycle decisions against concrete use cases."
+          ]
+        },
+        {
+          "heading": "Compare examples",
+          "paragraphs": [
+            "Two dates representing the same calendar day can usually be treated as equal values. Two library copies with matching titles may still be different entities. A member’s address may change while the member remains the same entity. These are modeling decisions: explain which attributes define a value and which identifier tracks an entity."
+          ]
+        },
+        {
+          "heading": "Protect a snapshot",
+          "paragraphs": [
+            "The example uses a frozen Loan record containing strings and date values. When a copy is returned, it creates a completed record rather than changing the earlier active-loan object in place. If a future record includes a list, a frozen outer object alone would not prevent the list from changing; copy or otherwise protect nested mutable data."
+          ]
+        },
+        {
+          "heading": "One more design consideration",
+          "paragraphs": [
+            "Before using an object as a key in a set or mapping, understand the language’s equality and hashing requirements. Changing fields that contribute to equality after insertion can make lookups unreliable in many designs. Prefer a stable identity for an entity and an immutable representation for a value when that fits the domain; test the chosen behavior rather than relying on a class name."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "How would you classify an address, a money amount, and a customer record?",
+        "solution": "An address and a money amount can be modeled as values when their components define equality; a customer record is commonly an entity with a stable identity."
+      },
+      "references": [
+        {
+          "label": "Python: classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Dev.java: objects and classes",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "oop-interfaces-and-contracts",
+      "courseId": "oop",
+      "title": "Object-Oriented Design: Interfaces and Contracts",
+      "summary": "Specify what collaborators promise to callers.",
+      "objectives": [
+        "Specify what collaborators promise to callers.",
+        "Apply the concept to a small lending model"
+      ],
+      "sections": [
+        {
+          "heading": "Describe observable behavior",
+          "paragraphs": [
+            "A contract states what a caller can supply, what result or error to expect, and any relevant side effects. A method name or type signature can communicate part of a contract but rarely describes every meaningful rule."
+          ]
+        },
+        {
+          "heading": "Write preconditions and outcomes",
+          "paragraphs": [
+            "For a due-date policy, the input is a checkout date and the result must be a date on or after it. The caller should know how invalid input is handled. Avoid promising an implementation detail such as a particular data structure unless it matters to callers."
+          ]
+        },
+        {
+          "heading": "Use language features appropriately",
+          "paragraphs": [
+            "Java interfaces and Python protocols express related ideas with different language rules. A Python protocol supports structural typing for type checkers; it does not automatically enforce every behavioral guarantee at runtime."
+          ]
+        },
+        {
+          "heading": "Test implementations against the contract",
+          "paragraphs": [
+            "A fixed-period policy and another policy should satisfy the same promised input and output rules. Contract tests can exercise each implementation with representative valid and invalid cases, including boundary dates."
+          ]
+        },
+        {
+          "heading": "Plan change",
+          "paragraphs": [
+            "Changing the meaning of a return value or newly rejecting previously valid input can affect callers. Explain compatibility expectations and coordinate changes at the boundary. A contract is valuable only when its implementations and clients actually honor it."
+          ]
+        },
+        {
+          "heading": "Consider a failing collaborator",
+          "paragraphs": [
+            "A policy may raise an error, return the wrong type, or produce a date before checkout. Decide which errors the caller sees and ensure no loan is recorded before the policy result is accepted. A method with the expected name can still violate its behavioral contract."
+          ]
+        },
+        {
+          "heading": "Document compatibility",
+          "paragraphs": [
+            "Suppose a policy previously accepted every calendar date, and a new implementation rejects weekends. Existing callers may depend on weekend checkouts. Either preserve the promised behavior or explicitly revise the contract and callers. Tests should exercise ordinary inputs, boundary dates, and the documented failure response."
+          ]
+        },
+        {
+          "heading": "One more design consideration",
+          "paragraphs": [
+            "A contract can also state whether a method modifies an object, whether it can be called repeatedly, and who owns any returned resource. Include only promises the implementation can keep. When two implementations use different error types or retry behavior, either reconcile those differences or expose them clearly to the caller instead of masking them behind a shared signature."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What should a notification-sending contract say about failure?",
+        "solution": "It should define what acceptance or success means and how a failure is reported, without promising delivery unless the implementation can support it."
+      },
+      "references": [
+        {
+          "label": "Python: classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Dev.java: objects and classes",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "oop-inheritance-and-substitution",
+      "courseId": "oop",
+      "title": "Object-Oriented Design: Inheritance and Substitution",
+      "summary": "Check whether a subtype keeps the base behavior’s promises.",
+      "objectives": [
+        "Check whether a subtype keeps the base behavior’s promises.",
+        "Apply the concept to a small lending model"
+      ],
+      "sections": [
+        {
+          "heading": "Separate reuse from a subtype",
+          "paragraphs": [
+            "Inheritance can reuse implementation and express a subtype relationship, but shared code alone is not evidence that one concept should be a subtype of another. Begin with the expectations of callers using the base type."
+          ]
+        },
+        {
+          "heading": "Preserve the contract",
+          "paragraphs": [
+            "If a base contract accepts an input, a subtype that rejects that input can surprise callers. A subtype also needs to preserve promised results and invariants. Language-specific rules may govern types, but behavioral substitution needs design and tests."
+          ]
+        },
+        {
+          "heading": "Inspect a broken example",
+          "paragraphs": [
+            "Suppose a borrower expects a notification sender to report failure. A subtype that silently discards messages and reports success changes that observable behavior. Sharing the same method name does not make the implementation a safe substitute."
+          ]
+        },
+        {
+          "heading": "Prefer alternatives when useful",
+          "paragraphs": [
+            "Composition or delegation can share behavior without creating a subtype relationship. They are not automatically superior: compare readability, stability of the hierarchy, and how callers use the objects."
+          ]
+        },
+        {
+          "heading": "Test through the base contract",
+          "paragraphs": [
+            "Run the same relevant contract cases against each intended implementation. Include invalid inputs, side effects, and failure cases. Document any deliberately different behavior at the interface instead of hiding it behind a shared name."
+          ]
+        },
+        {
+          "heading": "Try a concrete contract",
+          "paragraphs": [
+            "Imagine a base sender whose documented success result means a message was accepted for delivery. A subtype that reports success without accepting the message can break an application that records successful notices. The method may compile and return the correct type while still violating the behavioral promise."
+          ]
+        },
+        {
+          "heading": "Design a shared test",
+          "paragraphs": [
+            "Run the same acceptance and failure scenarios against each sender intended to satisfy the contract. Check results and side effects rather than requiring the same internal fields. If one implementation intentionally has weaker guarantees, give callers a contract that describes those guarantees instead of presenting it as an equivalent substitute."
+          ]
+        },
+        {
+          "heading": "One more design consideration",
+          "paragraphs": [
+            "Inheritance also couples a subtype to changes in its parent. A new parent method or altered invariant can affect existing children in ways that a reviewer may not see from the child’s file alone. Keep hierarchies understandable, test the inherited contract, and favor a direct relationship justified by the domain rather than inheritance solely to avoid a few repeated lines."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "A sender subtype silently discards messages while reporting delivery. What should be reviewed?",
+        "solution": "Compare the behavior with the base sender contract. If success promises delivery, the subtype violates caller expectations."
+      },
+      "references": [
+        {
+          "label": "Python: classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Dev.java: objects and classes",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "oop-polymorphism",
+      "courseId": "oop",
+      "title": "Object-Oriented Design: Polymorphism",
+      "summary": "Use a shared capability with interchangeable behavior.",
+      "objectives": [
+        "Use a shared capability with interchangeable behavior.",
+        "Apply the concept to a small lending model"
+      ],
+      "sections": [
+        {
+          "heading": "Choose a common operation",
+          "paragraphs": [
+            "Polymorphism allows a caller to work with different implementations through a shared operation. A loan service may ask different policies for a due date without branching on each concrete policy name."
+          ]
+        },
+        {
+          "heading": "Keep the contract meaningful",
+          "paragraphs": [
+            "The shared operation must have a clear input and output contract. If implementations disagree on fundamental behavior, moving them behind one method name can hide confusion rather than improve the design."
+          ]
+        },
+        {
+          "heading": "Understand dispatch",
+          "paragraphs": [
+            "The operation selected at runtime depends on the language and object involved. Python uses dynamic method lookup; Java supports overriding instance methods through declared types. Static methods and overload selection have different rules, so avoid treating every call as identical."
+          ]
+        },
+        {
+          "heading": "Balance alternatives",
+          "paragraphs": [
+            "A small conditional over a closed set of cases can be clear. Introduce separate implementations when there is a real variation, especially when it changes independently or is reused. Avoid creating classes solely to remove a short, stable conditional."
+          ]
+        },
+        {
+          "heading": "Verify each implementation",
+          "paragraphs": [
+            "Exercise each policy with ordinary and boundary inputs and test the caller’s behavior if a policy fails or returns an invalid result. The shared interface does not guarantee a correct implementation by itself."
+          ]
+        },
+        {
+          "heading": "Compare two policies",
+          "paragraphs": [
+            "A fixed-days policy might add fourteen calendar days. Another policy might use a documented calendar of closed days. Both can expose a due-date operation, but they must agree on input types, valid results, and how errors are reported. Their different algorithms are implementation details as long as they honor that contract."
+          ]
+        },
+        {
+          "heading": "Keep the decision visible",
+          "paragraphs": [
+            "A caller can receive a policy through a constructor and invoke its operation without branching on a class name. This is useful when the variation is real. If the application has one fixed rule and no foreseeable need for substitution, a direct function may be easier to read and test."
+          ]
+        },
+        {
+          "heading": "One more design consideration",
+          "paragraphs": [
+            "A shared interface is not a substitute for a precise domain model. If one policy returns a date while another returns a duration, the same method name obscures an important difference. Adapt the values to a common, documented representation or use separate operations. Test a caller with more than one implementation to reveal assumptions about concrete types."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "How could two storage adapters share a contract without sharing implementation?",
+        "solution": "Define the supported operations, inputs, outcomes, and failures, then implement and test that contract for both adapters."
+      },
+      "references": [
+        {
+          "label": "Python: classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Dev.java: objects and classes",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "oop-cohesion-and-coupling",
+      "courseId": "oop",
+      "title": "Object-Oriented Design: Cohesion and Coupling",
+      "summary": "Give objects focused responsibilities and manageable dependencies.",
+      "objectives": [
+        "Give objects focused responsibilities and manageable dependencies.",
+        "Apply the concept to a small lending model"
+      ],
+      "sections": [
+        {
+          "heading": "Look for cohesion",
+          "paragraphs": [
+            "A cohesive class groups responsibilities that belong together. A copy object managing its availability and active loan has a clearer purpose than one also sending marketing emails and formatting tax reports."
+          ]
+        },
+        {
+          "heading": "Understand coupling",
+          "paragraphs": [
+            "Coupling is the degree and nature of dependency between parts. Some coupling is necessary for collaboration. The goal is to make dependencies understandable and keep changes from spreading unnecessarily, not to eliminate every connection."
+          ]
+        },
+        {
+          "heading": "Find a change reason",
+          "paragraphs": [
+            "Ask what kinds of changes affect each method. If unrelated product rules repeatedly require edits to the same large class, it may contain responsibilities that can be separated. Do not split a cohesive operation merely to minimize line count."
+          ]
+        },
+        {
+          "heading": "Refactor around behavior",
+          "paragraphs": [
+            "Identify a clear boundary such as due-date calculation, extract a collaborator, and keep the public behavior covered by tests. Compare whether the new design is easier to understand before keeping the additional indirection."
+          ]
+        },
+        {
+          "heading": "Watch the costs",
+          "paragraphs": [
+            "Too many tiny objects can make a simple flow hard to follow. Choose a design that exposes the important rules and supports likely change. Review concrete examples rather than scoring cohesion or coupling by class count alone."
+          ]
+        },
+        {
+          "heading": "Inspect a change request",
+          "paragraphs": [
+            "If the due-date rule changes, the policy may need an update. If an email template changes, a formatter or notification component may need an update. When both changes repeatedly modify the same class despite unrelated behavior, the class may have too many responsibilities. This is a prompt for review, not an automatic instruction to split it."
+          ]
+        },
+        {
+          "heading": "Follow the result",
+          "paragraphs": [
+            "After extracting a collaborator, trace a complete borrow operation from the caller through the copy and policy. If understanding a simple rule now requires navigating many tiny wrappers, reconsider the boundary. Tests should confirm that successful and rejected transitions still behave as promised."
+          ]
+        },
+        {
+          "heading": "One more design consideration",
+          "paragraphs": [
+            "Dependencies also carry practical costs: a component that directly contacts a network service may be slower or less predictable to test than one receiving a narrow collaborator. Do not hide all dependencies behind layers of indirection. Make the important ones explicit, document their contracts, and keep the core behavior traceable from a public operation."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "A class calculates invoices and formats marketing email. What is a useful first review?",
+        "solution": "Identify the distinct reasons for change and consider moving unrelated email formatting behind a focused boundary while preserving behavior."
+      },
+      "references": [
+        {
+          "label": "Python: classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Dev.java: objects and classes",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "oop-dependency-inversion",
+      "courseId": "oop",
+      "title": "Object-Oriented Design: Dependencies and Inversion",
+      "summary": "Keep a policy separate from details that can vary.",
+      "objectives": [
+        "Keep a policy separate from details that can vary.",
+        "Apply the concept to a small lending model"
+      ],
+      "sections": [
+        {
+          "heading": "Start from the rule",
+          "paragraphs": [
+            "A lending operation needs a due date, but the rule for calculating that date can vary. If the copy constructs a particular policy internally, changing the rule can require editing the copy itself."
+          ]
+        },
+        {
+          "heading": "Express a boundary",
+          "paragraphs": [
+            "Define the capability the copy needs: given a checkout date, provide a valid due date. The caller supplies an implementation. The copy depends on that contract rather than on how every policy computes its answer."
+          ]
+        },
+        {
+          "heading": "Distinguish injection and inversion",
+          "paragraphs": [
+            "Dependency injection is a way to supply a dependency, often through a constructor. Dependency inversion is a broader design principle about depending on abstractions appropriate to the policy. Supplying a dependency alone does not guarantee a good abstraction."
+          ]
+        },
+        {
+          "heading": "Test the seam",
+          "paragraphs": [
+            "A deterministic policy makes a test predictable, and a deliberately failing implementation can verify the failure path. Test the real implementation as well; a fake proves only the behavior represented by that fake."
+          ]
+        },
+        {
+          "heading": "Avoid ceremony",
+          "paragraphs": [
+            "Not every helper needs an interface or a container. Introduce a boundary when it clarifies ownership, supports meaningful variation, or helps isolate an expensive or nondeterministic dependency. Keep the construction path understandable."
+          ]
+        },
+        {
+          "heading": "Compare construction choices",
+          "paragraphs": [
+            "A copy that creates FixedDaysPolicy internally cannot easily use a different policy in a focused test. Passing a policy at construction makes that choice visible to the caller. The example still validates the returned date, since passing an object with a suitable method does not establish that its behavior is correct."
+          ]
+        },
+        {
+          "heading": "Keep integration evidence",
+          "paragraphs": [
+            "A fake policy returning a known date helps test the copy’s transition. It does not verify the arithmetic in FixedDaysPolicy or the behavior of a future calendar service. Test the real policy independently, and add integration tests when the dependency crosses a process or storage boundary."
+          ]
+        },
+        {
+          "heading": "One more design consideration",
+          "paragraphs": [
+            "For example, an application entry point can choose a fourteen-day policy and pass it to several copies. The objects using the policy do not need to know where that configuration came from. If a different rule is selected later, test both the construction path and the policy contract so a configuration mistake is detected before affecting users."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "How could a service use a predictable clock in a test?",
+        "solution": "Accept a clock capability as a dependency, use a deterministic test implementation, and separately verify the real clock integration where appropriate."
+      },
+      "references": [
+        {
+          "label": "Python: classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Dev.java: objects and classes",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "oop-testing-object-behavior",
+      "courseId": "oop",
+      "title": "Object-Oriented Design: Test Object Behavior",
+      "summary": "Verify public outcomes, state transitions, and boundaries.",
+      "objectives": [
+        "Verify public outcomes, state transitions, and boundaries.",
+        "Apply the concept to a small lending model"
+      ],
+      "sections": [
+        {
+          "heading": "Test observable behavior",
+          "paragraphs": [
+            "Tests should describe outcomes that callers can rely on. Borrowing an available copy produces a loan and makes it unavailable; an attempted second borrow reports an error without replacing the existing loan."
+          ]
+        },
+        {
+          "heading": "Cover transitions",
+          "paragraphs": [
+            "List initial, active, and returned states. For each operation, test a valid transition and invalid repetitions. Also test boundary dates and blank identifiers so a rejected request does not leave partial state."
+          ]
+        },
+        {
+          "heading": "Choose collaborators deliberately",
+          "paragraphs": [
+            "A fake policy can return a known date or raise an error. It lets a test exercise the copy in isolation, but it should behave consistently with the scenario being tested. Separate tests should cover the real policy."
+          ]
+        },
+        {
+          "heading": "Avoid overfitting",
+          "paragraphs": [
+            "Tests that assert every private field or exact helper call can fail during harmless refactoring. Prefer the public result and state visible through the contract. Internal assertions may still be useful for carefully chosen invariants."
+          ]
+        },
+        {
+          "heading": "Make failure understandable",
+          "paragraphs": [
+            "Use small independent test cases with descriptive names and representative data. A test failure should help identify the broken behavior. Run tests after each small change and include regression cases for discovered defects."
+          ]
+        },
+        {
+          "heading": "Build a transition table",
+          "paragraphs": [
+            "For an available copy, a valid borrow succeeds and a return fails. For a borrowed copy, another borrow fails and a valid return succeeds. Add cases for a blank member, a return before checkout, an invalid policy result, and a later checkout before the previous return. Each failure should leave the prior valid state intact."
+          ]
+        },
+        {
+          "heading": "Choose useful assertions",
+          "paragraphs": [
+            "Check the returned loan, due date, active-loan status, and completed history through the public interface. Avoid requiring a particular private list name or helper call sequence unless that detail is part of a deliberate internal test. A behavior-preserving refactor should not force changes to unrelated outcome tests."
+          ]
+        },
+        {
+          "heading": "One more design consideration",
+          "paragraphs": [
+            "A useful failure message identifies the operation and condition without exposing unrelated private data. Tests should remain independent: a failing case should not leave shared objects that change the result of a later case. Set up a fresh copy for each scenario, and include a regression test when a real defect reveals a missing transition or boundary."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Which observable results demonstrate a valid reservation lifecycle?",
+        "solution": "Check that reservation succeeds when available, a repeated reservation fails without replacing it, and a valid return restores availability."
+      },
+      "references": [
+        {
+          "label": "Python: classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Dev.java: objects and classes",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "oop-refactoring-safely",
+      "courseId": "oop",
+      "title": "Object-Oriented Design: Refactor Without Changing Behavior",
+      "summary": "Improve structure through small, tested changes.",
+      "objectives": [
+        "Improve structure through small, tested changes.",
+        "Apply the concept to a small lending model"
+      ],
+      "sections": [
+        {
+          "heading": "Define the behavior to preserve",
+          "paragraphs": [
+            "Refactoring changes internal structure while preserving the externally observable behavior under the relevant contract. Adding a feature or deliberately changing an error response is a separate behavioral change."
+          ]
+        },
+        {
+          "heading": "Establish a baseline",
+          "paragraphs": [
+            "Before restructuring an unfamiliar component, add focused tests for important journeys and edge cases. Characterization tests can document existing behavior, including surprising behavior, without assuming it is desirable."
+          ]
+        },
+        {
+          "heading": "Work in small steps",
+          "paragraphs": [
+            "Extract one responsibility, run tests, and inspect the result. For example, move due-date calculation behind a policy while preserving the public borrowing behavior. Small steps make failures easier to locate and revert."
+          ]
+        },
+        {
+          "heading": "Separate a bug fix",
+          "paragraphs": [
+            "If an existing behavior is wrong, decide on the desired new contract and write a failing regression test. Make that behavioral change explicit rather than hiding it inside a large restructuring."
+          ]
+        },
+        {
+          "heading": "Review the outcome",
+          "paragraphs": [
+            "Passing tests do not prove all behavior is unchanged; coverage and test quality matter. Review API compatibility, performance, resource use, and observability when those are part of the contract. Keep or revert the change based on clarity and evidence."
+          ]
+        },
+        {
+          "heading": "Use a small sequence",
+          "paragraphs": [
+            "First record the current due-date behavior with tests. Next extract the calculation behind a policy while leaving the borrow method’s input, output, and errors unchanged. Run tests and inspect the diff before making another structural change. If a failure appears, the small step makes it easier to locate."
+          ]
+        },
+        {
+          "heading": "Separate a rule change",
+          "paragraphs": [
+            "Suppose the existing code accidentally permits a return before checkout. A new test should state that the return is rejected and that the active loan remains. Fixing that defect changes observable behavior, so describe it as a bug fix rather than claiming the entire change is behavior-preserving refactoring."
+          ]
+        },
+        {
+          "heading": "One more design consideration",
+          "paragraphs": [
+            "Small steps also help review: a reviewer can compare the public contract before and after each transformation. If performance, timing, or resource ownership is part of that contract, measure or test those properties as well. A green unit test suite is evidence about the cases it covers, not a proof that all behavior is unchanged."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "How can duplicated due-date branches be refactored safely?",
+        "solution": "Add tests for the existing behavior, extract the focused calculation in a small step, rerun the tests, and review the resulting contract."
+      },
+      "references": [
+        {
+          "label": "Python: classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Dev.java: objects and classes",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "oop-strategy-and-policy-objects",
+      "courseId": "oop",
+      "title": "Object-Oriented Design: Strategies and Policy Objects",
+      "summary": "Represent a changing rule as an explicit collaborator.",
+      "objectives": [
+        "Represent a changing rule as an explicit collaborator.",
+        "Apply the concept to a small lending model"
+      ],
+      "sections": [
+        {
+          "heading": "Identify a varying rule",
+          "paragraphs": [
+            "A fixed 14-day loan and a different fixed period share the idea of calculating a due date. A policy object can represent that decision while the copy continues to own its borrowing state."
+          ]
+        },
+        {
+          "heading": "Define the input and result",
+          "paragraphs": [
+            "A useful policy contract describes the inputs it needs, the result it returns, and failure behavior. For the course project, a due date cannot be earlier than checkout. More complex calendars would need their own explicit rules."
+          ]
+        },
+        {
+          "heading": "Compare other designs",
+          "paragraphs": [
+            "For a small stable rule, a function or conditional may be enough. A policy object is useful when behavior varies independently, needs configuration, or carries meaningful collaborators. Choose the smallest representation that remains clear."
+          ]
+        },
+        {
+          "heading": "Make invalid results visible",
+          "paragraphs": [
+            "Even a collaborator with the expected method can return the wrong kind of value or an invalid date. Validate important boundary assumptions before mutating state, and report failures in a documented form."
+          ]
+        },
+        {
+          "heading": "Test both sides",
+          "paragraphs": [
+            "Test each real policy’s calculations and boundary conditions. Test the copy’s response to a valid policy and to a policy that fails or returns an invalid result. This separates a policy defect from a transition defect."
+          ]
+        },
+        {
+          "heading": "Try two implementations",
+          "paragraphs": [
+            "A fixed policy can add fourteen calendar days. A second implementation might add a different period or apply a documented holiday calendar. Both should accept the same kind of checkout input and return a date satisfying the shared contract. Do not assume a holiday-aware rule without defining which calendar applies."
+          ]
+        },
+        {
+          "heading": "Handle a boundary failure",
+          "paragraphs": [
+            "A policy object can be defective or unavailable. The copy should calculate and validate the result before setting the active loan. Test a valid policy, one returning an earlier date, and one raising an error. Decide which failure is exposed and verify that no partially created loan remains."
+          ]
+        },
+        {
+          "heading": "One more design consideration",
+          "paragraphs": [
+            "Keep the scope of a policy explicit. A due-date calculation does not by itself authorize a member, update a copy, or persist a loan. Putting unrelated actions into the policy makes callers harder to reason about and may blur failure handling. A narrow contract makes it easier to test policy variation without duplicating the state machine."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "How could two delivery-fee rules share a boundary?",
+        "solution": "Define the inputs, fee result, and failure behavior, then provide and test separate policies only if the variation justifies them."
+      },
+      "references": [
+        {
+          "label": "Python: classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Dev.java: objects and classes",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "oop-factories-and-construction",
+      "courseId": "oop",
+      "title": "Object-Oriented Design: Factories and Construction",
+      "summary": "Centralize complex creation when it improves clarity.",
+      "objectives": [
+        "Centralize complex creation when it improves clarity.",
+        "Apply the concept to a small lending model"
+      ],
+      "sections": [
+        {
+          "heading": "Start with a constructor",
+          "paragraphs": [
+            "A direct constructor is often the clearest way to create a small object. Required arguments and validation make the initial state explicit. A factory is not mandatory for every class."
+          ]
+        },
+        {
+          "heading": "Know when a factory helps",
+          "paragraphs": [
+            "A factory can name a meaningful creation path, choose an implementation, validate a set of inputs, or hide complex assembly. For example, a library setup function might select a policy and create several copies from trusted configuration."
+          ]
+        },
+        {
+          "heading": "Keep ownership visible",
+          "paragraphs": [
+            "If creation opens files or network connections, document who owns and closes them. A factory should not conceal ongoing costs, side effects, or cleanup obligations from callers."
+          ]
+        },
+        {
+          "heading": "Report failure clearly",
+          "paragraphs": [
+            "Reject invalid configuration with an actionable error. Avoid returning a partially initialized object. Decide whether repeated creation produces independent objects or a shared one and document that choice."
+          ]
+        },
+        {
+          "heading": "Test outcomes",
+          "paragraphs": [
+            "Test ordinary creation, missing or invalid inputs, and any implementation choice. If the factory is a thin wrapper that adds no clarity or policy, a direct constructor may be simpler."
+          ]
+        },
+        {
+          "heading": "Compare two creation paths",
+          "paragraphs": [
+            "A direct constructor can make a copy from an ID, title, and policy in one readable expression. A factory becomes more useful if the application must validate a named configuration, select among policy implementations, and assemble several collaborators consistently. The factory’s name should communicate the configuration it creates."
+          ]
+        },
+        {
+          "heading": "Review effects and errors",
+          "paragraphs": [
+            "If creation opens a file, starts a background task, or contacts a service, explain when that happens and who cleans up. Test invalid configuration and failures from collaborators. A factory that only hides a simple constructor without adding meaning can make the call path harder to follow."
+          ]
+        },
+        {
+          "heading": "One more design consideration",
+          "paragraphs": [
+            "A named creation function can also document a domain distinction, such as creating a short-loan copy with a specified policy. Its implementation should still validate the values required by the resulting object. Test whether separate calls create independent objects when that is expected, since sharing a mutable instance accidentally can couple otherwise separate callers."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "How should creation handle a missing required collaborator?",
+        "solution": "Reject the invalid configuration with a useful error rather than returning an object that cannot satisfy its initial contract."
+      },
+      "references": [
+        {
+          "label": "Python: classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Dev.java: objects and classes",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "oop-events-and-observers",
+      "courseId": "oop",
+      "title": "Object-Oriented Design: Events and Observers",
+      "summary": "Separate a state change from optional reactions.",
+      "objectives": [
+        "Separate a state change from optional reactions.",
+        "Apply the concept to a small lending model"
+      ],
+      "sections": [
+        {
+          "heading": "Name the event",
+          "paragraphs": [
+            "An event describes something that happened, such as a loan being completed. Observers can react with optional actions such as updating a display, without placing every reaction inside the core state transition."
+          ]
+        },
+        {
+          "heading": "Define timing and guarantees",
+          "paragraphs": [
+            "An in-process callback is not the same as a durable message. Specify whether observers run before or after a committed change, whether failures are propagated, and whether an observer can be invoked more than once."
+          ]
+        },
+        {
+          "heading": "Protect the invariant",
+          "paragraphs": [
+            "A notification failure should not silently leave the domain object in an undefined half-state. Decide whether the operation should roll back, report a partial outcome, or schedule a retry, based on the actual storage and transaction boundary."
+          ]
+        },
+        {
+          "heading": "Control observers",
+          "paragraphs": [
+            "Document how observers are registered and removed, how order is handled, and whether callbacks may modify shared state. Avoid leaking sensitive event data to listeners that do not need it."
+          ]
+        },
+        {
+          "heading": "Test the edges",
+          "paragraphs": [
+            "Test no listeners, multiple listeners, a listener that fails, and repeated delivery if retries are possible. The project is intentionally single-process and does not claim durable events; adding them is an extension."
+          ]
+        },
+        {
+          "heading": "Trace a failing observer",
+          "paragraphs": [
+            "A copy is returned, then a listener attempts to send a notification and fails. If the return has already been committed, the application needs to report or record the notification failure without pretending the return never happened. A different transactional design may choose different semantics, but it must define and test them."
+          ]
+        },
+        {
+          "heading": "Plan a repeat",
+          "paragraphs": [
+            "If an observer is retried, the same reaction may happen twice. A display refresh may tolerate repetition; a billing action may require a repeat-safe design. Consider listener registration, access to event data, ordering, and cleanup as well. An in-process example should not claim durable delivery."
+          ]
+        },
+        {
+          "heading": "One more design consideration",
+          "paragraphs": [
+            "Observers can also introduce ordering and lifetime questions. Decide whether a listener can unsubscribe, whether one failing listener prevents later listeners from running, and whether registration retains objects longer than intended. Document the guarantees actually provided by the implementation; do not infer reliable delivery from a method named publish or notify."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What should a completed-order event specify when an observer fails?",
+        "solution": "Document the event timing, whether the underlying change remains committed, how the error is reported, and whether a reaction may be retried."
+      },
+      "references": [
+        {
+          "label": "Python: classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Dev.java: objects and classes",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "oop-mini-project-lending-model",
+      "courseId": "oop",
+      "title": "Object-Oriented Design: Build a Lending Model",
+      "summary": "Apply objects, invariants, policies, and tests together.",
+      "objectives": [
+        "Apply objects, invariants, policies, and tests together.",
+        "Apply the concept to a small lending model"
+      ],
+      "sections": [
+        {
+          "heading": "Define the scope",
+          "paragraphs": [
+            "Model individual copies, a member identifier, borrowing, returning, and a due date. The supplied example stores data only in memory and resets when it exits. It does not implement accounts, persistence, concurrent updates, or a production API."
+          ]
+        },
+        {
+          "heading": "Assign responsibilities",
+          "paragraphs": [
+            "A Library stores and finds copies by identifier. A BookCopy owns its active loan and completed history. A policy calculates the due date. A Loan is an immutable snapshot of one borrowing transaction."
+          ]
+        },
+        {
+          "heading": "Write the rules",
+          "paragraphs": [
+            "Require non-blank identifiers, reject duplicate copy IDs, allow at most one active loan, reject a return before checkout, and prevent a later checkout from predating the previous return. Define whether a return on the same date as checkout is allowed."
+          ]
+        },
+        {
+          "heading": "Protect state on failure",
+          "paragraphs": [
+            "Validate the member, dates, and policy result before setting the active loan. A failed second borrow or invalid return should preserve the prior state. Immutable loan records and a tuple view make accidental modification of history harder."
+          ]
+        },
+        {
+          "heading": "Test and reflect",
+          "paragraphs": [
+            "Exercise a normal borrow and return, duplicate operations, invalid input, an invalid policy, and an unknown copy. Explain what would need to change for persistence and concurrent requests. Do not present the example as thread-safe or production-ready."
+          ]
+        },
+        {
+          "heading": "Follow a real example",
+          "paragraphs": [
+            "Create copy C-1 with a fourteen-day policy. Borrow it for member-1 on 2026-01-01; the due date is 2026-01-15. A second borrow is rejected. Return it on 2026-01-10 and verify that the active loan is cleared and a completed record appears in history."
+          ]
+        },
+        {
+          "heading": "Explain the boundaries",
+          "paragraphs": [
+            "The Library dictionary supports lookup in one process. It does not store data after exit, authenticate members, or coordinate simultaneous requests. A production service would need a storage design, access rules, and an atomic transition appropriate to its database. Those are extensions to design and test, not hidden features of this example."
+          ]
+        },
+        {
+          "heading": "One more design consideration",
+          "paragraphs": [
+            "A useful extension is a reservation request with an explicit state and cancellation rule. Before implementing it, write examples for an available copy, an already borrowed copy, and a duplicate request. Decide what information belongs to the reservation and how the user learns the outcome. Add focused tests before changing the existing borrowing behavior."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What tests should a lending model include before adding overdue rules?",
+        "solution": "Cover normal borrowing and return, duplicate actions, missing identifiers, invalid dates, and state preservation after failures."
+      },
+      "references": [
+        {
+          "label": "Python: classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Dev.java: objects and classes",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "oop-state-machines-and-lifecycle-rules",
+      "courseId": "oop",
+      "title": "Object-Oriented Design: State Machines and Lifecycle Rules",
+      "summary": "Make allowed and rejected transitions explicit.",
+      "objectives": [
+        "Make allowed and rejected transitions explicit.",
+        "Apply the concept to a small lending model"
+      ],
+      "sections": [
+        {
+          "heading": "List the states",
+          "paragraphs": [
+            "A library copy can be available or borrowed in the small project. The active-loan value represents that state. A larger application may need reserved, damaged, or retired states, but each added state should have a purpose."
+          ]
+        },
+        {
+          "heading": "Draw transitions",
+          "paragraphs": [
+            "Borrow moves an available copy to borrowed. Return moves a borrowed copy to available and records a completed loan. Borrowing an already borrowed copy and returning an available copy are invalid in this model."
+          ]
+        },
+        {
+          "heading": "Check transition guards",
+          "paragraphs": [
+            "A transition can have conditions beyond its starting state: a member identifier must be non-blank, the due date must be valid, and a return cannot precede checkout. Validate the guards before changing the state."
+          ]
+        },
+        {
+          "heading": "Avoid impossible combinations",
+          "paragraphs": [
+            "Multiple independent booleans can permit contradictory combinations unless their relationships are enforced. A small state representation or explicit transition method can make valid combinations clearer."
+          ]
+        },
+        {
+          "heading": "Test the table",
+          "paragraphs": [
+            "For each state and operation, record the expected result and resulting state. Include invalid dates, repeated actions, and failures from collaborators. If concurrency is required, state checks and updates must be coordinated by an appropriate mechanism."
+          ]
+        },
+        {
+          "heading": "Create a transition table",
+          "paragraphs": [
+            "From available, borrow may succeed after its input and policy guards pass; return is rejected. From borrowed, return may succeed after date validation; another borrow is rejected. Record both the response and resulting state for each case. A rejected action should not erase an existing loan or history."
+          ]
+        },
+        {
+          "heading": "Consider evolution",
+          "paragraphs": [
+            "A reservation feature might introduce a reserved state and rules for expiration or cancellation. Define how those transitions interact with borrowing before adding flags. In a multi-user system, checking a state and updating it must be coordinated across requests; an in-memory check alone does not provide that guarantee."
+          ]
+        },
+        {
+          "heading": "One more design consideration",
+          "paragraphs": [
+            "A transition table can be implemented with methods and validation without requiring a state-machine framework. The representation should make it hard to form an impossible combination, such as an available copy with an active borrower in a conflicting field. Use the simplest structure that supports the defined states, and revisit it when real requirements change."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What transitions could a publication workflow define?",
+        "solution": "For example, draft may move to review, review may return to draft or become published, and published may become retired; specify who may perform each transition."
+      },
+      "references": [
+        {
+          "label": "Python: classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Dev.java: objects and classes",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "oop-domain-and-persistence-models",
+      "courseId": "oop",
+      "title": "Object-Oriented Design: Domain and Storage Models",
+      "summary": "Keep business rules clear across storage boundaries.",
+      "objectives": [
+        "Keep business rules clear across storage boundaries.",
+        "Apply the concept to a small lending model"
+      ],
+      "sections": [
+        {
+          "heading": "Separate concerns",
+          "paragraphs": [
+            "A domain object expresses behavior and rules meaningful to the application. A database row or serialized document represents stored data. They can have similar fields, but their responsibilities and change cycles need not be identical."
+          ]
+        },
+        {
+          "heading": "Map deliberately",
+          "paragraphs": [
+            "A storage adapter can convert a record into a validated domain object and convert changes back to storage. Define how missing fields, invalid historical data, schema versions, and identifiers are handled instead of assuming every stored record is valid."
+          ]
+        },
+        {
+          "heading": "Preserve the transaction boundary",
+          "paragraphs": [
+            "A domain method can check whether a copy is available, but in a multi-user system two requests may read the same old value. The storage layer needs appropriate concurrency control and atomicity for the actual database and workload."
+          ]
+        },
+        {
+          "heading": "Plan evolution",
+          "paragraphs": [
+            "A database migration and application deployment may run at different times. Consider old and new representations, backfills, rollback, and validation. Avoid exposing a storage-specific representation as a public contract without a reason."
+          ]
+        },
+        {
+          "heading": "Test both layers",
+          "paragraphs": [
+            "Unit-test domain transitions with in-memory objects, then integration-test mapping and concurrent persistence behavior against the chosen storage system. The course project provides only the in-memory model; it does not claim these integration guarantees."
+          ]
+        },
+        {
+          "heading": "Trace a read and write",
+          "paragraphs": [
+            "A storage adapter might load a record containing a copy ID and loan fields, validate it, and construct a domain object. After a permitted transition, the adapter saves the new representation. Decide what to do if a required field is missing or an old record violates a newer rule; silently inventing a value can conceal data problems."
+          ]
+        },
+        {
+          "heading": "Handle concurrent borrowing",
+          "paragraphs": [
+            "Two requests can both read an available record before either saves. Preventing duplicate loans requires an appropriate transaction, conditional update, lock, or other documented mechanism in the chosen storage system. Test that behavior with a real adapter and database; a unit test of one in-memory object cannot establish it."
+          ]
+        },
+        {
+          "heading": "One more design consideration",
+          "paragraphs": [
+            "Schema changes deserve an explicit compatibility plan. A new application version may run while old records or older workers still exist. Consider a staged migration, validation, backfill, monitoring, and rollback. Keep the original data recoverable according to the application’s retention policy, and test the actual mapping rather than only a hand-written fake."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why map a stored record to a validated domain object?",
+        "solution": "The mapping boundary can handle schema and invalid data while keeping application rules and storage representation distinct."
+      },
+      "references": [
+        {
+          "label": "Python: classes",
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": "Dev.java: objects and classes",
+          "url": "https://dev.java/learn/language/oop/classes/"
+        }
+      ],
+      "status": "draft"
     }
   ]
 }
