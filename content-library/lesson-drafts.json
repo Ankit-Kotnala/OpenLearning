@@ -7916,6 +7916,1014 @@
         }
       ],
       "status": "draft"
+    },
+    {
+      "id": "aws-compute-choices",
+      "courseId": "aws",
+      "title": "AWS Compute: EC2, Containers and Lambda",
+      "summary": "Compare compute models by responsibility, workload, and cost.",
+      "objectives": [
+        "Compare virtual machines, containers, and functions",
+        "Identify operational responsibilities"
+      ],
+      "sections": [
+        {
+          "heading": "Start with the workload",
+          "paragraphs": [
+            "Compute runs application work, but the right service depends on how the workload behaves. Record whether it is continuous or event-driven, its runtime and resource needs, how it scales, and how much operating-system control it requires. Also identify team skills, reliability needs, and the cost of idle capacity before selecting a service."
+          ]
+        },
+        {
+          "heading": "Virtual machines",
+          "paragraphs": [
+            "Amazon EC2 provides virtual machine instances with a choice of configurations. Customers are responsible for tasks such as application configuration and, depending on the image and service arrangement, operating-system patching and access controls. Stopping or terminating an instance does not automatically remove every associated billable resource, such as retained storage."
+          ]
+        },
+        {
+          "heading": "Containers",
+          "paragraphs": [
+            "A container image packages an application and its dependencies. A container orchestration service manages how containers are scheduled and operated; the image itself is not an orchestrator. Amazon ECS and Amazon EKS provide different management models, while AWS Fargate can run supported containers without the customer managing the underlying servers."
+          ]
+        },
+        {
+          "heading": "Functions",
+          "paragraphs": [
+            "AWS Lambda runs supported functions in response to events or requests within service limits. Serverless does not mean there are no servers or no operational responsibilities: code, permissions, failures, concurrency, observability, and usage charges still need attention. Check the current limits, pricing, and fit for long-running or specialized workloads."
+          ]
+        },
+        {
+          "heading": "Compare the whole system",
+          "paragraphs": [
+            "Evaluate startup behavior, scaling, network access, storage, monitoring, security boundaries, and recovery as well as compute price. A small static site may not need a continuously running virtual machine. Use an architecture that meets the actual requirements, and compare alternatives using current regional pricing and realistic usage assumptions."
+          ]
+        },
+        {
+          "heading": "Learn without provisioning",
+          "paragraphs": [
+            "Draw a request path and assign ownership for application updates, runtime configuration, and permissions. Review the AWS documentation and pricing pages before creating anything. Free offers and credits depend on account eligibility and time; budget alerts are not a guaranteed spending cap. The course project can be completed offline.",
+            "A useful comparison records who maintains the operating system, how the application receives work, and what happens when traffic stops. Consider service limits and dependencies alongside the advertised compute model. Revisit the choice as requirements change, and use current documentation rather than assuming that a managed service removes all operational work."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "A static site has no server-side code. Must it use a continuously running EC2 instance?",
+        "solution": "No. Static hosting and content delivery may meet the requirement without a continuously running instance. Compare current pricing, access controls, and operational needs."
+      },
+      "references": [
+        {
+          "label": "AWS: compute overview",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html"
+        },
+        {
+          "label": "AWS: pricing",
+          "url": "https://aws.amazon.com/pricing/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-object-and-block-storage",
+      "courseId": "aws",
+      "title": "AWS Storage: S3 and EBS",
+      "summary": "Compare object storage and block storage and plan data protection.",
+      "objectives": [
+        "Distinguish object and block storage",
+        "Separate durability from backup"
+      ],
+      "sections": [
+        {
+          "heading": "Choose an access pattern",
+          "paragraphs": [
+            "Storage is not one interchangeable feature. An application may need objects accessed through an API, block devices attached to compute, or a shared file system. Identify how data is read and written, its size, latency needs, lifecycle, recovery objectives, permissions, and costs before choosing a service."
+          ]
+        },
+        {
+          "heading": "Object storage",
+          "paragraphs": [
+            "Amazon S3 stores objects in buckets and exposes object operations through its API. Objects have keys and metadata; a key that looks like a folder path does not turn S3 into a traditional mounted file system. Keep bucket and object access private by default unless an approved design requires public access."
+          ]
+        },
+        {
+          "heading": "Block storage",
+          "paragraphs": [
+            "Amazon EBS provides block storage volumes for supported compute instances. A volume is associated with an Availability Zone, so availability and recovery design must account for that boundary. Deleting a compute instance does not necessarily delete every retained volume or snapshot; review actual settings and cleanup."
+          ]
+        },
+        {
+          "heading": "Durability is not a recovery plan",
+          "paragraphs": [
+            "A durable storage service can reduce the chance of certain failures, but it does not automatically protect against accidental deletion, unauthorized changes, application corruption, or an unsuitable retention policy. Versioning, backups, access controls, and tested restore procedures solve different parts of the problem."
+          ]
+        },
+        {
+          "heading": "Understand cost drivers",
+          "paragraphs": [
+            "Storage amount, requests, retrieval, transfer, replication, snapshots, and retention can all affect cost depending on the service and configuration. Check current pricing and any free-tier or credit conditions for the specific account and Region. Avoid assuming that deleting the visible application removes every related charge."
+          ]
+        },
+        {
+          "heading": "Practise the decision",
+          "paragraphs": [
+            "For a static website, explain where the objects live, how users reach them, who can update them, and how a previous version could be restored. Compare the design with the workload’s availability and privacy needs. A local diagram is enough for this exercise and does not create AWS resources.",
+            "Also distinguish the storage interface from how an application serves files to users. An origin can be private while an authorized delivery service provides access. Review permissions, version retention, and restoration separately, and test the entire intended path before treating a design as ready for real data."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why is a durable object store not automatically a complete backup strategy?",
+        "solution": "Durability alone does not address every deletion, corruption, retention, access, or recovery scenario. Define backup and restore requirements and test the process."
+      },
+      "references": [
+        {
+          "label": "AWS: storage overview",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html"
+        },
+        {
+          "label": "AWS: S3 documentation",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-relational-and-key-value-databases",
+      "courseId": "aws",
+      "title": "AWS Databases: Relational and Key-Value",
+      "summary": "Choose a database based on data model, access patterns, and operations.",
+      "objectives": [
+        "Compare relational and key-value models",
+        "Identify managed-service responsibilities"
+      ],
+      "sections": [
+        {
+          "heading": "Begin with data access",
+          "paragraphs": [
+            "A database choice should follow the data model and the questions the application needs to answer. Write down expected reads and writes, relationships, consistency and transaction needs, growth, availability, and recovery objectives. Avoid selecting a service solely because it is popular or described as managed."
+          ]
+        },
+        {
+          "heading": "Relational workloads",
+          "paragraphs": [
+            "A relational database organizes data into tables and supports SQL and relational operations. Amazon RDS manages parts of operating supported database engines, but the customer still designs schemas, permissions, queries, backups, monitoring, and an appropriate recovery process. Engine and configuration capabilities differ."
+          ]
+        },
+        {
+          "heading": "Key-value and document access",
+          "paragraphs": [
+            "Amazon DynamoDB supports key-value and document data models. Its design emphasizes access patterns and keys: choose a partition key and any sort key with the intended reads, writes, and distribution in mind. A different model is not a universal replacement for relational joins or every query requirement."
+          ]
+        },
+        {
+          "heading": "Plan consistency and recovery",
+          "paragraphs": [
+            "Understand the consistency, transaction, availability, and backup options for the chosen engine and configuration. A managed database does not remove the need to test restores or protect credentials. Separate development data from production data, and apply least-privilege access to applications and operators."
+          ]
+        },
+        {
+          "heading": "Account for total cost",
+          "paragraphs": [
+            "Database charges can depend on capacity, storage, requests, backups, transfer, and configuration. A stopped or deleted application can leave backups or storage behind. Check current service pricing and account eligibility before creating resources, and define who will verify cleanup in each Region."
+          ]
+        },
+        {
+          "heading": "Compare using a scenario",
+          "paragraphs": [
+            "For a reading list with relationships between users, books, and reviews, explain which queries and constraints are needed. Compare a relational design with a key-based access design, including operational trade-offs. The point is to justify a choice with the workload rather than to name a single universally best database.",
+            "For either model, define an owner for schema changes, access review, data retention, and recovery testing. A useful comparison includes how the application will handle errors and capacity changes. A managed control plane reduces some maintenance, but it does not establish that application queries or permissions are correct."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What should you identify before choosing a database?",
+        "solution": "Document the data model, access patterns, consistency and recovery needs, security, and expected cost. Then compare suitable services against those requirements."
+      },
+      "references": [
+        {
+          "label": "AWS: database overview",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database-services.html"
+        },
+        {
+          "label": "AWS: DynamoDB concepts",
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-vpc-networking",
+      "courseId": "aws",
+      "title": "AWS VPC Networking",
+      "summary": "Understand subnets, routes, and layered network controls.",
+      "objectives": [
+        "Explain subnets and routing",
+        "Distinguish security groups from network ACLs"
+      ],
+      "sections": [
+        {
+          "heading": "Model the network",
+          "paragraphs": [
+            "An Amazon VPC is a logically isolated virtual network in an AWS Region. It contains address ranges, subnets, route tables, and other components. A subnet resides in one Availability Zone; a resilient design may use multiple subnets and zones according to the application’s requirements."
+          ]
+        },
+        {
+          "heading": "Follow the route",
+          "paragraphs": [
+            "A route table determines where traffic for a destination is sent. A public subnet has a route to an internet gateway, but a route alone does not make every resource reachable from the internet: addressing and applicable security controls also matter. Private subnets need an intentional path for any required outbound access."
+          ]
+        },
+        {
+          "heading": "Use security groups",
+          "paragraphs": [
+            "Security groups act as stateful virtual firewalls for supported resources. Define only the inbound and outbound traffic needed by the workload and review the actual attachment. A broad rule can expose more than intended, and a permitted network path does not replace authentication or application authorization."
+          ]
+        },
+        {
+          "heading": "Understand network ACLs",
+          "paragraphs": [
+            "A network ACL applies rules at the subnet boundary and is stateless, so return traffic needs appropriate rules as well. It is a different layer from a security group. Keep rules understandable, test required flows, and avoid assuming that adding a second layer automatically fixes an incorrect first layer."
+          ]
+        },
+        {
+          "heading": "Review connectivity and cost",
+          "paragraphs": [
+            "Internet gateways, NAT, VPC endpoints, load balancers, and transfer paths serve different purposes and may have different costs. In particular, a NAT gateway can incur charges; do not create one just to follow a diagram without checking current pricing. Review the Region, routing, availability, and cleanup."
+          ]
+        },
+        {
+          "heading": "Trace a request",
+          "paragraphs": [
+            "Draw a browser request through DNS, a public entry point, an application tier, and a private database where applicable. For every arrow, identify the route, allowed port, identity or authentication requirement, and logging. This exercise can be completed on paper without provisioning networking resources.",
+            "Draw return traffic as well as the outbound path, especially when considering stateless subnet controls. Record the Region and Availability Zone of each component and identify dependencies on a single zone. Keep the first diagram small enough that every route and security decision can be explained."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why does a route to an internet gateway not automatically make a resource publicly reachable?",
+        "solution": "Reachability also depends on the resource’s addressing, route, security controls, and application behavior. Review the complete path."
+      },
+      "references": [
+        {
+          "label": "AWS: VPC overview",
+          "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+        },
+        {
+          "label": "AWS: security groups",
+          "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-load-balancing-and-scaling",
+      "courseId": "aws",
+      "title": "AWS Load Balancing and Scaling",
+      "summary": "Separate traffic distribution from capacity scaling.",
+      "objectives": [
+        "Explain load balancing and scaling",
+        "Plan health checks and failure behavior"
+      ],
+      "sections": [
+        {
+          "heading": "Two related jobs",
+          "paragraphs": [
+            "A load balancer distributes incoming traffic among configured targets. Scaling adjusts the amount of capacity available to handle demand. They can work together, but adding a load balancer does not by itself create application capacity, and scaling does not guarantee that every new target is healthy."
+          ]
+        },
+        {
+          "heading": "Health and readiness",
+          "paragraphs": [
+            "Health checks help a load balancer determine which targets can receive traffic. Choose checks that reflect useful application readiness without exposing sensitive information or creating excessive work. A running process is not necessarily ready to serve requests, and a dependency failure may affect the right health-check design."
+          ]
+        },
+        {
+          "heading": "Plan scaling signals",
+          "paragraphs": [
+            "Scaling policies can respond to metrics or schedules, subject to service configuration and limits. Choose signals related to the bottleneck and account for startup time, minimum and maximum capacity, and cooldown or stabilization behavior where applicable. Test the policy against a representative workload."
+          ]
+        },
+        {
+          "heading": "Keep state and failure in view",
+          "paragraphs": [
+            "Requests may reach different targets, so avoid relying on unshared local session state unless the architecture explicitly supports it. A target, zone, or dependency can fail; design for the required recovery behavior rather than assuming that multiple instances alone provide complete resilience."
+          ]
+        },
+        {
+          "heading": "Consider cost and limits",
+          "paragraphs": [
+            "Load balancers, additional compute, logs, and data transfer can contribute to cost. Scaling can increase spending quickly if limits and monitoring are absent. Check current pricing and quotas, set appropriate alerts and controls, and document how to remove resources after an authorized experiment."
+          ]
+        },
+        {
+          "heading": "Evaluate a scenario",
+          "paragraphs": [
+            "For a small service, draw how a request reaches healthy application targets and how capacity changes under load. Identify what happens when no target is healthy and who investigates. A local architecture exercise is sufficient; it does not require creating a load balancer or instances.",
+            "Include a simple failure table: a target fails, a whole zone is unavailable, or a dependency returns errors. For each case, record the expected user experience, the signal that reveals the problem, and the person or process responsible for responding. Validate assumptions before relying on them."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What is the difference between a load balancer and a scaling policy?",
+        "solution": "The load balancer distributes traffic to configured targets; scaling changes available capacity. Both need suitable health, limits, and operational checks."
+      },
+      "references": [
+        {
+          "label": "AWS: Elastic Load Balancing",
+          "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-monitoring-and-audit-logs",
+      "courseId": "aws",
+      "title": "AWS Monitoring: CloudWatch and CloudTrail",
+      "summary": "Distinguish operational telemetry from API audit events.",
+      "objectives": [
+        "Compare metrics, logs, and audit events",
+        "Plan alerts and retention"
+      ],
+      "sections": [
+        {
+          "heading": "Choose a question first",
+          "paragraphs": [
+            "Observability starts with a question: is the application available, are requests failing, or who changed a cloud configuration? Metrics, application logs, traces, and audit events answer different questions. Identify expected behavior and a responsible responder before creating a dashboard or alarm."
+          ]
+        },
+        {
+          "heading": "CloudWatch signals",
+          "paragraphs": [
+            "Amazon CloudWatch supports monitoring through metrics, alarms, logs, and other features. An alarm evaluates a configured signal and can notify or invoke configured actions. Choose thresholds and missing-data behavior deliberately; a single metric such as CPU utilization may not describe the user experience."
+          ]
+        },
+        {
+          "heading": "CloudTrail audit events",
+          "paragraphs": [
+            "AWS CloudTrail records supported account activity and API events according to its configuration. It helps investigate who or what made an API request and when, but it is not a substitute for application logs or every security control. Check which event types are enabled and where records are retained."
+          ]
+        },
+        {
+          "heading": "Protect the records",
+          "paragraphs": [
+            "Logs can contain personal information, credentials, or sensitive business data. Collect only what is needed, restrict access, configure appropriate retention, and avoid placing secrets in log messages. Separate operational access from the ability to modify or delete the evidence when the organization requires it."
+          ]
+        },
+        {
+          "heading": "Plan response and cost",
+          "paragraphs": [
+            "An alert without an owner and response procedure can be ignored. Define how to investigate, escalate, and verify recovery. Ingestion, storage, queries, and retention can have charges; review current pricing and cleanup. A budget alert is useful but is not a guaranteed real-time spending cap."
+          ]
+        },
+        {
+          "heading": "Practise with a tabletop",
+          "paragraphs": [
+            "A deployment is followed by increased errors. Decide which application metrics and logs to inspect, then use audit events to review relevant configuration changes. Describe a rollback and communication path. This exercise uses a written scenario and does not require a live account.",
+            "A useful runbook also states how an alert is acknowledged and when it is escalated. Review whether timestamps, account identifiers, and correlation information are sufficient to connect events without collecting unnecessary sensitive content. Test an alert path in a controlled way before relying on it."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Which source helps investigate an AWS API configuration change?",
+        "solution": "CloudTrail records supported AWS API activity. Application metrics and logs can provide complementary information about user impact."
+      },
+      "references": [
+        {
+          "label": "AWS: CloudWatch",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+        },
+        {
+          "label": "AWS: CloudTrail",
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-infrastructure-as-code",
+      "courseId": "aws",
+      "title": "AWS Infrastructure as Code",
+      "summary": "Describe infrastructure as reviewable configuration and plan changes safely.",
+      "objectives": [
+        "Explain repeatable infrastructure configuration",
+        "Review changes and cleanup"
+      ],
+      "sections": [
+        {
+          "heading": "Describe desired infrastructure",
+          "paragraphs": [
+            "Infrastructure as code represents infrastructure configuration in files that can be reviewed and versioned. A tool applies or reconciles that configuration with a target environment. AWS CloudFormation is one option; other tools have different state and execution models. A template is not a guarantee that the resulting architecture is secure or inexpensive."
+          ]
+        },
+        {
+          "heading": "Review before applying",
+          "paragraphs": [
+            "Treat infrastructure changes like application changes: review the proposed resources, permissions, networking, expected charges, and failure behavior. CloudFormation change sets can help show proposed stack changes before execution, but they do not guarantee that an update will succeed or that every operational effect has been understood."
+          ]
+        },
+        {
+          "heading": "Separate environments and access",
+          "paragraphs": [
+            "Use separate environments or accounts where appropriate, with permissions limited to the people and automation that need them. Do not place credentials or sensitive values directly in a repository. Identify which deployment identity can create or change each resource and how approval is recorded."
+          ]
+        },
+        {
+          "heading": "Understand state and drift",
+          "paragraphs": [
+            "The deployed environment can differ from the intended configuration if resources are changed outside the normal process or an operation fails. Use the chosen tool’s drift or state mechanisms where appropriate, and investigate differences before blindly overwriting them. Some resource properties and external dependencies may not be fully represented."
+          ]
+        },
+        {
+          "heading": "Plan deletion and cost",
+          "paragraphs": [
+            "A stack deletion or cleanup command may retain resources depending on configuration and service behavior. Review data retention, snapshots, dependencies, and current charges before and after an authorized test. A budget notification is not a hard spending limit, and some resources can keep billing after a failed deployment."
+          ]
+        },
+        {
+          "heading": "Practise offline",
+          "paragraphs": [
+            "Write a small plain-language resource inventory with owner, purpose, expected lifetime, cost assumptions, and deletion plan. Review it with a second person or checklist before any real deployment. The course exercise does not ask you to run a template or create an AWS resource.",
+            "A review should distinguish a preview of proposed changes from the act of applying them. Record which account and Region a real change would target, the expected owner, and how to verify its result. Never treat a template as harmless solely because it is stored in version control."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why review a change set and cost assumptions before deploying?",
+        "solution": "The review helps identify proposed resource, permission, and cost changes, but it does not guarantee successful or safe execution. Validate the plan and define rollback and cleanup."
+      },
+      "references": [
+        {
+          "label": "AWS: CloudFormation concepts",
+          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-backups-and-recovery",
+      "courseId": "aws",
+      "title": "AWS Backups and Recovery",
+      "summary": "Define recovery objectives and verify that data can be restored.",
+      "objectives": [
+        "Distinguish RPO and RTO",
+        "Design a restore test"
+      ],
+      "sections": [
+        {
+          "heading": "Start with recovery needs",
+          "paragraphs": [
+            "A backup is useful only if it can support a recovery requirement. Recovery point objective describes the maximum acceptable amount of data loss measured in time; recovery time objective describes the target time to restore service. These are business goals, not automatic guarantees supplied by a service name."
+          ]
+        },
+        {
+          "heading": "Choose protection layers",
+          "paragraphs": [
+            "Versioning, snapshots, backups, replication, and multi-zone availability address different risks. Replication can copy an accidental deletion or corruption, so it is not automatically a replacement for an independently managed backup. Choose retention, access controls, encryption, and isolation based on the threats and recovery needs."
+          ]
+        },
+        {
+          "heading": "Know the boundary",
+          "paragraphs": [
+            "A backup may be tied to a Region, account, service, or configuration. Cross-Region or cross-account copies can improve isolation for some scenarios but introduce permissions, operational complexity, and charges. Verify the documented capabilities of the selected service and the current cost of storage and transfer."
+          ]
+        },
+        {
+          "heading": "Test restoration",
+          "paragraphs": [
+            "A successful backup job does not prove that an application can be restored to a usable state. Define a safe test environment, restore steps, data validation, dependencies, and who records the result. Measure the elapsed time and identify gaps without exposing production data to unauthorized people."
+          ]
+        },
+        {
+          "heading": "Plan the full service",
+          "paragraphs": [
+            "A database restore may also require application configuration, secrets, DNS, permissions, and a compatible application version. Document the order of operations and how to communicate an outage. Review whether the process can meet the chosen recovery objectives under realistic conditions."
+          ]
+        },
+        {
+          "heading": "Keep costs visible",
+          "paragraphs": [
+            "Backups and retained snapshots can continue to incur charges after the original resource is removed. Review retention and cleanup carefully, preserving required data before deletion. For this course, write a recovery plan and simulated test; no AWS backup resources or accounts are required.",
+            "A recovery test should define what success means: for example, a restored application can read representative synthetic records and meet an agreed time target. Record the test date, result, and remaining risks. Repeat the test after significant changes to dependencies or data structure."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What does an RPO of one hour describe?",
+        "solution": "It is a target for the maximum acceptable data loss expressed as time. A restore procedure and monitoring are needed to assess whether the design can meet it."
+      },
+      "references": [
+        {
+          "label": "AWS: disaster recovery objectives",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html"
+        },
+        {
+          "label": "AWS: Backup overview",
+          "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-well-architected-tradeoffs",
+      "courseId": "aws",
+      "title": "AWS Well-Architected Framework",
+      "summary": "Use the framework’s pillars to ask practical architecture questions.",
+      "objectives": [
+        "Name the six pillars",
+        "Explain why trade-offs require context"
+      ],
+      "sections": [
+        {
+          "heading": "Use a review framework",
+          "paragraphs": [
+            "The AWS Well-Architected Framework provides a structured way to discuss architecture choices and their trade-offs. It is not a certificate that a workload cannot fail or an instruction to use every AWS service. Start with the workload’s users, requirements, constraints, risks, and operating context."
+          ]
+        },
+        {
+          "heading": "Operational excellence and security",
+          "paragraphs": [
+            "Operational excellence concerns how teams run, monitor, and improve workloads. Security includes identity, data protection, detection, and response. A secure design also needs people, processes, least-privilege access, and tested recovery; a single service setting cannot establish complete security."
+          ]
+        },
+        {
+          "heading": "Reliability and performance",
+          "paragraphs": [
+            "Reliability considers whether a workload can perform its intended function and recover from failures. Performance efficiency concerns using resources effectively as requirements and technology change. Multiple components can improve resilience but also add complexity, dependencies, and cost."
+          ]
+        },
+        {
+          "heading": "Cost optimization and sustainability",
+          "paragraphs": [
+            "Cost optimization includes understanding and managing spending over the workload lifecycle. Sustainability considers reducing environmental impacts of cloud workloads. Efficient resource use can support both goals, but evaluate the actual workload and avoid claiming that a particular architecture is automatically the cheapest or most sustainable."
+          ]
+        },
+        {
+          "heading": "Record decisions and evidence",
+          "paragraphs": [
+            "For each proposed component, document why it is needed, who owns it, which risks it addresses, what it costs, and how it will be monitored and removed. Identify uncertainty and review it with the people affected. A framework review is a constructive discussion, not a replacement for testing."
+          ]
+        },
+        {
+          "heading": "Practise without a bill",
+          "paragraphs": [
+            "Review a small static site design against the six pillars. Identify one improvement and one trade-off, such as availability versus additional cost. Use current AWS documentation and pricing if planning a real deployment; the course project stays offline and creates no cloud resources.",
+            "A cost saving that weakens recovery or a reliability improvement that adds operational burden should be discussed explicitly. The right balance depends on the workload and its users. Record the reason for a decision, the assumptions behind it, and when the team will revisit it."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Name the six Well-Architected pillars.",
+        "solution": "Operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability."
+      },
+      "references": [
+        {
+          "label": "AWS: Well-Architected Framework",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-serverless-event-flows",
+      "courseId": "aws",
+      "title": "AWS Serverless Events and Retries",
+      "summary": "Reason about asynchronous events, duplicate handling, and failure paths.",
+      "objectives": [
+        "Explain an event-driven flow",
+        "Plan retries and idempotent processing"
+      ],
+      "sections": [
+        {
+          "heading": "Describe the flow",
+          "paragraphs": [
+            "An event-driven system reacts to a message or occurrence rather than requiring every component to respond in one synchronous request. A producer emits an event, a service may route or queue it, and a consumer processes it. Draw the boundaries and responsibilities before choosing services."
+          ]
+        },
+        {
+          "heading": "Expect failures and retries",
+          "paragraphs": [
+            "A consumer can fail, time out, or be retried. Delivery and ordering guarantees vary by service and configuration; consult the specific documentation instead of assuming exactly-once processing. A retry can result in the same logical event being handled more than once."
+          ]
+        },
+        {
+          "heading": "Make operations safe to repeat",
+          "paragraphs": [
+            "An idempotent operation produces an appropriate consistent effect when the same request is repeated. Depending on the system, this may require a stable event identifier, conditional write, transaction, or other carefully designed mechanism. A random identifier generated anew on every retry does not identify the same logical event."
+          ]
+        },
+        {
+          "heading": "Handle unprocessed work",
+          "paragraphs": [
+            "Define retry limits, backoff, alerting, and a place or process for events that cannot be handled, such as a supported dead-letter queue. Protect event data and avoid logging secrets. Decide how operators can inspect, correct, or replay work without silently duplicating side effects."
+          ]
+        },
+        {
+          "heading": "Measure cost and limits",
+          "paragraphs": [
+            "Managed services reduce some infrastructure administration but still have quotas, latency characteristics, operational responsibilities, and usage charges. Requests, compute duration, storage, and retries can affect cost. Check current terms and account eligibility before any live exercise."
+          ]
+        },
+        {
+          "heading": "Practise on paper",
+          "paragraphs": [
+            "Sketch a file-upload event that starts a processing task. Identify the event identifier, permission boundary, retry behavior, failure destination, and user-visible status. Consider what happens when the consumer succeeds but the acknowledgment is lost. A diagram and test cases are enough for this exercise.",
+            "A practical test matrix includes a successful first attempt, a temporary failure, a duplicate event, and a permanently invalid event. Explain what a user or operator sees in each case. The retry and ordering behavior must come from the actual service configuration, not from a generic diagram."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why should an event consumer be designed for duplicate delivery when the service can retry?",
+        "solution": "A retry can repeat the same logical event. Use an appropriate idempotency strategy and test failure and replay paths so repeated processing does not create unintended side effects."
+      },
+      "references": [
+        {
+          "label": "AWS: Lambda asynchronous invocation",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-static-website-architecture",
+      "courseId": "aws",
+      "title": "AWS Static Website Architecture",
+      "summary": "Trace a static site from DNS through an edge service to a protected origin.",
+      "objectives": [
+        "Describe a static delivery path",
+        "Identify security and cost decisions"
+      ],
+      "sections": [
+        {
+          "heading": "Identify what is static",
+          "paragraphs": [
+            "A static site serves prebuilt HTML, CSS, JavaScript, images, and other assets. Client-side JavaScript runs in the visitor’s browser; it does not make secrets safe to embed in a public file. A separate backend or API may still be needed for authentication, data storage, or server-side operations."
+          ]
+        },
+        {
+          "heading": "Trace the request",
+          "paragraphs": [
+            "A visitor resolves a domain name through DNS and connects to the configured endpoint. A content delivery network such as CloudFront can serve cached content from edge locations and retrieve content from an origin when needed. Define the origin, cache behavior, deployment process, and error handling."
+          ]
+        },
+        {
+          "heading": "Protect the origin",
+          "paragraphs": [
+            "An S3 bucket can store site assets. A design using CloudFront with a private S3 origin should follow the current AWS guidance for origin access control and bucket permissions. Do not make a bucket public merely because a tutorial uses static website hosting; choose the origin model deliberately."
+          ]
+        },
+        {
+          "heading": "Plan a domain and certificate",
+          "paragraphs": [
+            "A custom domain requires registration and DNS configuration, which can have separate charges. HTTPS needs an appropriate certificate and correct configuration. Check current CloudFront, certificate, and DNS documentation for Region and validation requirements rather than copying an old setup blindly."
+          ]
+        },
+        {
+          "heading": "Estimate and review costs",
+          "paragraphs": [
+            "Storage, requests, content delivery, domain registration, DNS, logging, and transfer may affect the bill. Free offers and credits have conditions and may expire. Budgets can alert after usage and are not guaranteed hard caps. Record current assumptions before creating resources and check billing afterward."
+          ]
+        },
+        {
+          "heading": "Build a no-cost plan",
+          "paragraphs": [
+            "Draw DNS, the edge service, the private origin, deployment permissions, monitoring, and rollback. Identify the public files and avoid storing credentials in them. The course project is an offline architecture review; it does not register a domain or create a bucket or distribution.",
+            "Also distinguish a build preview from a production deployment. Record which reviewed revision is published, who approves it, and how a failed release is detected. After an authorized deployment, verify both the main page and individual asset or lesson URLs; a green preview alone is insufficient."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why should a private S3 origin use an explicit CloudFront access design?",
+        "solution": "The origin should grant only the intended access path and avoid unnecessary public access. Follow current CloudFront origin access control guidance and test permissions."
+      },
+      "references": [
+        {
+          "label": "AWS: CloudFront private S3 origin",
+          "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+        },
+        {
+          "label": "AWS: Route 53",
+          "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-mini-project-architecture-review",
+      "courseId": "aws",
+      "title": "AWS Project: Review a Small Architecture",
+      "summary": "Document requirements, a request path, risks, cost assumptions, and cleanup.",
+      "objectives": [
+        "Create an architecture review",
+        "Identify decisions that require current pricing"
+      ],
+      "sections": [
+        {
+          "heading": "Frame the problem",
+          "paragraphs": [
+            "Plan a small educational static site with an optional separate API. State expected users, availability needs, data sensitivity, update frequency, and whether a custom domain is required. Keep the scenario synthetic: do not include credentials or real personal information in the project files."
+          ]
+        },
+        {
+          "heading": "Draw the path",
+          "paragraphs": [
+            "Show how a browser reaches DNS, an edge delivery service, an origin containing static assets, and any separate API. Label which content is public and which operations require authentication. A diagram should distinguish the static frontend from a backend rather than implying that browser code can keep a secret."
+          ]
+        },
+        {
+          "heading": "Review security and recovery",
+          "paragraphs": [
+            "Identify identities that publish content, least-privilege permissions, origin access controls, logging, and the process for restoring a previous version. State how an incident is detected and who makes a rollback decision. Do not assume that enabling a managed service removes the customer’s configuration responsibilities."
+          ]
+        },
+        {
+          "heading": "Estimate with explicit assumptions",
+          "paragraphs": [
+            "List storage, requests, data transfer, DNS, domain registration, logs, and any backend resources that may be relevant. Use current official prices and account-specific eligibility before a real deployment. The project’s sample prices are invented teaching values and must never be represented as AWS rates."
+          ]
+        },
+        {
+          "heading": "Plan cleanup and review",
+          "paragraphs": [
+            "Document who can approve creation, how resources will be tagged or inventoried, and how retained data, backups, and domain settings will be reviewed after a test. A budget can alert but is not a hard cap. Identify uncertainties and costs that a simple estimate does not include."
+          ]
+        },
+        {
+          "heading": "Submit an offline artifact",
+          "paragraphs": [
+            "Write a one-page architecture decision record with a diagram, assumptions, risks, a recovery plan, and a cost worksheet. The downloadable local example adds up user-supplied illustrative values; it does not query AWS, create resources, or calculate a bill. A manual calculation is also acceptable.",
+            "The cost worksheet is a planning aid, not a complete bill. Record the units for every assumed quantity and rate, the source and date of any real price, and excluded items such as taxes or support where applicable. Recalculate when usage or pricing changes."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why must an estimate using sample prices be labeled as illustrative?",
+        "solution": "Actual costs depend on current service prices, Region, usage, account eligibility, and excluded charges. Invented values are for arithmetic practice, not an AWS bill."
+      },
+      "references": [
+        {
+          "label": "AWS: Well-Architected Framework",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+        },
+        {
+          "label": "AWS: pricing",
+          "url": "https://aws.amazon.com/pricing/"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-content-delivery-and-dns",
+      "courseId": "aws",
+      "title": "AWS Content Delivery and DNS",
+      "summary": "Explain DNS resolution, caching, origin access, and deployment updates.",
+      "objectives": [
+        "Trace DNS and edge delivery",
+        "Identify cache and origin considerations"
+      ],
+      "sections": [
+        {
+          "heading": "Resolve a name",
+          "paragraphs": [
+            "DNS maps a domain name to information that helps a client find the configured service. Amazon Route 53 provides DNS-related capabilities, but domain registration, hosted zones, records, and routing are distinct concerns. A domain can use another registrar or DNS provider depending on the chosen configuration."
+          ]
+        },
+        {
+          "heading": "Deliver through an edge",
+          "paragraphs": [
+            "A content delivery network can serve cached assets from locations closer to users and retrieve them from an origin when needed. Amazon CloudFront is one such service. Caching can improve delivery but introduces questions about freshness, cache keys, invalidation, and how errors are handled."
+          ]
+        },
+        {
+          "heading": "Protect the origin",
+          "paragraphs": [
+            "The origin might be an object store or an application server. Define whether it should be reachable only through the intended distribution and configure access according to current service guidance. Authentication to the application and authorization to read data remain separate from the existence of a CDN."
+          ]
+        },
+        {
+          "heading": "Plan updates and failures",
+          "paragraphs": [
+            "When content changes, decide how versioned asset names, cache-control headers, and any invalidations affect users. Test the actual deployed URL and a newly added route; a successful build or preview does not prove that production received the new version. Define a rollback and a way to identify the deployed release."
+          ]
+        },
+        {
+          "heading": "Include cost and ownership",
+          "paragraphs": [
+            "DNS queries, hosted zones, domain registration, CDN requests, transfer, and logging may have separate charges. Pricing and eligibility can change. Record who owns the domain and certificate, how renewal is handled, and how access to the DNS control plane is protected."
+          ]
+        },
+        {
+          "heading": "Practise tracing",
+          "paragraphs": [
+            "Starting with a browser, describe the DNS lookup, connection to the edge, cache hit or miss, and request to the origin. Then identify what could make a user see an old page. Use a diagram and sample headers rather than creating live AWS resources.",
+            "A stale page can result from several different stages: an old build, a deployment that did not run, a cached response, or a browser retaining assets. Check the deployed revision and response headers in order. Do not invalidate caches or change DNS before understanding which stage is actually outdated."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why might a preview show new content while the production domain stays old?",
+        "solution": "A preview and production can be separate deployments. Check which version reached production and then investigate cache behavior and headers rather than assuming a build updated the live site."
+      },
+      "references": [
+        {
+          "label": "AWS: CloudFront overview",
+          "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+        },
+        {
+          "label": "AWS: Route 53",
+          "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-containers-and-deployment-choices",
+      "courseId": "aws",
+      "title": "AWS Containers and Deployment Choices",
+      "summary": "Separate container images, orchestration, and compute management.",
+      "objectives": [
+        "Explain the role of a container image",
+        "Compare container orchestration choices"
+      ],
+      "sections": [
+        {
+          "heading": "Package an application",
+          "paragraphs": [
+            "A container image packages application files and dependencies according to a build definition. The image is a deployable artifact, not a complete operating model. Decide how it is built, scanned, stored, versioned, and promoted, and avoid including credentials or unrelated sensitive files in the image."
+          ]
+        },
+        {
+          "heading": "Schedule and operate",
+          "paragraphs": [
+            "An orchestrator handles concerns such as scheduling and maintaining desired workloads. Amazon ECS and Amazon EKS offer different models and interfaces; choose based on workload requirements, team skills, integrations, and operating responsibilities rather than assuming one is always simpler or cheaper."
+          ]
+        },
+        {
+          "heading": "Choose the compute layer",
+          "paragraphs": [
+            "AWS Fargate can provide serverless compute for supported container workloads, while other configurations may use customer-managed compute instances. The choice affects control, patching, capacity management, limits, and pricing. Serverless compute still requires application security, permissions, monitoring, and cost management."
+          ]
+        },
+        {
+          "heading": "Define deployment behavior",
+          "paragraphs": [
+            "A deployment should specify health checks, rollout strategy, configuration, secrets, logging, and rollback. Test how the system behaves when a new version fails to start or a dependency is unavailable. Keep image versions identifiable so a release can be traced and restored."
+          ]
+        },
+        {
+          "heading": "Review cost and cleanup",
+          "paragraphs": [
+            "Image storage, compute, load balancers, logs, data transfer, and networking can incur charges. A stopped task does not necessarily remove its registry images or other resources. Check current prices, quotas, and account eligibility, and document how an authorized experiment will be cleaned up."
+          ]
+        },
+        {
+          "heading": "Practise without deploying",
+          "paragraphs": [
+            "Sketch the path from source code to an image, registry, orchestrator, and running task. Label the identity allowed to publish and the system responsible for starting workloads. Compare that design with a static site that may not require containers at all.",
+            "A review should include what happens when an image is unavailable, a task fails a health check, or a rollout must be reversed. Identify which component owns each decision and which logs provide evidence. Choose the least complex approach that satisfies the actual requirements, and record the trade-offs for future review."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why is a container image not the same as a container orchestrator?",
+        "solution": "The image packages an application; an orchestrator schedules and manages running workloads. They address different parts of deployment."
+      },
+      "references": [
+        {
+          "label": "AWS: container services",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/containers.html"
+        },
+        {
+          "label": "AWS: Fargate",
+          "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-secrets-and-encryption-controls",
+      "courseId": "aws",
+      "title": "AWS Secrets and Encryption Controls",
+      "summary": "Separate secret storage, key management, transport, and authorization.",
+      "objectives": [
+        "Identify where secrets should be kept",
+        "Explain why encryption does not replace access control"
+      ],
+      "sections": [
+        {
+          "heading": "Identify sensitive values",
+          "paragraphs": [
+            "A secret might be a database password, API credential, or signing key. Do not embed secrets in source code, browser-delivered JavaScript, container images, logs, or public examples. Identify which component needs each secret, who can retrieve it, and how it will be rotated and revoked."
+          ]
+        },
+        {
+          "heading": "Use an appropriate secret store",
+          "paragraphs": [
+            "AWS Secrets Manager and Systems Manager Parameter Store provide different capabilities and pricing. Choose based on the actual requirements, use least-privilege permissions, and check current documentation. Storing a secret in a managed service does not help if broad permissions allow unintended access."
+          ]
+        },
+        {
+          "heading": "Separate keys and data",
+          "paragraphs": [
+            "AWS Key Management Service can manage cryptographic keys and control their use for supported operations. Encryption at rest and in transit address different exposure paths. Configuration, key policies, identity permissions, rotation requirements, and recovery need review; an encrypted resource can still be exposed to an authorized but unintended principal."
+          ]
+        },
+        {
+          "heading": "Protect transport and clients",
+          "paragraphs": [
+            "Use correctly configured secure transport for network connections, verify the intended endpoint, and avoid disabling certificate checks as a shortcut. A browser application is public to its users, so credentials that grant private access belong behind an appropriately protected server-side boundary."
+          ]
+        },
+        {
+          "heading": "Plan response and cost",
+          "paragraphs": [
+            "If a credential is exposed, follow the organization’s incident process: restrict or revoke it, investigate relevant activity, rotate affected credentials, and assess impact. Avoid displaying the secret during investigation. Key, secret, request, and logging costs vary; consult current pricing before provisioning."
+          ]
+        },
+        {
+          "heading": "Practise a review",
+          "paragraphs": [
+            "Draw a service that needs a database credential and identify the runtime identity, secret store, retrieval permission, network path, rotation owner, and audit trail. Use a placeholder rather than a real credential. This is a design exercise and requires no AWS account.",
+            "A secret lifecycle includes creation, authorized distribution, rotation, revocation, and removal. Review how applications recover if a secret rotates and how access is audited. Protect backups and logs too, since a copied credential can remain sensitive after the original application is removed."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why does encryption at rest not replace IAM authorization?",
+        "solution": "Encryption protects data under its configured conditions, while authorization controls who can use or access resources and keys. Both need appropriate configuration and review."
+      },
+      "references": [
+        {
+          "label": "AWS: Secrets Manager",
+          "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+        },
+        {
+          "label": "AWS: KMS concepts",
+          "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aws-cloud-incident-tabletop",
+      "courseId": "aws",
+      "title": "AWS Incident Response Tabletop",
+      "summary": "Practice detection, containment, recovery, and communication without changing resources.",
+      "objectives": [
+        "Describe an incident response sequence",
+        "Preserve evidence and coordinate recovery"
+      ],
+      "sections": [
+        {
+          "heading": "Prepare a scenario",
+          "paragraphs": [
+            "A tabletop exercise is a discussion of how a team would respond to a hypothetical event. Define the system, participants, severity, assumptions, and what evidence is available. Use synthetic identifiers and do not include real credentials or personal data in a shared exercise."
+          ]
+        },
+        {
+          "heading": "Detect and assess",
+          "paragraphs": [
+            "Start with the user impact and available signals: application errors, metrics, logs, and supported AWS audit events. Determine what is known, what is uncertain, and who is responsible for investigation. Avoid drawing a final conclusion from one alert or one metric alone."
+          ]
+        },
+        {
+          "heading": "Contain deliberately",
+          "paragraphs": [
+            "Containment should limit ongoing harm while considering service impact and evidence preservation. The exact action depends on the incident and authority: an authorized team might restrict a credential, isolate a resource, or pause a deployment. Do not make destructive changes merely because a generic checklist suggests them."
+          ]
+        },
+        {
+          "heading": "Recover and verify",
+          "paragraphs": [
+            "Use approved recovery or rollback procedures, validate service behavior, and monitor for recurrence. A backup is useful only if it can be restored and verified. Record the state of relevant resources and dependencies, and protect access to logs and other evidence."
+          ]
+        },
+        {
+          "heading": "Communicate and learn",
+          "paragraphs": [
+            "Name an incident lead and a communication path for affected users and stakeholders. Record decisions, timestamps, unresolved questions, and follow-up owners. After the exercise, review what worked and improve runbooks without assigning blame as a substitute for fixing the system."
+          ]
+        },
+        {
+          "heading": "Consider cost and safety",
+          "paragraphs": [
+            "An incident can create unexpected usage or retain billable resources. Include billing review and a controlled cleanup plan after evidence and retention requirements are understood. The tabletop is entirely offline; it does not ask learners to trigger real alerts, change IAM, or deploy resources.",
+            "At the end of the exercise, assign follow-up actions with owners and realistic deadlines. Separate immediate containment from longer-term prevention and verify that the proposed actions are authorized. A tabletop can expose gaps in communication and decision-making without touching a live account or incurring deployment charges."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What should a team do before deleting resources during an incident?",
+        "solution": "Assess authority, service impact, evidence and retention needs, and the containment plan. Use approved procedures and avoid destructive changes that could remove needed evidence."
+      },
+      "references": [
+        {
+          "label": "AWS: security incident response",
+          "url": "https://docs.aws.amazon.com/security-ir/latest/userguide/what-is-security-ir.html"
+        },
+        {
+          "label": "AWS: CloudTrail",
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+        }
+      ],
+      "status": "draft"
     }
   ]
 }

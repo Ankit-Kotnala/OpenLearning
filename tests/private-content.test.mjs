@@ -124,6 +124,35 @@ test('public courses and a reviewed private release build without publishing rev
     assert.ok(cppProject.includes('data-project-status="complete"'));
     assert.ok(cppProject.includes('/examples/cpp/text-index.cpp'));
     assert.ok(cppProject.includes('hello: 2'));
+    const awsCard = cards.find(([, title]) => title === 'AWS cloud foundations');
+    assert.equal(awsCard?.[2], 'complete', 'AWS is available in the catalogue');
+    const awsCourse = await readPage('paths/aws-cloud-foundations/index.html');
+    const awsList = awsCourse.match(/data-path-slug="aws-cloud-foundations"[^>]*data-lesson-slugs="([^"]+)"/);
+    assert.ok(awsList, 'AWS course exposes ordered progress');
+    const awsSlugs = awsList[1].split(',');
+    assert.equal(awsSlugs.length, 21);
+    assert.equal(new Set(awsSlugs).size, awsSlugs.length);
+    const awsTopicIds = new Set(publicTopics.filter(topic => topic.courseId === 'aws').map(topic => topic.id));
+    assert.equal(awsTopicIds.size, 20, 'all planned AWS topics are authored');
+    for (const [index, id] of awsSlugs.entries()) {
+      assert.ok(!awsTopicIds.has(id), `${id} is a distinct guided lesson`);
+      assert.ok(awsCourse.includes(`/learn/${id}/`), `AWS course links ${id}`);
+      const awsLesson = await readPage(`learn/${id}/index.html`);
+      assert.ok(awsLesson.includes(`data-lesson-slug="${id}"`));
+      assert.ok(awsLesson.includes('data-answer-choice='), `${id} needs a check`);
+      assert.ok(awsLesson.includes('data-show-hint='), `${id} needs hints`);
+      assert.ok(awsLesson.includes('data-toggle-solution'), `${id} needs a worked answer`);
+      assert.ok(awsLesson.includes('/practice/?subject=aws'));
+      assert.ok(awsLesson.includes('/topics/aws/'));
+      if (index < awsSlugs.length - 1) assert.ok(awsLesson.includes(`/learn/${awsSlugs[index + 1]}/`));
+      else assert.ok(awsLesson.includes('/projects/aws-architecture-review/'));
+    }
+    for (const id of awsTopicIds) assert.ok((await readPage(`topics/aws/${id}/index.html`)).includes('exercise'), `${id} has a rendered topic`);
+    assert.ok((await readPage('topics/aws/index.html')).includes('/paths/aws-cloud-foundations/'));
+    const awsProject = await readPage('projects/aws-architecture-review/index.html');
+    assert.ok(awsProject.includes('data-project-status="complete"'));
+    assert.ok(awsProject.includes('/examples/aws/estimate-cost.py'));
+    assert.ok(awsProject.includes('Illustrative total: 2.75'));
     const webCourse = await readPage('paths/build-your-first-web-app/index.html');
     const webList = webCourse.match(/data-path-slug="build-your-first-web-app"[^>]*data-lesson-slugs="([^"]+)"/);
     assert.ok(webList, 'web course exposes lessons for progress');
