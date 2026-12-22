@@ -59,6 +59,16 @@ test('practice questions retain distinct options, explanations, primary referenc
   }
 });
 
+test('AI practice covers both subjects with reviewed questions and explanations', async () => {
+  const { questions } = await loadLibrary();
+  for (const subject of ['machine-learning', 'generative-ai']) {
+    const items = questions.filter(question => question.courseId === subject);
+    assert.ok(items.length >= 40, `${subject} needs a substantial practice set`);
+    assert.ok(new Set(items.map(question => question.topic)).size >= 5, `${subject} should span multiple topics`);
+    assert.ok(items.every(question => question.explanation && question.references.length), `${subject} needs explanations and references`);
+  }
+});
+
 test('content mirror cleanup refuses to drop collections without explicit confirmation', () => {
   const env = { ...process.env };
   delete env.MONGODB_URI;
