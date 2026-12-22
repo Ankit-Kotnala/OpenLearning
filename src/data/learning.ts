@@ -55,7 +55,7 @@ const pythonLessonSlugs = [
 const javaLessonSlugs = topicDomains.find(domain => domain.id === "java")!.modules.flatMap(module => module.lessons.map(lesson => lesson.id));
 const aiLessonSlugs = [
   "what-ai-can-and-cannot-do", "ai-types-of-learning", "ai-define-the-problem", "ai-ml-task-types",
-  "ai-data-and-features", "ai-split-data", "ai-baselines-and-training", "ai-classification-metrics",
+  "ai-data-and-features", "ai-split-data", "ai-baselines-and-training", "ai-build-first-model", "ai-classification-metrics",
   "ai-bias-and-fairness", "ai-neural-networks", "ai-language-models-and-tokens", "ai-prompting-basics",
   "ai-checking-answers", "ai-structured-outputs", "ai-retrieval-and-citations", "ai-safety-and-tool-use",
   "ai-privacy-and-responsibility", "ai-evaluation-and-monitoring",
@@ -120,12 +120,12 @@ export const paths: LearningPath[] = [
     eyebrow: "Understand before you build",
     description: "Learn how machine learning and generative AI work, check their outputs, and evaluate a study assistant with a practical offline project.",
     level: "Beginner",
-    duration: `${aiLessonSlugs.length} lessons · about 6 hours`,
+    duration: `${aiLessonSlugs.length} lessons · about 6–7 hours`,
     category: "AI & machine learning",
     status: "complete",
     accent: "violet",
     skills: ["AI literacy", "Machine learning", "Generative AI", "Evaluation", "Responsible AI"],
-    outcomes: ["Explain training, prediction, data, and common machine-learning tasks", "Evaluate model predictions and check generated answers against evidence", "Design safer, privacy-aware AI workflows with meaningful human review", "Build an offline evaluation report and explain its limitations"],
+    outcomes: ["Train a small model and explain prediction, data, and machine-learning tasks", "Evaluate model predictions and check generated answers against evidence", "Design safer, privacy-aware AI workflows with meaningful human review", "Build an offline evaluation report and explain its limitations"],
     prerequisite: "No AI experience needed. The project uses Python 3; no AI account or paid API is required.",
     projectSlug: "ai-feature-map-preview",
     lessonSlugs: aiLessonSlugs,

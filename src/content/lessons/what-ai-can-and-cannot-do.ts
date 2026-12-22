@@ -24,7 +24,7 @@ const lesson: Lesson = {
     },
     {
       heading: "What you will build",
-      body: ["In this course you will explore data, machine learning, language models, prompting, evaluation, and responsible use. Each lesson includes a check and a short practice task.", "The final project evaluates a small set of human-reviewed study-assistant outcomes using an offline Python program. It does not require an AI account or paid API, and its tiny example is not proof of real-world accuracy."],
+      body: ["In this course you will explore data, machine learning, language models, prompting, evaluation, and responsible use. You will also run a small model locally. Each lesson includes a check and a short practice task.", "The final project evaluates a small set of human-reviewed study-assistant outcomes using an offline Python program. It does not require an AI account or paid API, and its tiny example is not proof of real-world accuracy."],
     },
   ],
   recap: ["An AI model is one part of a larger system.", "Check important outputs against evidence and keep a person responsible for consequential decisions."],

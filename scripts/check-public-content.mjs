@@ -61,12 +61,14 @@ const approvedAiRelease = {
   base: '557d58e7dea2747b94329d87280f656030ac87a2',
   files: {
     'content-library/question-expansions.json': '6bf0bc87d2492d9c0a517aba5150f4c8fce1b7c34dfafaafa94c7298ddd2d317',
-    'src/components/LessonExperience.astro': 'b427ceb3f502a288d104062fe0e57e1ce31bd793f0b6cce401c80538f76025f4',
-    'src/data/learning.ts': '28e01fcdc825b22117d5c59cdee43378797f77360be14197b3c1d5d9d5b9d82e',
-    'src/content/lessons/what-ai-can-and-cannot-do.ts': '53268f499e06c67d6455853fac1ec83cd77cdd0a2f98b65fd66c7abd43ed9fd4',
+    'src/components/LessonExperience.astro': '66a4e525e873db0f4d80f4ace933256393f0eb33c66d922011c77d6028dc68ff',
+    'src/data/learning.ts': 'af5d1cd06a94ad692db9ea38d24f2130faf1c4a4d4ab615d5ff05e4abb1550c4',
+    'src/content/lessons/what-ai-can-and-cannot-do.ts': '3bf8d70cb13dba78145562fa590198528d21f43cd6e8d442b85ea7d3d5e8f4a9',
     'public/examples/ai/evaluate-answers.py': 'fb0a6b8097e303c16e3bc10a5fa498832feab0e8b60d8a4269d47fefa45de49b',
+    'public/examples/ai/first-classifier.py': '466a791c0132dc140da391cb18f6e961c4891a2905efd06221ce03c23a899f1c',
     'src/content/lessons/ai-baselines-and-training.ts': '453bb72d53fc06dc1b81bcab095862764da9aea459b703f397f19b458f1ed1da',
     'src/content/lessons/ai-bias-and-fairness.ts': 'f10a04e8886988b4fc0f681e5a673272ffe3fc9db8361cc76ace4b4a8aebeb5e',
+    'src/content/lessons/ai-build-first-model.ts': 'b5e93fa1d8cbb7085bfd02db4f4cb099a3fc29b1af2a4ca72ca562f274edbb42',
     'src/content/lessons/ai-checking-answers.ts': 'f27d929f676ce8c59a7383c530815243656e75838dd9f0372d6ec2ffe58fe318',
     'src/content/lessons/ai-classification-metrics.ts': 'a560dd59cc40123453dc50b12773e8aef1fa74a9ca3089974d9cd933c1ef5688',
     'src/content/lessons/ai-data-and-features.ts': '22c65725d656b65914ebd1ff2bb00ee91e76319162e8db5a5944e0e581617e9a',
@@ -85,12 +87,12 @@ const approvedAiRelease = {
   },
   allowed: [
     ...[
-      'ai-baselines-and-training', 'ai-bias-and-fairness', 'ai-checking-answers',
-      'ai-classification-metrics', 'ai-data-and-features', 'ai-define-the-problem',
-      'ai-evaluation-and-monitoring', 'ai-language-models-and-tokens', 'ai-ml-task-types',
-      'ai-neural-networks', 'ai-privacy-and-responsibility', 'ai-prompting-basics',
-      'ai-retrieval-and-citations', 'ai-safety-and-tool-use', 'ai-split-data',
-      'ai-structured-outputs', 'ai-types-of-learning'
+      'ai-baselines-and-training', 'ai-bias-and-fairness', 'ai-build-first-model',
+      'ai-checking-answers', 'ai-classification-metrics', 'ai-data-and-features',
+      'ai-define-the-problem', 'ai-evaluation-and-monitoring', 'ai-language-models-and-tokens',
+      'ai-ml-task-types', 'ai-neural-networks', 'ai-privacy-and-responsibility',
+      'ai-prompting-basics', 'ai-retrieval-and-citations', 'ai-safety-and-tool-use',
+      'ai-split-data', 'ai-structured-outputs', 'ai-types-of-learning'
     ].map(id => `new public content file: src/content/lessons/${id}.ts`),
     'new public practice questions for machine-learning',
     'new public practice questions for generative-ai',

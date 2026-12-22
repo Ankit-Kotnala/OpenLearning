@@ -101,7 +101,7 @@ test('public courses and a reviewed private release build without publishing rev
     const aiList = aiCourse.match(/data-path-slug="ai-foundations-and-applications"[^>]*data-lesson-slugs="([^"]+)"/);
     assert.ok(aiList, 'AI course exposes ordered lessons for progress tracking');
     const aiSlugs = aiList[1].split(',');
-    assert.equal(aiSlugs.length, 18);
+    assert.equal(aiSlugs.length, 19);
     assert.equal(new Set(aiSlugs).size, aiSlugs.length);
     const aiAnswerPositions = new Set();
     for (const [index, id] of aiSlugs.entries()) {
@@ -121,6 +121,10 @@ test('public courses and a reviewed private release build without publishing rev
       else assert.ok(aiLesson.includes('/projects/ai-feature-map-preview/'), 'last AI lesson links to the project');
     }
     assert.equal(aiAnswerPositions.size, 3, 'correct answers vary across the available positions');
+    const modelLesson = await readPage('learn/ai-build-first-model/index.html');
+    assert.ok(modelLesson.includes('Model accuracy: 2/3'));
+    assert.ok(modelLesson.includes('Always-short baseline: 2/3'));
+    assert.ok(modelLesson.includes('/examples/ai/first-classifier.py'));
     const aiProject = await readPage('projects/ai-feature-map-preview/index.html');
     assert.ok(aiProject.includes('data-project-status="complete"'));
     assert.ok(aiProject.includes('Agreement: 60.0%'));

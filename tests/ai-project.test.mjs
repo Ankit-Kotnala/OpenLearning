@@ -55,3 +55,19 @@ test('offline AI evaluation runs the published sample and handles invalid inputs
     assert.equal(missing.stdout, '');
   } finally { await rm(temp, { recursive: true, force: true }); }
 });
+
+
+test('the first-model lesson runs the same code it publishes and matches its stated results', async () => {
+  const lessonSource = await readFile(join(root, 'src/content/lessons/ai-build-first-model.ts'), 'utf8');
+  const match = lessonSource.match(/const lesson: Lesson = (\{[\s\S]*\});\n\nexport default lesson;/);
+  assert.ok(match, 'lesson data is present');
+  const lesson = JSON.parse(match[1]);
+  const example = lesson.sections.find(section => section.code)?.code;
+  assert.ok(example, 'lesson includes an executable code example');
+  const programPath = join(root, 'public/examples/ai/first-classifier.py');
+  const programSource = await readFile(programPath, 'utf8');
+  assert.equal(programSource.trimEnd(), example.source, 'downloaded and displayed programs agree');
+  const result = spawnSync('python3', [programPath], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(), example.output);
+});
