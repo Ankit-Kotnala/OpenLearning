@@ -1,6 +1,8 @@
 name: Publish approved content to Cloudflare
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       content_revision:
@@ -49,12 +51,18 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Resolve the approved content revision
+        id: content_revision
+        env:
+          DISPATCH_CONTENT_REVISION: ${{ inputs.content_revision }}
+          APPROVED_CONTENT_REVISION: ${{ vars.PRIVATE_CONTENT_APPROVED_REVISION }}
+        run: node scripts/resolve-content-revision.mjs >> "$GITHUB_OUTPUT"
       # Install public dependencies before giving this job access to private content.
       - run: npm ci
       - name: Validate release settings and private repository visibility
         env:
           CONTENT_REPOSITORY: ${{ vars.PRIVATE_CONTENT_REPOSITORY }}
-          CONTENT_REVISION: ${{ inputs.content_revision }}
+          CONTENT_REVISION: ${{ steps.content_revision.outputs.revision }}
           DEPLOY_KEY_PRESENT: ${{ secrets.PRIVATE_CONTENT_DEPLOY_KEY != '' }}
         run: |
           set -euo pipefail
@@ -76,7 +84,7 @@ jobs:
           persist-credentials: false
       - name: Verify approved commit
         env:
-          CONTENT_REVISION: ${{ inputs.content_revision }}
+          CONTENT_REVISION: ${{ steps.content_revision.outputs.revision }}
         run: |
           set -euo pipefail
           [[ "$(git -C .private-content rev-parse HEAD)" == "$CONTENT_REVISION" ]] || { echo 'The reviewed SHA must match the private repository main branch.' >&2; exit 1; }
