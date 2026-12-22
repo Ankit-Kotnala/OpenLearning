@@ -3,7 +3,7 @@ import type { Lesson } from "../../data/learning";
 const lesson: Lesson = {
   slug: "python-variables-and-types",
   pathSlug: "python-and-data-foundations",
-  title: "Variables and data types",
+  title: "Variables and Data Types",
   duration: "15 min",
   summary:
     "Store values, inspect common types, and distinguish a number from text.",

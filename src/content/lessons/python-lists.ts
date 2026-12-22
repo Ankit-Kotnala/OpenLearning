@@ -3,7 +3,7 @@ import type { Lesson } from "../../data/learning";
 const lesson: Lesson = {
   slug: "python-lists",
   pathSlug: "python-and-data-foundations",
-  title: "Work with lists",
+  title: "Python Lists",
   duration: "16 min",
   summary: "Store an ordered collection, select items, and make safe changes.",
   objectives: [

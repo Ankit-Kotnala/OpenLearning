@@ -3,7 +3,7 @@ import type { Lesson } from "../../data/learning";
 const lesson: Lesson = {
   slug: "python-dictionaries",
   pathSlug: "python-and-data-foundations",
-  title: "Dictionaries and tuples",
+  title: "Dictionaries and Tuples",
   duration: "16 min",
   summary:
     "Describe a record with key-value pairs and group related values in tuples.",

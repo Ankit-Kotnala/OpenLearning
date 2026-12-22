@@ -61,7 +61,7 @@ async function filesBelow(dir) {
   return nested.flat();
 }
 
-test('a reviewed private release and Java course build without publishing review records', { timeout: 120000 }, async () => {
+test('public courses and a reviewed private release build without publishing review records', { timeout: 120000 }, async () => {
   const tmp = await mkdtemp(join(tmpdir(), 'ol-private-build-'));
   try {
     const release = join(tmp, 'release.json'), out = join(tmp, 'site');
@@ -95,6 +95,36 @@ test('a reviewed private release and Java course build without publishing review
     }
     assert.ok(menu.includes('Python and data foundations'));
     assert.ok(menu.includes('AI foundations &amp; applications'));
+    const pythonCard = cards.find(([, title]) => title === 'Python and data foundations');
+    assert.equal(pythonCard?.[2], 'complete', 'Python is available in the course catalogue');
+    const pythonCourse = await readPage('paths/python-and-data-foundations/index.html');
+    const pythonList = pythonCourse.match(/data-path-slug="python-and-data-foundations"[^>]*data-lesson-slugs="([^"]+)"/);
+    assert.ok(pythonList, 'Python course exposes its ordered lessons for progress tracking');
+    const pythonSlugs = pythonList[1].split(',');
+    assert.equal(new Set(pythonSlugs).size, pythonSlugs.length, 'Python lesson URLs are unique');
+    assert.ok(pythonSlugs.length >= 19, 'Python covers its foundations and project skills');
+    const pythonTopicIds = new Set(publicTopics.filter(topic => topic.courseId === 'python').map(topic => topic.id));
+    for (const id of pythonSlugs) {
+      assert.ok(!pythonTopicIds.has(id), `${id} should be a distinct guided lesson`);
+      assert.ok(pythonCourse.includes(`/learn/${id}/`), `Python course must link ${id}`);
+      const pythonLesson = await readPage(`learn/${id}/index.html`);
+      assert.ok(pythonLesson.includes(`data-lesson-slug="${id}"`), id);
+      assert.ok(pythonLesson.includes('/practice/?subject=python'), `Python practice link for ${id}`);
+    }
+    const firstPythonLesson = await readPage('learn/python-first-steps/index.html');
+    assert.ok(firstPythonLesson.includes('data-python-editor'), 'beginner lessons include the Python editor');
+    const csvLesson = await readPage('learn/python-reading-csv/index.html');
+    assert.ok(csvLesson.includes('data-python-editor'));
+    assert.ok(csvLesson.includes('/topics/python/'));
+    assert.ok(csvLesson.includes('/edit/main/src/content/lessons/python-reading-csv.ts'));
+    assert.ok(pythonCourse.includes('/projects/data-story-preview/'));
+    const pythonProject = await readPage('projects/data-story-preview/index.html');
+    assert.ok(pythonProject.includes('data-project-status="complete"'));
+    assert.ok(pythonProject.includes('How to build it'));
+    assert.ok(pythonProject.includes('Valid days: 4'));
+    assert.ok(pythonProject.includes('/examples/python/reading-log.py'));
+    assert.ok((await readPage('topics/python/python-names-values-and-types/index.html')).includes('Python Variables and Data Types'));
+    assert.ok((await readPage('topics/java/java-classes-and-constructors/index.html')).includes('Java Classes and Constructors'));
     const javaCourse = await readPage('paths/java-programming-foundations/index.html');
     const javaLessons = curriculum.find(course => course.id === 'java').modules.flatMap(module => module.lessons);
     for (const { id } of javaLessons) {

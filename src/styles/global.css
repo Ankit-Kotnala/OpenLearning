@@ -402,6 +402,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .project-brief { padding: 21px; background: #fff; border: 1px solid var(--line); }
 .project-brief h2 { margin: 16px 0 7px; font-size: 16px; font-weight: 670; }
 .project-brief > p { color: var(--muted); font-size: 13px; line-height: 1.7; }
+.project-steps { display: grid; gap: 12px; margin: 12px 0 20px; padding-left: 1.4rem; }
+.project-steps li { color: #394a59; line-height: 1.6; }
+.project-steps p { margin: 3px 0 0; color: #596b80; font-size: .9375rem; }
+.project-solution { margin: 18px 0; color: #394a59; line-height: 1.6; }
+.project-solution summary { cursor: pointer; font-weight: 650; }
+.project-solution p { margin: 8px 0; color: #596b80; }
 .checklist { display: grid; gap: 0; padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--line); }
 .checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0; border-bottom: 1px solid #edeef0; color: #4a525b; font-size: 12px; }
 .checklist li.is-preview { color: #7c898d; }

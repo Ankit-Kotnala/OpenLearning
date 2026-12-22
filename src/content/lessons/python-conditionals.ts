@@ -3,7 +3,7 @@ import type { Lesson } from "../../data/learning";
 const lesson: Lesson = {
   slug: "python-conditionals",
   pathSlug: "python-and-data-foundations",
-  title: "Decisions with conditionals",
+  title: "If Statements and Conditions",
   duration: "15 min",
   summary: "Compare values and choose a branch with if, elif, and else.",
   objectives: [

@@ -12,7 +12,7 @@ The current subject records come from `content-library/curriculum.json` through 
 
 A topic explains one bounded concept and can be understood without reading another topic first. A topic may contain internal article sections, examples, practice, a recap, and references. These sections organize one note; they are not nested topics or a sequence of chapters.
 
-Examples include **Names, values, and types** within Python, **Collections** within Java, and **Identity and access** within AWS. Keep adjacent concepts connected with optional related-topic links. Never label these links “next lesson” or imply that learners must follow them in order.
+Examples include **Python Variables and Data Types**, **Choosing Java Collections**, and **Identity and access** within AWS. Keep adjacent concepts connected with optional related-topic links. Never label these links “next lesson” or imply that learners must follow them in order.
 
 Only authored notes in `content-library/lesson-drafts.json` are linked as readable topics. Curriculum concepts without an authored explanation remain visible as **In development** on their subject page and do not open an empty or outline-only note. The catalog adapter in `src/data/catalog.ts` exports these notes as `topicProducts` and checks that each has explanation sections, a practice prompt, and a worked answer.
 

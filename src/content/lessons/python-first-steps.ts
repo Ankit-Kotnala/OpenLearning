@@ -3,7 +3,7 @@ import type { Lesson } from "../../data/learning";
 const lesson: Lesson = {
   slug: "python-first-steps",
   pathSlug: "python-and-data-foundations",
-  title: "Meet Python",
+  title: "Introduction to Python",
   duration: "12 min",
   summary:
     "Read your first Python program and see how instructions, values, and names work together.",

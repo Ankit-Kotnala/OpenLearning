@@ -20,6 +20,7 @@ const nextLesson = next ? pathLessons.find(item => item.slug === next) : undefin
 const sectionParagraphs = lesson.sections.map(section => Array.isArray(section.body) ? section.body : [section.body]);
 const paragraphStarts = sectionParagraphs.map((_, index) => sectionParagraphs.slice(0, index).reduce((sum, paragraphs) => sum + paragraphs.length, 0));
 const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotatePythonParagraphs(sectionParagraphs.flat()) : [];
+const usePythonEditor = path.slug === 'python-and-data-foundations';
 ---
 
 <div class="shell lesson-shell" data-reading-workspace>
@@ -82,11 +83,11 @@ const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotat
           <div class="check-submit"><button class="button button-dark button-small" type="button" data-check-answer disabled>Check answer</button><span>Try first; feedback appears after you check.</span></div>
           <div class="feedback" data-answer-result role="status" hidden></div>
         </section>}
-        {lesson.exercise && <section id="lesson-practice" class:list={['exercise-card', { 'python-practice': path.slug === 'python-and-data-foundations' }]} aria-labelledby="lesson-practice-heading">
+        {lesson.exercise && <section id="lesson-practice" class:list={['exercise-card', { 'python-practice': usePythonEditor }]} aria-labelledby="lesson-practice-heading">
           <div class="check-title">Practice</div>
           <h2 id="lesson-practice-heading">Try it yourself</h2><p class="practice-prompt">{lesson.exercise.prompt}</p>
           {path.slug === "java-programming-foundations" && <p>Use a local JDK to run complete programs; some examples are fragments that need surrounding code. This answer box is for notes and does not run or check code.</p>}
-          {path.slug === 'python-and-data-foundations' ? <div class="practice-editor" data-python-editor data-lesson-id={lesson.slug} data-python-check={lesson.slug === 'python-variables-and-types' ? 'book-output' : undefined}>
+          {usePythonEditor ? <div class="practice-editor" data-python-editor data-lesson-id={lesson.slug} data-python-check={lesson.slug === 'python-variables-and-types' ? 'book-output' : undefined}>
             <div class="practice-editor-frame"><div class="practice-editor-heading"><label for="lesson-practice-answer"><span aria-hidden="true">●</span> Python</label><span>main.py</span></div>
               <textarea id="lesson-practice-answer" class="exercise-answer practice-code" data-python-source rows="7" placeholder="# Write your code here" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
               <div class="practice-editor-footer"><button type="button" class="button button-dark" data-python-run><span aria-hidden="true">▶</span> Run code</button><button type="button" class="button button-outline" data-python-stop hidden>Stop</button><span class="practice-shortcut">Ctrl/⌘ + Enter to run</span></div>
@@ -94,7 +95,7 @@ const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotat
             <div class="practice-console"><div class="practice-console-heading"><strong>Output</strong><span data-python-status role="status" aria-live="polite">Ready to run</span></div><div class="practice-output" data-python-output-wrap><pre data-python-output aria-live="polite">Run your code to see the result here.</pre></div></div>
             <div class="practice-celebration" data-python-celebration hidden role="status"><span aria-hidden="true">🎉</span><span>Nice work! Your output includes your title and page count.</span><span class="practice-confetti" aria-hidden="true">{Array.from({length: 48}, (_, index) => <i style={`left:${2 + ((index * 37) % 96)}%;animation-delay:${(index % 12) * 65}ms;--drift:${(index % 5 - 2) * 24}px`} />)}</span></div>
             <details class="practice-input"><summary>Program input <span>for input()</span></summary><label for="lesson-practice-input">One response per line</label><textarea id="lesson-practice-input" data-python-input rows="3" spellcheck="false"></textarea></details>
-            <p class="practice-editor-note">Runs in your browser. Files reset after each run.</p>
+            <p class="practice-editor-note">Runs in your browser and needs an internet connection. Files reset after each run; use a local Python installation for persistent files and command-line work.</p>
           </div> : <><label class="exercise-answer-label" for="lesson-practice-answer">Your answer</label><textarea id="lesson-practice-answer" class="exercise-answer" rows="5" placeholder="Write your answer here" spellcheck="false"></textarea></>}
           <div class="hint-actions">{lesson.exercise.hints.map((hint, hintIndex) => <button type="button" class="hint-button" data-show-hint={hintIndex} data-hint-text={hint}>Show hint {hintIndex + 1}</button>)}<button type="button" class="solution-toggle" data-toggle-solution aria-expanded="false" aria-controls="lesson-practice-solution">Reveal an example answer</button></div>
           <div class="hint-response" data-hint-result role="status" hidden></div>
@@ -102,6 +103,7 @@ const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotat
         </section>}
         {lesson.recap && <section id="lesson-recap" class="lesson-section"><h2>Remember</h2><ul class="study-note-list">{lesson.recap.map(item => <li>{item}</li>)}</ul></section>}
         {path.slug === "java-programming-foundations" && <p><a href={siteUrl(`/topics/java/${lesson.slug}/`)}>Read this as a standalone Java topic</a> · <a href={siteUrl("/practice/?subject=java")}>Explore practice questions</a></p>}
+        {path.slug === "python-and-data-foundations" && <p><a href={siteUrl("/topics/python/")}>Explore Python topics</a> · <a href={siteUrl("/practice/?subject=python")}>Explore Python practice questions</a></p>}
         <div class="lesson-actions">
           {previous ? <a href={siteUrl(`/learn/${previous}/`)} class="button button-outline">Previous lesson</a> : <a href={siteUrl(`/paths/${path.slug}/`)} class="button button-outline">Course overview</a>}
           <button class="button button-dark" type="button" data-complete-lesson>Mark lesson complete</button>

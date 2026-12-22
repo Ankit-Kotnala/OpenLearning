@@ -3,7 +3,7 @@ import type { Lesson } from "../../data/learning";
 const lesson: Lesson = {
   slug: "python-files",
   pathSlug: "python-and-data-foundations",
-  title: "Read and write files",
+  title: "Reading and Writing Files",
   duration: "16 min",
   summary:
     "Work with text files using with, explicit encoding, and careful error handling.",

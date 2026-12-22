@@ -24,7 +24,7 @@
           "lessons": [
             {
               "id": "python-run-your-first-program",
-              "title": "Run your first program",
+              "title": "Running Your First Python Program",
               "objectives": [
                 "Distinguish a Python file, interpreter, and terminal command"
               ],
@@ -36,7 +36,7 @@
             },
             {
               "id": "python-names-values-and-types",
-              "title": "Names, values, and types",
+              "title": "Python Variables and Data Types",
               "objectives": [
                 "Recognize strings, numbers, booleans, and assignment"
               ],
@@ -48,7 +48,7 @@
             },
             {
               "id": "python-strings-and-user-input",
-              "title": "Strings and user input",
+              "title": "Python Strings and User Input",
               "objectives": [
                 "Transform text and convert user input deliberately"
               ],
@@ -60,7 +60,7 @@
             },
             {
               "id": "python-decisions-and-comparisons",
-              "title": "Decisions and comparisons",
+              "title": "Python If Statements and Comparisons",
               "objectives": [
                 "Trace if, elif, and else at boundary values"
               ],
@@ -79,7 +79,7 @@
           "lessons": [
             {
               "id": "python-loops-and-accumulation",
-              "title": "Loops and accumulation",
+              "title": "Python Loops and Counters",
               "objectives": [
                 "Trace for and while loops and explain loop termination"
               ],
@@ -91,7 +91,7 @@
             },
             {
               "id": "python-functions-and-return-values",
-              "title": "Functions and return values",
+              "title": "Python Functions and Return Values",
               "objectives": [
                 "Separate function inputs, returned results, and printed output"
               ],
@@ -103,7 +103,7 @@
             },
             {
               "id": "python-lists-tuples-and-dictionaries",
-              "title": "Lists, tuples, and dictionaries",
+              "title": "Python Lists, Tuples and Dictionaries",
               "objectives": [
                 "Choose collections according to ordering, mutability, and lookup needs"
               ],
@@ -115,7 +115,7 @@
             },
             {
               "id": "python-sets-and-comprehensions",
-              "title": "Sets and comprehensions",
+              "title": "Python Sets and Comprehensions",
               "objectives": [
                 "Use uniqueness and transformations without obscuring intent"
               ],
@@ -134,7 +134,7 @@
           "lessons": [
             {
               "id": "python-exceptions-and-tracebacks",
-              "title": "Exceptions and tracebacks",
+              "title": "Python Errors and Exceptions",
               "objectives": [
                 "Read a traceback and handle a specific expected failure"
               ],
@@ -146,7 +146,7 @@
             },
             {
               "id": "python-files-and-context-managers",
-              "title": "Files and context managers",
+              "title": "Reading and Writing Files in Python",
               "objectives": [
                 "Use explicit encodings and explain read, append, and write modes"
               ],
@@ -158,7 +158,7 @@
             },
             {
               "id": "python-modules-and-environments",
-              "title": "Modules and environments",
+              "title": "Python Modules and Virtual Environments",
               "objectives": [
                 "Distinguish standard-library imports and third-party dependencies"
               ],
@@ -170,7 +170,7 @@
             },
             {
               "id": "python-tests-and-debugging",
-              "title": "Tests and debugging",
+              "title": "Testing and Debugging Python",
               "objectives": [
                 "Choose normal, empty, invalid, and boundary examples"
               ],
@@ -189,7 +189,7 @@
           "lessons": [
             {
               "id": "python-classes-and-data-models",
-              "title": "Classes and data models",
+              "title": "Python Classes and Objects",
               "objectives": [
                 "Represent state and behavior with a small class"
               ],
@@ -201,7 +201,7 @@
             },
             {
               "id": "python-csv-and-json-data",
-              "title": "CSV and JSON data",
+              "title": "Working with CSV and JSON in Python",
               "objectives": [
                 "Read structured records and validate expected fields"
               ],
@@ -213,7 +213,7 @@
             },
             {
               "id": "python-command-line-tools",
-              "title": "Command-line tools",
+              "title": "Python Command-Line Programs",
               "objectives": [
                 "Separate argument parsing from application logic"
               ],
@@ -225,7 +225,7 @@
             },
             {
               "id": "python-mini-project-data-summary",
-              "title": "Mini project: data summary",
+              "title": "Python Project: Data Summary",
               "objectives": [
                 "Combine functions, collections, files, and tests in one program"
               ],
@@ -245,7 +245,7 @@
           "lessons": [
             {
               "id": "python-type-hints-and-readable-contracts",
-              "title": "Type hints and readable contracts",
+              "title": "Python Type Hints",
               "objectives": [
                 "Explain what type annotations document and what they do not enforce automatically"
               ],
@@ -257,7 +257,7 @@
             },
             {
               "id": "python-iterators-and-generators",
-              "title": "Iterators and generators",
+              "title": "Python Iterators and Generators",
               "objectives": [
                 "Explain lazy iteration and one-pass consumption"
               ],
@@ -269,7 +269,7 @@
             },
             {
               "id": "python-packaging-and-documentation",
-              "title": "Packaging and documentation",
+              "title": "Packaging and Documenting Python Projects",
               "objectives": [
                 "Describe a reproducible project environment and usage instructions"
               ],
@@ -287,7 +287,7 @@
           "lessons": [
             {
               "id": "python-generators-and-iteration",
-              "title": "Generators and iteration",
+              "title": "How Python Generators Work",
               "objectives": [
                 "Explain lazy iteration and when a generator’s body executes"
               ],
@@ -307,7 +307,7 @@
           "lessons": [
             {
               "id": "python-function-arguments-and-decorators",
-              "title": "Function arguments and decorators",
+              "title": "Python Function Arguments and Decorators",
               "objectives": [
                 "Use Python’s calling conventions and understand how wrappers change behavior."
               ],
@@ -319,7 +319,7 @@
             },
             {
               "id": "python-pattern-matching",
-              "title": "Pattern matching",
+              "title": "Python Match and Case Statements",
               "objectives": [
                 "Recognize structural matching and avoid confusing captures with comparisons."
               ],
@@ -331,7 +331,7 @@
             },
             {
               "id": "python-object-protocols",
-              "title": "Objects, inheritance, and protocols",
+              "title": "Python Objects, Inheritance and Special Methods",
               "objectives": [
                 "Use composition, inheritance, and Python’s object protocols deliberately."
               ],
@@ -343,7 +343,7 @@
             },
             {
               "id": "python-bytes-and-regular-expressions",
-              "title": "Bytes, Unicode, and regular expressions",
+              "title": "Python Text, Bytes and Regular Expressions",
               "objectives": [
                 "Work with text boundaries and use regular expressions with care."
               ],
@@ -355,7 +355,7 @@
             },
             {
               "id": "python-sqlite-transactions",
-              "title": "SQLite and transactions",
+              "title": "Using SQLite Databases in Python",
               "objectives": [
                 "Store structured records safely using parameters and transaction boundaries."
               ],
@@ -367,7 +367,7 @@
             },
             {
               "id": "python-http-and-security",
-              "title": "HTTP, networking, and security",
+              "title": "Python HTTP Requests and URL Safety",
               "objectives": [
                 "Use external services while setting explicit trust and failure boundaries."
               ],
@@ -379,7 +379,7 @@
             },
             {
               "id": "python-concurrency-and-async",
-              "title": "Concurrency and async",
+              "title": "Python Threads and Async",
               "objectives": [
                 "Choose threads, processes, or async I/O and manage cancellation and shared state."
               ],
@@ -391,7 +391,7 @@
             },
             {
               "id": "python-version-compatibility",
-              "title": "Python versions and modern features",
+              "title": "Python Versions and Compatibility",
               "objectives": [
                 "Choose a supported interpreter and assess version-specific features before adoption."
               ],
@@ -403,7 +403,7 @@
             },
             {
               "id": "python-dates-numbers-and-randomness",
-              "title": "Dates, precision, and randomness",
+              "title": "Python Dates, Decimals and Random Numbers",
               "objectives": [
                 "Choose appropriate representations for time, decimal values, and randomness."
               ],
@@ -415,7 +415,7 @@
             },
             {
               "id": "python-logging-and-performance",
-              "title": "Logging, profiling, and maintenance",
+              "title": "Python Logging and Performance",
               "objectives": [
                 "Diagnose programs safely and measure a real performance question."
               ],
@@ -427,7 +427,7 @@
             },
             {
               "id": "python-sorting-and-collections-toolkit",
-              "title": "Sorting and the collections toolkit",
+              "title": "Python Sorting and Collection Tools",
               "objectives": [
                 "Choose sorting keys and collection types for practical data transformations."
               ],
@@ -439,7 +439,7 @@
             },
             {
               "id": "python-exception-chaining-and-groups",
-              "title": "Exception chaining and groups",
+              "title": "Python Exception Causes and Groups",
               "objectives": [
                 "Add useful failure context while preserving original causes."
               ],
@@ -451,7 +451,7 @@
             },
             {
               "id": "python-custom-context-managers",
-              "title": "Custom context managers",
+              "title": "Creating Python Context Managers",
               "objectives": [
                 "Manage resource lifetime with contextmanager and predictable cleanup."
               ],
@@ -463,7 +463,7 @@
             },
             {
               "id": "python-typing-protocols-and-generics",
-              "title": "Type protocols and generics",
+              "title": "Python Type Hints: Protocols and Generics",
               "objectives": [
                 "Describe reusable interfaces while keeping runtime validation explicit."
               ],
@@ -475,7 +475,7 @@
             },
             {
               "id": "python-testing-mocks-and-fixtures",
-              "title": "Testing with fixtures and mocks",
+              "title": "Python Testing: Mocks and Fixtures",
               "objectives": [
                 "Test application boundaries without relying on real external services."
               ],
@@ -511,7 +511,7 @@
           "lessons": [
             {
               "id": "java-jdk-compilation-and-execution",
-              "title": "JDK, compilation, and execution",
+              "title": "How to Run a Java Program",
               "objectives": [
                 "Distinguish source code, bytecode, and the JVM"
               ],
@@ -523,7 +523,7 @@
             },
             {
               "id": "java-variables-and-primitive-types",
-              "title": "Variables and primitive types",
+              "title": "Java Variables and Data Types",
               "objectives": [
                 "Choose types and identify conversions that can lose information"
               ],
@@ -535,7 +535,7 @@
             },
             {
               "id": "java-control-flow-and-methods",
-              "title": "Control flow and methods",
+              "title": "Java If Statements, Loops and Methods",
               "objectives": [
                 "Trace branches, loops, parameters, and return values"
               ],
@@ -547,7 +547,7 @@
             },
             {
               "id": "java-arrays-and-strings",
-              "title": "Arrays and strings",
+              "title": "Java Arrays and Strings",
               "objectives": [
                 "Distinguish array indexing and immutable String values"
               ],
@@ -566,7 +566,7 @@
           "lessons": [
             {
               "id": "java-classes-and-constructors",
-              "title": "Classes and constructors",
+              "title": "Java Classes and Constructors",
               "objectives": [
                 "Initialize valid object state through a constructor"
               ],
@@ -578,7 +578,7 @@
             },
             {
               "id": "java-encapsulation-and-validation",
-              "title": "Encapsulation and validation",
+              "title": "Java Private Fields and Encapsulation",
               "objectives": [
                 "Keep invariants inside the object that owns its state"
               ],
@@ -590,7 +590,7 @@
             },
             {
               "id": "java-interfaces-and-polymorphism",
-              "title": "Interfaces and polymorphism",
+              "title": "Java Interfaces and Polymorphism",
               "objectives": [
                 "Program against a contract with multiple implementations"
               ],
@@ -602,7 +602,7 @@
             },
             {
               "id": "java-inheritance-and-composition",
-              "title": "Inheritance and composition",
+              "title": "Java Inheritance and Composition",
               "objectives": [
                 "Evaluate reuse through delegation before extending a class"
               ],
@@ -621,7 +621,7 @@
           "lessons": [
             {
               "id": "java-lists-sets-and-maps",
-              "title": "Lists, sets, and maps",
+              "title": "Java Lists, Sets and Maps",
               "objectives": [
                 "Select a collection according to duplicates, order, and key lookup"
               ],
@@ -633,7 +633,7 @@
             },
             {
               "id": "java-generics-and-type-safety",
-              "title": "Generics and type safety",
+              "title": "Java Generics",
               "objectives": [
                 "Explain type parameters and avoid unchecked raw collections"
               ],
@@ -652,7 +652,7 @@
           "lessons": [
             {
               "id": "java-exceptions-and-resource-handling",
-              "title": "Exceptions and resource handling",
+              "title": "Java Exceptions and Resource Handling",
               "objectives": [
                 "Distinguish expected failures and use try-with-resources"
               ],
@@ -664,7 +664,7 @@
             },
             {
               "id": "java-streams-and-lambdas",
-              "title": "Streams and lambdas",
+              "title": "Java Streams and Lambda Expressions",
               "objectives": [
                 "Read a stream pipeline and compare it with a loop"
               ],
@@ -683,7 +683,7 @@
           "lessons": [
             {
               "id": "java-packages-and-project-structure",
-              "title": "Packages and project structure",
+              "title": "Java Packages and Project Structure",
               "objectives": [
                 "Organize code into coherent packages with clear dependencies"
               ],
@@ -695,7 +695,7 @@
             },
             {
               "id": "java-testing-and-debugging",
-              "title": "Testing and debugging",
+              "title": "Testing and Debugging Java",
               "objectives": [
                 "Design deterministic tests around behavior and edge cases"
               ],
@@ -707,7 +707,7 @@
             },
             {
               "id": "java-concurrency-foundations",
-              "title": "Concurrency foundations",
+              "title": "Java Threads and Concurrency",
               "objectives": [
                 "Distinguish shared state, tasks, and synchronization needs"
               ],
@@ -727,7 +727,7 @@
           "lessons": [
             {
               "id": "java-records-and-immutable-data",
-              "title": "Records and immutable data",
+              "title": "Java Records and Immutable Data",
               "objectives": [
                 "Describe value-oriented data carriers and the limits of shallow immutability"
               ],
@@ -739,7 +739,7 @@
             },
             {
               "id": "java-database-access-with-jdbc",
-              "title": "Database access with JDBC",
+              "title": "Connecting Java to a Database (JDBC)",
               "objectives": [
                 "Separate parameterized SQL, connection lifetime, and transaction boundaries"
               ],
@@ -751,7 +751,7 @@
             },
             {
               "id": "java-jvm-observation",
-              "title": "JVM observation",
+              "title": "Monitoring the Java Virtual Machine (JVM)",
               "objectives": [
                 "Distinguish heap use, garbage collection, threads, and application latency"
               ],
@@ -769,7 +769,7 @@
           "lessons": [
             {
               "id": "java-collections-and-contracts",
-              "title": "Collections and contracts",
+              "title": "Choosing Java Collections",
               "objectives": [
                 "Choose collection behavior by ordering, equality, mutability, and operation needs"
               ],
@@ -788,7 +788,7 @@
           "lessons": [
             {
               "id": "java-files-and-text-io",
-              "title": "Files and text I/O",
+              "title": "Reading and Writing Files in Java",
               "objectives": [
                 "Read and write text safely with paths, character sets, and bounded resource use."
               ],
@@ -800,7 +800,7 @@
             },
             {
               "id": "java-date-time-and-zones",
-              "title": "Dates, times, and time zones",
+              "title": "Java Dates, Times and Time Zones",
               "objectives": [
                 "Choose appropriate java.time types and handle calendar changes explicitly."
               ],
@@ -812,7 +812,7 @@
             },
             {
               "id": "java-enums-and-switch",
-              "title": "Enums and switch expressions",
+              "title": "Java Enums and Switch",
               "objectives": [
                 "Model a closed set of named choices and handle each case."
               ],
@@ -824,7 +824,7 @@
             },
             {
               "id": "java-equality-and-hashing",
-              "title": "Equality, hashing, and ordering",
+              "title": "Java Equality, Hashing and Sorting",
               "objectives": [
                 "Understand value equality and the contracts used by Java collections."
               ],
@@ -836,7 +836,7 @@
             },
             {
               "id": "java-http-client",
-              "title": "HTTP clients and service boundaries",
+              "title": "Making HTTP Requests in Java",
               "objectives": [
                 "Send an HTTP request and reason about response status, timeouts, and untrusted data."
               ],
@@ -848,7 +848,7 @@
             },
             {
               "id": "java-build-tools-and-dependencies",
-              "title": "Build tools and dependency management",
+              "title": "Java Build Tools and Dependencies",
               "objectives": [
                 "Explain repeatable Java builds, dependency scopes, and version selection."
               ],
@@ -860,7 +860,7 @@
             },
             {
               "id": "java-decimal-precision",
-              "title": "Decimal arithmetic and precision",
+              "title": "Java Decimal Numbers and BigDecimal",
               "objectives": [
                 "Represent money and decimal rounding with an explicit policy."
               ],
@@ -872,7 +872,7 @@
             },
             {
               "id": "java-regular-expressions",
-              "title": "Regular expressions and text validation",
+              "title": "Java Regular Expressions",
               "objectives": [
                 "Match structured text deliberately and distinguish search from full validation."
               ],
@@ -884,7 +884,7 @@
             },
             {
               "id": "java-optional-and-null",
-              "title": "Optional, null, and absence",
+              "title": "Handling Null with Java Optional",
               "objectives": [
                 "Model an absent result and avoid confusing absence with an error."
               ],
@@ -896,7 +896,7 @@
             },
             {
               "id": "java-executors-and-futures",
-              "title": "Executors and futures",
+              "title": "Java Thread Pools, Executors and Futures",
               "objectives": [
                 "Coordinate background tasks, shutdown, results, and interruption."
               ],
@@ -908,7 +908,7 @@
             },
             {
               "id": "java-modules-and-annotations",
-              "title": "Modules and annotations",
+              "title": "Java Modules and Annotations",
               "objectives": [
                 "Describe Java modules and use annotations without assuming they change runtime behavior."
               ],
@@ -920,7 +920,7 @@
             },
             {
               "id": "java-mini-project-library-tracker",
-              "title": "Mini project: library tracker",
+              "title": "Java Project: Library Tracker",
               "objectives": [
                 "Combine classes, collections, persistence, and tests"
               ],
