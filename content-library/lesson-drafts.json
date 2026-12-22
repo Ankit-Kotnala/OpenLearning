@@ -6763,6 +6763,1159 @@
         }
       ],
       "status": "draft"
+    },
+    {
+      "id": "cpp-compilation-and-a-first-program",
+      "courseId": "cpp",
+      "title": "How to Compile and Run C++",
+      "summary": "Follow a C++ program from source file to executable.",
+      "objectives": [
+        "Explain compilation and linking",
+        "Compile and run a C++17 program"
+      ],
+      "sections": [
+        {
+          "heading": "Start with source code",
+          "paragraphs": [
+            "A C++ program begins as one or more source files containing declarations and definitions. A source file is ordinary text; editing it does not run the program. In a hosted program, execution begins at main. Include the standard headers needed for the names you use, and write code that makes inputs, outputs, and errors clear."
+          ]
+        },
+        {
+          "heading": "Compile a first program",
+          "paragraphs": [
+            "Save the example as hello.cpp. With a suitable compiler, run c++ -std=c++17 -Wall -Wextra -Wpedantic hello.cpp -o hello, then run ./hello on a Unix-like system. On Windows the executable and invocation depend on the selected toolchain. Check the compiler installation and its documentation instead of assuming every environment provides the same command."
+          ],
+          "code": {
+            "language": "cpp",
+            "label": "Complete C++17 example",
+            "source": "#include <iostream>\n\nint main() {\n    std::cout << \"Hello, C++!\\n\";\n}\n",
+            "output": "Hello, C++!"
+          }
+        },
+        {
+          "heading": "Understand the stages",
+          "paragraphs": [
+            "The preprocessor handles directives such as includes. Compilation translates a translation unit and can report syntax or type errors. Linking combines the resulting object code with required definitions to form an executable. A missing definition may therefore produce a linker error even when each source file compiled successfully."
+          ]
+        },
+        {
+          "heading": "Read diagnostics",
+          "paragraphs": [
+            "Start with the first diagnostic and its file and line, then inspect nearby code. A missing semicolon or mismatched brace can produce several later messages. Warnings deserve investigation but are not always errors unless the build treats them as such. Correct one cause, rebuild, and check whether the remaining messages still apply."
+          ]
+        },
+        {
+          "heading": "Separate build and run failures",
+          "paragraphs": [
+            "A compiler not found error usually means the toolchain is missing or unavailable on the command path. A syntax error is reported while compiling; a missing symbol can occur at link time. A program that builds can still produce an incorrect result or fail at runtime, so test behavior after a successful build."
+          ]
+        },
+        {
+          "heading": "Practise a repeatable workflow",
+          "paragraphs": [
+            "Create a small project folder, save a source file, compile with a stated language standard, and record the exact command and result. Change the printed message and predict the output before running it again. Keep source and generated executables distinct, and avoid assuming a program is correct merely because it compiled."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Classify a missing compiler command, an undeclared variable, and a missing linked definition.",
+        "solution": "A missing command is a toolchain or PATH problem; an undeclared variable is a compilation error; a missing definition commonly produces a linker error."
+      },
+      "references": [
+        {
+          "label": "cppreference: C++ language",
+          "url": "https://en.cppreference.com/w/cpp/language.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cpp-types-and-initialization",
+      "courseId": "cpp",
+      "title": "C++ Types and Initialization",
+      "summary": "Use explicit initialization and understand common numeric conversions.",
+      "objectives": [
+        "Initialize variables deliberately",
+        "Explain integer division and narrowing"
+      ],
+      "sections": [
+        {
+          "heading": "A type describes a value",
+          "paragraphs": [
+            "A type determines the operations and representation rules available for an object. Common built-in types include bool, integer types, and floating-point types. Choose a type that represents the domain and its range; an unsigned type is not a substitute for validating an external number. Standard library types such as std::string own more complex values."
+          ]
+        },
+        {
+          "heading": "Initialize objects",
+          "paragraphs": [
+            "Give a variable an initial value when it is created. Braced initialization can reject narrowing conversions in many contexts, making a potentially lossy conversion visible at compile time. It is not a guarantee against every possible arithmetic or range error. A clear initialization is easier to reason about than reading an uninitialized value."
+          ]
+        },
+        {
+          "heading": "Watch the operand types",
+          "paragraphs": [
+            "When both operands are integers, division produces an integer quotient and discards the fractional part. Convert deliberately before division when a fractional result is intended. The example converts pages to double, so the result is 2.5 rather than 2. A cast should communicate a justified conversion, not simply silence a diagnostic."
+          ],
+          "code": {
+            "language": "cpp",
+            "label": "Complete C++17 example",
+            "source": "#include <iostream>\n\nint main() {\n    int pages{10};\n    double average = static_cast<double>(pages) / 4;\n    std::cout << average << \"\\n\";\n}\n",
+            "output": "2.5"
+          }
+        },
+        {
+          "heading": "Understand range and precision",
+          "paragraphs": [
+            "Integer types have finite ranges, while floating-point values generally approximate many decimal fractions. Signed integer overflow has undefined behavior; do not rely on it wrapping. For a quantity such as money, decide on an appropriate representation and rounding policy rather than assuming ordinary binary floating point is exact."
+          ]
+        },
+        {
+          "heading": "Use auto with context",
+          "paragraphs": [
+            "auto asks the compiler to deduce a type from an initializer. It can reduce repetition when the type is clear from the surrounding code, but readers still need to understand the resulting value, reference, and const properties. Inspect the deduced type when those details affect lifetime, mutation, or overload selection."
+          ]
+        },
+        {
+          "heading": "Check boundaries",
+          "paragraphs": [
+            "Test zero, negative values when allowed, large values, and divisors before using arithmetic. A conversion from a wider or floating-point type to a narrower integer can lose information; validate that a value is in range before conversion. State the expected unit and behavior for invalid inputs in the function or data contract."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What do 9 / 2 and 9.0 / 2 produce, and why?",
+        "solution": "9 / 2 is integer division and produces 4. The expression 9.0 / 2 uses floating-point arithmetic and produces 4.5."
+      },
+      "references": [
+        {
+          "label": "cppreference: initialization",
+          "url": "https://en.cppreference.com/w/cpp/language/initialization.html"
+        },
+        {
+          "label": "cppreference: arithmetic operators",
+          "url": "https://en.cppreference.com/w/cpp/language/operator_arithmetic.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cpp-control-flow-and-functions",
+      "courseId": "cpp",
+      "title": "C++ Conditions, Loops and Functions",
+      "summary": "Trace control flow and write functions with explicit boundaries.",
+      "objectives": [
+        "Trace conditions and loops",
+        "Write a function that returns a result"
+      ],
+      "sections": [
+        {
+          "heading": "Choose a path",
+          "paragraphs": [
+            "An if statement selects a branch based on a condition. A switch can choose among suitable discrete values. Write conditions that communicate the intended rule and consider both the true and false cases. Avoid reading from a variable before it has a valid value or assuming input was successfully parsed without checking the stream."
+          ]
+        },
+        {
+          "heading": "Repeat with a clear boundary",
+          "paragraphs": [
+            "A loop repeats while its condition permits. Decide whether an endpoint is included, and check what happens when the range is empty. An off-by-one error can omit a value or access beyond a container. Prefer a range-based loop when processing every element and no index is needed."
+          ]
+        },
+        {
+          "heading": "Put a task in a function",
+          "paragraphs": [
+            "A function has a name, parameters, a return type, and a body. A useful contract states which inputs are valid and what the caller can expect. The example sums the integers from one through the given limit. For zero the loop does not run, so the result is zero."
+          ],
+          "code": {
+            "language": "cpp",
+            "label": "Complete C++17 example",
+            "source": "#include <iostream>\n\nint sum_to(int limit) {\n    int total{0};\n    for (int value{1}; value <= limit; ++value) total += value;\n    return total;\n}\n\nint main() {\n    std::cout << sum_to(3) << \"\\n\";\n}\n",
+            "output": "6"
+          }
+        },
+        {
+          "heading": "Return versus print",
+          "paragraphs": [
+            "Returning a value lets the caller decide how to display, combine, or test it. Printing inside a function can be appropriate for an explicit output responsibility, but it is not the same as returning a result. Separate calculation from presentation where that makes the behavior easier to reuse and test."
+          ]
+        },
+        {
+          "heading": "Consider invalid inputs",
+          "paragraphs": [
+            "The small example is intended for modest nonnegative limits; production code should state and enforce appropriate bounds. A very large limit can exceed the range of int, and signed overflow is undefined. Decide whether invalid inputs should be rejected, represented by a result type, or handled in another documented way."
+          ]
+        },
+        {
+          "heading": "Test several paths",
+          "paragraphs": [
+            "Test an empty range, a single iteration, and a normal multi-iteration case. Check boundary and invalid inputs according to the contract. Trace each loop variable and accumulated result by hand before running the code. A successful compilation cannot establish that the condition or endpoint matches the requirement.",
+            "If a function returns a computed total, compare the returned value with an independently calculated expectation. Tests for negative limits should follow the documented contract instead of assuming the behavior of a loop happens to define a useful answer."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What does sum_to return for limits 0 and 3?",
+        "solution": "The loop runs zero times for 0 and returns 0. For 3 it adds 1, 2, and 3 and returns 6."
+      },
+      "references": [
+        {
+          "label": "cppreference: statements",
+          "url": "https://en.cppreference.com/w/cpp/language/statements.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cpp-strings-and-vectors",
+      "courseId": "cpp",
+      "title": "C++ Strings and Vectors",
+      "summary": "Use standard containers for owned text and variable-size sequences.",
+      "objectives": [
+        "Create and inspect strings and vectors",
+        "Avoid out-of-range access"
+      ],
+      "sections": [
+        {
+          "heading": "Prefer standard owners",
+          "paragraphs": [
+            "std::string manages a sequence of characters and std::vector manages a dynamic sequence of elements. These types own their storage and release it when the object is destroyed. They are useful defaults for many programs, but their exact operations and performance characteristics should be chosen for the task rather than assumed."
+          ]
+        },
+        {
+          "heading": "Create and extend a vector",
+          "paragraphs": [
+            "A vector stores elements contiguously and tracks its size. Initialize it with values or add elements with push_back. Indexing starts at zero, so valid positions are less than size. The example adds one value and prints the size and first element. It does not index an empty vector."
+          ],
+          "code": {
+            "language": "cpp",
+            "label": "Complete C++17 example",
+            "source": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> values{3, 6};\n    values.push_back(9);\n    std::cout << values.size() << \" \" << values.at(0) << \"\\n\";\n}\n",
+            "output": "3 3"
+          }
+        },
+        {
+          "heading": "Check access",
+          "paragraphs": [
+            "operator[] does not perform a required bounds check; using an invalid index is undefined behavior. at checks the index and throws std::out_of_range for an invalid position. Choose an approach consistent with the contract and validate input before access. Do not confuse a vector’s size with its capacity."
+          ]
+        },
+        {
+          "heading": "Understand text boundaries",
+          "paragraphs": [
+            "A string is a sequence of char values, not necessarily a sequence of whole human characters. UTF-8 characters can use multiple bytes, and ordinary indexing can split an encoded character. State whether a task handles ASCII bytes or requires Unicode-aware text processing; do not claim that size always counts visible characters."
+          ]
+        },
+        {
+          "heading": "Watch invalidation",
+          "paragraphs": [
+            "Growing a vector can reallocate its storage and invalidate references, pointers, and iterators to elements. Other operations have specific invalidation rules. Avoid retaining borrowed access across an operation that may invalidate it, or re-establish the access afterward. Consult the relevant container documentation for the operation being used."
+          ]
+        },
+        {
+          "heading": "Test useful edges",
+          "paragraphs": [
+            "Test an empty string or vector, a single element, and a larger sequence. Confirm behavior for a missing or invalid index and for text outside a small ASCII example when the product claims to support it. Return or store owned values when the caller needs data beyond the lifetime of a temporary object.",
+            "For example, a user-entered index should be checked against the current size before accessing an element. If the container can change between obtaining and using that index, review that change as part of the same operation."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "A vector has three elements. Which indexes are valid, and what happens if at(3) is called?",
+        "solution": "The valid indexes are 0, 1, and 2. at(3) throws std::out_of_range; unchecked operator[] with that index has undefined behavior."
+      },
+      "references": [
+        {
+          "label": "cppreference: vector",
+          "url": "https://en.cppreference.com/w/cpp/container/vector.html"
+        },
+        {
+          "label": "cppreference: basic_string",
+          "url": "https://en.cppreference.com/w/cpp/string/basic_string.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cpp-iterators-and-range-loops",
+      "courseId": "cpp",
+      "title": "C++ Iterators and Range-Based Loops",
+      "summary": "Traverse sequences and understand iterator boundaries and invalidation.",
+      "objectives": [
+        "Explain a half-open range",
+        "Recognize invalidated iterators"
+      ],
+      "sections": [
+        {
+          "heading": "An iterator identifies a position",
+          "paragraphs": [
+            "An iterator is an abstraction for navigating elements in a range. Different iterator categories support different operations, so do not assume every iterator can be advanced or compared like a random-access vector iterator. Algorithms state the requirements of the iterators they accept; the container and operation determine what remains valid."
+          ]
+        },
+        {
+          "heading": "Use half-open ranges",
+          "paragraphs": [
+            "A common C++ range is [begin, end): begin identifies the first element and end is a sentinel position after the last element. The end iterator is not an element and must not be dereferenced. The same representation works for an empty range, where begin equals end."
+          ]
+        },
+        {
+          "heading": "Read a range-based loop",
+          "paragraphs": [
+            "A range-based for loop is a concise way to visit elements. Use const auto& when inspecting existing elements without an intended copy, or auto& when mutation is intended and valid. Use a value when an independent copy is desired. The example sums the three integer elements."
+          ],
+          "code": {
+            "language": "cpp",
+            "label": "Complete C++17 example",
+            "source": "#include <iostream>\n#include <vector>\n\nint main() {\n    const std::vector<int> values{1, 2, 3};\n    int total{0};\n    for (const auto& value : values) total += value;\n    std::cout << total << \"\\n\";\n}\n",
+            "output": "6"
+          }
+        },
+        {
+          "heading": "Do not use invalidated positions",
+          "paragraphs": [
+            "Changing a container while holding an iterator or reference can invalidate it. For example, vector growth that reallocates storage invalidates existing iterators and references. Erase operations have their own rules. A range-based loop also uses iterators internally, so adding to the same vector during that loop needs careful redesign."
+          ]
+        },
+        {
+          "heading": "Choose a safe modification strategy",
+          "paragraphs": [
+            "When removing elements, use an operation and loop pattern documented for the selected container. Sometimes it is clearer to build a new result, use a suitable standard algorithm, or use the iterator returned by erase where the API provides one. Do not increment or dereference an invalid iterator."
+          ]
+        },
+        {
+          "heading": "Test boundaries",
+          "paragraphs": [
+            "Check an empty container, one element, repeated values, and changes at the first and last positions. For a computed range verify that begin and end belong to the appropriate sequence. Sanitizers can reveal some invalid accesses, but correct reasoning about lifetime and the container contract remains necessary.",
+            "An iterator can remain syntactically available after the operation that invalidated it, which makes this class of error easy to miss in review. Reacquire it from the current container when its validity is no longer guaranteed."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why is dereferencing end() invalid for a vector?",
+        "solution": "end() identifies the position after the final element, not an element. An empty vector has begin() equal to end(), so neither can be dereferenced."
+      },
+      "references": [
+        {
+          "label": "cppreference: iterators",
+          "url": "https://en.cppreference.com/w/cpp/iterator.html"
+        },
+        {
+          "label": "cppreference: vector invalidation",
+          "url": "https://en.cppreference.com/w/cpp/container/vector.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cpp-algorithms-and-lambdas",
+      "courseId": "cpp",
+      "title": "C++ Algorithms and Lambda Functions",
+      "summary": "Apply standard algorithms to ranges with clear predicates.",
+      "objectives": [
+        "Use a standard algorithm on a range",
+        "Describe a lambda capture"
+      ],
+      "sections": [
+        {
+          "heading": "Express an operation",
+          "paragraphs": [
+            "The standard library provides algorithms for tasks such as searching, counting, sorting, and transforming. They operate on ranges described by iterators and have documented requirements. Using an appropriate algorithm can make the intent clearer than a hand-written loop, but the caller is still responsible for providing a valid range."
+          ]
+        },
+        {
+          "heading": "Write a predicate",
+          "paragraphs": [
+            "A predicate is a callable that answers a condition. A lambda creates a function object and can accept parameters and return a result. The example uses count_if with a predicate that selects values greater than two. The output is two because 3 and 4 satisfy the condition."
+          ],
+          "code": {
+            "language": "cpp",
+            "label": "Complete C++17 example",
+            "source": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    const std::vector<int> values{1, 3, 4};\n    auto count = std::count_if(values.begin(), values.end(),\n        [](int value) { return value > 2; });\n    std::cout << count << \"\\n\";\n}\n",
+            "output": "2"
+          }
+        },
+        {
+          "heading": "Understand captures",
+          "paragraphs": [
+            "A lambda may capture surrounding variables by value or by reference. A reference capture does not keep an object alive, so it is unsafe if the lambda outlives that object. Choose captures deliberately and consider whether the callable is invoked immediately, stored for later, or executed on another thread."
+          ]
+        },
+        {
+          "heading": "Respect algorithm contracts",
+          "paragraphs": [
+            "Some algorithms modify their input; others only inspect it or write to an output range. Sorting requires a comparison that satisfies the documented ordering requirements. Verify that destination capacity, iterator category, and lifetime meet the algorithm’s needs. A concise expression does not remove these obligations."
+          ]
+        },
+        {
+          "heading": "Separate work and effects",
+          "paragraphs": [
+            "A small predicate that only examines its input is easier to reason about and test. If a lambda changes shared state or performs I/O, make that behavior explicit and consider ordering and synchronization requirements. Avoid depending on unspecified evaluation details when a simpler design would communicate the result."
+          ]
+        },
+        {
+          "heading": "Test examples and boundaries",
+          "paragraphs": [
+            "Try an empty range, no matches, all matches, and repeated elements. For a threshold captured from outside the lambda, test the boundary value itself. Compare the observed output with a hand-calculated result. Document whether an operation changes the original range or returns a new value.",
+            "A lambda stored beyond the current scope deserves a separate lifetime review. Capturing a value can be appropriate for independent data, while a reference capture requires a guarantee that the referenced object remains alive."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "How many elements in [1, 3, 4] satisfy value > 2?",
+        "solution": "Two: 3 and 4. The value 1 does not satisfy the predicate."
+      },
+      "references": [
+        {
+          "label": "cppreference: algorithms",
+          "url": "https://en.cppreference.com/w/cpp/algorithm.html"
+        },
+        {
+          "label": "cppreference: lambdas",
+          "url": "https://en.cppreference.com/w/cpp/language/lambda.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cpp-associative-containers",
+      "courseId": "cpp",
+      "title": "C++ Maps and Sets",
+      "summary": "Choose ordered or unordered associative containers based on the task.",
+      "objectives": [
+        "Use a map for key-value counts",
+        "Compare ordered and unordered containers"
+      ],
+      "sections": [
+        {
+          "heading": "Represent keys and values",
+          "paragraphs": [
+            "An associative container organizes elements by keys. std::map associates unique keys with values and maintains an ordering defined by its comparator. std::set stores unique keys. These are useful when ordered traversal or key-based lookup matches the problem, but the ordering and equality assumptions must be appropriate."
+          ]
+        },
+        {
+          "heading": "Count with a map",
+          "paragraphs": [
+            "A map can hold a count for each word. operator[] inserts a value-initialized mapped value when the key is absent, so incrementing a missing integer count begins from zero. This insertion is useful for counting but may be surprising when the caller only wanted to inspect the map."
+          ],
+          "code": {
+            "language": "cpp",
+            "label": "Complete C++17 example",
+            "source": "#include <iostream>\n#include <map>\n#include <string>\n\nint main() {\n    std::map<std::string, int> counts;\n    ++counts[\"cat\"];\n    ++counts[\"cat\"];\n    std::cout << counts.at(\"cat\") << \"\\n\";\n}\n",
+            "output": "2"
+          }
+        },
+        {
+          "heading": "Inspect without accidental insertion",
+          "paragraphs": [
+            "find can check whether a key exists without inserting it. at returns a reference to an existing mapped value and throws if the key is absent. Choose based on whether absence is expected, and make sure an iterator is not equal to end before dereferencing it. Document whether a lookup changes the container."
+          ]
+        },
+        {
+          "heading": "Compare ordering and hashing",
+          "paragraphs": [
+            "std::unordered_map organizes keys using a hash function and equality rather than maintaining sorted order. Its average lookup behavior can be useful, but iteration order is not a sorted output contract and performance depends on the data and implementation. Equal keys must be treated consistently by the hash and equality functions."
+          ]
+        },
+        {
+          "heading": "Mind key contracts and lifetime",
+          "paragraphs": [
+            "An ordered map depends on its comparator meeting the required ordering contract. Do not change the parts of a key used for ordering or hashing while it is stored in a way that breaks the container’s invariants. Read the invalidation rules for the specific operation and container before keeping iterators across modifications."
+          ]
+        },
+        {
+          "heading": "Test the data and output",
+          "paragraphs": [
+            "Test a missing key, repeated keys, an empty collection, and any normalization policy such as case handling. If a report promises alphabetical output, use an ordered strategy or explicitly sort the result; do not rely on unordered iteration. Check whether the meaning of equality matches the user’s expectations.",
+            "For user-visible reports, choose and test case normalization separately from the container. A map will apply its comparator to the actual keys it receives; it will not infer that two differently cased words should be combined."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What counts result from adding cat, dog, and cat to an initially empty map?",
+        "solution": "The map has cat mapped to 2 and dog mapped to 1. An ordered map traverses keys according to its comparator."
+      },
+      "references": [
+        {
+          "label": "cppreference: map",
+          "url": "https://en.cppreference.com/w/cpp/container/map.html"
+        },
+        {
+          "label": "cppreference: unordered_map",
+          "url": "https://en.cppreference.com/w/cpp/container/unordered_map.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cpp-smart-pointers",
+      "courseId": "cpp",
+      "title": "C++ Smart Pointers and Ownership",
+      "summary": "Choose an appropriate owner and understand non-owning access.",
+      "objectives": [
+        "Explain unique ownership",
+        "Recognize shared ownership cycles"
+      ],
+      "sections": [
+        {
+          "heading": "Start with values",
+          "paragraphs": [
+            "Before allocating dynamically, consider whether an ordinary value or a standard container already expresses the required lifetime. A vector of values can own its elements without a separate allocation per item in user code. A pointer is useful when a design requires indirection or a separately managed lifetime, not as a default for every object."
+          ]
+        },
+        {
+          "heading": "Express one owner",
+          "paragraphs": [
+            "std::unique_ptr represents exclusive ownership of an object it manages. Its destructor releases that object using its configured deleter. It is movable but not copyable, so ownership can be transferred explicitly. std::make_unique is a convenient way to construct an object with a unique owner in modern C++."
+          ]
+        },
+        {
+          "heading": "Use a scoped owner",
+          "paragraphs": [
+            "The example creates a unique owner and accesses the owned integer. When owner leaves scope, its destructor releases the managed object. The code does not call delete manually. A raw pointer obtained with get is non-owning and must not be used after the owned object is destroyed."
+          ],
+          "code": {
+            "language": "cpp",
+            "label": "Complete C++17 example",
+            "source": "#include <iostream>\n#include <memory>\n\nint main() {\n    auto owner = std::make_unique<int>(7);\n    std::cout << *owner << \"\\n\";\n}\n",
+            "output": "7"
+          }
+        },
+        {
+          "heading": "Understand shared ownership",
+          "paragraphs": [
+            "std::shared_ptr can represent genuinely shared ownership, with the object released after the last owning shared pointer is destroyed. It adds a control block and coordination costs. Two objects that each own the other through shared_ptr can form a cycle that keeps both alive; a weak_ptr can represent a non-owning relationship where appropriate."
+          ]
+        },
+        {
+          "heading": "Borrow without pretending to own",
+          "paragraphs": [
+            "A reference or raw pointer can express temporary non-owning access when its contract and lifetime are clear. A pointer can also represent absence, depending on the API. Neither automatically keeps the target alive. Avoid constructing separate owning smart pointers from the same raw allocation, which can cause double deletion."
+          ]
+        },
+        {
+          "heading": "Review the ownership graph",
+          "paragraphs": [
+            "Draw which object owns each resource and which code merely observes it. Test scope exit, early returns, and exception paths, and consider whether a callback can outlive a captured reference. Prefer the simplest ownership model that meets the requirement; shared ownership is not a remedy for an unspecified lifetime.",
+            "Be explicit when handing a pointer to another function: state whether it may be null, whether it may be retained, and which object keeps the target alive. A smart pointer is useful only when its ownership contract matches that relationship."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "When is unique_ptr a better fit than shared_ptr?",
+        "solution": "Use unique_ptr when exactly one owner is responsible for the dynamic object and ownership can be transferred explicitly. Shared ownership needs a genuine shared-lifetime requirement."
+      },
+      "references": [
+        {
+          "label": "cppreference: unique_ptr",
+          "url": "https://en.cppreference.com/w/cpp/memory/unique_ptr.html"
+        },
+        {
+          "label": "C++ Core Guidelines: resources",
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-resource"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cpp-classes-and-invariants",
+      "courseId": "cpp",
+      "title": "C++ Classes and Invariants",
+      "summary": "Design a class that keeps its state valid through construction and operations.",
+      "objectives": [
+        "Define an invariant",
+        "Keep invalid changes out of object state"
+      ],
+      "sections": [
+        {
+          "heading": "Define responsibility",
+          "paragraphs": [
+            "A class groups state and operations around a responsibility. An invariant is a condition that should hold for valid observable states, such as a counter remaining within a permitted range. Write the rule before implementing methods; it guides construction, validation, and tests. Public operations should preserve it."
+          ]
+        },
+        {
+          "heading": "Control access",
+          "paragraphs": [
+            "Private data prevents callers from changing implementation details directly. Public methods expose the intended operations and can validate inputs. Access control alone does not guarantee correctness: the class implementation must still check its own transitions and document any preconditions or failure behavior."
+          ]
+        },
+        {
+          "heading": "Build a small counter",
+          "paragraphs": [
+            "This example starts at zero and refuses to increment beyond its fixed limit. The return value tells the caller whether the operation succeeded. The example deliberately uses a small constant limit so the behavior and expected output are easy to inspect."
+          ],
+          "code": {
+            "language": "cpp",
+            "label": "Complete C++17 example",
+            "source": "#include <iostream>\n\nclass Counter {\n    int value_{0};\npublic:\n    bool increment() {\n        if (value_ == 2) return false;\n        ++value_;\n        return true;\n    }\n    int value() const { return value_; }\n};\n\nint main() {\n    Counter counter;\n    counter.increment();\n    counter.increment();\n    std::cout << counter.increment() << \" \" << counter.value() << \"\\n\";\n}\n",
+            "output": "0 2"
+          }
+        },
+        {
+          "heading": "Construct valid objects",
+          "paragraphs": [
+            "A constructor can establish required fields and reject invalid inputs according to a documented policy. Member initialization occurs before the constructor body and follows declaration order. Standard owning members can manage their own resources, often avoiding a custom destructor and making the rule of zero practical."
+          ]
+        },
+        {
+          "heading": "Choose an error contract",
+          "paragraphs": [
+            "A method may report failure through a return value, an exception, or another explicit result type depending on the interface. Avoid silently leaving half-applied changes when validation fails. If an operation can fail midway, define what state remains valid and test it as well as the success path."
+          ]
+        },
+        {
+          "heading": "Test transitions",
+          "paragraphs": [
+            "Test construction, ordinary operations, boundaries, repeated rejected operations, and any recovery path. For the counter, verify the third increment fails and the value remains two. Tests should inspect public behavior instead of depending on unrelated private representation. Explain the invariant in names and documentation.",
+            "A rejected operation should have a visible result that the caller can handle. For more complex objects, test a sequence of operations as well as isolated calls, since a broken invariant can emerge only after state has changed several times."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What happens after three increment attempts in the example?",
+        "solution": "The first two succeed and the third returns false. The value remains 2, preserving the limit."
+      },
+      "references": [
+        {
+          "label": "C++ Core Guidelines: class invariants",
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-class"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cpp-copy-and-move-semantics",
+      "courseId": "cpp",
+      "title": "C++ Copy and Move Semantics",
+      "summary": "Reason about copies, moves, and resource-owning values.",
+      "objectives": [
+        "Distinguish a copy from a move",
+        "Explain the rule of zero"
+      ],
+      "sections": [
+        {
+          "heading": "Understand value semantics",
+          "paragraphs": [
+            "Copying an ordinary value usually creates another object with its own state, according to that type’s copy operations. For a vector of integers, copying the vector copies its elements, so later changes to one vector do not alter the other. For a vector of pointers, the pointed-to relationships need separate analysis."
+          ]
+        },
+        {
+          "heading": "Observe a copy",
+          "paragraphs": [
+            "The example copies a vector and then changes the original. The copy retains its original first element. This is a property of the involved vector and integer values; do not generalize it to every type containing handles or references."
+          ],
+          "code": {
+            "language": "cpp",
+            "label": "Complete C++17 example",
+            "source": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> original{1, 2};\n    auto copy = original;\n    original[0] = 9;\n    std::cout << original[0] << \" \" << copy[0] << \"\\n\";\n}\n",
+            "output": "9 1"
+          }
+        },
+        {
+          "heading": "Understand moving",
+          "paragraphs": [
+            "A move operation can transfer resources from one object to another when the type supports it. std::move is a cast that permits move-aware overload resolution; it does not itself move bytes or guarantee that every subsequent operation moves. The actual behavior depends on the type and selected operation."
+          ]
+        },
+        {
+          "heading": "Treat moved-from objects carefully",
+          "paragraphs": [
+            "A moved-from standard library object is generally valid but has an unspecified state unless a more specific contract applies. It may be destroyed or assigned a new value; use other operations only when their preconditions hold. Do not assume a moved-from string or vector must be empty."
+          ]
+        },
+        {
+          "heading": "Prefer the rule of zero",
+          "paragraphs": [
+            "When a class owns resources through appropriate standard members, compiler-generated copy, move, and destruction operations may be suitable. This is the rule-of-zero approach. If the class defines special member functions, review the full set and the ownership contract carefully rather than implementing only one operation in isolation."
+          ]
+        },
+        {
+          "heading": "Test observable behavior",
+          "paragraphs": [
+            "Test copies and assignments using the public interface, including self-assignment where relevant. For move-aware designs, check the destination and only make claims about the source that the type’s contract permits. Avoid premature assumptions that moving is always faster or that copying is always wrong.",
+            "When a class contains a shared handle, copying the handle may share an underlying object rather than duplicate it. Document the intended semantics and avoid assuming that a copied wrapper always provides independent ownership of every reachable resource."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "After copying a vector of integers, does changing the original element change the copy?",
+        "solution": "No. The copied vector owns its own integer elements. The conclusion can differ when the elements themselves are pointers or shared handles."
+      },
+      "references": [
+        {
+          "label": "cppreference: move constructor",
+          "url": "https://en.cppreference.com/w/cpp/language/move_constructor.html"
+        },
+        {
+          "label": "C++ Core Guidelines: default operations",
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Rc-zero"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cpp-errors-and-exceptions",
+      "courseId": "cpp",
+      "title": "C++ Error Handling and Exceptions",
+      "summary": "Choose explicit error contracts and use scoped resources on failure paths.",
+      "objectives": [
+        "Distinguish an error result from an exception",
+        "Explain cleanup during stack unwinding"
+      ],
+      "sections": [
+        {
+          "heading": "Name the failure",
+          "paragraphs": [
+            "A function can encounter invalid input, a missing file, allocation failure, or another condition that prevents its intended result. Describe which failures are expected and how the caller can observe them. A returned status, optional result, or exception can be appropriate in different interfaces; consistency and documented behavior matter."
+          ]
+        },
+        {
+          "heading": "Check operations that report status",
+          "paragraphs": [
+            "Streams can indicate failure and should be checked after an open or read. An empty file is not necessarily the same as a failed open. Validate values before using them as indexes or divisors. Do not treat undefined behavior, such as out-of-bounds unchecked access, as an error handling strategy."
+          ]
+        },
+        {
+          "heading": "Catch an exception at a useful boundary",
+          "paragraphs": [
+            "The example throws for a negative value and catches the matching standard exception in main. A real program should add enough context for the caller or user to act, without exposing private data. Catch exceptions where the program can recover or translate them meaningfully."
+          ],
+          "code": {
+            "language": "cpp",
+            "label": "Complete C++17 example",
+            "source": "#include <iostream>\n#include <stdexcept>\n\nint checked(int value) {\n    if (value < 0) throw std::invalid_argument(\"negative value\");\n    return value;\n}\nint main() {\n    try {\n        std::cout << checked(-1) << \"\\n\";\n    } catch (const std::invalid_argument&) {\n        std::cout << \"Invalid input\\n\";\n    }\n}\n",
+            "output": "Invalid input"
+          }
+        },
+        {
+          "heading": "Use RAII for cleanup",
+          "paragraphs": [
+            "During ordinary exception stack unwinding, destructors for fully constructed automatic objects are called as their scopes are exited. Standard owning types therefore help clean up resources on both normal and exceptional paths. Some termination paths do not perform ordinary unwinding, so do not promise that every abrupt termination runs all cleanup."
+          ]
+        },
+        {
+          "heading": "Preserve valid state",
+          "paragraphs": [
+            "Decide what an operation promises if it fails. A useful design may leave an object unchanged or at least maintain its invariants, depending on the documented guarantee. Catch by reference when appropriate to avoid unnecessary copying and slicing, and avoid swallowing an error that the caller needs to know about."
+          ]
+        },
+        {
+          "heading": "Test failure paths",
+          "paragraphs": [
+            "Test a missing file, malformed input, boundary values, and an operation that fails after acquiring a resource. Check the returned status or error message and the remaining state. Use compiler warnings and sanitizers as aids; they do not replace a specified error contract and tests.",
+            "A useful error message distinguishes a missing file from a valid empty file without revealing unrelated sensitive information. Keep error reporting consistent with the function contract so that callers can decide whether to retry, stop, or ask for corrected input."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What does the example print when checked receives -1?",
+        "solution": "It throws std::invalid_argument, which the matching catch block handles, and prints Invalid input."
+      },
+      "references": [
+        {
+          "label": "cppreference: exceptions",
+          "url": "https://en.cppreference.com/w/cpp/language/exceptions.html"
+        },
+        {
+          "label": "C++ Core Guidelines: errors",
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-errors"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cpp-templates-and-generic-code",
+      "courseId": "cpp",
+      "title": "C++ Templates and Generic Functions",
+      "summary": "Write a small generic function and state its type requirements.",
+      "objectives": [
+        "Explain template instantiation",
+        "Identify operations required by a generic function"
+      ],
+      "sections": [
+        {
+          "heading": "Generalize a useful operation",
+          "paragraphs": [
+            "A function template describes a family of functions parameterized by types or values. The compiler forms an appropriate specialization when the template is used with suitable arguments. Templates are not a reason to generalize every function: begin with a clear operation and make its requirements understandable."
+          ]
+        },
+        {
+          "heading": "Write a simple generic function",
+          "paragraphs": [
+            "The example returns the larger of two values of the same deduced type using operator<. It works for the demonstrated integers. Other types must support the operation and result behavior that the function requires. Returning by value avoids returning a reference to an argument that may not remain alive."
+          ],
+          "code": {
+            "language": "cpp",
+            "label": "Complete C++17 example",
+            "source": "#include <iostream>\n\ntemplate <typename T>\nT larger(T left, T right) {\n    return left < right ? right : left;\n}\nint main() {\n    std::cout << larger(3, 7) << \"\\n\";\n}\n",
+            "output": "7"
+          }
+        },
+        {
+          "heading": "Read type requirements",
+          "paragraphs": [
+            "A template may compile for one type and fail for another if a required operation is unavailable or unsuitable. Document whether a type must be comparable, copyable, movable, or satisfy another contract. C++20 concepts can express many requirements directly; this course’s examples use a C++17 baseline."
+          ]
+        },
+        {
+          "heading": "Understand deduction",
+          "paragraphs": [
+            "Template argument deduction uses the call and declared parameters to infer template arguments. If arguments imply incompatible types for a single parameter, the call may need a common type or an explicit conversion. Avoid relying on hidden conversions without understanding their range and precision consequences."
+          ]
+        },
+        {
+          "heading": "Keep definitions available",
+          "paragraphs": [
+            "Template definitions are often placed in headers so the compiler can see them when a specialization is instantiated. Header organization still needs include guards or an equivalent mechanism. Avoid placing unrelated implementation details in public headers and respect the one-definition rule."
+          ]
+        },
+        {
+          "heading": "Test representative types",
+          "paragraphs": [
+            "Test a normal case, equal inputs, and a boundary case for the intended type. If a generic function is meant to support another type, test that type and its comparison semantics. Read compiler diagnostics from the first relevant template error, and reduce the call to a small reproducible example.",
+            "If the operation has a meaningful ordering contract, explain it alongside the syntax. A type can technically provide an operator while its semantics are unsuitable for the task, so successful compilation is only the first part of validation."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "What requirement does larger place on its type T?",
+        "solution": "The type must support the comparison and value operations used by the function. For this implementation, the arguments have the same deduced T and the selected result is returned by value."
+      },
+      "references": [
+        {
+          "label": "cppreference: templates",
+          "url": "https://en.cppreference.com/w/cpp/language/templates.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cpp-build-tools-and-sanitizers",
+      "courseId": "cpp",
+      "title": "C++ Build Tools and Sanitizers",
+      "summary": "Use compiler diagnostics, repeatable builds, and runtime checks.",
+      "objectives": [
+        "Explain a build configuration",
+        "Describe the limits of sanitizers"
+      ],
+      "sections": [
+        {
+          "heading": "Make the build repeatable",
+          "paragraphs": [
+            "A build records source files, language version, compiler options, and dependencies. A single-file command can be enough for an exercise; a larger project benefits from a build tool such as CMake. Record the required toolchain and commands so another person can build and test the same project."
+          ]
+        },
+        {
+          "heading": "Enable useful diagnostics",
+          "paragraphs": [
+            "Warnings can reveal suspicious conversions, missing returns, or unused values. Options vary by compiler, so consult the toolchain documentation. Treat warnings as information to investigate rather than assuming a warning-free build proves correctness. When a project promotes warnings to errors, make that policy explicit."
+          ]
+        },
+        {
+          "heading": "Use runtime instrumentation",
+          "paragraphs": [
+            "A sanitizer can instrument supported builds to detect certain errors during execution. AddressSanitizer can detect many invalid memory accesses; UndefinedBehaviorSanitizer detects selected undefined behaviors. Availability and flags depend on the compiler and platform. Run representative tests because an unexecuted error path cannot be detected by a runtime tool."
+          ]
+        },
+        {
+          "heading": "Keep an example build small",
+          "paragraphs": [
+            "This complete program has a predictable output and is a useful first check that the compiler and runtime work. Compile it as C++17 with warnings enabled, run it, then add instrumentation supported by your local toolchain. Never insert undefined behavior into a production program to demonstrate a diagnostic."
+          ],
+          "code": {
+            "language": "cpp",
+            "label": "Complete C++17 example",
+            "source": "#include <iostream>\n#include <vector>\n\nint main() {\n    const std::vector<int> values{2, 4};\n    std::cout << values.at(1) << \"\\n\";\n}\n",
+            "output": "4"
+          }
+        },
+        {
+          "heading": "Separate build and test environments",
+          "paragraphs": [
+            "A debug or sanitizer build can differ in speed and configuration from a release build. Test the configurations you intend to use, and avoid publishing generated binaries as if they were source. Keep dependency versions and compiler flags visible. A clean build can help reveal missing dependencies or stale generated artifacts."
+          ]
+        },
+        {
+          "heading": "Respond to a report",
+          "paragraphs": [
+            "Reduce a failure to a small reproducible case, read the first relevant diagnostic, and identify the violated lifetime or bounds rule. Fix the underlying ownership or logic error, rerun the triggering test, and add a meaningful regression case. A clean sanitizer run is evidence for the exercised paths, not proof that every path is safe.",
+            "Record how to reproduce the failure, the compiler version, the relevant options, and the test input. This gives another developer evidence to investigate without assuming that a different build configuration behaves identically."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Can a clean sanitizer run prove that a program has no memory errors?",
+        "solution": "No. A sanitizer detects certain classes of errors only in supported configurations and executed paths. Combine it with correct design, diagnostics, review, and representative tests."
+      },
+      "references": [
+        {
+          "label": "Clang: AddressSanitizer",
+          "url": "https://clang.llvm.org/docs/AddressSanitizer.html"
+        },
+        {
+          "label": "CMake tutorial",
+          "url": "https://cmake.org/cmake/help/latest/guide/tutorial/index.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cpp-mini-project-text-index",
+      "courseId": "cpp",
+      "title": "C++ Project: Count Words in a File",
+      "summary": "Combine file input, maps, validation, and deterministic output in a small program.",
+      "objectives": [
+        "Define a text processing contract",
+        "Test normal and error cases"
+      ],
+      "sections": [
+        {
+          "heading": "Define the task",
+          "paragraphs": [
+            "Build a command-line program that reads one text file and prints a count for each word. For this introductory version, define a word as a sequence of ASCII letters or digits, normalize ASCII letters to lowercase, and treat other bytes as separators. State this limitation clearly; it is not a complete Unicode word segmenter."
+          ]
+        },
+        {
+          "heading": "Design the data flow",
+          "paragraphs": [
+            "Read the file as a stream, build the current token, and add completed words to a map from string to count. A std::map provides deterministic key order according to its comparator. Keep the counting logic separate from the command-line and file-opening responsibilities where that improves testing."
+          ]
+        },
+        {
+          "heading": "Handle end of input",
+          "paragraphs": [
+            "A file may end immediately after a word, without a trailing separator. Flush the current word after the read loop so it is not lost. Check the file open and any relevant read errors. An empty file or a file containing only separators should produce an explicit no-words result rather than a misleading count."
+          ]
+        },
+        {
+          "heading": "Compare a small result",
+          "paragraphs": [
+            "For the text “Hello, hello! C++ is fun.”, the stated ASCII rule produces hello twice and c, fun, and is once each. The plus signs are separators under this specific contract. A different tokenizer might make another choice; tests should follow the documented rule instead of an unstated assumption."
+          ]
+        },
+        {
+          "heading": "Build and test",
+          "paragraphs": [
+            "Compile with a C++17 compiler and warnings. Test repeated words with different ASCII case, punctuation, digits, an empty file, a final word without a trailing newline, a missing file, and an incorrect number of arguments. If processing may fail after a partial read, avoid presenting a partial result as complete success."
+          ]
+        },
+        {
+          "heading": "Describe limits and extensions",
+          "paragraphs": [
+            "Write a README with the compile and run commands, sample input and expected output, test cases, and the ASCII limitation. A later version could add Unicode-aware tokenization with an appropriate library, but should document dependencies and behavior. The downloadable course project provides one complete implementation to compare after trying your own."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Under the stated rule, what counts result from “Hi, HI!”?",
+        "solution": "Both tokens normalize to hi, so the count is hi: 2. The punctuation is a separator."
+      },
+      "references": [
+        {
+          "label": "cppreference: input and output",
+          "url": "https://en.cppreference.com/w/cpp/io.html"
+        },
+        {
+          "label": "cppreference: map",
+          "url": "https://en.cppreference.com/w/cpp/container/map.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cpp-header-and-source-organization",
+      "courseId": "cpp",
+      "title": "C++ Headers and Source Files",
+      "summary": "Separate declarations, definitions, and compilation units.",
+      "objectives": [
+        "Explain declarations and definitions",
+        "Prevent repeated header inclusion"
+      ],
+      "sections": [
+        {
+          "heading": "Organize a program",
+          "paragraphs": [
+            "A larger C++ program often separates interfaces from implementation. A header can declare types and functions used by more than one source file, while source files provide definitions and are compiled into translation units. The exact layout depends on the project; clarity and a reproducible build matter more than a fixed folder convention."
+          ]
+        },
+        {
+          "heading": "Distinguish a declaration from a definition",
+          "paragraphs": [
+            "A function declaration describes its name, parameter types, and return type. A function definition supplies the body. Callers need a compatible declaration when they compile, and the linker needs the required definition when building the executable. A mismatched declaration or omitted source file can cause compilation or linking failures."
+          ]
+        },
+        {
+          "heading": "Prevent repeated inclusion",
+          "paragraphs": [
+            "A header can be included through multiple paths in one translation unit. Include guards use preprocessor conditions to prevent repeated processing of that header. They do not solve every one-definition-rule issue across multiple translation units, and they do not replace correct declarations and definitions."
+          ]
+        },
+        {
+          "heading": "Include what you use",
+          "paragraphs": [
+            "A file should include the headers that declare the names it relies on instead of depending on an unrelated transitive include. Standard headers and project headers have different search conventions. Avoid placing a broad using-directive in a public header, where it can affect every file that includes it."
+          ]
+        },
+        {
+          "heading": "Understand template placement",
+          "paragraphs": [
+            "Template definitions often need to be visible at the point of instantiation, so they are commonly defined in headers. This is different from assuming every non-template function definition belongs in a header. Follow the language’s one-definition rules and use inline where its documented meaning applies."
+          ]
+        },
+        {
+          "heading": "Test the build boundary",
+          "paragraphs": [
+            "Compile source files separately and link them together, then try a clean build after changing a declaration. Test that a header can be included where its documented dependencies are available. Read the first compiler or linker error and verify filenames, signatures, and build inputs before changing unrelated code.",
+            "A clean build is particularly useful after changing the files listed by the build system. It can reveal an omitted implementation that was masked by an old object file from an earlier local build."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "A function is declared in a header but its implementation file is omitted from the link. What can happen?",
+        "solution": "Compilation of a caller may succeed, but the link can fail because the required function definition is missing."
+      },
+      "references": [
+        {
+          "label": "C++ Core Guidelines: source files",
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-source"
+        },
+        {
+          "label": "cppreference: definitions",
+          "url": "https://en.cppreference.com/w/cpp/language/definition.html"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cpp-concurrency-and-data-races",
+      "courseId": "cpp",
+      "title": "C++ Threads, Mutexes and Data Races",
+      "summary": "Coordinate shared state and ensure threads finish before borrowed data disappears.",
+      "objectives": [
+        "Recognize a data race",
+        "Use a mutex to protect shared state"
+      ],
+      "sections": [
+        {
+          "heading": "Separate concurrency from parallelism",
+          "paragraphs": [
+            "Concurrency describes tasks whose progress can overlap; parallel execution means tasks actually run at the same time. A program may use threads for independent work, but concurrency also introduces scheduling, lifetime, and communication concerns. Start by asking whether the workload benefits from shared state at all."
+          ]
+        },
+        {
+          "heading": "Recognize a data race",
+          "paragraphs": [
+            "A data race occurs when conflicting accesses to the same memory location are not properly ordered and at least one is a write, subject to the language rules. A data race causes undefined behavior. A familiar-looking increment is not a safe shared update merely because it fits on one line."
+          ]
+        },
+        {
+          "heading": "Protect shared state",
+          "paragraphs": [
+            "The example locks a mutex around each update. Both threads are joined before main reads the final count or destroys the referenced objects. A lock_guard releases the mutex when its scope ends. The fixed output depends on every access to count following the same synchronization discipline."
+          ],
+          "code": {
+            "language": "cpp",
+            "label": "Complete C++17 example",
+            "source": "#include <iostream>\n#include <mutex>\n#include <thread>\n\nint main() {\n    int count{0};\n    std::mutex mutex;\n    auto add = [&] {\n        for (int i = 0; i < 100; ++i) {\n            std::lock_guard<std::mutex> lock(mutex);\n            ++count;\n        }\n    };\n    std::thread first(add), second(add);\n    first.join();\n    second.join();\n    std::cout << count << \"\\n\";\n}\n",
+            "output": "200"
+          }
+        },
+        {
+          "heading": "Manage lifetime and shutdown",
+          "paragraphs": [
+            "A thread can outlive a local variable it references unless the program coordinates their lifetimes. Join or otherwise manage threads before destroying borrowed state, and account for error paths. Destroying a joinable std::thread terminates the program, so a robust design should make ownership and cleanup explicit."
+          ]
+        },
+        {
+          "heading": "Keep locking understandable",
+          "paragraphs": [
+            "Protect a coherent invariant rather than scattering unrelated locks. Avoid holding locks across slow operations or callbacks when a safer design is possible, and establish a consistent lock order where multiple locks are needed. Atomics can suit some individual operations, but they do not automatically make an entire multi-step invariant safe."
+          ]
+        },
+        {
+          "heading": "Test and inspect",
+          "paragraphs": [
+            "Test expected results across repeated runs and review all accesses to shared state. A thread sanitizer can help find some data races on supported toolchains, but one successful run is not proof of race freedom. Prefer simple ownership and message passing when they reduce shared mutable state.",
+            "Also consider partial startup: if an operation fails after one worker starts, the program still needs a defined way to join or otherwise manage that worker. Thread lifetime management belongs in the design, not only in the happy path."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Why must both threads be joined before main uses or destroys their shared local state?",
+        "solution": "Joining waits for the threads to finish. It prevents main from ending the lifetime of referenced locals while the threads may still use them and establishes the needed completion relationship before the final read."
+      },
+      "references": [
+        {
+          "label": "cppreference: threads",
+          "url": "https://en.cppreference.com/w/cpp/thread.html"
+        },
+        {
+          "label": "C++ Core Guidelines: concurrency",
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-concurrency"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cpp-api-ownership-review",
+      "courseId": "cpp",
+      "title": "C++ API Ownership and Lifetime",
+      "summary": "Document who owns data, how long borrowed access is valid, and how errors are reported.",
+      "objectives": [
+        "Distinguish owning and borrowing APIs",
+        "Review lifetime and error contracts"
+      ],
+      "sections": [
+        {
+          "heading": "Start with the caller",
+          "paragraphs": [
+            "An API is a boundary between a provider and its callers. Document what a function accepts, what it returns, which inputs it changes, and how it reports failure. Names and types should make the common path understandable, but comments and tests are still needed for preconditions and lifetime rules."
+          ]
+        },
+        {
+          "heading": "Return an owned result when appropriate",
+          "paragraphs": [
+            "If a function constructs a new string or vector for the caller, returning it by value usually expresses ownership clearly. Language and library mechanisms can avoid unnecessary work in many cases, but correctness should come before speculation about copies. Do not return a reference to a local object that is about to be destroyed."
+          ]
+        },
+        {
+          "heading": "Represent absence deliberately",
+          "paragraphs": [
+            "A value may legitimately be absent. In C++17, std::optional can represent an optional owned value when that fits the contract. The caller should check whether a value is present before accessing it. Absence is not automatically interchangeable with an I/O failure or an invalid request."
+          ]
+        },
+        {
+          "heading": "Borrow within a valid lifetime",
+          "paragraphs": [
+            "A const reference can provide read-only access to an existing object for a call. A view or pointer can also borrow data, but none automatically keeps an unrelated owner alive. State whether the function stores the reference, whether null is permitted for a pointer, and which operations invalidate the borrowed access."
+          ]
+        },
+        {
+          "heading": "Express transfer explicitly",
+          "paragraphs": [
+            "When a function takes responsibility for a dynamically allocated object, an ownership type such as unique_ptr can communicate transfer. Shared ownership should reflect a real shared-lifetime need. Do not make callers infer ownership from a raw address or assume a callee may delete a borrowed object."
+          ]
+        },
+        {
+          "heading": "Review with examples",
+          "paragraphs": [
+            "For each API, draw the owner and borrower lifetimes, identify failure cases, and test empty, invalid, and boundary inputs. Ask whether a callback or stored view can outlive the data it references. A good contract covers both the successful result and what remains valid after an operation fails.",
+            "An API review should also identify whether an operation can invalidate previously returned views or iterators. Write a small caller example that demonstrates valid usage and a test for the failure behavior promised by the interface."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "A function builds a local string and returns const std::string& to it. What is wrong, and what is a safer result?",
+        "solution": "The local string is destroyed when the function returns, leaving a dangling reference. Return the newly built std::string by value."
+      },
+      "references": [
+        {
+          "label": "C++ Core Guidelines: interfaces",
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-interfaces"
+        },
+        {
+          "label": "cppreference: optional",
+          "url": "https://en.cppreference.com/w/cpp/utility/optional.html"
+        }
+      ],
+      "status": "draft"
     }
   ]
 }

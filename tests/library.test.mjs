@@ -77,6 +77,17 @@ test('published courses have substantial practice across their related subjects'
   }
 });
 
+test('C++ covers every planned topic and provides a varied practice set', async () => {
+  const library = await loadLibrary();
+  const plans = library.plans.filter(plan => plan.courseId === 'cpp');
+  const notes = new Set(library.drafts.filter(note => note.courseId === 'cpp').map(note => note.id));
+  assert.equal(notes.size, 20);
+  for (const plan of plans) assert.ok(notes.has(plan.id.slice('cpp:'.length)), `${plan.id} needs authored reading`);
+  const questions = library.questions.filter(question => question.courseId === 'cpp');
+  assert.ok(questions.length >= 100);
+  assert.ok(new Set(questions.map(question => question.topic)).size >= 15);
+});
+
 test('content mirror cleanup refuses to drop collections without explicit confirmation', () => {
   const env = { ...process.env };
   delete env.MONGODB_URI;

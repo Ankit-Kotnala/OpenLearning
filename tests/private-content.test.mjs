@@ -95,6 +95,35 @@ test('public courses and a reviewed private release build without publishing rev
     }
     assert.ok(menu.includes('Python and data foundations'));
     assert.ok(menu.includes('AI foundations &amp; applications'));
+    const cppCard = cards.find(([, title]) => title === 'C++ programming foundations');
+    assert.equal(cppCard?.[2], 'complete', 'C++ is available in the catalogue');
+    const cppCourse = await readPage('paths/cpp-programming-foundations/index.html');
+    const cppList = cppCourse.match(/data-path-slug="cpp-programming-foundations"[^>]*data-lesson-slugs="([^"]+)"/);
+    assert.ok(cppList, 'C++ course exposes ordered progress');
+    const cppSlugs = cppList[1].split(',');
+    assert.equal(cppSlugs.length, 18);
+    assert.equal(new Set(cppSlugs).size, cppSlugs.length);
+    const cppTopicIds = new Set(publicTopics.filter(topic => topic.courseId === 'cpp').map(topic => topic.id));
+    assert.equal(cppTopicIds.size, 20, 'all planned C++ topics are authored');
+    for (const [index, id] of cppSlugs.entries()) {
+      assert.ok(!cppTopicIds.has(id), `${id} is a distinct guided lesson`);
+      assert.ok(cppCourse.includes(`/learn/${id}/`), `C++ course links ${id}`);
+      const cppLesson = await readPage(`learn/${id}/index.html`);
+      assert.ok(cppLesson.includes(`data-lesson-slug="${id}"`));
+      assert.ok(cppLesson.includes('data-answer-choice='), `${id} needs a check`);
+      assert.ok(cppLesson.includes('data-show-hint='), `${id} needs hints`);
+      assert.ok(cppLesson.includes('data-toggle-solution'), `${id} needs a worked answer`);
+      assert.ok(cppLesson.includes('/practice/?subject=cpp'));
+      assert.ok(cppLesson.includes('/topics/cpp/'));
+      if (index < cppSlugs.length - 1) assert.ok(cppLesson.includes(`/learn/${cppSlugs[index + 1]}/`));
+      else assert.ok(cppLesson.includes('/projects/cpp-text-index/'));
+    }
+    for (const id of cppTopicIds) assert.ok((await readPage(`topics/cpp/${id}/index.html`)).includes('exercise'), `${id} has a rendered topic`);
+    assert.ok((await readPage('topics/cpp/index.html')).includes('/paths/cpp-programming-foundations/'));
+    const cppProject = await readPage('projects/cpp-text-index/index.html');
+    assert.ok(cppProject.includes('data-project-status="complete"'));
+    assert.ok(cppProject.includes('/examples/cpp/text-index.cpp'));
+    assert.ok(cppProject.includes('hello: 2'));
     const webCourse = await readPage('paths/build-your-first-web-app/index.html');
     const webList = webCourse.match(/data-path-slug="build-your-first-web-app"[^>]*data-lesson-slugs="([^"]+)"/);
     assert.ok(webList, 'web course exposes lessons for progress');
