@@ -12,7 +12,7 @@ const { project } = Astro.props;
     <span class="eyebrow">Project brief <span>·</span> {project.level} <span>·</span> {project.time}</span>
     <h2>What you’re making</h2><p>{project.description}</p>
     {project.steps && <><h2>How to build it</h2><ol class="project-steps">{project.steps.map((step) => <li><strong>{step.title}</strong><p>{step.body}</p></li>)}</ol></>}
-    {project.sample && <><h2>Sample data and result</h2><p>Use this file to check your program against a result you can calculate by hand.</p><StudyCode {...project.sample} /></>}
+    {project.sample && <><h2>Example and expected result</h2><p>Use this example to check your work.</p><StudyCode {...project.sample} /></>}
     {project.solution && <details class="project-solution"><summary>See one possible solution</summary><p>{project.solution.instructions}</p><a href={siteUrl(project.solution.href)} download>{project.solution.label}</a></details>}
     <h2 style="margin-top:25px">Completion checklist</h2>
     <ul class="checklist">

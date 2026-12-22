@@ -69,6 +69,14 @@ test('AI practice covers both subjects with reviewed questions and explanations'
   }
 });
 
+test('published courses have substantial practice across their related subjects', async () => {
+  const { questions } = await loadLibrary();
+  const minimum = { python: 175, java: 180, 'web-development': 40, 'javascript-typescript': 30, 'git-linux': 25, 'machine-learning': 60, 'generative-ai': 60 };
+  for (const [subject, count] of Object.entries(minimum)) {
+    assert.ok(questions.filter(question => question.courseId === subject).length >= count, `${subject} needs at least ${count} questions`);
+  }
+});
+
 test('content mirror cleanup refuses to drop collections without explicit confirmation', () => {
   const env = { ...process.env };
   delete env.MONGODB_URI;

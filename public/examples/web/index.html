@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My learning journal</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { max-width: 64rem; margin: auto; padding: 1.5rem; font: 1rem/1.6 system-ui, sans-serif; color: #172a3a; background: #f7fafc; }
+    a { color: #064f86; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #b35600; outline-offset: 3px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+    article { background: white; padding: 1rem; border: 1px solid #b7c8d4; border-radius: .5rem; }
+    button { font: inherit; padding: .5rem .8rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <a href="#main">Skip to main content</a>
+  <header>
+    <p>My learning journal</p>
+    <nav aria-label="Main navigation"><a href="#projects">Projects</a> · <a href="#contact">Contact</a></nav>
+  </header>
+  <main id="main">
+    <h1>Hello, I am a learner</h1>
+    <p>I am learning to build websites that work for more people.</p>
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <div class="cards">
+        <article><h3>Learning journal</h3><p>A page for recording what I learn.</p></article>
+        <article><h3>Reading list</h3><p>A list of ideas I want to explore.</p></article>
+      </div>
+    </section>
+    <section aria-labelledby="tip-heading">
+      <h2 id="tip-heading">A learning tip</h2>
+      <button type="button" id="tip-toggle" aria-expanded="false" aria-controls="tip">Show tip</button>
+      <p id="tip" hidden>Practise one small idea, then explain it in your own words.</p>
+    </section>
+    <section id="contact"><h2>Contact</h2><p>Replace this text with a contact method you are comfortable sharing.</p></section>
+  </main>
+  <footer><p>Built as a learning project.</p></footer>
+  <script>
+    const button = document.querySelector('#tip-toggle');
+    const tip = document.querySelector('#tip');
+    button.addEventListener('click', () => {
+      const isOpen = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!isOpen));
+      button.textContent = isOpen ? 'Show tip' : 'Hide tip';
+      tip.hidden = isOpen;
+    });
+  </script>
+</body>
+</html>
