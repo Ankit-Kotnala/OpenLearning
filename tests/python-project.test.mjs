@@ -63,8 +63,8 @@ test('Python and Java topic titles use the same clear names in plans and notes',
     }
   }
   const titles = Object.fromEntries(drafts.map(item => [item.id, item.title]));
-  assert.equal(titles['python-names-values-and-types'], 'Python Variables and Data Types');
-  assert.equal(titles['python-decisions-and-comparisons'], 'Python If Statements and Comparisons');
+  assert.equal(titles['python-names-values-and-types'], 'Variables and Data Types');
+  assert.equal(titles['python-decisions-and-comparisons'], 'If Statements and Comparisons');
   assert.equal(titles['java-jdk-compilation-and-execution'], 'How to Run a Java Program');
   assert.equal(titles['java-classes-and-constructors'], 'Java Classes and Constructors');
 });
