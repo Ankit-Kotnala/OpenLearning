@@ -311,21 +311,171 @@ const approvedAwsRelease = {
   ],
 };
 
+// One-time approval for the stacked AWS and system design releases.
+// Accept the original main commit or the exact AWS release tree after it merges.
+// Both the approved source files and the allowed additions remain pinned.
+const approvedSystemDesignRelease = {
+  base: '1008039d78a7eda6dd80bf784a87924a7f7d6526',
+  baseTree: '4c1964f18f5204fc3b2371704d971c1ce8a81a82',
+  files: {
+    'content-library/lesson-drafts.json': '8090bd829bfa6b9f1f1681c909dd8fb2fd86b06b628ffec370463b2bd6837a55',
+    'content-library/question-expansions.json': '7d3d5740958828e1e90da41ca26fca535d2229d005bfceab3fe2431f6ac77414',
+    'public/examples/aws/estimate-cost.py': 'efce1ea43fc3de9bab0a31709aaf231ed4e2004fcff6dfaae4424f969c8391f0',
+    'public/examples/system-design/capacity-plan.py': '031e5a3c8c94a43913a5314eaa4e4019d9b28ade9f843d45ab3d606a5776bcce',
+    'src/components/LessonExperience.astro': '79e340c665a38d8a1f7adb1f84dd4ac94c163b01380c064c3026e2b78c78f427',
+    'src/content/lessons/aws-course-cloud-basics.ts': '9000885f4c862e9990b7b2b22e133064ebb72e4b677321173d70477027a649bd',
+    'src/content/lessons/aws-course-compute.ts': '8471868e3d7ff9d4312181a1946a9e451de0d312648df530271d25b2b59e0e59',
+    'src/content/lessons/aws-course-containers.ts': 'dc2f8c2ef83b847ebfa7465d8ee1f47bec7552131c40b2d6d9a44e51c44591a4',
+    'src/content/lessons/aws-course-costs.ts': '937b7e4c2dabd35cb5e2c7f553cb59ac182c4a4376a0be7d5355cc197b4c997c',
+    'src/content/lessons/aws-course-databases.ts': '38f2b79d3837f6a0f41b0585d1dbb9a4accb8b390a07fd9d5264352628614311',
+    'src/content/lessons/aws-course-dns-cdn.ts': '5edccb3388878207439ea3c20da5098e7ada101e68fc6d0b1c4fa5318321eae2',
+    'src/content/lessons/aws-course-events.ts': '98651feaeff08966f31502a00f13169ddc2e457f3a39caca01f50eb29df72a92',
+    'src/content/lessons/aws-course-iac.ts': '111087aaafd4942f232200214f973dcc8e2ee744979edd8943bbd247159e85f1',
+    'src/content/lessons/aws-course-iam.ts': '2a1be288928abdcecbfcf3ab3e1fe8a8faea9c71bf9ac1c31f814e78b1db8857',
+    'src/content/lessons/aws-course-incidents.ts': '811980ff7ae51e32e29abc8583c123d1aefa6e58261057f0c60583cefa66aaab',
+    'src/content/lessons/aws-course-monitoring.ts': '3c00cf1e3cc388c4a8e57ce73184c2cd0c066f2a8901d75289e47474584743f7',
+    'src/content/lessons/aws-course-networking.ts': '90b407a8a5aaa831c608950e9b5afcbb441a2f84e82a355ff984179392953281',
+    'src/content/lessons/aws-course-project.ts': '71b59511f94430a09e4a7caa55d580b9aba80d7a3026719a5edaa824ad014470',
+    'src/content/lessons/aws-course-recovery.ts': '8717ee49ae30aa224e532b7bacedf11eae2b1602be5a0569dca9eeefbec6b6e1',
+    'src/content/lessons/aws-course-regions-zones.ts': '2585e6e442d2b3a4ff92601c585fea7b3e8791daaf567d3b62f0473c82a0cbf0',
+    'src/content/lessons/aws-course-scaling.ts': '2695652462209519db695c5a7fe59c13950b830c75d54cd434e935ed73737e8e',
+    'src/content/lessons/aws-course-secrets.ts': '9bfe1f54cce2f6978c0e5c5c9703b6dfcf59d36541fa37a759e4c9ed4da2e4ed',
+    'src/content/lessons/aws-course-shared-responsibility.ts': 'fe9b946674083f3f25eb5596c7cd11d5057a867029289c50dbd263f16c118dfa',
+    'src/content/lessons/aws-course-static-site.ts': '160f539a59eea9361bcc607777e62346b202ce54633c5a71024bf6e98dbf2ce7',
+    'src/content/lessons/aws-course-storage.ts': 'd1e335aa35aa9487c4c03f3b79dd90959dac7efe579a069e1d78319ef4984327',
+    'src/content/lessons/aws-course-well-architected.ts': '571aff29ee91d77da55b1a57ce23e23a5f75055e390cd4736f0e62dd24a00ea0',
+    'src/content/lessons/system-course-api.ts': 'e5102407d8175dc6f1dac7ad191d16c8b95a7c5d58245bbfb0ee520cf530e849',
+    'src/content/lessons/system-course-availability.ts': 'a218d0d21054cf5396500d0f8cba40335b4094b81ca04345344378237f1cdc93',
+    'src/content/lessons/system-course-cache.ts': '463a5ca72f2a6dca528149c3142c2e285615d31af1be8f225f35145656446e10',
+    'src/content/lessons/system-course-capacity.ts': 'a34bdacbdbafd664d43b2263aa166e7c4513610c0abf36b4c794c5de775c7327',
+    'src/content/lessons/system-course-consistency.ts': '22746935e096e41ca0bfa2a1f8d2a7e2347d07054d5b93d8bf5970e711066038',
+    'src/content/lessons/system-course-data.ts': '16c8cd8080df3a090ea8e2435bcc1b152838e5c07518ee4f7533daf134b38e7c',
+    'src/content/lessons/system-course-evolution.ts': '3ace4b7b8a52553ec239d79b00fafbcb22b75d1af41c4557c771f72ec498f8ea',
+    'src/content/lessons/system-course-feed.ts': 'e3862ddbed7c8226965b642598c299ed7165225c6ab2dbb980a0b6ce7f187f0a',
+    'src/content/lessons/system-course-files.ts': 'c7973d2c9ad1bc489093dccb42a7d03fd21a709a1bbb4c9470dac05a79150837',
+    'src/content/lessons/system-course-load-balancing.ts': 'e79b60b49a3fb0e33cc5953dd0fbdfd113582101879f419ad2c1c2ed51e1dbcc',
+    'src/content/lessons/system-course-observability.ts': '32c1ddf673df52c05bb274a2c219641833ee9c37d529dcddc5f5400e55234eb6',
+    'src/content/lessons/system-course-partition.ts': '1d7308fcc84ba5196b3c3a1711d17b690fd40b3aeac1f67ea9ea265791be1b20',
+    'src/content/lessons/system-course-queues.ts': '1e924e4e1c122e4b9bbde715a6bceb7a077eace9d8bd47d9a888c7fb5017dfbb',
+    'src/content/lessons/system-course-rate-limit.ts': '8d88c623a3efe8e09d1bf4c928f86adc246c7373d355b2ce0322e39591a3dd1b',
+    'src/content/lessons/system-course-recovery.ts': '8f958b3a00f62a5ca8ce3d2d863fa5152c88dd1242cf3dfcd214473a0b0b01fd',
+    'src/content/lessons/system-course-replication.ts': '04c20e5ba9123bf910d29e65a01962f9450093efe5c3b094143f902022729ffa',
+    'src/content/lessons/system-course-request-path.ts': '50ff782b9cfa974671781c16c96136136306b1e62fff7ef79ce21da401a7b0cf',
+    'src/content/lessons/system-course-requirements.ts': 'c301ba6eca69ef0602c864fcfec0fc145b1ddb52723c5dac36413bf467a46b5c',
+    'src/content/lessons/system-course-retries.ts': '278c816122dd5caf12f732bc0e628f35f1280f983e34a21b91af7d3a6bbe2962',
+    'src/content/lessons/system-course-review.ts': 'd24ee7deb4e076b42feff6e9f1a37e94cc4182e27b9c9ec07bb9d14cd2af3ca2',
+    'src/content/lessons/system-course-shortener.ts': '0229f4bb83ed5bd2bb52bdfe3188aed17d0a6ed3fd3cc3a454942f72f059309f',
+    'src/content/lessons/system-course-traffic.ts': '7877b5c6b2777a42e4fb3a962e7b4c2f7608e40f94118c1e41d04287c66dacce',
+    'src/data/learning.ts': '8f034d76eb04a0e72aeca99272477a3be55f50fd7700dbe817ac16bcf14e44e1',
+  },
+  allowed: [
+    'new public content file: src/content/lessons/aws-course-cloud-basics.ts',
+    'new public content file: src/content/lessons/aws-course-compute.ts',
+    'new public content file: src/content/lessons/aws-course-containers.ts',
+    'new public content file: src/content/lessons/aws-course-costs.ts',
+    'new public content file: src/content/lessons/aws-course-databases.ts',
+    'new public content file: src/content/lessons/aws-course-dns-cdn.ts',
+    'new public content file: src/content/lessons/aws-course-events.ts',
+    'new public content file: src/content/lessons/aws-course-iac.ts',
+    'new public content file: src/content/lessons/aws-course-iam.ts',
+    'new public content file: src/content/lessons/aws-course-incidents.ts',
+    'new public content file: src/content/lessons/aws-course-monitoring.ts',
+    'new public content file: src/content/lessons/aws-course-networking.ts',
+    'new public content file: src/content/lessons/aws-course-project.ts',
+    'new public content file: src/content/lessons/aws-course-recovery.ts',
+    'new public content file: src/content/lessons/aws-course-regions-zones.ts',
+    'new public content file: src/content/lessons/aws-course-scaling.ts',
+    'new public content file: src/content/lessons/aws-course-secrets.ts',
+    'new public content file: src/content/lessons/aws-course-shared-responsibility.ts',
+    'new public content file: src/content/lessons/aws-course-static-site.ts',
+    'new public content file: src/content/lessons/aws-course-storage.ts',
+    'new public content file: src/content/lessons/aws-course-well-architected.ts',
+    'new public content file: src/content/lessons/system-course-api.ts',
+    'new public content file: src/content/lessons/system-course-availability.ts',
+    'new public content file: src/content/lessons/system-course-cache.ts',
+    'new public content file: src/content/lessons/system-course-capacity.ts',
+    'new public content file: src/content/lessons/system-course-consistency.ts',
+    'new public content file: src/content/lessons/system-course-data.ts',
+    'new public content file: src/content/lessons/system-course-evolution.ts',
+    'new public content file: src/content/lessons/system-course-feed.ts',
+    'new public content file: src/content/lessons/system-course-files.ts',
+    'new public content file: src/content/lessons/system-course-load-balancing.ts',
+    'new public content file: src/content/lessons/system-course-observability.ts',
+    'new public content file: src/content/lessons/system-course-partition.ts',
+    'new public content file: src/content/lessons/system-course-queues.ts',
+    'new public content file: src/content/lessons/system-course-rate-limit.ts',
+    'new public content file: src/content/lessons/system-course-recovery.ts',
+    'new public content file: src/content/lessons/system-course-replication.ts',
+    'new public content file: src/content/lessons/system-course-request-path.ts',
+    'new public content file: src/content/lessons/system-course-requirements.ts',
+    'new public content file: src/content/lessons/system-course-retries.ts',
+    'new public content file: src/content/lessons/system-course-review.ts',
+    'new public content file: src/content/lessons/system-course-shortener.ts',
+    'new public content file: src/content/lessons/system-course-traffic.ts',
+    'new public lessons record: aws-compute-choices',
+    'new public lessons record: aws-object-and-block-storage',
+    'new public lessons record: aws-relational-and-key-value-databases',
+    'new public lessons record: aws-vpc-networking',
+    'new public lessons record: aws-load-balancing-and-scaling',
+    'new public lessons record: aws-monitoring-and-audit-logs',
+    'new public lessons record: aws-infrastructure-as-code',
+    'new public lessons record: aws-backups-and-recovery',
+    'new public lessons record: aws-well-architected-tradeoffs',
+    'new public lessons record: aws-serverless-event-flows',
+    'new public lessons record: aws-static-website-architecture',
+    'new public lessons record: aws-mini-project-architecture-review',
+    'new public lessons record: aws-content-delivery-and-dns',
+    'new public lessons record: aws-containers-and-deployment-choices',
+    'new public lessons record: aws-secrets-and-encryption-controls',
+    'new public lessons record: aws-cloud-incident-tabletop',
+    'new public lessons record: system-design-latency-throughput-and-capacity',
+    'new public lessons record: system-design-request-paths-and-api-contracts',
+    'new public lessons record: system-design-data-modeling-and-access-patterns',
+    'new public lessons record: system-design-load-balancing-and-stateless-services',
+    'new public lessons record: system-design-caching-and-invalidation',
+    'new public lessons record: system-design-replication-and-consistency',
+    'new public lessons record: system-design-partitioning-and-hot-keys',
+    'new public lessons record: system-design-queues-and-asynchronous-work',
+    'new public lessons record: system-design-availability-and-failure-domains',
+    'new public lessons record: system-design-observability-and-objectives',
+    'new public lessons record: system-design-design-a-url-shortener',
+    'new public lessons record: system-design-design-a-news-feed',
+    'new public lessons record: system-design-design-a-file-sharing-service',
+    'new public lessons record: system-design-design-review-and-tradeoffs',
+    'new public lessons record: system-design-consistency-models-and-user-expectations',
+    'new public lessons record: system-design-rate-limiting-and-fairness',
+    'new public lessons record: system-design-schema-evolution-and-compatibility',
+    'new public lessons record: system-design-disaster-recovery-review',
+    'new public course or project: aws-cloud-foundations',
+    'new public course or project: aws-architecture-review',
+    'new public course or project: system-design-foundations',
+    'new public course or project: system-design-reading-list',
+    'new public practice questions for aws',
+    'new public practice questions for system-design',
+  ],
+};
+
 // The optional manifest allows regression tests to exercise the same logic
 // against isolated fixture files, without changing the production approval.
 export function filterApprovedPublicAdditions(problems, base, cwd, approval) {
-  const release = approval ?? [approvedJavaRelease, approvedPythonRelease, approvedAiRelease, approvedCoursesExpansion, approvedCppRelease, approvedAwsRelease].find(item => item.base === base);
-  if (!release || base !== release.base) return problems;
-  try {
-    for (const [path, expected] of Object.entries(release.files)) {
-      const actual = createHash('sha256').update(readFileSync(join(cwd, path))).digest('hex');
-      if (actual !== expected) return problems;
+  const releases = approval ? (Array.isArray(approval) ? approval : [approval]) :
+    [approvedJavaRelease, approvedPythonRelease, approvedAiRelease, approvedCoursesExpansion, approvedCppRelease, approvedAwsRelease, approvedSystemDesignRelease];
+  for (const release of releases) {
+    let matchesBase = base === release.base;
+    if (!matchesBase && release.baseTree && /^[a-f0-9]{40}$/i.test(base)) {
+      try { matchesBase = git(cwd, ['rev-parse', `${base}^{tree}`]).trim() === release.baseTree; }
+      catch { matchesBase = false; }
     }
-  } catch {
-    return problems;
+    if (!matchesBase) continue;
+    try {
+      const filesMatch = Object.entries(release.files).every(([path, expected]) =>
+        createHash('sha256').update(readFileSync(join(cwd, path))).digest('hex') === expected);
+      if (!filesMatch) continue;
+    } catch { continue; }
+    const approved = new Set(release.allowed);
+    return problems.filter(problem => !approved.has(problem));
   }
-  const approved = new Set(release.allowed);
-  return problems.filter(problem => !approved.has(problem));
+  return problems;
 }
 
 // Catch common accidental additions to the public content sources. Existing

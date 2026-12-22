@@ -153,6 +153,35 @@ test('public courses and a reviewed private release build without publishing rev
     assert.ok(awsProject.includes('data-project-status="complete"'));
     assert.ok(awsProject.includes('/examples/aws/estimate-cost.py'));
     assert.ok(awsProject.includes('Illustrative total: 2.75'));
+    const systemCard = cards.find(([, title]) => title === 'System design foundations');
+    assert.equal(systemCard?.[2], 'complete', 'system design is available in the catalogue');
+    const systemCourse = await readPage('paths/system-design-foundations/index.html');
+    const systemList = systemCourse.match(/data-path-slug="system-design-foundations"[^>]*data-lesson-slugs="([^"]+)"/);
+    assert.ok(systemList, 'system design course exposes ordered progress');
+    const systemSlugs = systemList[1].split(',');
+    assert.equal(systemSlugs.length, 22);
+    assert.equal(new Set(systemSlugs).size, systemSlugs.length);
+    const systemTopicIds = new Set(publicTopics.filter(topic => topic.courseId === 'system-design').map(topic => topic.id));
+    assert.equal(systemTopicIds.size, 20, 'all planned system design topics are authored');
+    for (const [index, id] of systemSlugs.entries()) {
+      assert.ok(!systemTopicIds.has(id), `${id} is a distinct guided lesson`);
+      assert.ok(systemCourse.includes(`/learn/${id}/`), `system design course links ${id}`);
+      const lesson = await readPage(`learn/${id}/index.html`);
+      assert.ok(lesson.includes(`data-lesson-slug="${id}"`));
+      assert.ok(lesson.includes('data-answer-choice='), `${id} needs a check`);
+      assert.ok(lesson.includes('data-show-hint='), `${id} needs hints`);
+      assert.ok(lesson.includes('data-toggle-solution'), `${id} needs a worked answer`);
+      assert.ok(lesson.includes('/practice/?subject=system-design'));
+      assert.ok(lesson.includes('/topics/system-design/'));
+      if (index < systemSlugs.length - 1) assert.ok(lesson.includes(`/learn/${systemSlugs[index + 1]}/`));
+      else assert.ok(lesson.includes('/projects/system-design-reading-list/'));
+    }
+    for (const id of systemTopicIds) assert.ok((await readPage(`topics/system-design/${id}/index.html`)).includes('exercise'), `${id} has a rendered topic`);
+    assert.ok((await readPage('topics/system-design/index.html')).includes('/paths/system-design-foundations/'));
+    const systemProject = await readPage('projects/system-design-reading-list/index.html');
+    assert.ok(systemProject.includes('data-project-status="complete"'));
+    assert.ok(systemProject.includes('/examples/system-design/capacity-plan.py'));
+    assert.ok(systemProject.includes('steady: 20.00 average in flight'));
     const webCourse = await readPage('paths/build-your-first-web-app/index.html');
     const webList = webCourse.match(/data-path-slug="build-your-first-web-app"[^>]*data-lesson-slugs="([^"]+)"/);
     assert.ok(webList, 'web course exposes lessons for progress');
