@@ -20,7 +20,7 @@ const nextLesson = next ? pathLessons.find(item => item.slug === next) : undefin
 const sectionParagraphs = lesson.sections.map(section => Array.isArray(section.body) ? section.body : [section.body]);
 const paragraphStarts = sectionParagraphs.map((_, index) => sectionParagraphs.slice(0, index).reduce((sum, paragraphs) => sum + paragraphs.length, 0));
 const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotatePythonParagraphs(sectionParagraphs.flat()) : [];
-const usePythonEditor = path.slug === 'python-and-data-foundations';
+const usePythonEditor = path.slug === 'python-and-data-foundations' && lesson.exercise?.format !== 'written';
 ---
 
 <div class="shell lesson-shell" data-reading-workspace>

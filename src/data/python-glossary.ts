@@ -1,4 +1,11 @@
 export const pythonGlossary = [
+  { term: 'lambda expression', pattern: /\blambda expressions?\b/gi, definition: 'A short anonymous function written with one expression after the lambda keyword.' },
+  { term: 'recursion', pattern: /\brecursion\b|\brecursive(?:ly)?\b/gi, definition: 'A technique where a function solves a problem by calling itself on a smaller case.' },
+  { term: 'base case', pattern: /\bbase cases?\b/gi, definition: 'The condition in a recursive function that returns without making another recursive call.' },
+  { term: 'call stack', pattern: /\bcall stacks?\b/gi, definition: 'The active function calls waiting for their nested calls to return.' },
+  { term: 'closure', pattern: /\bclosures?\b/gi, definition: 'A function together with access to names from the scope where it was created.' },
+  { term: 'list comprehension', pattern: /\blist comprehensions?\b/gi, definition: 'A compact way to build a list by transforming and optionally filtering an iterable.' },
+  { term: 'type hint', pattern: /\btype hints?\b|\btype annotations?\b/gi, definition: 'Optional information about expected value types; Python does not enforce it automatically at runtime.' },
   { term: 'virtual environment', pattern: /\bvirtual environments?\b/gi, definition: 'An isolated Python environment with its own installed packages.' },
   { term: 'context manager', pattern: /\bcontext managers?\b/gi, definition: 'An object that manages setup and cleanup around a with block.' },
   { term: 'variable', pattern: /\bvariables?\b/gi, definition: 'A name that refers to a value or object; assignment can make it refer to a different one.' },

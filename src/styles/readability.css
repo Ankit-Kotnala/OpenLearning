@@ -1,0 +1,453 @@
+/* Shared readability refinements. Keep the current layout and visual language. */
+:root {
+  --muted: #53616f;
+  --muted-light: #687684;
+  --line: #d7dfe6;
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.68;
+  -webkit-font-smoothing: auto;
+}
+
+.desktop-nav .nav-link,
+.mobile-menu-panel .nav-link,
+.header-text-link,
+.sign-in-link,
+.header-github {
+  font-size: .9375rem;
+}
+
+.button,
+.button-small {
+  font-size: .9375rem;
+  line-height: 1.4;
+}
+
+.text-link,
+.community-link,
+.lesson-edit-link {
+  font-size: .875rem;
+}
+
+.eyebrow,
+.community-kicker,
+.library-kicker,
+.course-section-kicker,
+.contribution-note-label,
+.lesson-guide-label,
+.lesson-guide-next > span,
+.notification-panel-heading .eyebrow {
+  color: #536579;
+  font-size: .75rem;
+  letter-spacing: .06em;
+  line-height: 1.5;
+}
+
+.breadcrumbs,
+.course-label,
+.course-facts,
+.lesson-meta,
+.lesson-list-item p,
+.lesson-status,
+.status-explainer-note,
+.course-list-note,
+.topic-source,
+.result-count,
+.progress-meta,
+.status-badge,
+.skill-tags span,
+.skill-list span,
+.course-details,
+.course-section-heading > span,
+.course-lesson-copy small,
+.course-overview .lesson-status,
+.lesson-shell .lesson-rights,
+.course-follow-note {
+  color: #536271;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+
+.breadcrumbs,
+.course-overview .breadcrumbs {
+  color: #536271;
+}
+
+.detail-note,
+.panel p,
+.section-heading p:not(.eyebrow),
+.page-hero p:not(.eyebrow),
+.path-description,
+.topic-card-copy p,
+.project-card p,
+.project-brief > p,
+.exercise-card > p,
+.challenge-content > p,
+.challenge-prompt p,
+.account-lede,
+.account-aside p,
+.promise-card p {
+  font-size: 1rem;
+  line-height: 1.72;
+}
+
+.detail-note { color: #4f5d6a; }
+.page-hero p:not(.eyebrow) { color: #465766; }
+
+.topic-toolbar,
+.library-filters,
+.library-list-heading,
+.practice-filters {
+  font-size: .9375rem;
+}
+
+.search-field input,
+.filter-select,
+.library-filters select,
+.practice-filters select,
+.curriculum-search input,
+.community-search input,
+.search-page-input input {
+  font-size: 1rem;
+}
+
+.library-result-meta,
+.topic-result-area,
+.topic-result-counts,
+.topic-result-end,
+.subject-card-meta,
+.subject-card-counts,
+.standalone-topic-meta,
+.standalone-topic-open,
+.subject-topic-count,
+.subject-course-list small,
+.subject-planned-topics summary small,
+.subject-planned-topics li small,
+.subject-back-link {
+  color: #536475;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+
+.library-result-description,
+.topics-library .library-result-description,
+.standalone-topic-card p,
+.subject-course-links p:not(.library-kicker),
+.subject-practice-link p:not(.library-kicker),
+.subject-topics-heading p:not(.library-kicker) {
+  color: #465766;
+  font-size: .9375rem;
+  line-height: 1.7;
+}
+
+.library-result h2,
+.topics-library .topic-result h2,
+.subject-card h2,
+.standalone-topic-card h3 {
+  line-height: 1.4;
+}
+
+.library-empty,
+.library-note,
+.library-search-line button,
+.library-filters > span,
+.course-list-note,
+.topic-quick-item small,
+.subject-catalog-stats,
+.subject-detail-counts {
+  color: #526170;
+}
+
+.workspace-surface .course-overview .breadcrumbs { margin-bottom: 30px; }
+.course-intro-kicker { color: #4e5c6a; font-size: .875rem; line-height: 1.5; }
+.course-intro-kicker .status-badge { font-size: .8125rem; }
+.course-intro .course-description { color: #3f4e5d; font-size: 1.125rem; line-height: 1.75; }
+.course-details { color: #465766; font-size: .9375rem; }
+.course-overview .path-action-row .button,
+.course-overview .button { font-size: .9375rem; }
+.course-preview-message { color: #3f4f5e; font-size: .9375rem; line-height: 1.7; }
+.course-section-heading h2,
+.course-outcomes h2,
+.course-project h2 { line-height: 1.4; }
+.course-section-heading > span { color: #526170; font-size: .875rem; }
+.course-lesson-link { padding-block: 22px; }
+.course-lesson-copy { gap: 5px; }
+.course-lesson-copy strong { color: #263747; font-size: 1.0625rem; line-height: 1.45; }
+.course-lesson-copy > span { color: #43515f; font-size: .9375rem; line-height: 1.65; }
+.course-lesson-copy small { color: #526170; font-size: .8125rem; }
+.course-overview .lesson-status { color: #465766; font-size: .875rem; }
+.course-aside h2 { color: #2f4050; font-size: 1rem; }
+.course-aside p,
+.course-aside li { color: #43515f; font-size: .9375rem; line-height: 1.75; }
+.course-aside li { padding: 5px 10px; }
+.course-contributor-name { font-size: .9375rem; }
+.course-contributor-handle { color: #5b6978; font-size: .8125rem; }
+.course-contributors-empty a { font-size: .8125rem; }
+
+.lesson-shell .lesson-summary { color: #3f4f5f; font-size: 1.125rem; line-height: 1.75; }
+.lesson-shell .lesson-meta { color: #526170; font-size: .875rem; }
+.lesson-shell .lesson-rights { color: #4e5d6c; font-size: .875rem; }
+.lesson-shell .lesson-section h2 { color: #263747; }
+.workspace-surface .lesson-shell .lesson-section p {
+  max-width: 72ch;
+  color: #303f4e;
+  font-size: 1.0625rem;
+  line-height: 1.9;
+}
+.lesson-shell .lesson-section .study-note-list {
+  color: #303f4e;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.lesson-shell .objectives-card strong,
+.lesson-shell .objectives-card li,
+.lesson-shell .answer-option,
+.lesson-shell .exercise-card > p,
+.lesson-shell .feedback,
+.lesson-shell .hint-response {
+  color: #3f4e5d;
+  font-size: .9375rem;
+  line-height: 1.65;
+}
+.lesson-shell .objectives-card strong { color: #2e4051; }
+.lesson-shell .check-title { font-size: .8125rem; }
+.lesson-shell .code-card-head { font-size: .8125rem; }
+.lesson-shell .code-card-head button { min-height: 36px; font-size: .8125rem; }
+.lesson-shell .code-language { font-size: .75rem; }
+.lesson-shell .code-card pre { font-size: .9375rem; line-height: 1.8; }
+.lesson-shell .save-button,
+.lesson-shell .hint-button,
+.lesson-shell .solution-toggle,
+.lesson-shell .lesson-actions .button { font-size: .875rem; }
+.lesson-shell .lesson-navigation-toggle { min-width: 42px; min-height: 42px; }
+.lesson-shell .lesson-rail-course strong,
+.lesson-shell .rail-step-copy strong { font-size: .9375rem; }
+.lesson-shell .lesson-rail-course small,
+.lesson-shell .lesson-rail-progress,
+.lesson-shell .rail-step-copy small,
+.lesson-shell .lesson-rail-project small { color: #4d5c6a; font-size: .8125rem; line-height: 1.5; }
+.lesson-section-links a,
+.lesson-guide a { color: #405367; font-size: .875rem; line-height: 1.55; }
+.lesson-guide-meta,
+.lesson-guide-next small { color: #526170; font-size: .8125rem; }
+.lesson-guide h2 { font-size: .9375rem; }
+.lesson-mobile-navigation summary { font-size: .9375rem; }
+.lesson-mobile-navigation summary span + span,
+.lesson-mobile-overview { color: #465766; font-size: .8125rem; }
+
+.research-nav strong,
+.research-navigation > strong { color: #33485b; font-size: .875rem; }
+.research-nav a,
+.reading-navigation a { color: #3f5061; font-size: .9375rem; line-height: 1.55; }
+.reading-navigation .reading-chapter-link,
+.reading-navigation .reading-section-link { font-size: .875rem; }
+.reading-navigation-module > strong,
+.reading-chapter-link > span { color: #4f5f6e; font-size: .8125rem; }
+.research-status,
+.research-planned,
+.research-reading-heading,
+.research-reading-list > li::before,
+.research-reading-list span,
+.research-reading-list small { color: #4d5d6c; font-size: .8125rem; }
+.research-reading-list strong,
+.research-module li > a { font-size: 1rem; }
+.research-module li li,
+.research-module li p { color: #465664; font-size: .9375rem; line-height: 1.7; }
+.research-article p { color: #334352; font-size: 1.0625rem; line-height: 1.85; }
+.research-article .research-objectives li { color: #3f4f5e; font-size: .9375rem; line-height: 1.7; }
+.reading-workspace .research-article p,
+.reading-workspace .research-objectives li,
+.reading-workspace .reading-sources { font-size: var(--reading-font-size, 1.125rem); }
+.reading-workspace .research-objectives li { font-size: 1rem; }
+.research-credits,
+.reading-toolbar { color: #465664; font-size: .875rem; }
+.reading-toolbar button { font-size: .875rem; }
+.reading-code figcaption,
+.study-code figcaption { font-size: .875rem; }
+.reading-code pre,
+.study-code > pre,
+.research-article pre { font-size: .9375rem; }
+.study-code-output strong,
+.practice-output strong { font-size: .875rem; }
+.study-note-label { font-size: .875rem; }
+
+.practice-filters label { color: #3f4e5d; font-size: .9375rem; }
+.practice-save-note,
+.practice-question-top,
+.practice-score-line { color: #465664; font-size: .875rem; line-height: 1.6; }
+.practice-options > div { font-size: 1rem; line-height: 1.65; }
+.practice-option { font-size: 1rem; line-height: 1.6; }
+.practice-feedback { font-size: .9375rem; line-height: 1.7; }
+.practice-feedback p { font-size: 1rem; line-height: 1.85; }
+.practice-reference-links a,
+.practice-summary,
+.practice-empty { font-size: .9375rem; }
+.practice-input,
+.practice-run-row [role="status"],
+.practice-editor-heading,
+.practice-shortcut { color: #4e5d6b; font-size: .8125rem; }
+.practice-editor-heading { color: #d4dfe8; }
+.practice-editor-heading label span { font-size: .75rem; }
+.practice-editor-footer .button { font-size: .875rem; }
+
+.dashboard-lede,
+.resume-card-copy p,
+.dashboard-empty,
+.dashboard-empty p,
+.dashboard-next p,
+.saved-item a,
+.saved-item strong,
+.progress-tools p:not(.eyebrow),
+.account-status p { color: #455564; font-size: .9375rem; line-height: 1.65; }
+.dashboard-stats span,
+.saved-item > span:not(.saved-item-arrow),
+.dashboard-reset,
+.dashboard-small-note,
+.demo-note,
+.form-hint { color: #536271; font-size: .8125rem; line-height: 1.5; }
+.challenge-prompt,
+.challenge-feedback,
+.challenge-meta,
+.challenge-complete { font-size: .875rem; line-height: 1.6; }
+.challenge-feedback { color: #3f5c39; }
+.project-card p,
+.project-brief p,
+.checklist li,
+.reflection-list label { color: #3f4e5d; font-size: .9375rem; line-height: 1.7; }
+.reflection-list textarea { font-size: 1rem; line-height: 1.6; }
+
+.contribution-section-heading > p,
+.contribution-flow p,
+.contribution-ideas li,
+.contribution-details > div,
+.contribution-closing,
+.contribute-hero-note p { color: #485968; font-size: .9375rem; line-height: 1.7; }
+.contribution-flow > li > span { color: #526271; font-size: .8125rem; }
+.contribution-process a,
+.contribution-aside > a,
+.contribution-details summary { font-size: .9375rem; }
+.contribution-aside ul,
+.contribution-aside p:not(.community-kicker) { color: #435466; font-size: .9375rem; line-height: 1.7; }
+.community-popular,
+.community-hero-foot,
+.community-more-links span { color: #4e6072; font-size: .875rem; }
+.contribute-steps p { color: #d0dceb; font-size: .9375rem; line-height: 1.6; }
+.community-topic-list small,
+.community-resume-bottom span { color: #52677d; font-size: .8125rem; }
+
+.notification-panel-heading .eyebrow { margin-bottom: 4px; }
+.notification-mark-read,
+.notification-item-meta,
+.notification-item-summary,
+.notification-empty p,
+.notification-browse,
+.notification-sync-note { color: #4b5b6b; font-size: .8125rem; line-height: 1.55; }
+.notification-item strong,
+.notification-empty strong { color: #253646; font-size: .9375rem; line-height: 1.5; }
+.mobile-notification-link { font-size: .9375rem; }
+
+.footer-inner,
+.footer-bottom { color: #4b5a68; font-size: .8125rem; line-height: 1.55; }
+.footer-inner nav a { color: #3d5062; font-size: .875rem; }
+.footer-links a,
+.footer-brand-block > p { color: #d5e0e7; font-size: .9375rem; line-height: 1.65; }
+.footer-links strong { color: #eff4f7; font-size: .875rem; }
+
+@media (max-width: 760px) {
+  .course-lesson-link { gap: 12px; padding-block: 18px; }
+  .course-lesson-copy strong { font-size: 1rem; }
+  .course-lesson-copy > span { font-size: .875rem; }
+  .course-overview .lesson-status { font-size: .8125rem; }
+  .lesson-shell .lesson-section p,
+  .lesson-shell .lesson-section .study-note-list { font-size: 1rem; line-height: 1.8; }
+  .lesson-shell .lesson-navigation { font-size: .9375rem; }
+  .lesson-shell .lesson-actions .button { min-height: 44px; padding-inline: 12px; font-size: .8125rem; }
+  .topics-library .library-filters select { font-size: .875rem; }
+  .topics-library .topic-result-area,
+  .topics-library .topic-result-counts,
+  .topics-library .topic-result-end { font-size: .8125rem; }
+  .topics-library .topic-result .library-result-description { font-size: .875rem; line-height: 1.6; }
+  .mobile-bottom-nav a { font-size: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Bring remaining supporting labels up to the same readable scale. */
+.search-suggestions,
+.resume-state,
+.local-save-note,
+.resume-panel-bottom > span,
+.topic-quick-item small,
+.community-resume-bottom span,
+.community-topic-list small,
+.contributor-work-list .contributor-date,
+.search-result-type,
+.search-result-context,
+.course-catalog .course-facts,
+.course-catalog .library-card-counts,
+.course-catalog .course-open,
+.subject-card p,
+.subject-planned-topics > p,
+.related-topic-grid a,
+.related-topic-all,
+.topic-guide-domain > span,
+.practice-console-heading strong,
+.practice-console-heading [role="status"],
+.practice-editor-note {
+  color: #536271;
+  font-size: .8125rem;
+  line-height: 1.55;
+}
+
+.resume-panel > p,
+.practice-links strong,
+.person-row p,
+.contributor-work-list li,
+.community-more-links span,
+.topic-example-answer summary {
+  color: #465766;
+  font-size: .9375rem;
+  line-height: 1.6;
+}
+
+.practice-links small,
+.practice-number,
+.course-index,
+.lesson-number,
+.rail-step-number,
+.outcome-step span {
+  color: #4e5d6b;
+  font-size: .8125rem;
+}
+
+.project-preview p,
+.outcome-list li,
+.subject-no-topics p,
+.contributor-directory-status,
+.people-repo-note {
+  color: #435363;
+  font-size: .9375rem;
+  line-height: 1.7;
+}
+
+.workspace-surface .course-catalog .course-main p { color: #435363; font-size: .9375rem; line-height: 1.7; }
+.workspace-surface .course-catalog .course-facts,
+.workspace-surface .course-catalog .library-card-counts,
+.workspace-surface .course-catalog .course-open { color: #536271; font-size: .8125rem; line-height: 1.55; }
+.account-aside p:not(.library-kicker) { color: #4f5d6a; }
+.person-row p,
+.contributor-work-list .contributor-date { color: #526170; }
+.practice-shortcut { color: #d2dee7; font-size: .8125rem; }
+.practice-console-heading [role="status"] { color: #4d6274; }
+.practice-editor-note { color: #4e6070; }
+
+@media (max-width: 760px) {
+  .search-suggestions { font-size: .8125rem; }
+  .course-catalog .course-facts,
+  .course-catalog .library-card-counts { font-size: .8125rem; }
+  .topic-example-answer pre { font-size: .875rem; }
+}
