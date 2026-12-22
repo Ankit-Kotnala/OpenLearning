@@ -141,7 +141,16 @@ function createCourseContributor(person: Person, directoryUrl: string): HTMLLIEl
   card.className = "course-contributor-card";
   const link = document.createElement("a");
   link.className = "course-contributor-card-link";
-  link.href = directoryUrl;
+  const login = /^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(person.login) && !person.login.includes("--")
+    ? person.login
+    : null;
+  const profileUrl = login ? trustedUrl(person.profileUrl, ["github.com"]) : null;
+  link.href = profileUrl ?? (login ? `https://github.com/${login}` : directoryUrl);
+  if (login) {
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.setAttribute("aria-label", `Visit ${person.name || login} on GitHub`);
+  }
   const header = document.createElement("div");
   header.className = "course-contributor-card-heading";
   const avatar = trustedUrl(person.avatarUrl, ["avatars.githubusercontent.com", "githubusercontent.com"]);
