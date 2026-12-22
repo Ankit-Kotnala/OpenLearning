@@ -235,10 +235,86 @@ const approvedCppRelease = {
   ],
 };
 
+// One-time approval for the reviewed AWS course, topics, and practice.
+// Pin the base and exact source files; unrelated public additions remain guarded.
+const approvedAwsRelease = {
+  base: '1008039d78a7eda6dd80bf784a87924a7f7d6526',
+  files: {
+    'content-library/lesson-drafts.json': '07e653450625676ef8e41db3c931ec625a03dfd34c5fe4d8b576c3d49cdc98a7',
+    'content-library/question-expansions.json': '69f6eca542c5af57a6853bb5dbe0b894454993eaf1afe6983cbc165fecd0ea5f',
+    'public/examples/aws/estimate-cost.py': 'efce1ea43fc3de9bab0a31709aaf231ed4e2004fcff6dfaae4424f969c8391f0',
+    'src/components/LessonExperience.astro': '86ad7a0cc1ce7c536903425b68feab763e8c8363a2ad3aeb21ba62b5da99256e',
+    'src/content/lessons/aws-course-cloud-basics.ts': '9000885f4c862e9990b7b2b22e133064ebb72e4b677321173d70477027a649bd',
+    'src/content/lessons/aws-course-compute.ts': '8471868e3d7ff9d4312181a1946a9e451de0d312648df530271d25b2b59e0e59',
+    'src/content/lessons/aws-course-containers.ts': 'dc2f8c2ef83b847ebfa7465d8ee1f47bec7552131c40b2d6d9a44e51c44591a4',
+    'src/content/lessons/aws-course-costs.ts': '937b7e4c2dabd35cb5e2c7f553cb59ac182c4a4376a0be7d5355cc197b4c997c',
+    'src/content/lessons/aws-course-databases.ts': '38f2b79d3837f6a0f41b0585d1dbb9a4accb8b390a07fd9d5264352628614311',
+    'src/content/lessons/aws-course-dns-cdn.ts': '5edccb3388878207439ea3c20da5098e7ada101e68fc6d0b1c4fa5318321eae2',
+    'src/content/lessons/aws-course-events.ts': '98651feaeff08966f31502a00f13169ddc2e457f3a39caca01f50eb29df72a92',
+    'src/content/lessons/aws-course-iac.ts': '111087aaafd4942f232200214f973dcc8e2ee744979edd8943bbd247159e85f1',
+    'src/content/lessons/aws-course-iam.ts': '2a1be288928abdcecbfcf3ab3e1fe8a8faea9c71bf9ac1c31f814e78b1db8857',
+    'src/content/lessons/aws-course-incidents.ts': '811980ff7ae51e32e29abc8583c123d1aefa6e58261057f0c60583cefa66aaab',
+    'src/content/lessons/aws-course-monitoring.ts': '3c00cf1e3cc388c4a8e57ce73184c2cd0c066f2a8901d75289e47474584743f7',
+    'src/content/lessons/aws-course-networking.ts': '90b407a8a5aaa831c608950e9b5afcbb441a2f84e82a355ff984179392953281',
+    'src/content/lessons/aws-course-project.ts': '71b59511f94430a09e4a7caa55d580b9aba80d7a3026719a5edaa824ad014470',
+    'src/content/lessons/aws-course-recovery.ts': '8717ee49ae30aa224e532b7bacedf11eae2b1602be5a0569dca9eeefbec6b6e1',
+    'src/content/lessons/aws-course-regions-zones.ts': '2585e6e442d2b3a4ff92601c585fea7b3e8791daaf567d3b62f0473c82a0cbf0',
+    'src/content/lessons/aws-course-scaling.ts': '2695652462209519db695c5a7fe59c13950b830c75d54cd434e935ed73737e8e',
+    'src/content/lessons/aws-course-secrets.ts': '9bfe1f54cce2f6978c0e5c5c9703b6dfcf59d36541fa37a759e4c9ed4da2e4ed',
+    'src/content/lessons/aws-course-shared-responsibility.ts': 'fe9b946674083f3f25eb5596c7cd11d5057a867029289c50dbd263f16c118dfa',
+    'src/content/lessons/aws-course-static-site.ts': '160f539a59eea9361bcc607777e62346b202ce54633c5a71024bf6e98dbf2ce7',
+    'src/content/lessons/aws-course-storage.ts': 'd1e335aa35aa9487c4c03f3b79dd90959dac7efe579a069e1d78319ef4984327',
+    'src/content/lessons/aws-course-well-architected.ts': '571aff29ee91d77da55b1a57ce23e23a5f75055e390cd4736f0e62dd24a00ea0',
+    'src/data/learning.ts': '67a2df1f4c9829e2e6e2d57fcab11b7d5af9edb6a8c76e1bb8c364b74c8388b9',
+  },
+  allowed: [
+    'new public content file: src/content/lessons/aws-course-cloud-basics.ts',
+    'new public content file: src/content/lessons/aws-course-compute.ts',
+    'new public content file: src/content/lessons/aws-course-containers.ts',
+    'new public content file: src/content/lessons/aws-course-costs.ts',
+    'new public content file: src/content/lessons/aws-course-databases.ts',
+    'new public content file: src/content/lessons/aws-course-dns-cdn.ts',
+    'new public content file: src/content/lessons/aws-course-events.ts',
+    'new public content file: src/content/lessons/aws-course-iac.ts',
+    'new public content file: src/content/lessons/aws-course-iam.ts',
+    'new public content file: src/content/lessons/aws-course-incidents.ts',
+    'new public content file: src/content/lessons/aws-course-monitoring.ts',
+    'new public content file: src/content/lessons/aws-course-networking.ts',
+    'new public content file: src/content/lessons/aws-course-project.ts',
+    'new public content file: src/content/lessons/aws-course-recovery.ts',
+    'new public content file: src/content/lessons/aws-course-regions-zones.ts',
+    'new public content file: src/content/lessons/aws-course-scaling.ts',
+    'new public content file: src/content/lessons/aws-course-secrets.ts',
+    'new public content file: src/content/lessons/aws-course-shared-responsibility.ts',
+    'new public content file: src/content/lessons/aws-course-static-site.ts',
+    'new public content file: src/content/lessons/aws-course-storage.ts',
+    'new public content file: src/content/lessons/aws-course-well-architected.ts',
+    'new public lessons record: aws-compute-choices',
+    'new public lessons record: aws-object-and-block-storage',
+    'new public lessons record: aws-relational-and-key-value-databases',
+    'new public lessons record: aws-vpc-networking',
+    'new public lessons record: aws-load-balancing-and-scaling',
+    'new public lessons record: aws-monitoring-and-audit-logs',
+    'new public lessons record: aws-infrastructure-as-code',
+    'new public lessons record: aws-backups-and-recovery',
+    'new public lessons record: aws-well-architected-tradeoffs',
+    'new public lessons record: aws-serverless-event-flows',
+    'new public lessons record: aws-static-website-architecture',
+    'new public lessons record: aws-mini-project-architecture-review',
+    'new public lessons record: aws-content-delivery-and-dns',
+    'new public lessons record: aws-containers-and-deployment-choices',
+    'new public lessons record: aws-secrets-and-encryption-controls',
+    'new public lessons record: aws-cloud-incident-tabletop',
+    'new public course or project: aws-cloud-foundations',
+    'new public course or project: aws-architecture-review',
+    'new public practice questions for aws',
+  ],
+};
+
 // The optional manifest allows regression tests to exercise the same logic
 // against isolated fixture files, without changing the production approval.
 export function filterApprovedPublicAdditions(problems, base, cwd, approval) {
-  const release = approval ?? [approvedJavaRelease, approvedPythonRelease, approvedAiRelease, approvedCoursesExpansion, approvedCppRelease].find(item => item.base === base);
+  const release = approval ?? [approvedJavaRelease, approvedPythonRelease, approvedAiRelease, approvedCoursesExpansion, approvedCppRelease, approvedAwsRelease].find(item => item.base === base);
   if (!release || base !== release.base) return problems;
   try {
     for (const [path, expected] of Object.entries(release.files)) {

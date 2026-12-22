@@ -59,6 +59,12 @@ const cppLessonSlugs = [
   "cpp-course-iteration", "cpp-course-algorithms", "cpp-course-maps", "cpp-course-classes", "cpp-course-ownership", "cpp-course-copy-move",
   "cpp-course-smart-pointers", "cpp-course-errors-files", "cpp-course-templates", "cpp-course-build-test", "cpp-course-threads", "cpp-course-project",
 ];
+const awsLessonSlugs = [
+  "aws-course-cloud-basics", "aws-course-regions-zones", "aws-course-shared-responsibility", "aws-course-iam", "aws-course-costs",
+  "aws-course-compute", "aws-course-storage", "aws-course-databases", "aws-course-networking", "aws-course-scaling",
+  "aws-course-monitoring", "aws-course-iac", "aws-course-recovery", "aws-course-well-architected", "aws-course-events",
+  "aws-course-static-site", "aws-course-dns-cdn", "aws-course-containers", "aws-course-secrets", "aws-course-incidents", "aws-course-project",
+];
 const aiLessonSlugs = [
   "what-ai-can-and-cannot-do", "ai-types-of-learning", "ai-define-the-problem", "ai-ml-task-types", "ai-models-and-algorithms",
   "ai-data-and-features", "ai-data-preparation", "ai-split-data", "ai-cross-validation", "ai-baselines-and-training", "ai-loss-and-optimization",
@@ -142,6 +148,24 @@ export const paths: LearningPath[] = [
     lessonSlugs: cppLessonSlugs,
     nextStep: "Complete the lessons, practise C++ questions, and build the text index.",
     subjectIds: ["cpp"],
+  },
+  {
+    slug: "aws-cloud-foundations",
+    title: "AWS cloud foundations",
+    eyebrow: "Plan before you provision",
+    description: "Learn AWS architecture, security, costs, and operations through an offline site-design and cost-planning project.",
+    level: "Beginner",
+    duration: `${awsLessonSlugs.length} lessons · about 7–10 hours`,
+    category: "Cloud & infrastructure",
+    status: "complete",
+    accent: "blue",
+    skills: ["AWS", "Cloud architecture", "Security", "Cost planning", "Reliability"],
+    outcomes: ["Explain cloud responsibilities, Regions, identity, and cost controls", "Compare compute, storage, database, and networking choices", "Plan monitoring, recovery, deployment, and incident response", "Review an architecture and document costs without provisioning resources"],
+    prerequisite: "Basic computer and networking concepts are helpful. No AWS account or paid resources are required; Python 3 is optional for the project example.",
+    projectSlug: "aws-architecture-review",
+    lessonSlugs: awsLessonSlugs,
+    nextStep: "Complete the lessons, practise AWS questions, and review a site architecture.",
+    subjectIds: ["aws"],
   },
   {
     slug: "ai-foundations-and-applications",
@@ -333,6 +357,23 @@ export const projects: Project[] = [
     requirements: ["Define and document the word and case rules", "Read a file and count words using standard containers", "Handle invalid arguments, missing files, and empty input", "Test normal and boundary cases", "Document how to build, run, and test the program"],
     reflection: ["Which ownership choices simplified cleanup?", "What does the ASCII word rule miss?"],
     resources: [{ label: "C++ reference: containers", url: "https://en.cppreference.com/w/cpp/container.html" }, { label: "C++ Core Guidelines: resources", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-resource" }],
+  },
+  {
+    slug: "aws-architecture-review", title: "Review a cloud site architecture", pathSlug: "aws-cloud-foundations", status: "complete", level: "Beginner", time: "2–4 hours",
+    description: "Plan a small educational site, review security and recovery, and calculate an illustrative cost worksheet offline. The sample rates are invented; they are not AWS prices.",
+    skills: ["Architecture", "Security", "Recovery", "Cost planning"],
+    steps: [
+      { title: "Define the workload", body: "Describe a synthetic educational site, its users, availability needs, data sensitivity, and whether it needs a custom domain or a separate API. No AWS account or live resources are required." },
+      { title: "Draw and review the request path", body: "Show DNS, content delivery, the static origin, publishing permissions, and any API. Label public content and protected operations. Identify least-privilege access, monitoring, and how a deployed version is verified." },
+      { title: "Plan recovery and cleanup", body: "Describe how to restore a previous version, who can approve a change, and what resources or retained backups would need review after a real experiment. Consider costs before any provisioning; budget alerts are not guaranteed hard caps." },
+      { title: "Calculate an illustrative estimate", body: "Save the sample below as assumptions.csv. Its rates and quantities are invented for arithmetic practice, use one consistent currency, and are not AWS prices. Multiply each quantity by its unit price and sum the results; round the final total to two decimal places." },
+      { title: "Explain limits and next steps", body: "Write an architecture decision record with the diagram, assumptions, security and recovery decisions, and excluded costs. Before any actual deployment, check current AWS prices, Region, account eligibility, credits, taxes, transfer, and cleanup. A manual calculation is fine; Python 3 is optional for the example program." },
+    ],
+    sample: { language: "csv", label: "assumptions.csv", source: "item,quantity,unit_price\nstorage-gb-month,3,0.50\nrequest-block,2,0.25\ndns-zone-month,1,0.75", output: "Items: 3\nIllustrative total: 2.75" },
+    solution: { href: "/examples/aws/estimate-cost.py", instructions: "Try the worksheet manually first, then compare this optional Python 3 example. Save it beside assumptions.csv and run python3 estimate-cost.py assumptions.csv (or py estimate-cost.py assumptions.csv on Windows). It makes no AWS calls.", label: "Download the offline estimator" },
+    requirements: ["Document the site requirements and data boundaries", "Draw and review the request path and access controls", "Describe monitoring, recovery, and cleanup", "Calculate and label an illustrative cost estimate", "Explain pricing assumptions and limitations"],
+    reflection: ["Which assumption has the greatest effect on your decision?", "How would you verify recovery and avoid unexpected ongoing charges?"],
+    resources: [{ label: "AWS: Well-Architected Framework", url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" }, { label: "AWS: pricing", url: "https://aws.amazon.com/pricing/" }, { label: "AWS: budgets", url: "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html" }],
   },
   {
     slug: "data-story-preview", title: "Find a story in a small dataset", pathSlug: "python-and-data-foundations", status: "complete", level: "Beginner", time: "2–4 hours",
