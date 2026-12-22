@@ -182,6 +182,35 @@ test('public courses and a reviewed private release build without publishing rev
     assert.ok(systemProject.includes('data-project-status="complete"'));
     assert.ok(systemProject.includes('/examples/system-design/capacity-plan.py'));
     assert.ok(systemProject.includes('steady: 20.00 average in flight'));
+    const oopCard = cards.find(([, title]) => title === 'Object-oriented design foundations');
+    assert.equal(oopCard?.[2], 'complete', 'object-oriented design is available in the catalogue');
+    const oopCourse = await readPage('paths/object-oriented-design-foundations/index.html');
+    const oopList = oopCourse.match(/data-path-slug="object-oriented-design-foundations"[^>]*data-lesson-slugs="([^"]+)"/);
+    assert.ok(oopList, 'object-oriented design exposes ordered progress');
+    const oopSlugs = oopList[1].split(',');
+    assert.equal(oopSlugs.length, 18);
+    assert.equal(new Set(oopSlugs).size, oopSlugs.length);
+    const oopTopicIds = new Set(publicTopics.filter(topic => topic.courseId === 'oop').map(topic => topic.id));
+    assert.equal(oopTopicIds.size, 18, 'all planned object-oriented design topics are authored');
+    for (const [index, id] of oopSlugs.entries()) {
+      assert.ok(!oopTopicIds.has(id), `${id} is a distinct guided lesson`);
+      assert.ok(oopCourse.includes(`/learn/${id}/`));
+      const lesson = await readPage(`learn/${id}/index.html`);
+      assert.ok(lesson.includes(`data-lesson-slug="${id}"`));
+      assert.ok(lesson.includes('data-answer-choice='));
+      assert.ok(lesson.includes('data-show-hint='));
+      assert.ok(lesson.includes('data-toggle-solution'));
+      assert.ok(lesson.includes('/practice/?subject=oop'));
+      assert.ok(lesson.includes('/topics/oop/'));
+      if (index < oopSlugs.length - 1) assert.ok(lesson.includes(`/learn/${oopSlugs[index + 1]}/`));
+      else assert.ok(lesson.includes('/projects/oop-lending-model/'));
+    }
+    for (const id of oopTopicIds) assert.ok((await readPage(`topics/oop/${id}/index.html`)).includes('exercise'), `${id} has a rendered topic`);
+    assert.ok((await readPage('topics/oop/index.html')).includes('/paths/object-oriented-design-foundations/'));
+    const oopProject = await readPage('projects/oop-lending-model/index.html');
+    assert.ok(oopProject.includes('data-project-status="complete"'));
+    assert.ok(oopProject.includes('/examples/oop/lending.py'));
+    assert.ok(oopProject.includes('C-1 due 2026-01-15'));
     const webCourse = await readPage('paths/build-your-first-web-app/index.html');
     const webList = webCourse.match(/data-path-slug="build-your-first-web-app"[^>]*data-lesson-slugs="([^"]+)"/);
     assert.ok(webList, 'web course exposes lessons for progress');
