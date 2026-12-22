@@ -75,3 +75,37 @@ test('a pinned release exception permits only listed changes on the expected bas
     assert.deepEqual(filterApprovedPublicAdditions(problems, approval.base, dir, approval), problems);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
+
+test('stacked release approval accepts only the identical base tree and exact files', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'ol-stacked-release-'));
+  const git = (...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  try {
+    git('init', '-q');
+    await mkdir(join(dir, 'src'), { recursive: true });
+    await writeFile(join(dir, 'src/approved.txt'), 'approved source');
+    git('add', '.');
+    git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '-qm', 'base');
+    const base = git('rev-parse', 'HEAD');
+    const baseTree = git('rev-parse', 'HEAD^{tree}');
+    git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '--allow-empty', '-qm', 'same content, different commit');
+    const sameTreeCommit = git('rev-parse', 'HEAD');
+    assert.notEqual(base, sameTreeCommit);
+    const approval = {
+      base,
+      baseTree,
+      files: { 'src/approved.txt': createHash('sha256').update('approved source').digest('hex') },
+      allowed: ['new public lessons record: approved'],
+    };
+    const problems = [...approval.allowed, 'new public lessons record: unrelated'];
+    assert.deepEqual(filterApprovedPublicAdditions(problems, sameTreeCommit, dir, approval), problems.slice(1));
+    const otherRelease = { ...approval, files: { 'src/approved.txt': '0'.repeat(64) } };
+    assert.deepEqual(filterApprovedPublicAdditions(problems, base, dir, [otherRelease, approval]), problems.slice(1));
+    await writeFile(join(dir, 'src/approved.txt'), 'tampered source');
+    assert.deepEqual(filterApprovedPublicAdditions(problems, sameTreeCommit, dir, approval), problems);
+    git('add', '.');
+    git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '-qm', 'different tree');
+    await writeFile(join(dir, 'src/approved.txt'), 'approved source');
+    assert.deepEqual(filterApprovedPublicAdditions(problems, git('rev-parse', 'HEAD'), dir, approval), problems);
+    assert.deepEqual(filterApprovedPublicAdditions(problems, 'f'.repeat(40), dir, approval), problems);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});

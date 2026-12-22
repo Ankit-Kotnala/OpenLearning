@@ -65,6 +65,12 @@ const awsLessonSlugs = [
   "aws-course-monitoring", "aws-course-iac", "aws-course-recovery", "aws-course-well-architected", "aws-course-events",
   "aws-course-static-site", "aws-course-dns-cdn", "aws-course-containers", "aws-course-secrets", "aws-course-incidents", "aws-course-project",
 ];
+const systemDesignLessonSlugs = [
+  "system-course-requirements", "system-course-request-path", "system-course-traffic", "system-course-capacity", "system-course-api", "system-course-data",
+  "system-course-load-balancing", "system-course-cache", "system-course-replication", "system-course-partition", "system-course-retries", "system-course-queues",
+  "system-course-availability", "system-course-observability", "system-course-shortener", "system-course-feed", "system-course-files", "system-course-consistency",
+  "system-course-rate-limit", "system-course-evolution", "system-course-recovery", "system-course-review",
+];
 const aiLessonSlugs = [
   "what-ai-can-and-cannot-do", "ai-types-of-learning", "ai-define-the-problem", "ai-ml-task-types", "ai-models-and-algorithms",
   "ai-data-and-features", "ai-data-preparation", "ai-split-data", "ai-cross-validation", "ai-baselines-and-training", "ai-loss-and-optimization",
@@ -166,6 +172,24 @@ export const paths: LearningPath[] = [
     lessonSlugs: awsLessonSlugs,
     nextStep: "Complete the lessons, practise AWS questions, and review a site architecture.",
     subjectIds: ["aws"],
+  },
+  {
+    slug: "system-design-foundations",
+    title: "System design foundations",
+    eyebrow: "Design from requirements",
+    description: "Learn to reason about request paths, capacity, data, reliability, and trade-offs through an offline architecture review.",
+    level: "Intermediate",
+    duration: `${systemDesignLessonSlugs.length} lessons · about 7–10 hours`,
+    category: "Architecture",
+    status: "complete",
+    accent: "violet",
+    skills: ["System design", "Capacity planning", "Reliability", "Data", "Architecture"],
+    outcomes: ["Define measurable requirements and trace request paths", "Explain caching, replication, partitioning, queues, and retries", "Plan observability, availability, and recovery", "Review a design and validate capacity assumptions"],
+    prerequisite: "Basic programming, networking, and database concepts are helpful. No cloud account is required; Python 3 is optional for the project example.",
+    projectSlug: "system-design-reading-list",
+    lessonSlugs: systemDesignLessonSlugs,
+    nextStep: "Complete the lessons, practise system design questions, and review the reading-list architecture.",
+    subjectIds: ["system-design"],
   },
   {
     slug: "ai-foundations-and-applications",
@@ -374,6 +398,23 @@ export const projects: Project[] = [
     requirements: ["Document the site requirements and data boundaries", "Draw and review the request path and access controls", "Describe monitoring, recovery, and cleanup", "Calculate and label an illustrative cost estimate", "Explain pricing assumptions and limitations"],
     reflection: ["Which assumption has the greatest effect on your decision?", "How would you verify recovery and avoid unexpected ongoing charges?"],
     resources: [{ label: "AWS: Well-Architected Framework", url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" }, { label: "AWS: pricing", url: "https://aws.amazon.com/pricing/" }, { label: "AWS: budgets", url: "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html" }],
+  },
+  {
+    slug: "system-design-reading-list", title: "Review a reading-list service", pathSlug: "system-design-foundations", status: "complete", level: "Intermediate", time: "3–5 hours",
+    description: "Design a small reading-list service, review its failure and access boundaries, and calculate an illustrative average-in-flight estimate offline.",
+    skills: ["Requirements", "Capacity", "Data", "Reliability", "Security"],
+    steps: [
+      { title: "Define the workload", body: "Describe users, create and read operations, privacy, quality goals, and out-of-scope features. Label all traffic and latency numbers as assumptions until measured. No cloud account or deployment is required." },
+      { title: "Draw the request and data paths", body: "Show the client, service, source of truth, authorization, and any cache or background work. Explain what happens when storage is slow, a write response is lost, or access is revoked." },
+      { title: "Estimate average in-flight work", body: "Save the sample as traffic.csv or calculate it manually. Under suitable stable-system assumptions, use L = throughput × mean time in the same measurement boundary. Convert milliseconds to seconds. The values are illustrative; the result is an average, not peak concurrency, a p95 calculation, or a capacity guarantee." },
+      { title: "Review reliability and recovery", body: "Define a user-facing indicator and target, failure domains, timeouts and retry behavior, an appropriate idempotency strategy, RPO and RTO, and an authorized restore test. Explain cache freshness and isolation if a cache is included." },
+      { title: "Document trade-offs and validation", body: "Write an architecture decision record with the diagram, assumptions, units, estimates, risks, owners, and a plan for load tests and failure exercises. Include what the worksheet does not capture, such as bursts, tail latency, resource limits, and workload variation." },
+    ],
+    sample: { language: "csv", label: "traffic.csv", source: "scenario,throughput_per_second,mean_latency_ms\nsteady,100,200\npeak,250,300", output: "steady: 20.00 average in flight\npeak: 75.00 average in flight" },
+    solution: { href: "/examples/system-design/capacity-plan.py", instructions: "Calculate the sample manually first, then compare this optional Python 3 program. Save it beside traffic.csv and run python3 capacity-plan.py traffic.csv (or py capacity-plan.py traffic.csv on Windows).", label: "Download the offline worksheet" },
+    requirements: ["Define user needs, quality goals, and assumptions", "Draw request, data, and authorization boundaries", "Calculate and explain the illustrative estimate", "Plan monitoring, failure handling, and recovery", "Document trade-offs, limitations, and validation"],
+    reflection: ["Which assumption would you measure first?", "What failure or privacy risk could invalidate your design?"],
+    resources: [{ label: "Google SRE: service level objectives", url: "https://sre.google/sre-book/service-level-objectives/" }, { label: "Google SRE: monitoring", url: "https://sre.google/sre-book/monitoring-distributed-systems/" }],
   },
   {
     slug: "data-story-preview", title: "Find a story in a small dataset", pathSlug: "python-and-data-foundations", status: "complete", level: "Beginner", time: "2–4 hours",
