@@ -55,6 +55,26 @@ const approvedPythonRelease = {
   ].map(id => `new public content file: src/content/lessons/${id}.ts`),
 };
 
+// One-time approval for the expanded Python course, its two new core lessons,
+// and the lambda/recursion practice set. Pin the full release and source files.
+const approvedPythonCourseCompletion = {
+  base: '02da4de98f93ad4501e91e7a077f3390badff82f',
+  files: {
+    'content-library/lesson-drafts.json': 'a54deab4cd15c8e6e7ae1556927f1a68627a056c4fc44ca3ca95a18de5b83b3a',
+    'content-library/question-expansions.json': 'ba80a258d81ceac0899ea7421832fda1a3b4429ff45a7f325b7da01b44ca0824',
+    'src/components/LessonExperience.astro': '81c833071f7c075742e1e6d2b447f047ef041a3293fcded7cd36d2a0e3a741ee',
+    'src/content/lessons/python-lambda-functions.ts': 'a705de96acc5d9468093c34c03c4e0f2dd86c473c09c42d278e2b907b172380e',
+    'src/content/lessons/python-recursion.ts': '270d7e9d8755d0f7396e826e2ca3940a7f7477b42aaede6e408a8d345edf9cb3',
+    'src/data/learning.ts': 'cb49cf4dfd2badbdb3e86e1d94f61edc8a51b48db79c973ee91aa2d7f8824a23',
+    'src/data/python-glossary.ts': '57e3340c95405ca678b3761569d6b44f41f42a1c759baf9f49a794f731edc85d',
+  },
+  allowed: [
+    'new public content file: src/content/lessons/python-lambda-functions.ts',
+    'new public content file: src/content/lessons/python-recursion.ts',
+    'new public practice questions for python',
+  ],
+};
+
 // One-time approval for the AI foundations course and its two practice sets.
 // The base and exact reviewed files are pinned; unrelated additions remain guarded.
 const approvedAiRelease = {
@@ -659,7 +679,7 @@ const approvedOopRelease = {
 // against isolated fixture files, without changing the production approval.
 export function filterApprovedPublicAdditions(problems, base, cwd, approval) {
   const releases = approval ? (Array.isArray(approval) ? approval : [approval]) :
-    [approvedJavaRelease, approvedPythonRelease, approvedAiRelease, approvedCoursesExpansion, approvedCppRelease, approvedAwsRelease, approvedSystemDesignRelease, approvedOopRelease];
+    [approvedJavaRelease, approvedPythonRelease, approvedPythonCourseCompletion, approvedAiRelease, approvedCoursesExpansion, approvedCppRelease, approvedAwsRelease, approvedSystemDesignRelease, approvedOopRelease];
   for (const release of releases) {
     let matchesBase = base === release.base;
     const approvedTrees = [release.baseTree, ...(release.baseTrees ?? [])].filter(Boolean);

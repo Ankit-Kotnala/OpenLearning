@@ -24,7 +24,7 @@
           "lessons": [
             {
               "id": "python-run-your-first-program",
-              "title": "Running Your First Python Program",
+              "title": "Run Your First Python Program",
               "objectives": [
                 "Distinguish a Python file, interpreter, and terminal command"
               ],
@@ -36,7 +36,7 @@
             },
             {
               "id": "python-names-values-and-types",
-              "title": "Python Variables and Data Types",
+              "title": "Variables and Data Types",
               "objectives": [
                 "Recognize strings, numbers, booleans, and assignment"
               ],
@@ -48,7 +48,7 @@
             },
             {
               "id": "python-strings-and-user-input",
-              "title": "Python Strings and User Input",
+              "title": "Strings and Input",
               "objectives": [
                 "Transform text and convert user input deliberately"
               ],
@@ -60,7 +60,7 @@
             },
             {
               "id": "python-decisions-and-comparisons",
-              "title": "Python If Statements and Comparisons",
+              "title": "If Statements and Comparisons",
               "objectives": [
                 "Trace if, elif, and else at boundary values"
               ],
@@ -79,7 +79,7 @@
           "lessons": [
             {
               "id": "python-loops-and-accumulation",
-              "title": "Python Loops and Counters",
+              "title": "Loops and Counters",
               "objectives": [
                 "Trace for and while loops and explain loop termination"
               ],
@@ -91,7 +91,7 @@
             },
             {
               "id": "python-functions-and-return-values",
-              "title": "Python Functions and Return Values",
+              "title": "Functions and Return Values",
               "objectives": [
                 "Separate function inputs, returned results, and printed output"
               ],
@@ -103,7 +103,7 @@
             },
             {
               "id": "python-lists-tuples-and-dictionaries",
-              "title": "Python Lists, Tuples and Dictionaries",
+              "title": "Lists, Tuples and Dictionaries",
               "objectives": [
                 "Choose collections according to ordering, mutability, and lookup needs"
               ],
@@ -115,7 +115,7 @@
             },
             {
               "id": "python-sets-and-comprehensions",
-              "title": "Python Sets and Comprehensions",
+              "title": "Sets and Comprehensions",
               "objectives": [
                 "Use uniqueness and transformations without obscuring intent"
               ],
@@ -134,7 +134,7 @@
           "lessons": [
             {
               "id": "python-exceptions-and-tracebacks",
-              "title": "Python Errors and Exceptions",
+              "title": "Errors and Exceptions",
               "objectives": [
                 "Read a traceback and handle a specific expected failure"
               ],
@@ -146,7 +146,7 @@
             },
             {
               "id": "python-files-and-context-managers",
-              "title": "Reading and Writing Files in Python",
+              "title": "Read and Write Files",
               "objectives": [
                 "Use explicit encodings and explain read, append, and write modes"
               ],
@@ -158,7 +158,7 @@
             },
             {
               "id": "python-modules-and-environments",
-              "title": "Python Modules and Virtual Environments",
+              "title": "Modules and Virtual Environments",
               "objectives": [
                 "Distinguish standard-library imports and third-party dependencies"
               ],
@@ -170,7 +170,7 @@
             },
             {
               "id": "python-tests-and-debugging",
-              "title": "Testing and Debugging Python",
+              "title": "Testing and Debugging",
               "objectives": [
                 "Choose normal, empty, invalid, and boundary examples"
               ],
@@ -189,7 +189,7 @@
           "lessons": [
             {
               "id": "python-classes-and-data-models",
-              "title": "Python Classes and Objects",
+              "title": "Classes and Objects",
               "objectives": [
                 "Represent state and behavior with a small class"
               ],
@@ -201,7 +201,7 @@
             },
             {
               "id": "python-csv-and-json-data",
-              "title": "Working with CSV and JSON in Python",
+              "title": "CSV and JSON Files",
               "objectives": [
                 "Read structured records and validate expected fields"
               ],
@@ -213,7 +213,7 @@
             },
             {
               "id": "python-command-line-tools",
-              "title": "Python Command-Line Programs",
+              "title": "Command-Line Programs",
               "objectives": [
                 "Separate argument parsing from application logic"
               ],
@@ -225,7 +225,7 @@
             },
             {
               "id": "python-mini-project-data-summary",
-              "title": "Python Project: Data Summary",
+              "title": "Project: Data Summary",
               "objectives": [
                 "Combine functions, collections, files, and tests in one program"
               ],
@@ -245,7 +245,7 @@
           "lessons": [
             {
               "id": "python-type-hints-and-readable-contracts",
-              "title": "Python Type Hints",
+              "title": "Type Hints",
               "objectives": [
                 "Explain what type annotations document and what they do not enforce automatically"
               ],
@@ -257,7 +257,7 @@
             },
             {
               "id": "python-iterators-and-generators",
-              "title": "Python Iterators and Generators",
+              "title": "Iterators and Generators",
               "objectives": [
                 "Explain lazy iteration and one-pass consumption"
               ],
@@ -269,7 +269,7 @@
             },
             {
               "id": "python-packaging-and-documentation",
-              "title": "Packaging and Documenting Python Projects",
+              "title": "Packaging and Documentation",
               "objectives": [
                 "Describe a reproducible project environment and usage instructions"
               ],
@@ -287,7 +287,7 @@
           "lessons": [
             {
               "id": "python-generators-and-iteration",
-              "title": "How Python Generators Work",
+              "title": "Generators: How They Work",
               "objectives": [
                 "Explain lazy iteration and when a generator’s body executes"
               ],
@@ -307,7 +307,7 @@
           "lessons": [
             {
               "id": "python-function-arguments-and-decorators",
-              "title": "Python Function Arguments and Decorators",
+              "title": "Function Arguments and Decorators",
               "objectives": [
                 "Use Python’s calling conventions and understand how wrappers change behavior."
               ],
@@ -319,7 +319,7 @@
             },
             {
               "id": "python-pattern-matching",
-              "title": "Python Match and Case Statements",
+              "title": "Match and Case",
               "objectives": [
                 "Recognize structural matching and avoid confusing captures with comparisons."
               ],
@@ -331,7 +331,7 @@
             },
             {
               "id": "python-object-protocols",
-              "title": "Python Objects, Inheritance and Special Methods",
+              "title": "Objects and Special Methods",
               "objectives": [
                 "Use composition, inheritance, and Python’s object protocols deliberately."
               ],
@@ -343,7 +343,7 @@
             },
             {
               "id": "python-bytes-and-regular-expressions",
-              "title": "Python Text, Bytes and Regular Expressions",
+              "title": "Text, Bytes and Regex",
               "objectives": [
                 "Work with text boundaries and use regular expressions with care."
               ],
@@ -355,7 +355,7 @@
             },
             {
               "id": "python-sqlite-transactions",
-              "title": "Using SQLite Databases in Python",
+              "title": "SQLite Databases and Transactions",
               "objectives": [
                 "Store structured records safely using parameters and transaction boundaries."
               ],
@@ -367,7 +367,7 @@
             },
             {
               "id": "python-http-and-security",
-              "title": "Python HTTP Requests and URL Safety",
+              "title": "HTTP and Safe URLs",
               "objectives": [
                 "Use external services while setting explicit trust and failure boundaries."
               ],
@@ -379,7 +379,7 @@
             },
             {
               "id": "python-concurrency-and-async",
-              "title": "Python Threads and Async",
+              "title": "Threads and Async",
               "objectives": [
                 "Choose threads, processes, or async I/O and manage cancellation and shared state."
               ],
@@ -391,7 +391,7 @@
             },
             {
               "id": "python-version-compatibility",
-              "title": "Python Versions and Compatibility",
+              "title": "Python Version Support",
               "objectives": [
                 "Choose a supported interpreter and assess version-specific features before adoption."
               ],
@@ -403,7 +403,7 @@
             },
             {
               "id": "python-dates-numbers-and-randomness",
-              "title": "Python Dates, Decimals and Random Numbers",
+              "title": "Dates, Decimals and Random Numbers",
               "objectives": [
                 "Choose appropriate representations for time, decimal values, and randomness."
               ],
@@ -415,7 +415,7 @@
             },
             {
               "id": "python-logging-and-performance",
-              "title": "Python Logging and Performance",
+              "title": "Logging and Performance",
               "objectives": [
                 "Diagnose programs safely and measure a real performance question."
               ],
@@ -427,7 +427,7 @@
             },
             {
               "id": "python-sorting-and-collections-toolkit",
-              "title": "Python Sorting and Collection Tools",
+              "title": "Sorting and Collections",
               "objectives": [
                 "Choose sorting keys and collection types for practical data transformations."
               ],
@@ -439,7 +439,7 @@
             },
             {
               "id": "python-exception-chaining-and-groups",
-              "title": "Python Exception Causes and Groups",
+              "title": "Exception Causes and Groups",
               "objectives": [
                 "Add useful failure context while preserving original causes."
               ],
@@ -451,7 +451,7 @@
             },
             {
               "id": "python-custom-context-managers",
-              "title": "Creating Python Context Managers",
+              "title": "Context Managers",
               "objectives": [
                 "Manage resource lifetime with contextmanager and predictable cleanup."
               ],
@@ -463,7 +463,7 @@
             },
             {
               "id": "python-typing-protocols-and-generics",
-              "title": "Python Type Hints: Protocols and Generics",
+              "title": "Type Hints, Protocols and Generics",
               "objectives": [
                 "Describe reusable interfaces while keeping runtime validation explicit."
               ],
@@ -475,7 +475,7 @@
             },
             {
               "id": "python-testing-mocks-and-fixtures",
-              "title": "Python Testing: Mocks and Fixtures",
+              "title": "Mocks and Test Fixtures",
               "objectives": [
                 "Test application boundaries without relying on real external services."
               ],
