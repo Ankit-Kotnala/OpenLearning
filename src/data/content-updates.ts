@@ -24,4 +24,13 @@ export type ContentUpdate = {
   publishedAt: string;
 };
 
-export const contentUpdates: ContentUpdate[] = [];
+export const contentUpdates: ContentUpdate[] = [
+  {
+    id: "python-guided-labs-and-reading-ledger",
+    courseId: "python",
+    title: "Expanded Python course and reading ledger lab",
+    summary: "Trace working examples, practise in the browser and build a tested command-line report across 43 lessons.",
+    href: "/paths/python-and-data-foundations/",
+    publishedAt: "2026-12-31",
+  },
+];

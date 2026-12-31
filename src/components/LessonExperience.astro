@@ -20,7 +20,8 @@ const nextLesson = next ? pathLessons.find(item => item.slug === next) : undefin
 const sectionParagraphs = lesson.sections.map(section => Array.isArray(section.body) ? section.body : [section.body]);
 const paragraphStarts = sectionParagraphs.map((_, index) => sectionParagraphs.slice(0, index).reduce((sum, paragraphs) => sum + paragraphs.length, 0));
 const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotatePythonParagraphs(sectionParagraphs.flat()) : [];
-const usePythonEditor = path.slug === 'python-and-data-foundations' && lesson.exercise?.format !== 'written';
+const pythonSolution = path.slug === 'python-and-data-foundations' && lesson.exercise?.format !== 'written';
+const usePythonEditor = pythonSolution && lesson.exercise?.format !== 'local';
 ---
 
 <div class="shell lesson-shell" data-reading-workspace>
@@ -88,7 +89,8 @@ const usePythonEditor = path.slug === 'python-and-data-foundations' && lesson.ex
           <h2 id="lesson-practice-heading">Try it yourself</h2><p class="practice-prompt">{lesson.exercise.prompt}</p>
           {path.slug === "cpp-programming-foundations" && <p>Use a local C++17 compiler to run the programs. This answer box is for notes and does not execute code.</p>}
           {path.slug === "java-programming-foundations" && <p>Use a local JDK to run complete programs; some examples are fragments that need surrounding code. This answer box is for notes and does not run or check code.</p>}
-          {usePythonEditor ? <div class="practice-editor" data-python-editor data-lesson-id={lesson.slug} data-python-check={lesson.slug === 'python-variables-and-types' ? 'book-output' : undefined}>
+          {lesson.exercise.format === 'local' && <p>Run this exercise in a local terminal. Use the box below for your code or notes.</p>}
+          {usePythonEditor ? <div class="practice-editor" data-python-editor data-lesson-id={lesson.slug} data-python-check={lesson.slug === 'python-names-values-and-types' ? 'book-output' : undefined}>
             <div class="practice-editor-frame"><div class="practice-editor-heading"><label for="lesson-practice-answer"><span aria-hidden="true">●</span> Python</label><span>main.py</span></div>
               <textarea id="lesson-practice-answer" class="exercise-answer practice-code" data-python-source rows="7" placeholder="# Write your code here" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
               <div class="practice-editor-footer"><button type="button" class="button button-dark" data-python-run><span aria-hidden="true">▶</span> Run code</button><button type="button" class="button button-outline" data-python-stop hidden>Stop</button><span class="practice-shortcut">Ctrl/⌘ + Enter to run</span></div>
@@ -100,7 +102,12 @@ const usePythonEditor = path.slug === 'python-and-data-foundations' && lesson.ex
           </div> : <><label class="exercise-answer-label" for="lesson-practice-answer">Your answer</label><textarea id="lesson-practice-answer" class="exercise-answer" rows="5" placeholder="Write your answer here" spellcheck="false"></textarea></>}
           <div class="hint-actions">{lesson.exercise.hints.map((hint, hintIndex) => <button type="button" class="hint-button" data-show-hint={hintIndex} data-hint-text={hint}>Show hint {hintIndex + 1}</button>)}<button type="button" class="solution-toggle" data-toggle-solution aria-expanded="false" aria-controls="lesson-practice-solution">Reveal an example answer</button></div>
           <div class="hint-response" data-hint-result role="status" hidden></div>
-          <div class="hint-response" id="lesson-practice-solution" data-solution hidden><strong>One possible answer</strong><p class="lesson-solution-text">{lesson.exercise.solution}</p></div>
+          <div class="hint-response" id="lesson-practice-solution" data-solution hidden>
+            {pythonSolution
+              ? <StudyCode language="python" label="One possible answer" source={lesson.exercise.solution} output={lesson.exercise.output} />
+              : <><strong>One possible answer</strong><p class="lesson-solution-text">{lesson.exercise.solution}</p></>}
+            {lesson.exercise.explanation && <p>{lesson.exercise.explanation}</p>}
+          </div>
         </section>}
         {lesson.recap && <section id="lesson-recap" class="lesson-section"><h2>Remember</h2><ul class="study-note-list">{lesson.recap.map(item => <li>{item}</li>)}</ul></section>}
         {path.slug === "java-programming-foundations" && <p><a href={siteUrl(`/topics/java/${lesson.slug}/`)}>Read this as a standalone Java topic</a> · <a href={siteUrl("/practice/?subject=java")}>Explore practice questions</a></p>}

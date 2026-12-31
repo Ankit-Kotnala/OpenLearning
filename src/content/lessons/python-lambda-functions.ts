@@ -4,14 +4,14 @@ const lesson: Lesson = {
   slug: "python-lambda-functions",
   pathSlug: "python-and-data-foundations",
   title: "Lambda Functions",
-  duration: "20 min",
+  duration: "30 min",
   summary: "Use a short anonymous function when a small operation needs to be passed as a value.",
   objectives: [
-    "Read and write a lambda expression",
-    "Pass a function to a sorting or filtering operation",
-    "Choose a named def when an operation needs more explanation",
+    "Pass a callable without invoking it",
+    "Write a short sorting or filtering rule",
+    "Predict which value a callback sees after a loop",
   ],
-  prerequisite: "Understand function calls, parameters, return values, and lists.",
+  prerequisite: "You can define a function, build a list comprehension and index a tuple.",
   sections: [
     {
       heading: "A function can be a value",
@@ -22,7 +22,9 @@ const lesson: Lesson = {
       code: {
         language: "python",
         label: "Create and call a lambda",
-        source: "double = lambda number: number * 2\nprint(double(6))  # 12\n\n# The same function written with def:\ndef double_named(number):\n    return number * 2",
+        source:
+          "double = lambda number: number * 2\nprint(double(6))  # 12\n\n# The same function written with def:\ndef double_named(number):\n    return number * 2",
+        output: "12",
       },
     },
     {
@@ -34,7 +36,8 @@ const lesson: Lesson = {
       code: {
         language: "python",
         label: "Sort records by a chosen field",
-        source: 'sessions = [("Mina", 25), ("Arun", 40), ("Leah", 25)]\nby_minutes = sorted(sessions, key=lambda session: session[1])\nprint(by_minutes)\n# [("Mina", 25), ("Leah", 25), ("Arun", 40)]',
+        source:
+          'sessions = [("Mina", 25), ("Arun", 40), ("Leah", 25)]\nby_minutes = sorted(sessions, key=lambda session: session[1])\nprint(by_minutes)\n# [("Mina", 25), ("Leah", 25), ("Arun", 40)]',
         output: "[('Mina', 25), ('Leah', 25), ('Arun', 40)]",
       },
     },
@@ -46,12 +49,58 @@ const lesson: Lesson = {
       ],
     },
     {
+      heading: "Pass a function or pass its answer",
+      body: [
+        "When writing key=len you supply a function for sorted to call on each string. Writing key=len(names) computes an integer immediately. The sort cannot call that integer. A lambda lets you adapt a function when its input needs a small change first.",
+        "The key is calculated once for each input item. Here stripping changes the lengths used for ordering, but each resulting element is the original string. Predict where the blank string would move if you added one.",
+      ],
+      code: {
+        language: "python",
+        label: "Compare two keys",
+        source:
+          'names = [" Ada ", "Jo", "Sol"]\nprint(sorted(names, key=len))\nprint(sorted(names, key=lambda s: len(s.strip())))',
+        output: "['Jo', 'Sol', ' Ada ']\n['Jo', ' Ada ', 'Sol']",
+      },
+    },
+    {
+      heading: "Compare two ways to filter and transform",
+      body: [
+        "filter asks a predicate whether each item should survive. map calls a function to produce a replacement value. Both supply results on demand. list requests all of them for display. After that the same stream has no more results.",
+        "A comprehension expresses both steps in one place. With a named operation used several times, passing that function to map can be easier to read. Try applying the transformation before filtering. It can change which inputs pass the rule.",
+      ],
+      code: {
+        language: "python",
+        label: "Two equivalent transformations",
+        source:
+          "values = [-2, 0, 3]\nkept = filter(lambda n: n >= 0, values)\nsquares = map(lambda n: n * n, kept)\nprint(list(squares))\nprint([n * n for n in values if n >= 0])",
+        output: "[0, 9]\n[0, 9]",
+      },
+    },
+    {
       heading: "Know the limits",
       body: [
         "A lambda body is limited to one expression. It cannot contain ordinary statements such as assignment, a loop, or a multi-step try block. A conditional expression is still one expression, but nesting several of them often makes code hard to read.",
         "Use def when the operation needs multiple steps, validation, a docstring, a useful name in a traceback, or separate tests. Lambdas are a compact tool, not a requirement for functional-style code; a named function works wherever a callable is accepted.",
       ],
-      notes: [{ type: "tip", title: "Readability check", text: "If a lambda needs a comment to explain its expression, give the operation a descriptive name with def." }],
+      notes: [
+        {
+          type: "tip",
+          title: "Readability check",
+          text: "If a lambda needs a comment to explain its expression, give the operation a descriptive name with def.",
+        },
+      ],
+    },
+    {
+      heading: "Reproduce a delayed lookup",
+      body: [
+        "At creation time each lambda refers to the same loop variable. By the time the calls happen the loop has assigned 2 to that variable. An ordinary nested def would show the same behavior. In the repair below, a parameter receives a default when each function is created. That is a snapshot of a reference. A mutable object behind the reference could still change.",
+      ],
+      code: {
+        language: "python",
+        label: "Run after the loop",
+        source: "callbacks = [lambda: n for n in range(3)]\nprint([call() for call in callbacks])",
+        output: "[2, 2, 2]",
+      },
     },
     {
       heading: "Watch for late-bound loop variables",
@@ -62,7 +111,8 @@ const lesson: Lesson = {
       code: {
         language: "python",
         label: "Bind each callback's value",
-        source: "callbacks = [lambda value=value: value for value in range(3)]\nprint([callback() for callback in callbacks])  # [0, 1, 2]",
+        source:
+          "callbacks = [lambda value=value: value for value in range(3)]\nprint([callback() for callback in callbacks])  # [0, 1, 2]",
         output: "[0, 1, 2]",
       },
     },
@@ -79,13 +129,26 @@ const lesson: Lesson = {
     feedback: "A lambda body is a single expression. Its value is returned automatically.",
   },
   exercise: {
-    prompt: "Sort the pairs [(\"book\", 8), (\"map\", 3), (\"story\", 5)] by their number using a lambda key. Keep the original list unchanged.",
-    hints: ["Use sorted() to create a new list.", "The number is at index 1 in each pair, so return that item from the key function."],
-    solution: 'pairs = [("book", 8), ("map", 3), ("story", 5)]\nordered = sorted(pairs, key=lambda pair: pair[1])\nprint(ordered)\nprint(pairs)  # the source list is unchanged',
+    prompt:
+      'Sort [("book", 8), ("map", 3), ("story", 5), ("art", 3)] by count, then alphabetically for equal counts. Keep the source unchanged and print both.',
+    hints: ["Return a pair as the key.", "Make the number the first component, then the label."],
+    format: "code",
+    solution:
+      'pairs = [("book", 8), ("map", 3), ("story", 5), ("art", 3)]\nordered = sorted(pairs, key=lambda pair: (pair[1], pair[0]))\nprint(ordered)\nprint(pairs)',
+    output:
+      "[('art', 3), ('map', 3), ('story', 5), ('book', 8)]\n[('book', 8), ('map', 3), ('story', 5), ('art', 3)]",
+    explanation:
+      "Tuple comparison examines the second component only for equal first components. Without it, stability would leave map before art.",
   },
   sources: [
-    { label: "Python Tutorial: lambda expressions", url: "https://docs.python.org/3/tutorial/controlflow.html#lambda-expressions" },
-    { label: "Python Tutorial: sorting techniques", url: "https://docs.python.org/3/howto/sorting.html" },
+    {
+      label: "Python Tutorial: lambda expressions",
+      url: "https://docs.python.org/3/tutorial/controlflow.html#lambda-expressions",
+    },
+    {
+      label: "Python Tutorial: sorting techniques",
+      url: "https://docs.python.org/3/howto/sorting.html",
+    },
   ],
 };
 

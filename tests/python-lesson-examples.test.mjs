@@ -49,10 +49,12 @@ test('beginner Python lesson examples run with the stated input and file context
           assert.match(result.stderr, /\bOK\b/);
         }
       }
-      if (Object.hasOwn(exerciseOutputs, lesson.slug)) {
+      if (lesson.exercise?.output !== undefined || Object.hasOwn(exerciseOutputs, lesson.slug)) {
+        if (lesson.slug === 'python-setup-and-running') await writeFile(join(directory, 'report.py'), '');
+
         const result = spawnSync('python3', ['-c', lesson.exercise.solution], { cwd: directory, encoding: 'utf8', timeout: 5000 });
         assert.equal(result.status, 0, `${lesson.slug} exercise: ${result.stderr}`);
-        assert.equal(result.stdout.trimEnd(), exerciseOutputs[lesson.slug], `${lesson.slug} exercise`);
+        assert.equal(result.stdout.trimEnd(), lesson.exercise.output ?? exerciseOutputs[lesson.slug], `${lesson.slug} exercise`);
       }
     }
     assert.ok(examples >= 30, 'keep the worked beginner examples executable');

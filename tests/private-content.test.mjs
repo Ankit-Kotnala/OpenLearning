@@ -266,8 +266,20 @@ test('public courses and a reviewed private release build without publishing rev
     assert.ok(pythonList, 'Python course exposes its ordered lessons for progress tracking');
     const pythonSlugs = pythonList[1].split(',');
     assert.equal(new Set(pythonSlugs).size, pythonSlugs.length, 'Python lesson URLs are unique');
-    assert.ok(pythonSlugs.length >= 19, 'Python covers its foundations and project skills');
-    const pythonTopicIds = new Set(publicTopics.filter(topic => topic.courseId === 'python').map(topic => topic.id));
+    assert.ok(pythonSlugs.length >= 43, 'Python includes the separate collection, class and data format labs');
+    for (const [first, second] of [
+      ['python-lists', 'python-loops-and-accumulation'],
+      ['python-dictionaries', 'python-pattern-matching'],
+      ['python-classes-basics', 'python-classes-and-data-models'],
+      ['python-iterators-and-generators', 'python-generators-and-iteration'],
+      ['python-reading-csv', 'python-csv-and-json-data'],
+      ['python-reading-json', 'python-csv-and-json-data'],
+    ]) {
+      assert.ok(pythonSlugs.includes(first) && pythonSlugs.indexOf(first) < pythonSlugs.indexOf(second), first);
+    }
+    for (const topic of publicTopics.filter(topic => topic.courseId === 'python' && topic.course)) {
+      assert.ok(pythonSlugs.includes(topic.id), topic.id);
+    }
     for (const id of pythonSlugs) {
       assert.ok(pythonCourse.includes(`/learn/${id}/`), `Python course must link ${id}`);
       const pythonLesson = await readPage(`learn/${id}/index.html`);
@@ -275,7 +287,17 @@ test('public courses and a reviewed private release build without publishing rev
       assert.ok(pythonLesson.includes('/practice/?subject=python'), `Python practice link for ${id}`);
       assert.ok(pythonLesson.includes('data-answer-choice='), `${id} includes a knowledge check`);
       assert.ok(pythonLesson.includes('data-show-hint='), `${id} includes exercise hints`);
-      if (pythonTopicIds.has(id)) assert.ok((await readPage(`topics/python/${id}/index.html`)).includes('exercise'), `${id} also has its standalone topic`);
+      assert.ok(pythonLesson.includes('One possible answer') && pythonLesson.includes('Expected output'), id);
+      const chapter = publicTopics.find(topic => topic.id === id && topic.courseId === 'python');
+      if (chapter) {
+        assert.ok(pythonLesson.includes('/content-library/lesson-drafts.json'), `${id} edit link`);
+        const topic = await readPage(`topics/python/${id}/index.html`);
+        assert.ok(topic.includes('exercise'), `${id} also has its standalone topic`);
+        const extra = chapter.course.sections.find(section => typeof section !== 'string');
+        assert.ok(extra && pythonLesson.includes(extra.heading), `${id} renders guided reading`);
+        assert.ok(!topic.includes(extra.heading), `${id} keeps the topic independent`);
+        assert.equal(pythonLesson.includes('data-python-editor'), chapter.course.exercise.format === 'code', id);
+      }
     }
     assert.ok(pythonCourse.includes('/projects/data-story-preview/'));
     const pythonProject = await readPage('projects/data-story-preview/index.html');
