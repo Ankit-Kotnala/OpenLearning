@@ -1,6 +1,5 @@
 import privateRelease from 'virtual:openlearning-private-content';
-import { questionsForDomain, starterChapters, topicDomains } from './library';
-import { javaLessonChecks } from './java-lesson-checks';
+import { starterChapters } from './library';
 
 export type ContentStatus = "complete" | "preview" | "curated" | "coming-soon";
 export type Level = "Beginner" | "Intermediate" | "Advanced";
@@ -20,7 +19,7 @@ export type Lesson = {
   recap?: string[];
   code?: CodeExample;
   check?: { question: string; options: string[]; answer: number; feedback: string };
-  exercise?: { prompt: string; hints: string[]; solution: string; format?: 'code' | 'written' };
+  exercise?: { prompt: string; hints: string[]; solution: string; format?: 'code' | 'local' | 'written'; output?: string; explanation?: string };
   sources?: { label: string; url: string }[];
   contributors?: Contributor[];
   lastReviewed?: string;
@@ -49,20 +48,61 @@ export type LearningPath = {
 
 const pythonLessonSlugs = [
   "python-run-your-first-program", "python-setup-and-running", "python-names-values-and-types",
-  "python-strings-and-user-input", "python-decisions-and-comparisons", "python-pattern-matching",
-  "python-loops-and-accumulation", "python-functions-and-return-values", "python-function-arguments-and-decorators",
-  "python-lambda-functions", "python-recursion", "python-lists-tuples-and-dictionaries",
-  "python-sets-and-comprehensions", "python-sorting-and-collections-toolkit", "python-classes-and-data-models",
-  "python-object-protocols", "python-exceptions-and-tracebacks", "python-exception-chaining-and-groups",
-  "python-files-and-context-managers", "python-custom-context-managers", "python-csv-and-json-data",
-  "python-modules-and-environments", "python-command-line-tools", "python-tests-and-debugging",
-  "python-testing-mocks-and-fixtures", "python-type-hints-and-readable-contracts",
-  "python-typing-protocols-and-generics", "python-iterators-and-generators", "python-generators-and-iteration",
-  "python-bytes-and-regular-expressions", "python-dates-numbers-and-randomness", "python-sqlite-transactions",
-  "python-http-and-security", "python-concurrency-and-async", "python-logging-and-performance",
-  "python-version-compatibility", "python-packaging-and-documentation", "python-mini-project-data-summary",
+  "python-strings-and-user-input", "python-decisions-and-comparisons", "python-lists",
+  "python-loops-and-accumulation", "python-dictionaries", "python-functions-and-return-values",
+  "python-exceptions-and-tracebacks", "python-lists-tuples-and-dictionaries", "python-sets-and-comprehensions",
+  "python-pattern-matching", "python-modules-and-environments", "python-lambda-functions",
+  "python-function-arguments-and-decorators", "python-recursion", "python-sorting-and-collections-toolkit",
+  "python-classes-basics", "python-classes-and-data-models", "python-object-protocols",
+  "python-iterators-and-generators", "python-generators-and-iteration", "python-exception-chaining-and-groups",
+  "python-files-and-context-managers", "python-custom-context-managers", "python-bytes-and-regular-expressions",
+  "python-reading-csv", "python-reading-json", "python-csv-and-json-data",
+  "python-command-line-tools", "python-tests-and-debugging", "python-testing-mocks-and-fixtures",
+  "python-type-hints-and-readable-contracts", "python-typing-protocols-and-generics", "python-dates-numbers-and-randomness",
+  "python-sqlite-transactions", "python-http-and-security", "python-concurrency-and-async",
+  "python-logging-and-performance", "python-version-compatibility", "python-packaging-and-documentation",
+  "python-mini-project-data-summary",
 ];
-const javaLessonSlugs = topicDomains.find(domain => domain.id === "java")!.modules.flatMap(module => module.lessons.map(lesson => lesson.id));
+const javaLessonSlugs = [
+  "java-jdk-compilation-and-execution",
+  "java-variables-and-primitive-types",
+  "java-conditions-and-operators",
+  "java-control-flow-and-methods",
+  "java-console-input",
+  "java-arrays-and-strings",
+  "java-methods-and-recursion",
+  "java-array-algorithms",
+  "java-classes-and-constructors",
+  "java-encapsulation-and-validation",
+  "java-interfaces-and-polymorphism",
+  "java-inheritance-and-composition",
+  "java-enums-and-switch",
+  "java-collections-and-contracts",
+  "java-lists-sets-and-maps",
+  "java-records-and-immutable-data",
+  "java-equality-and-hashing",
+  "java-generics-and-type-safety",
+  "java-stacks-and-queues",
+  "java-exceptions-and-resource-handling",
+  "java-functional-interfaces",
+  "java-streams-and-lambdas",
+  "java-optional-and-null",
+  "java-regular-expressions",
+  "java-decimal-precision",
+  "java-date-time-and-zones",
+  "java-files-and-text-io",
+  "java-packages-and-project-structure",
+  "java-testing-and-debugging",
+  "java-build-tools-and-dependencies",
+  "java-modules-and-annotations",
+  "java-database-access-with-jdbc",
+  "java-http-client",
+  "java-concurrency-foundations",
+  "java-executors-and-futures",
+  "java-jvm-observation",
+  "java-file-backed-loans",
+  "java-mini-project-library-tracker",
+];
 const cppLessonSlugs = [
   "cpp-course-first-program", "cpp-course-values", "cpp-course-control-flow", "cpp-course-functions", "cpp-course-strings", "cpp-course-vectors",
   "cpp-course-iteration", "cpp-course-algorithms", "cpp-course-maps", "cpp-course-classes", "cpp-course-ownership", "cpp-course-copy-move",
@@ -135,15 +175,15 @@ export const paths: LearningPath[] = [
     slug: "python-and-data-foundations",
     title: "Python programming foundations",
     eyebrow: "From first program to practical tools",
-    description: "Learn Python from the first program through functions, recursion, collections, classes, files, databases, APIs, testing, and a complete data project.",
+    description: "Start with a two-line reading report. Build up to a tested command-line tool through hands-on work with functions, data structures, classes, files, SQL, HTTP and concurrency.",
     level: "Beginner",
-    duration: `${pythonLessonSlugs.length} lessons · about 14–18 hours`,
+    duration: `${pythonLessonSlugs.length} lessons · about 26–30 hours`,
     category: "Python & data",
     status: "complete",
     accent: "blue",
     skills: ["Python", "Functions", "Data structures", "Files and databases", "Testing", "Automation"],
-    outcomes: ["Write clear Python programs with functions, lambda expressions, recursion, and core data structures", "Build classes and use iterators, generators, decorators, type hints, and common Python protocols", "Work safely with files, CSV, JSON, SQLite, command-line arguments, and HTTP", "Test, debug, package, and document a complete Python project"],
-    prerequisite: "No coding experience is required. The course uses Python 3. A local installation is useful for running scripts, working with files, and building the final project.",
+    outcomes: ["Write clear Python programs with functions, lambda expressions, recursion, and core data structures", "Build classes and use iterators, generators, decorators, type hints, and common Python protocols", "Work safely with files, CSV, JSON, SQLite, command-line arguments, and HTTP", "Diagnose failures, compare concurrent workloads, and measure performance with reproducible examples", "Test, package and document a JSON reading ledger, then build a separate CSV reporting tool"],
+    prerequisite: "No coding experience required. Begin in the browser. For local labs, use a supported Python 3 release, preferably 3.13 or newer. Core syntax starts at 3.10. Exception groups and the packaging lab require 3.11 or newer.",
     projectSlug: "data-story-preview",
     lessonSlugs: pythonLessonSlugs,
     nextStep: "Work through the lessons, practise Python questions, and build the validated reading-data summary project.",
@@ -152,15 +192,15 @@ export const paths: LearningPath[] = [
     slug: "java-programming-foundations",
     title: "Java programming foundations",
     eyebrow: "Build with Java",
-    description: "Explore Java fundamentals, object-oriented design, collections, and application boundaries in this community draft. Use a local JDK for complete programs and build a library tracker; some examples are illustrative fragments.",
+    description: "Learn Java from your first compiled program to a working library tracker. Trace objects and collections, test a database transaction, and see how concurrent updates can go wrong.",
     level: "Beginner",
-    duration: `${javaLessonSlugs.length} lessons · self-paced`,
+    duration: `${javaLessonSlugs.length} lessons · about 26 hours`,
     category: "Programming languages",
     status: "complete",
     accent: "blue",
-    skills: ["Java", "Object-oriented programming", "Collections", "Testing"],
-    outcomes: ["Compile and run Java programs", "Model data with classes and interfaces", "Use collections and handle errors", "Build and test a small library tracker"],
-    prerequisite: "Basic computer use; no Java experience needed.",
+    skills: ["Java", "Object-oriented programming", "Collections", "Streams", "JUnit", "JDBC", "Concurrency"],
+    outcomes: ["Compile, package and debug Java programs", "Model data with classes, interfaces and records", "Process collections and validate file input", "Test database transactions and reason about shared state", "Build and test a command-line library tracker"],
+    prerequisite: "No Java experience needed. Use JDK 17 or newer for the local exercises and Maven 3.9 for the JUnit and JDBC lab.",
     projectSlug: "java-library-tracker",
     lessonSlugs: javaLessonSlugs,
     nextStep: "Build a library tracker and practice the concepts with Java questions.",
@@ -306,111 +346,47 @@ const publicLessons: Lesson[] = Object.entries(lessonModules).map(([file, module
   return lesson;
 });
 
-// The Java guided course uses the same authored chapters as the standalone notes,
-// retaining a single source for corrections and examples.
+// The guided order can include independent labs between lessons that share topic sections.
 const javaCourse = paths.find(path => path.slug === "java-programming-foundations")!;
-const javaLessons: Lesson[] = javaCourse.lessonSlugs.map(slug => {
-  const chapter = starterChapters.find(item => item.courseId === "java" && item.id === slug);
-  if (!chapter) throw new Error(`Java course needs an authored chapter for ${slug}.`);
-  const practice = javaLessonChecks[slug];
-  if (!practice) throw new Error(`Java course needs a knowledge check and hints for ${slug}.`);
-  return {
-    slug, pathSlug: javaCourse.slug, title: chapter.title, duration: "Self-paced",
-    summary: chapter.summary, objectives: chapter.objectives,
-    sections: chapter.sections.map(section => ({ heading: section.heading, body: section.paragraphs, notes: section.notes, code: section.code && { ...section.code, label: section.code.label ?? "Example" } })),
-    recap: chapter.recap,
-    check: practice.check, exercise: { ...chapter.exercise, hints: practice.hints }, sources: chapter.references,
-    contributors: chapter.contributors,
-  };
-});
 const pythonCourse = paths.find(path => path.slug === "python-and-data-foundations")!;
-const pythonLessonQuestionSpecs: Record<string, { topic: string; promptIncludes?: string }> = {
-  "python-run-your-first-program": { topic: "Running Python", promptIncludes: "python3 hello.py" },
-  "python-names-values-and-types": { topic: "Values and operators", promptIncludes: "7 // 2" },
-  "python-strings-and-user-input": { topic: "Strings and input", promptIncludes: "strip()" },
-  "python-decisions-and-comparisons": { topic: "Conditions", promptIncludes: "score" },
-  "python-pattern-matching": { topic: "Pattern matching", promptIncludes: "bare name" },
-  "python-loops-and-accumulation": { topic: "Loops", promptIncludes: "empty" },
-  "python-functions-and-return-values": { topic: "Functions", promptIncludes: "return" },
-  "python-function-arguments-and-decorators": { topic: "Function arguments" },
-  "python-lists-tuples-and-dictionaries": { topic: "Collections", promptIncludes: "append" },
-  "python-sets-and-comprehensions": { topic: "Sets" },
-  "python-sorting-and-collections-toolkit": { topic: "Sorting", promptIncludes: "stable sort" },
-  "python-classes-and-data-models": { topic: "Classes" },
-  "python-object-protocols": { topic: "Object protocols" },
-  "python-exceptions-and-tracebacks": { topic: "Errors" },
-  "python-exception-chaining-and-groups": { topic: "Exceptions", promptIncludes: "raise" },
-  "python-files-and-context-managers": { topic: "Files and context managers" },
-  "python-custom-context-managers": { topic: "Context managers", promptIncludes: "generator" },
-  "python-csv-and-json-data": { topic: "JSON" },
-  "python-modules-and-environments": { topic: "Environments" },
-  "python-command-line-tools": { topic: "Command line" },
-  "python-tests-and-debugging": { topic: "Testing, concurrency, and dates", promptIncludes: "assertEqual" },
-  "python-testing-mocks-and-fixtures": { topic: "Testing", promptIncludes: "patch" },
-  "python-type-hints-and-readable-contracts": { topic: "Type hints", promptIncludes: "automatically reject" },
-  "python-typing-protocols-and-generics": { topic: "Type hints", promptIncludes: "structural typing" },
-  "python-iterators-and-generators": { topic: "Iterators" },
-  "python-generators-and-iteration": { topic: "Generators" },
-  "python-bytes-and-regular-expressions": { topic: "Regular expressions" },
-  "python-dates-numbers-and-randomness": { topic: "Time" },
-  "python-sqlite-transactions": { topic: "SQLite", promptIncludes: "placeholders" },
-  "python-http-and-security": { topic: "Networking" },
-  "python-concurrency-and-async": { topic: "Concurrency", promptIncludes: "async function" },
-  "python-logging-and-performance": { topic: "Performance" },
-  "python-version-compatibility": { topic: "Version compatibility" },
-  "python-packaging-and-documentation": { topic: "Modules and packaging", promptIncludes: "virtual environment" },
-  "python-mini-project-data-summary": { topic: "Testing, concurrency, and dates", promptIncludes: "empty collection" },
-};
-
-const pythonCheckFor = (slug: string) => {
-  const spec = pythonLessonQuestionSpecs[slug];
-  if (!spec) return undefined;
-  const question = questionsForDomain("python").find(item =>
-    item.topic === spec.topic && (!spec.promptIncludes || item.prompt.toLowerCase().includes(spec.promptIncludes.toLowerCase()))
-  );
-  if (!question) throw new Error(`Python lesson ${slug} needs a matching practice question for ${spec.topic}.`);
-  const answer = question.options.findIndex(option => option.id === question.answerId);
-  if (answer < 0) throw new Error(`Python lesson ${slug} has a question with no answer.`);
-  return { question: question.prompt, options: question.options.map(option => option.text), answer, feedback: question.explanation };
-};
-
-const pythonLessons: Lesson[] = pythonCourse.lessonSlugs.map(slug => {
-  const directLesson = publicLessons.find(lesson => lesson.slug === slug);
-  if (directLesson) return directLesson;
-  const chapter = starterChapters.find(item => item.courseId === "python" && item.id === slug);
-  if (!chapter) throw new Error(`Python course needs an authored lesson for ${slug}.`);
-  const check = pythonCheckFor(slug);
-  return {
-    slug,
-    pathSlug: pythonCourse.slug,
-    title: chapter.title,
-    duration: slug === "python-mini-project-data-summary" ? "60 min" : "20 min",
-    summary: chapter.summary,
-    objectives: chapter.objectives,
-    sections: chapter.sections.map(section => ({
-      heading: section.heading,
-      body: section.paragraphs,
-      notes: section.notes,
-      code: section.code && { ...section.code, label: section.code.label ?? "Example" },
-    })),
-    recap: chapter.recap,
-    check,
-    exercise: {
-      ...chapter.exercise,
-      hints: [
-        `Review “${chapter.sections[0]?.heading ?? "the example"}” and trace a small case before answering.`,
-        "Test one normal case and one boundary case, then explain what each result tells you.",
-      ],
-      format: "written",
-    },
-    sources: chapter.references,
-  };
-});
+function guidedLessons(path: LearningPath, domain: string): Lesson[] {
+  return path.lessonSlugs.map(slug => {
+    const directLesson = publicLessons.find(lesson => lesson.slug === slug);
+    if (directLesson) return directLesson;
+    const chapter = starterChapters.find(item => item.courseId === domain && item.id === slug);
+    const course = chapter?.course;
+    if (!chapter || !course) throw new Error(`Missing guided lesson for ${slug}.`);
+    return {
+      slug,
+      pathSlug: path.slug,
+      title: course.title ?? chapter.title,
+      duration: course.duration,
+      summary: course.summary ?? chapter.summary,
+      objectives: course.objectives,
+      prerequisite: course.prerequisite,
+      sections: course.sections.map(entry => {
+        const section = typeof entry === "string" ? chapter.sections.find(item => item.heading === entry) : entry;
+        if (!section) throw new Error(`Missing topic section "${entry}" in ${slug}.`);
+        return {
+          heading: section.heading,
+          body: section.paragraphs,
+          notes: section.notes,
+          code: section.code && { ...section.code, label: section.code.label ?? "Example" },
+        };
+      }),
+      recap: course.recap ?? chapter.recap,
+      check: course.check,
+      exercise: course.exercise,
+      sources: course.sources ?? chapter.references,
+      contributors: chapter.contributors,
+    };
+  });
+}
 
 export const lessons: Lesson[] = [
-  ...publicLessons.filter(lesson => lesson.pathSlug !== pythonCourse.slug),
-  ...pythonLessons,
-  ...javaLessons,
+  ...publicLessons.filter(lesson => lesson.pathSlug !== pythonCourse.slug && lesson.pathSlug !== javaCourse.slug),
+  ...guidedLessons(pythonCourse, "python"),
+  ...guidedLessons(javaCourse, "java"),
   ...approvedPrivateLessons,
 ];
 if (new Set(lessons.map(lesson => lesson.slug)).size !== lessons.length) {

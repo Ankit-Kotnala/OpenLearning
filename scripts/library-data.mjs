@@ -86,7 +86,31 @@ export async function loadLibrary() {
     ensure(courseIds.has(draft.courseId) && draft.status === 'draft', draft.id + ': invalid draft course/status');
     ensure(plans.some(plan => plan.courseId === draft.courseId && plan.id === draft.courseId + ':' + draft.id), draft.id + ': draft needs a matching curriculum topic');
     ensure(draft.sections?.length >= 2 && draft.sections.every(section => section.heading && section.paragraphs?.length), draft.id + ': incomplete sections');
-    for (const section of draft.sections) {
+    const sections = [...draft.sections];
+    if (draft.course) {
+      const { duration, prerequisite, objectives, sections: sequence, exercise, check, sources } = draft.course;
+      ensure(duration?.trim() && prerequisite?.trim() && objectives?.length, draft.id + ': missing guided introduction');
+      ensure(Array.isArray(sequence) && sequence.length, draft.id + ': missing guided sections');
+      const headings = new Set();
+      for (const item of sequence) {
+        const heading = typeof item === 'string' ? item : item?.heading;
+        ensure(heading?.trim() && !headings.has(heading), draft.id + ': missing or duplicate guided section ' + heading);
+        headings.add(heading);
+        if (typeof item === 'string') {
+          ensure(draft.sections.filter(section => section.heading === item).length === 1, draft.id + ': unresolved topic heading ' + item);
+        } else {
+          ensure(item.paragraphs?.length, draft.id + ': missing guided explanation for ' + heading);
+          sections.push(item);
+        }
+      }
+      ensure(exercise?.prompt && exercise.hints?.length && exercise.solution && exercise.explanation
+        && ['local', 'code', 'written'].includes(exercise.format), draft.id + ': incomplete guided exercise');
+      ensure(check?.question && check.feedback && Number.isInteger(check.answer)
+        && check.options?.length >= 2 && new Set(check.options).size === check.options.length
+        && check.options?.[check.answer], draft.id + ': invalid guided check');
+      if (sources) ensure(sources.length && sources.every(source => source.label && url(source.url)), draft.id + ': invalid guided references');
+    }
+    for (const section of sections) {
       if (section.notes !== undefined) validateNoteBlocks(section.notes, draft.id);
       if (section.code?.output !== undefined) ensure(typeof section.code.output === 'string', draft.id + ': code output must be text');
     }

@@ -1,6 +1,7 @@
 import { getPath, lessons } from "./learning";
 import { studyGuides } from './library';
 import { courseProducts, domainProducts, topicProducts } from './catalog';
+import { listItemText } from './note-blocks';
 
 // Keep the full search page and the landing-page suggestions in sync as the library grows.
 export const searchEntries = [
@@ -12,7 +13,11 @@ export const searchEntries = [
     href: `/learn/${lesson.slug}/`,
     context: getPath(lesson.pathSlug)?.title ?? "Lesson",
     external: false,
-    search: [lesson.title, lesson.summary, lesson.prerequisite, ...(lesson.objectives ?? []), getPath(lesson.pathSlug)?.title, ...lesson.sections.flatMap((section) => [section.heading, ...(Array.isArray(section.body) ? section.body : [section.body])])].join(" ").toLowerCase(),
+    search: [lesson.title, lesson.summary, lesson.prerequisite, ...(lesson.objectives ?? []), getPath(lesson.pathSlug)?.title,
+      ...lesson.sections.flatMap(section => [
+        section.heading, ...[section.body].flat(), ...listItemText(section.notes),
+      ]),
+    ].join(" ").toLowerCase(),
   })),
   ...courseProducts.filter((path) => path.status === "complete").map((path) => ({
     title: path.title,
@@ -39,7 +44,9 @@ export const searchEntries = [
     href: topic.href,
     context: `${topic.domainTitle} · Read in any order`,
     external: false,
-    search: [topic.title, topic.summary, topic.domainTitle, ...topic.objectives, ...topic.sections.flatMap(section => [section.heading, ...section.paragraphs])].join(' ').toLowerCase(),
+    search: [topic.title, topic.summary, topic.domainTitle, ...topic.objectives,
+      ...topic.sections.flatMap(section => [section.heading, ...section.paragraphs, ...listItemText(section.notes)]),
+    ].join(' ').toLowerCase(),
   })),
   ...domainProducts.flatMap(domain => domain.plannedTopics.map(topic => ({
     title: topic.title,

@@ -1,13 +1,23 @@
+import { starterChapters } from './library';
+
 export const repositoryUrl = import.meta.env.PUBLIC_REPOSITORY_URL || "https://github.com/Ankit-Kotnala/OpenLearning";
 export const repositoryBranch = "main";
 export const contributionGuideUrl = `${repositoryUrl}/blob/${repositoryBranch}/CONTRIBUTING.md`;
 
+const registryLessons = new Set(starterChapters.filter(chapter => chapter.course).map(chapter => chapter.id));
+
+function lessonFile(slug: string): string {
+  return registryLessons.has(slug)
+    ? "content-library/lesson-drafts.json"
+    : `src/content/lessons/${encodeURIComponent(slug)}.ts`;
+}
+
 export function lessonSourceUrl(slug: string): string {
-  return slug.startsWith("java-") ? `${repositoryUrl}/blob/${repositoryBranch}/content-library/lesson-drafts.json` : `${repositoryUrl}/blob/${repositoryBranch}/src/content/lessons/${encodeURIComponent(slug)}.ts`;
+  return `${repositoryUrl}/blob/${repositoryBranch}/${lessonFile(slug)}`;
 }
 
 export function lessonEditUrl(slug: string): string {
-  return slug.startsWith("java-") ? `${repositoryUrl}/edit/${repositoryBranch}/content-library/lesson-drafts.json` : `${repositoryUrl}/edit/${repositoryBranch}/src/content/lessons/${encodeURIComponent(slug)}.ts`;
+  return `${repositoryUrl}/edit/${repositoryBranch}/${lessonFile(slug)}`;
 }
 
 export function lessonIssueUrl(slug: string, title: string): string {

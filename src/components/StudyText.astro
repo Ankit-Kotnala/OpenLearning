@@ -1,0 +1,18 @@
+---
+import type { GlossaryPart } from '../utils/study-glossary';
+interface Props { parts: GlossaryPart[]; prefix: string }
+const { parts, prefix } = Astro.props;
+---
+{parts.map((part, index) => {
+  if (part.code) return <code>{part.text}</code>;
+  if (!part.term) return part.text;
+  const id = `${prefix}-${index}`;
+  return (
+    <span class="glossary-term" data-glossary-term>
+      <button type="button" class="glossary-trigger" data-glossary-trigger aria-describedby={id} aria-expanded="false">{part.text}</button>
+      <span class="glossary-definition" id={id} role="tooltip" hidden>
+        <strong>{part.term}</strong><span>{part.definition}</span>
+      </span>
+    </span>
+  );
+})}

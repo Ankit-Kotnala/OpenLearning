@@ -1,10 +1,11 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
-import GlossaryParagraph from '../../../components/GlossaryParagraph.astro';
+import StudyText from '../../../components/StudyText.astro';
 import NoteBlocks from '../../../components/NoteBlocks.astro';
 import StudyCode from '../../../components/StudyCode.astro';
-import { annotatePythonParagraphs } from '../../../utils/python-glossary';
+import { listItemText } from '../../../data/note-blocks';
+import { annotateSections } from '../../../utils/study-glossary';
 import { domainProducts, topicProducts } from '../../../data/catalog';
 import { questionsForDomain } from '../../../data/library';
 import { siteUrl } from '../../../utils/paths';
@@ -25,9 +26,8 @@ const sections = topic.sections;
 const objectives = topic.objectives;
 const relatedTopics = domain.publishedTopics.filter(item => item.id !== topic.id).sort((a, b) => a.title.localeCompare(b.title)).slice(0, 4);
 const questions = questionsForDomain(domain.id);
-const minutes = Math.max(3, Math.ceil(sections.flatMap(section => section.paragraphs).join(' ').split(/\s+/).length / 180));
-const paragraphStarts = sections.map((_, index) => sections.slice(0, index).reduce((sum, section) => sum + section.paragraphs.length, 0));
-const glossaryParagraphs = domain.id === 'python' ? annotatePythonParagraphs(sections.flatMap(section => section.paragraphs)) : [];
+const minutes = Math.max(3, Math.ceil(sections.flatMap(section => [...section.paragraphs, ...listItemText(section.notes)]).join(' ').split(/\s+/).length / 180));
+const glossary = annotateSections(sections, domain.id);
 ---
 
 <SiteLayout title={`${title} · ${domain.label} topic | OpenLearning`} description={summary} breadcrumbs={[{ label: 'Topics', href: '/topics/' }, { label: domain.label, href: `/topics/${domain.id}/` }, { label: title }]}>
@@ -44,7 +44,16 @@ const glossaryParagraphs = domain.id === 'python' ? annotatePythonParagraphs(sec
         <div class="objectives-card" id="learning-goals"><strong>What you’ll learn</strong><ul>{objectives.map(objective => <li><span class="check-mark" aria-hidden="true">✓</span>{objective}</li>)}</ul></div>
 
         <div class="lesson-body">
-          {sections.map((section, index) => <section id={`topic-section-${index + 1}`} class="lesson-section"><h2>{section.heading}</h2>{section.paragraphs.map((paragraph, paragraphIndex) => domain.id === 'python' ? <GlossaryParagraph parts={glossaryParagraphs[paragraphStarts[index] + paragraphIndex]} prefix={`glossary-${index}-${paragraphIndex}`} /> : <p>{paragraph}</p>)}<NoteBlocks blocks={section.notes} prefix={`topic-${index}`} />{section.code && <StudyCode {...section.code} />}</section>)}
+          {sections.map((section, i) => (
+            <section id={`topic-section-${i + 1}`} class="lesson-section">
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map((paragraph, j) => (
+                <p>{glossary[i] ? <StudyText parts={glossary[i].paragraphs[j]} prefix={`glossary-${i}-${j}`} /> : paragraph}</p>
+              ))}
+              <NoteBlocks blocks={section.notes} lists={glossary[i]?.lists} prefix={`topic-${i}`} />
+              {section.code && <StudyCode {...section.code} />}
+            </section>
+          ))}
 
           <section id="topic-practice" class="exercise-card topic-practice-card" aria-labelledby="topic-practice-heading">
             <div class="check-title">Practice</div><h2 id="topic-practice-heading">Try it yourself</h2><p>{topic.exercise.prompt}</p>
