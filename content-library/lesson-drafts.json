@@ -5573,8 +5573,10 @@
         {
           "heading": "Specify the reading-ledger contract",
           "paragraphs": [
-            "Our capstone reads a JSON array of reading sessions and prints total minutes grouped by title. Each record must be an object with exactly title and minutes fields. Titles are trimmed, must remain nonblank and printable and are grouped case-sensitively in this edition. Durations are nonnegative integers up to 1,440 per session, with Booleans rejected explicitly. The program validates the complete input before printing a success report, so a bad later record cannot leave a partial report that looks complete.",
-            "This is a small local command-line tool, not a secure service for arbitrary-size uploads. The boundary below reads at most 1,000,001 bytes and rejects anything over 1,000,000 before parsing; a production service would add stronger streaming and filesystem threat assumptions. It also rejects nonstandard JSON constants and duplicate object fields to keep the accepted format predictable. A normal reading session with zero minutes is accepted; an empty dataset produces an explicit no-sessions message."
+            "Our capstone reads a JSON array of reading sessions and prints total minutes grouped by title. Each record must be an object with exactly title and minutes fields. Titles are trimmed, must remain nonblank and printable and are grouped case-sensitively in this edition.",
+            "Durations are nonnegative integers up to 1,440 per session, with Booleans rejected explicitly. The program validates the complete input before printing a success report, so a bad later record cannot leave a partial report that looks complete.",
+            "This is a small local command-line tool, not a secure service for arbitrary-size uploads. The boundary below reads at most 1,000,001 bytes and rejects anything over 1,000,000 before parsing; a production service would add stronger streaming and filesystem threat assumptions.",
+            "It also rejects nonstandard JSON constants and duplicate object fields to keep the accepted format predictable. A normal reading session with zero minutes is accepted; an empty dataset produces an explicit no-sessions message."
           ],
           "notes": [
             {
@@ -5587,8 +5589,10 @@
         {
           "heading": "Separate adapters from a pure core",
           "paragraphs": [
-            "The loader handles paths, bytes, UTF-8 and JSON. The validator handles shape, allowed fields and domain values. The summarizer receives only accepted records and computes a new mapping without changing its input. The CLI chooses output and an exit code. These boundaries let a test check calculations without touching the filesystem, while a separate integration check verifies a real command and file.",
-            "Walk one example through the design before typing the full program. Two Python sessions of 25 and 35 minutes become one Python total of 60; a Java session of 20 remains a second key. Sorting the titles makes the output deterministic. A malformed minutes value in any row stops the report and names that row. We deliberately avoid silently guessing that the text \"25\" is numeric, because accepting two schema types complicates validation and can conceal an upstream mistake."
+            "The loader handles paths, bytes, UTF-8 and JSON. The validator handles shape, allowed fields and domain values. The summarizer receives only accepted records and computes a new mapping without changing its input.",
+            "The CLI chooses output and an exit code. These boundaries let a test check calculations without touching the filesystem, while a separate integration check verifies a real command and file.",
+            "Walk one example through the design before typing the full program. Two Python sessions of 25 and 35 minutes become one Python total of 60; a Java session of 20 remains a second key. Sorting the titles makes the output deterministic.",
+            "A malformed minutes value in any row stops the report and names that row. We deliberately avoid silently guessing that the text \"25\" is numeric, because accepting two schema types complicates validation and can conceal an upstream mistake."
           ]
         },
         {
@@ -5662,15 +5666,24 @@
           {
             "heading": "Milestone 1 · calculate a reference answer",
             "paragraphs": [
-              "Before opening the implementation, create sessions.json from the sample. Write down the report you expect. Trace the dictionary after each visit. The first creates Python with 25, the second adds Java with 20, and the third updates Python to 60. The display order differs from first-seen order because the report sorts its keys.",
-              "Implement summarize first. It should only need a list of validated dictionaries. The check below runs without a file. Change the second title to A and predict why overwriting instead of adding would now produce 5 instead of 10."
+              "Save the sample as sessions.json. Before opening the implementation, calculate a reference answer. Then write summarize using only a list of validated dictionaries. That lets you check the calculation without a file."
             ],
             "code": {
               "language": "python",
               "label": "Isolate the pure calculation",
               "source": "def summarize(records):\n    totals = {}\n    for row in records:\n        title = row[\"title\"]\n        totals[title] = totals.get(title, 0) + row[\"minutes\"]\n    return totals\n\nrows = [{\"title\": \"A\", \"minutes\": 5}, {\"title\": \"B\", \"minutes\": 5}]\nprint(summarize(rows))\nprint(summarize([]))",
               "output": "{'A': 5, 'B': 5}\n{}"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Record `Python` with 25 minutes. Add `Java` with 20. The last visit adds another 35 to Python’s existing total, bringing it to 60.",
+                  "Sort the titles for display. Java appears before Python, even though Python arrived first. Check that the overall total is 80 minutes.",
+                  "Try the smaller example below. Change B to A. Adding gives `10` for A. Overwriting a previous value would give only `5`."
+                ]
+              }
+            ]
           },
           "Separate adapters from a pure core",
           {
@@ -5695,34 +5708,64 @@
           {
             "heading": "Milestone 3 · inspect the interfaces",
             "paragraphs": [
-              "Run the good example first. Then copy sessions.json to broken.json and change only the last minutes value to true. The invocation below should return status 2 with an error identifying row 3. Inspect the status immediately with echo $? in a POSIX shell or $LASTEXITCODE in PowerShell. A success report belongs exclusively on standard output.",
-              "The program reads a bounded file, holds a parsed document and creates a second validated list. For n records and k titles the grouping step normally takes linear time in n. Ordering the result takes up to order k log k comparisons. For much larger files consider a different format and stream into a temporary transaction so errors cannot publish partial results."
+              "The program keeps a bounded file, a parsed document and a second validated list in memory. For n records and k titles, grouping usually takes linear time in n.",
+              "Sorting takes up to order k log k comparisons. For much larger files, consider a streaming format and a temporary transaction so failures cannot publish partial totals."
             ],
             "code": {
               "language": "shell",
               "label": "Terminal · use py on Windows",
               "source": "python3 ledger.py --help\npython3 ledger.py sessions.json\npython3 ledger.py broken.json"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Run the help command and then the valid example. Check the sorted report on standard output.",
+                  "Copy `sessions.json` to `broken.json` and change only the final minutes value to `true`. Run the third command.",
+                  "Check the exit status immediately with `echo $?` in a POSIX shell or `$LASTEXITCODE` in PowerShell. Expect status 2.",
+                  "Check the streams separately. Standard error should identify row 3. Standard output should be empty, with no partial totals."
+                ]
+              }
+            ]
           },
           "Test the calculation and the validator",
           {
             "heading": "Milestone 4 · test what a user sees",
             "paragraphs": [
-              "Save this additional test as test_command.py beside ledger.py. Run python3 -m unittest discover -v from that directory. You should see five passing test methods across the two test files. Unlike a function call, the subprocess test observes the actual exit status, streams and file path handling.",
-              "A temporary directory makes this test independent of personal data. The deliberately malformed second record checks the most dangerous failure for a report, a plausible partial total from a rejected file. Replace the validation error with an accidental print before validation finishes and verify the test catches it."
+              "A subprocess test observes the actual exit status, output streams and handling of file paths. A temporary directory keeps the test independent of personal data. The second case catches a plausible but incomplete total from a rejected file."
             ],
             "code": {
               "language": "python",
               "label": "test_command.py · two passing integration tests",
               "source": "import subprocess\nimport sys\nimport unittest\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nclass CommandTests(unittest.TestCase):\n    def run_ledger(self, text):\n        with TemporaryDirectory() as folder:\n            path = Path(folder) / \"sample data.json\"\n            path.write_text(text, encoding=\"utf-8\")\n            return subprocess.run(\n                [sys.executable, str(Path(__file__).with_name(\"ledger.py\")), str(path)],\n                capture_output=True, text=True, timeout=5,\n            )\n\n    def test_empty(self):\n        result = self.run_ledger(\"[]\")\n        self.assertEqual(result.returncode, 0)\n        self.assertEqual(result.stdout, \"No sessions.\\nTotal: 0 minutes\\n\")\n        self.assertEqual(result.stderr, \"\")\n\n    def test_late_error(self):\n        result = self.run_ledger(\n            '[{\"title\":\"A\",\"minutes\":5},{\"title\":\"B\",\"minutes\":false}]'\n        )\n        self.assertEqual(result.returncode, 2)\n        self.assertIn(\"row 2\", result.stderr)\n        self.assertEqual(result.stdout, \"\")\n\nif __name__ == \"__main__\":\n    unittest.main()"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Save the additional tests as `test_command.py` beside `ledger.py`. Run `python3 -m unittest discover -v` there. Expect five passing methods across two files.",
+                  "Inspect the empty input check. It verifies the exact report, status 0 and an empty error stream.",
+                  "In the second case, confirm that a bad second row yields status 2 and no standard output.",
+                  "Temporarily add a print before validation finishes. Verify that the test fails, remove the print and run it again."
+                ]
+              }
+            ]
           },
           {
             "heading": "Milestone 5 · deliver a reproducible tool",
             "paragraphs": [
-              "Write a README with a minimum Python version, input schema, byte and duration limits, one valid invocation, one bad invocation and the exact discovery command. Hand the folder to a fresh virtual environment. A reviewer should be able to reproduce the report and both failure signals without opening the code.",
-              "For an installable version use the preceding project layout. Replace the sample cli.py with ledger.py as the new cli.py and keep the reading_ledger.cli:main entry point. Adjust the unit test import to reading_ledger.cli and the integration command to python -m reading_ledger.cli, rebuild the wheel and rerun the tests against the installed package.",
-              "In the independent CSV project that follows, the policy changes. Valid days still count when another row is bad. Warn for skipped rows and choose the earliest day in a tie. Before reusing the JSON code, list which responsibilities change and which tests you can keep."
+              "Hand your project to a reviewer in a fresh virtual environment. They should be able to reproduce a report and diagnose a rejected file without reading the source code."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "Document the minimum Python version, input schema, byte and duration limits, one good invocation, one bad invocation and the exact test discovery command. Show the error message and exit status.",
+                  "For an installable version, use the previous project layout. Copy `ledger.py` into the package as `cli.py` and keep the `reading_ledger.cli:main` entry point.",
+                  "Update the unit test import to `reading_ledger.cli` and the integration command to `python -m reading_ledger.cli`. Rebuild the wheel and rerun the tests against the installed package.",
+                  "Before starting the independent CSV project, list the tests you can keep. Its policy counts valid days even when another row fails, warns for skipped rows and chooses the earliest day in a tie."
+                ]
+              }
             ]
           }
         ],
@@ -6170,13 +6213,15 @@
         {
           "heading": "From script to project",
           "paragraphs": [
-            "A project needs instructions that another person can follow without guessing. Choose a directory for source code, tests, and a README. Describe the program’s purpose, the supported Python versions, and a minimal example with expected output. Keep data files and generated artifacts separate from source. A project can be useful locally without being published to an index; distribution is a separate decision with its own naming and maintenance responsibilities."
+            "A project needs instructions that another person can follow without guessing. Choose a directory for source code, tests, and a README. Describe the program’s purpose, the supported Python versions, and a minimal example with expected output.",
+            "Keep data files and generated artifacts separate from source. A project can be useful locally without being published to an index; distribution is a separate decision with its own naming and maintenance responsibilities."
           ]
         },
         {
           "heading": "Isolate dependencies",
           "paragraphs": [
-            "Create a virtual environment with python3 -m venv .venv (or py -m venv .venv on Windows). Activate it using the command for your shell, or invoke its interpreter directly. Use that interpreter with -m pip so installation and execution target the same environment. A virtual environment is disposable; document how to recreate it and avoid committing its generated contents. Record required dependencies and version constraints rather than assuming a reader has the same packages installed."
+            "Create a virtual environment with python3 -m venv .venv (or py -m venv .venv on Windows). Activate it using the command for your shell, or invoke its interpreter directly. Use that interpreter with -m pip so installation and execution target the same environment.",
+            "A virtual environment is disposable; document how to recreate it and avoid committing its generated contents. Record required dependencies and version constraints rather than assuming a reader has the same packages installed."
           ],
           "notes": [
             {
@@ -6189,19 +6234,22 @@
         {
           "heading": "Describe the build",
           "paragraphs": [
-            "For a distributable project, pyproject.toml describes project metadata and specifies a build backend in the build-system table. The distribution name used by an installer and the import package name do not have to be identical. Follow the Python Packaging User Guide to select a backend, declare the Python requirement, and build a wheel and source distribution. Read the backend documentation for its exact configuration. Do not publish a name until you are ready to maintain it and have checked that you control that name."
+            "For a distributable project, pyproject.toml describes project metadata and specifies a build backend in the build-system table. The distribution name used by an installer and the import package name do not have to be identical.",
+            "Follow the Python Packaging User Guide to select a backend, declare the Python requirement, and build a wheel and source distribution. Read the backend documentation for its exact configuration. Do not publish a name until you are ready to maintain it and have checked that you control that name."
           ]
         },
         {
           "heading": "Explain usage and verification",
           "paragraphs": [
-            "A useful README includes installation, a small command or import example, expected results, how to run tests, and a link to the license. Include the input format and error behavior for a command-line program. For example, a reading ledger may accept a JSON file and print totals by title; show a short fixture and the command to run it. State whether examples are for macOS, Linux, or Windows where commands differ. Reproduce the instructions in a fresh environment to uncover missing steps."
+            "A useful README includes installation, a small command or import example, expected results, how to run tests, and a link to the license. Include the input format and error behavior for a command-line program.",
+            "For example, a reading ledger may accept a JSON file and print totals by title; show a short fixture and the command to run it. State whether examples are for macOS, Linux, or Windows where commands differ. Reproduce the instructions in a fresh environment to uncover missing steps."
           ]
         },
         {
           "heading": "Keep releases reproducible",
           "paragraphs": [
-            "Dependencies can change over time. Choose a policy for version constraints and update them deliberately; applications may also use a lock file supported by their chosen tool. Run tests after changing dependencies and include representative empty and invalid inputs. Record a version and maintain a short change history so readers can identify what changed. For public distribution, use a test index first and consult current packaging documentation about trusted publishing and authentication. Never put tokens in source files or examples."
+            "Dependencies can change over time. Choose a policy for version constraints and update them deliberately; applications may also use a lock file supported by their chosen tool. Run tests after changing dependencies and include representative empty and invalid inputs.",
+            "Record a version and maintain a short change history so readers can identify what changed. For public distribution, use a test index first and consult current packaging documentation about trusted publishing and authentication. Never put tokens in source files or examples."
           ]
         },
         {
@@ -6249,60 +6297,109 @@
           {
             "heading": "Lay out a small distribution",
             "paragraphs": [
-              "Create a folder called ledger-demo with the following files. The src layout keeps the checkout’s package out of the usual import path when you run Python from the project root. An installed wheel must actually contain the package to pass the later smoke test.",
-              "Leave __init__.py empty for this small regular package. Save a short README.md with the purpose, supported version, example command, expected result and test instructions. The build reads that file for the project description."
+              "Create a folder called ledger-demo. The src layout keeps the checkout’s package out of the usual import path when you run Python from the root. That makes a missing package easier to catch when you test the installed wheel."
             ],
             "code": {
               "language": "text",
               "label": "Project tree",
               "source": "ledger-demo/\n    pyproject.toml\n    README.md\n    src/\n        reading_ledger/\n            __init__.py\n            cli.py\n    tests/\n        test_cli.py"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Create the folders and files shown below. Leave `__init__.py` empty for this small regular package.",
+                  "Write the purpose, supported version, example command, expected result and test instructions in `README.md`. The build reads this file for the project description.",
+                  "Keep the command implementation in `cli.py` and its independent checks in `tests/test_cli.py`."
+                ]
+              }
+            ]
           },
           {
             "heading": "Write an entry point that can also be tested",
             "paragraphs": [
-              "Save the following as src/reading_ledger/cli.py. main accepts an optional list so a test can supply arguments. The console wrapper generated by installation will call main without arguments and use the returned integer as its exit status. A main guard also keeps direct module execution available.",
-              "The package name uses an underscore because Python imports use identifiers. The distribution name used with pip and the executable name can use hyphens. Record all three in your documentation."
+              "Save this file as src/reading_ledger/cli.py. Tests can pass a list to main. The installed console wrapper calls main without arguments and uses the returned integer as its exit status. The main guard also supports direct module execution.",
+              "Keep these three names distinct in the documentation."
             ],
             "code": {
               "language": "python",
               "label": "src/reading_ledger/cli.py · arguments 20 35",
               "source": "import argparse\n\ndef total(values):\n    result = 0\n    for value in values:\n        if value < 0:\n            raise ValueError(\"negative minutes\")\n        result += value\n    return result\n\ndef main(argv=None):\n    parser = argparse.ArgumentParser(description=\"Sum reading minutes\")\n    parser.add_argument(\"minutes\", type=int, nargs=\"*\")\n    args = parser.parse_args(argv)\n    try:\n        print(total(args.minutes))\n    except ValueError as error:\n        parser.error(str(error))\n    return 0\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())",
               "output": "55"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`reading_ledger` is the import package. Its underscore keeps the name a valid Python identifier.",
+                  "`example-reading-ledger` is the distribution name used with pip.",
+                  "`reading-total` is the command that the user runs after installation."
+                ]
+              }
+            ]
           },
           "Describe the build",
           {
             "heading": "Connect the command to the function",
             "paragraphs": [
-              "Save as pyproject.toml at the root. The build frontend reads build-system to choose and provision a backend. project describes the distribution that will be installed. A build-time requirement is separate from runtime dependencies. All imports here come from the standard library, so there are no runtime packages to declare.",
-              "The script entry points at a module and a callable. Omit parentheses. The package search starts under src. The example chooses 3.11 as its installation floor. The name and version are for a local exercise only."
+              "Save this file as pyproject.toml at the project root. The name and version are for the local exercise. All runtime imports use the standard library."
             ],
             "code": {
               "language": "toml",
               "label": "pyproject.toml",
               "source": "[build-system]\nrequires = [\"setuptools>=77\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"example-reading-ledger\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\nreadme = \"README.md\"\n\n[project.scripts]\nreading-total = \"reading_ledger.cli:main\"\n\n[tool.setuptools.packages.find]\nwhere = [\"src\"]"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`[build-system]` tells the build frontend which backend to provision. Build requirements are separate from runtime dependencies.",
+                  "`[project]` describes the distribution and sets the minimum Python version to 3.11.",
+                  "`[project.scripts]` connects a command to a module and callable. Write `reading_ledger.cli:main` without parentheses.",
+                  "`[tool.setuptools.packages.find]` starts the package search under `src`."
+                ]
+              }
+            ]
           },
           {
             "heading": "Build and install without publishing",
             "paragraphs": [
-              "From the project root use an activated build environment with Python 3.11 or newer. After creating .venv, activate it with source .venv/bin/activate on a POSIX shell or .\\.venv\\Scripts\\Activate.ps1 in PowerShell. Alternatively use the full interpreter path in place of python. Run these commands in order. The build creates a source archive containing inputs for a build and a wheel ready for installation. Check dist for the exact wheel filename. An editable installation is convenient while developing but can conceal missing distribution files.",
-              "The final commands assume a POSIX shell. In PowerShell replace .check/bin/python with .\\.check\\Scripts\\python.exe and .check/bin/reading-total with .\\.check\\Scripts\\reading-total.exe. The command should print 55. Repeat the last command with an absolute path from outside the checkout. No upload or publishing credentials are involved."
+              "Work from the project root with Python 3.11 or newer. This local build requires no upload or publishing credentials. An editable installation can hide missing distribution files, so check the wheel itself."
             ],
             "code": {
               "language": "shell",
               "label": "Terminal · build and smoke test",
               "source": "python -m pip install build\npython -m build\npython -m venv .check\n.check/bin/python -m pip install --no-index dist/example_reading_ledger-0.1.0-py3-none-any.whl\n.check/bin/reading-total 20 35"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Create a build environment with `python -m venv .venv`. Activate it with `source .venv/bin/activate` in a POSIX shell or `.\\.venv\\Scripts\\Activate.ps1` in PowerShell. You can also use the interpreter’s full path.",
+                  "Run the first two commands below. The build produces a source archive with build inputs and a wheel ready to install. Check `dist` for the exact filename.",
+                  "Create the separate `.check` environment and install the wheel there. In PowerShell use `.\\.check\\Scripts\\python.exe` in place of `.check/bin/python`.",
+                  "Run the installed command. In PowerShell use `.\\.check\\Scripts\\reading-total.exe`. Expect `55`. Repeat with the executable’s absolute path from outside the checkout."
+                ]
+              }
+            ]
           },
           "Explain usage and verification",
           "Keep releases reproducible",
           {
             "heading": "Verify the README like a new user",
             "paragraphs": [
-              "Include a command such as reading-total 20 35 and the exact expected line 55. Document that a missing list yields zero, a negative number exits with status 2 and malformed arguments produce usage text. Mention the version floor, installation path and the command to run the tests below.",
-              "A local artifact can have a correct import but a missing executable. Test both interfaces. When the release changes, build again and install in a new environment, then compare the wheel contents and installed behavior before distributing it."
+              "A working import can coexist with a missing executable. Check both interfaces in a fresh environment using only the README."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "Include the minimum Python version, installation path and the command for running the practice tests below.",
+                  "Show that `reading-total 20 35` prints exactly `55` and that an empty argument list gives zero.",
+                  "Check that a negative count exits with status 2 and malformed arguments produce usage text.",
+                  "For each release, rebuild and install in a new environment. Compare the wheel contents and installed behavior before distributing it."
+                ]
+              }
             ]
           }
         ],
@@ -7083,13 +7180,15 @@
         {
           "heading": "Connect and model data",
           "paragraphs": [
-            "sqlite3 is a standard-library interface to SQLite, a local relational database engine. A connection owns database operations; cursors execute statements and fetch results. Use :memory: for a disposable exercise and a file path for persistent data. Define a table schema and constraints that reflect your application’s rules. SQL is a separate language, and database behavior can vary by engine; do not assume all databases share SQLite’s concurrency or type behavior."
+            "sqlite3 is a standard-library interface to SQLite, a local relational database engine. A connection owns database operations; cursors execute statements and fetch results. Use :memory: for a disposable exercise and a file path for persistent data.",
+            "Define a table schema and constraints that reflect your application’s rules. SQL is a separate language, and database behavior can vary by engine; do not assume all databases share SQLite’s concurrency or type behavior."
           ]
         },
         {
           "heading": "Bind values",
           "paragraphs": [
-            "Use placeholders and pass values separately to execute. Parameter binding handles values without constructing SQL by concatenating user input. The example creates a table, inserts one record, and prints 25. Placeholders bind values, not SQL identifiers such as table names; select identifiers from a trusted allowlist instead. Avoid logging sensitive values and restrict access to database files when they contain private records."
+            "Use placeholders and pass values separately to execute. Parameter binding handles values without constructing SQL by concatenating user input. The example creates a table, inserts one record, and prints 25.",
+            "Placeholders bind values, not SQL identifiers such as table names; select identifiers from a trusted allowlist instead. Avoid logging sensitive values and restrict access to database files when they contain private records."
           ],
           "code": {
             "language": "python",
@@ -7108,13 +7207,15 @@
         {
           "heading": "Commit as a unit",
           "paragraphs": [
-            "A transaction groups changes so an application can commit a successful unit of work or roll back on failure. The connection context manager commits or rolls back transaction work when its block exits; it does not close the connection. Close it explicitly, including on errors. Python sqlite3 transaction defaults and configuration have changed across versions, so consult the reference for the interpreter in use and choose the policy intentionally. Never assume two separately committed writes are atomic together."
+            "A transaction groups changes so an application can commit a successful unit of work or roll back on failure. The connection context manager commits or rolls back transaction work when its block exits; it does not close the connection. Close it explicitly, including on errors.",
+            "Python sqlite3 transaction defaults and configuration have changed across versions, so consult the reference for the interpreter in use and choose the policy intentionally. Never assume two separately committed writes are atomic together."
           ]
         },
         {
           "heading": "Check failures",
           "paragraphs": [
-            "Test valid records, constraint violations, empty results, and rollback behavior. Decide how the application handles a missing database file and schema migrations. Use backups appropriate to SQLite rather than blindly copying a live database file while writes are occurring. Transactions protect consistency within their scope, but do not replace access control, input validation, backups, or a recovery plan. For concurrent writers or remote access, evaluate whether a server database is a better fit. Confirm the database location and test using a temporary directory before pointing an exercise at persistent user data."
+            "Test valid records, constraint violations, empty results, and rollback behavior. Decide how the application handles a missing database file and schema migrations. Use backups appropriate to SQLite rather than blindly copying a live database file while writes are occurring.",
+            "Transactions protect consistency within their scope, but do not replace access control, input validation, backups, or a recovery plan. For concurrent writers or remote access, evaluate whether a server database is a better fit. Confirm the database location and test using a temporary directory before pointing an exercise at persistent user data."
           ]
         }
       ],
@@ -7147,42 +7248,72 @@
           {
             "heading": "Follow a query from rows to totals",
             "paragraphs": [
-              "CREATE TABLE declares columns. A primary key identifies one row. NOT NULL rejects missing SQL values. CHECK can enforce a range. SQLite can convert inputs according to column affinity, so validate Python types before insertion when booleans or numeric strings would be unacceptable. executemany runs the same parameterized statement with a sequence of parameter tuples.",
-              "WHERE selects individual rows before aggregation. GROUP BY collects titles together. SUM calculates each total, and ORDER BY resolves ties by title. A cursor yields tuples in selected column order. fetchone returns None when there is no next row. A SUM over no rows without GROUP BY still returns one row whose value is SQL NULL, represented here by None."
+              "The table’s primary key identifies one row. NOT NULL rejects missing SQL values and CHECK enforces a range. SQLite may convert values according to column affinity. Validate Python types first if booleans or numeric strings are unacceptable."
             ],
             "code": {
               "language": "python",
               "label": "Aggregate with a parameter",
               "source": "import sqlite3\nfrom contextlib import closing\n\nwith closing(sqlite3.connect(\":memory:\")) as db:\n    db.execute(\"\"\"CREATE TABLE sessions(\n        id INTEGER PRIMARY KEY, title TEXT NOT NULL,\n        minutes INTEGER NOT NULL CHECK(minutes >= 0))\"\"\")\n    with db:\n        db.executemany(\"INSERT INTO sessions(title, minutes) VALUES (?, ?)\",\n                       [(\"A\", 5), (\"B\", 0), (\"A\", 7)])\n    query = \"\"\"SELECT title, SUM(minutes) AS total FROM sessions\n               WHERE minutes >= ? GROUP BY title ORDER BY total DESC, title\"\"\"\n    for title, total in db.execute(query, (0,)):\n        print(title, total)\n    print(db.execute(\"SELECT SUM(minutes) FROM sessions WHERE minutes > 90\").fetchone())",
               "output": "A 12\nB 0\n(None,)"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Use `executemany` to run the parameterized insert for each tuple. The sample stores three rows.",
+                  "Apply `WHERE` before grouping. A threshold of zero keeps all three rows, including B’s zero.",
+                  "`GROUP BY` gathers rows by title. `SUM` gives A a total of 12 and B a total of 0. `ORDER BY` ranks totals and resolves ties by title.",
+                  "Read each cursor tuple in column order. `fetchone()` returns `None` when no row remains. An ungrouped `SUM` over no matching rows still produces one row, `(None,)`, because the aggregate is SQL NULL."
+                ]
+              }
+            ]
           },
           "Commit as a unit",
           {
             "heading": "Prove rollback with a failing second write",
             "paragraphs": [
-              "In the default legacy transaction mode used here, a data modification normally starts a transaction. The connection’s with block handles an open transaction on exit. It does not start one merely by entering. Python 3.12 added an autocommit option. With autocommit=True the connection context manager has no transaction to commit or roll back. For newer applications choose an explicit policy such as autocommit=False and test it.",
-              "Create the table separately and commit a baseline. The next batch successfully inserts 7 before the constraint rejects −1. Catch IntegrityError outside the block so the manager sees the exception and rolls back the batch. Catching and suppressing it inside could commit the 7. closing owns the separate task of closing the connection."
+              "In the legacy transaction mode used here, a data modification normally starts a transaction. Entering the connection’s with block alone doesn’t start one. The manager handles an open transaction on exit.",
+              "Python 3.12 added an autocommit option. With autocommit=True the manager has no transaction to commit or roll back. For newer applications, choose and test an explicit policy such as autocommit=False."
             ],
             "code": {
               "language": "python",
               "label": "Keep the earlier commit",
               "source": "import sqlite3\nfrom contextlib import closing\n\nwith closing(sqlite3.connect(\":memory:\")) as db:\n    db.execute(\"CREATE TABLE log (minutes INTEGER NOT NULL CHECK(minutes >= 0))\")\n    with db:\n        db.execute(\"INSERT INTO log VALUES (?)\", (5,))\n    try:\n        with db:\n            db.executemany(\"INSERT INTO log VALUES (?)\", [(7,), (-1,)])\n    except sqlite3.IntegrityError:\n        print(\"batch rejected\")\n    print(db.execute(\"SELECT minutes FROM log\").fetchall())",
               "output": "batch rejected\n[(5,)]"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Create the table separately. Commit the baseline row containing `5`.",
+                  "Insert `7` and then `-1` in one batch. The first insert succeeds before the constraint rejects the second.",
+                  "Catch `IntegrityError` outside the block so the manager sees the failure and rolls back the batch. Suppressing it inside could commit the 7.",
+                  "Read the table. Only `[(5,)]` should remain. The outer `closing` takes care of closing the connection."
+                ]
+              }
+            ]
           },
           {
             "heading": "Relate records without repeating labels",
             "paragraphs": [
-              "If a book has its own ID and metadata, keep books and visits in separate tables. A visit references the book ID. Enable foreign key enforcement on each SQLite connection before beginning a transaction. A LEFT JOIN keeps books with no visits. COUNT(v.id) ignores an absent visit, while COUNT(*) would count its placeholder row.",
-              "Indexes can accelerate lookups on frequently searched columns such as the book ID at the cost of space and extra work on writes. Inspect EXPLAIN QUERY PLAN for your actual query before adding one. A persistent file also needs a schema upgrade and backup plan."
+              "Store book metadata once and refer to each book by ID from the visits table. Enable foreign key enforcement on each SQLite connection before starting a transaction."
             ],
             "code": {
               "language": "python",
               "label": "Keep books with no visits",
               "source": "import sqlite3\nfrom contextlib import closing\n\nwith closing(sqlite3.connect(\":memory:\")) as db:\n    db.execute(\"PRAGMA foreign_keys = ON\")\n    db.execute(\"CREATE TABLE books(id INTEGER PRIMARY KEY, title TEXT)\")\n    db.execute(\"CREATE TABLE visits(id INTEGER PRIMARY KEY, book INTEGER REFERENCES books(id))\")\n    with db:\n        db.executemany(\"INSERT INTO books VALUES (?, ?)\", [(1, \"A\"), (2, \"B\")])\n        db.execute(\"INSERT INTO visits(book) VALUES (?)\", (1,))\n    rows = db.execute(\"\"\"SELECT b.title, COUNT(v.id) FROM books AS b\n                         LEFT JOIN visits AS v ON v.book = b.id\n                         GROUP BY b.id, b.title ORDER BY b.id\"\"\")\n    print(rows.fetchall())",
               "output": "[('A', 1), ('B', 0)]"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`LEFT JOIN` retains books without visits. Book B still appears.",
+                  "`COUNT(v.id)` ignores the absent visit, giving B a count of zero. `COUNT(*)` would count its placeholder row.",
+                  "An index on a frequently searched book ID can speed up lookups at the cost of space and extra writes. Check `EXPLAIN QUERY PLAN` for the actual query first. Plan for backups and schema changes if the file persists."
+                ]
+              }
+            ]
           },
           "Check failures"
         ],
@@ -7221,7 +7352,8 @@
         {
           "heading": "Requests cross a boundary",
           "paragraphs": [
-            "An HTTP request can fail because a host is unreachable, a connection times out, a certificate cannot be verified, a response has an unexpected status, or content is malformed. Set a timeout and handle expected network failures at the boundary. Use HTTPS and verify certificates; do not disable verification to make a test pass. Keep credentials outside source code and logs, and understand the service’s usage limits and terms."
+            "An HTTP request can fail because a host is unreachable, a connection times out, a certificate cannot be verified, a response has an unexpected status, or content is malformed. Set a timeout and handle expected network failures at the boundary.",
+            "Use HTTPS and verify certificates; do not disable verification to make a test pass. Keep credentials outside source code and logs, and understand the service’s usage limits and terms."
           ],
           "notes": [
             {
@@ -7234,7 +7366,8 @@
         {
           "heading": "Parse a URL safely",
           "paragraphs": [
-            "The urllib.parse module separates a URL into components, but parsing is not security validation. The example prints the scheme and host of a fixed URL. If a URL comes from users, validate allowed schemes and destinations and consider redirects and DNS resolution before fetching it. A service that fetches arbitrary internal addresses can expose its own network. Treat response bodies as untrusted data, bound their size, and validate their content before using it."
+            "The urllib.parse module separates a URL into components, but parsing is not security validation. The example prints the scheme and host of a fixed URL. If a URL comes from users, validate allowed schemes and destinations and consider redirects and DNS resolution before fetching it.",
+            "A service that fetches arbitrary internal addresses can expose its own network. Treat response bodies as untrusted data, bound their size, and validate their content before using it."
           ],
           "code": {
             "language": "python",
@@ -7252,7 +7385,8 @@
         {
           "heading": "Security fundamentals",
           "paragraphs": [
-            "Use secrets from a protected configuration source, never from committed files. Validate inputs at their boundaries, use parameterized SQL for values, and avoid shell=True with constructed commands. Do not unpickle untrusted data: unpickling can execute arbitrary code. Keep dependencies updated and consult official security advisories. Test timeout, malformed JSON, non-success statuses, and unexpected content types; a successful HTTP status does not mean the response meets your application’s schema. If an endpoint needs authentication, use the provider’s documented mechanism and store credentials in an appropriately protected environment."
+            "Use secrets from a protected configuration source, never from committed files. Validate inputs at their boundaries, use parameterized SQL for values, and avoid shell=True with constructed commands. Do not unpickle untrusted data: unpickling can execute arbitrary code. Keep dependencies updated and consult official security advisories.",
+            "Test timeout, malformed JSON, non-success statuses, and unexpected content types; a successful HTTP status does not mean the response meets your application’s schema. If an endpoint needs authentication, use the provider’s documented mechanism and store credentials in an appropriately protected environment."
           ]
         }
       ],
@@ -7284,8 +7418,20 @@
           {
             "heading": "Trace one request and response",
             "paragraphs": [
-              "A client chooses a method and a URL. GET requests a representation of a resource. The path selects the resource, query parameters refine it, and headers describe preferences such as Accept. A response has a status, headers and usually a body of bytes. For this endpoint the contract requires status 200, JSON encoded as UTF-8 and a nonnegative integer minutes field.",
-              "A 204 response has no content. A 404 indicates the requested resource could not be found. A 429 asks the caller to slow down. A 5xx status signals a server-side problem. Do not parse every status as a successful record. Think separately about whether the request arrived and whether the reply is usable."
+              "A client chooses a method and URL. GET requests a representation of a resource. The path selects it, query parameters refine it and headers such as Accept describe preferences. The response contains a status, headers and usually a body of bytes.",
+              "Receiving a reply and obtaining a usable record are separate checks. Read the status before parsing the body."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`200` is the expected status here. The endpoint also promises UTF-8 JSON with a nonnegative integer minutes field.",
+                  "`204` has no content to parse.",
+                  "`404` indicates that the requested resource could not be found.",
+                  "`429` asks the caller to slow down.",
+                  "`5xx` indicates a server-side problem."
+                ]
+              }
             ]
           },
           "Requests cross a boundary",
@@ -7306,21 +7452,41 @@
           {
             "heading": "Run the full client against an offline response",
             "paragraphs": [
-              "Pass the operation that opens a request as a dependency. In a controlled client urllib.request.urlopen accepts this request and timeout argument. Here a fake returns a file-like BytesIO object instead. The with block closes it even on rejection. Read one byte beyond the application limit so an exact fit and an oversized body are distinguishable.",
-              "The contract accepts a small, uncompressed document. Check the media type before decoding. Only after decoding and parsing can the function validate the object. This sample assumes a regular response stream and a trusted fixed endpoint. It omits authentication, redirects and compression handling."
+              "Pass in the operation that opens a request. In a controlled client, urllib.request.urlopen accepts this request and timeout. The offline example uses a file-like BytesIO response. It assumes a trusted fixed endpoint, a regular stream and a small, uncompressed document. Authentication, redirects and compression are outside this example."
             ],
             "code": {
               "language": "python",
               "label": "Inject a response stream",
               "source": "import json\nfrom email.message import Message\nfrom io import BytesIO\nfrom urllib.request import Request\n\ndef fetch_minutes(open_request):\n    request = Request(\"https://example.com/log\")\n    with open_request(request, timeout=3) as response:\n        if response.status != 200 or response.headers.get_content_type() != \"application/json\":\n            raise ValueError(\"unexpected response\")\n        raw = response.read(1025)\n    if len(raw) > 1024:\n        raise ValueError(\"too large\")\n    data = json.loads(raw.decode(\"utf-8\"))\n    value = data.get(\"minutes\") if isinstance(data, dict) else None\n    if type(value) is not int or value < 0:\n        raise ValueError(\"invalid minutes\")\n    return value\n\nclass Response(BytesIO):\n    status = 200\n\n    def __init__(self, body):\n        super().__init__(body)\n        self.headers = Message()\n        self.headers[\"Content-Type\"] = \"application/json; charset=utf-8\"\n\nfor payload in [b'{\"minutes\":0}', b'{\"minutes\":true}', b\"x\" * 1025]:\n    try:\n        print(fetch_minutes(lambda request, timeout: Response(payload)))\n    except ValueError as error:\n        print(error)",
               "output": "0\ninvalid minutes\ntoo large"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Check the status and media type before decoding. The `with` block closes the response even on rejection.",
+                  "Read up to `1025` bytes for a limit of `1024`. One extra byte distinguishes an exact fit from an oversized body.",
+                  "Decode UTF-8, parse JSON and check the root object before inspecting `minutes`.",
+                  "Predict the outcomes. Zero passes, `true` fails the exact integer check and the oversized body fails before decoding."
+                ]
+              }
+            ]
           },
           {
             "heading": "Decide what a caller can retry",
             "paragraphs": [
-              "The standard opener commonly raises HTTPError on an unsuccessful HTTP response. Catch it before its parent URLError to preserve the status. A connection failure can arrive as URLError with a reason, while a read can also raise TimeoutError. Handle decoding errors separately. A timeout on a blocking operation does not promise an overall deadline.",
-              "A read retry should have a cap, a delay and a total budget. Respect server retry guidance. A write may already have taken effect before a connection failed. Repeating it without an idempotency guarantee can duplicate changes. Log an operation name and status instead of credentials or response bodies."
+              "A timeout on one blocking operation cannot guarantee a deadline for the whole request. Log the operation name and status. Keep credentials and response bodies out of logs."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "Catch `HTTPError` before its parent `URLError` to keep the HTTP status. Connection failures can arrive as `URLError` with a reason.",
+                  "A read can raise `TimeoutError`. Handle decoding failures separately.",
+                  "For read retries, set an attempt cap, a delay and a total time budget. Respect the server’s retry guidance.",
+                  "A write may already have succeeded when the connection failed. Repeating it without an idempotency guarantee can duplicate changes."
+                ]
+              }
             ]
           },
           "Security fundamentals"
@@ -7378,13 +7544,15 @@
         {
           "heading": "Choose a model",
           "paragraphs": [
-            "Concurrency organizes work that can overlap; parallelism means work executes at the same time. Threads can be useful for blocking I/O, while processes can isolate CPU-heavy work and have separate memory. asyncio coordinates coroutines that yield control at await points, making it useful for compatible I/O. None of these models makes shared state automatically safe. Choose based on the workload, library support, deployment constraints, and measured behavior."
+            "Concurrency organizes work that can overlap; parallelism means work executes at the same time. Threads can be useful for blocking I/O, while processes can isolate CPU-heavy work and have separate memory. asyncio coordinates coroutines that yield control at await points, making it useful for compatible I/O.",
+            "None of these models makes shared state automatically safe. Choose based on the workload, library support, deployment constraints, and measured behavior."
           ]
         },
         {
           "heading": "Await a coroutine",
           "paragraphs": [
-            "Calling an async function creates a coroutine object; it does not execute the function body to completion by itself. asyncio.run starts an event loop and runs a top-level coroutine in a synchronous program. The example prints ready. Within a running event loop, await the coroutine rather than calling asyncio.run again in the same thread. Blocking functions inside an async task can stall the event loop, so use an appropriate nonblocking API or an executor."
+            "Calling an async function creates a coroutine object; it does not execute the function body to completion by itself. asyncio.run starts an event loop and runs a top-level coroutine in a synchronous program. The example prints ready.",
+            "Within a running event loop, await the coroutine rather than calling asyncio.run again in the same thread. Blocking functions inside an async task can stall the event loop, so use an appropriate nonblocking API or an executor."
           ],
           "code": {
             "language": "python",
@@ -7403,13 +7571,15 @@
         {
           "heading": "Cancellation and cleanup",
           "paragraphs": [
-            "Tasks may be cancelled during an await. Use try/finally or an async context manager for cleanup, and do not casually suppress cancellation. Timeouts, bounded queues, and limits on concurrent work help prevent unbounded resource use. Task groups can manage related tasks, but asyncio.TaskGroup was introduced in Python 3.11; use a compatible design or explicitly raise the project’s minimum Python version before relying on it."
+            "Tasks may be cancelled during an await. Use try/finally or an async context manager for cleanup, and do not casually suppress cancellation. Timeouts, bounded queues, and limits on concurrent work help prevent unbounded resource use.",
+            "Task groups can manage related tasks, but asyncio.TaskGroup was introduced in Python 3.11; use a compatible design or explicitly raise the project’s minimum Python version before relying on it."
           ]
         },
         {
           "heading": "Sharing and testing",
           "paragraphs": [
-            "Thread synchronization protects shared mutable state, and multiprocessing communication requires explicit transfer between processes. The traditional CPython global interpreter lock limits simultaneous Python bytecode execution in ordinary builds; optional free-threaded builds have different behavior and require compatibility checks. Do not rely on the GIL as an application-level lock. Test cancellation, timeouts, failure propagation, and cleanup, and use deterministic fake I/O when possible. Measure before claiming that concurrency makes an application faster. Avoid modifying shared state concurrently without a clear ownership or synchronization policy; errors may only appear intermittently under load. Record assumptions about expected task lifetime."
+            "Thread synchronization protects shared mutable state, and multiprocessing communication requires explicit transfer between processes. The traditional CPython global interpreter lock limits simultaneous Python bytecode execution in ordinary builds; optional free-threaded builds have different behavior and require compatibility checks. Do not rely on the GIL as an application-level lock.",
+            "Test cancellation, timeouts, failure propagation, and cleanup, and use deterministic fake I/O when possible. Measure before claiming that concurrency makes an application faster. Avoid modifying shared state concurrently without a clear ownership or synchronization policy; errors may only appear intermittently under load. Record assumptions about expected task lifetime."
           ]
         }
       ],
@@ -7441,56 +7611,92 @@
           {
             "heading": "Hand work to an executor",
             "paragraphs": [
-              "An executor manages a pool of workers. submit schedules a callable and returns a future. Calling result waits if needed and re-raises a worker exception in the caller. Submit all the independent jobs before collecting results. Submitting one job and immediately waiting for it on each pass serializes the work.",
-              "This toy job demonstrates scheduling, with no speed claim. Each worker owns its input and returns a result. The caller alone updates the report. If workers must share mutable state, a lock must cover the entire read, modify and write operation. A thread-safe queue can transfer ownership between stages."
+              "An executor manages a pool of workers. This small example demonstrates scheduling. Each worker owns its input and the caller alone updates the report. For shared mutable state, lock the whole read, modify and write operation or transfer ownership via a thread-safe queue."
             ],
             "code": {
               "language": "python",
               "label": "Collect futures in submission order",
               "source": "from concurrent.futures import ThreadPoolExecutor\n\ndef parse(text):\n    return int(text)\n\nwith ThreadPoolExecutor(max_workers=2) as pool:\n    jobs = [pool.submit(parse, text) for text in [\"8\", \"bad\", \"5\"]]\n    for job in jobs:\n        try:\n            print(job.result())\n        except ValueError:\n            print(\"bad value\")",
               "output": "8\nbad value\n5"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Call `submit` for each independent job. Each submission returns a future. Waiting immediately after every submission would serialize the work.",
+                  "Read the futures in submission order. Calling `result()` waits if necessary. The first value is 8.",
+                  "The second future re-raises the worker’s `ValueError` in the caller. Catch it and continue to collect the final 5."
+                ]
+              }
+            ]
           },
           {
             "heading": "Decide when to cross a process boundary",
             "paragraphs": [
-              "For substantial CPU work, ProcessPoolExecutor can distribute independent jobs to separate interpreters. Arguments, return values and functions must be transferable between processes. Define workers at the top level of an importable file and guard startup. Interactive shells and local lambdas are poor choices here.",
-              "Save as squares.py and run locally. map yields results in input order. Each worker computes its own subtotal. Process startup and data transfer will likely dominate such a small job. Test larger representative work before choosing a pool."
+              "For substantial CPU work, ProcessPoolExecutor can distribute independent jobs to separate interpreters. Save this example as squares.py and run it locally."
             ],
             "code": {
               "language": "python",
               "label": "squares.py · local processes",
               "source": "from concurrent.futures import ProcessPoolExecutor\n\ndef squares(limit):\n    return sum(i * i for i in range(limit))\n\nif __name__ == \"__main__\":\n    with ProcessPoolExecutor(max_workers=2) as pool:\n        print(list(pool.map(squares, [3, 4])))",
               "output": "[5, 14]"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "Define the worker at the top level of an importable file and guard startup. Workers, arguments and results must be transferable between processes. Avoid local lambdas and interactive shells here.",
+                  "Each worker computes its own subtotal. `map` yields the answers in input order.",
+                  "Process startup and data transfer likely dominate this small job. Measure larger representative work before choosing a pool."
+                ]
+              }
+            ]
           },
           "Await a coroutine",
           {
             "heading": "Schedule several operations together",
             "paragraphs": [
-              "A coroutine can yield control when it awaits pending work. Calling await read(a) followed by await read(b) runs the two operations in sequence. gather schedules the supplied coroutines and returns their results in argument order. A semaphore lets only a fixed number enter the protected operation at once.",
-              "sleep(0) stands in for an operation that gives the loop a chance to run another task. A blocking time.sleep inside the coroutine would stall other tasks in this thread. A semaphore limits active operations, but creating millions of waiting tasks still uses memory. A bounded queue with a few worker tasks can limit that backlog."
+              "A coroutine can yield control while awaiting pending work. Calling await read(a) followed by await read(b) runs them in sequence. Compare the roles of the three operations below."
             ],
             "code": {
               "language": "python",
               "label": "Bound active operations",
               "source": "import asyncio\n\nasync def main():\n    gate = asyncio.Semaphore(2)\n\n    async def read(number):\n        async with gate:\n            await asyncio.sleep(0)\n            return number * 10\n\n    print(await asyncio.gather(read(3), read(1), read(2)))\n\nasyncio.run(main())",
               "output": "[30, 10, 20]"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`gather` schedules all three coroutines and returns results in argument order, here `[30, 10, 20]`.",
+                  "`Semaphore(2)` admits at most two operations at once. A huge number of waiting tasks can still exhaust memory. A bounded queue with a few workers can limit that backlog.",
+                  "`await asyncio.sleep(0)` gives another task a chance to run. A blocking `time.sleep` would stall other tasks in this thread."
+                ]
+              }
+            ]
           },
           "Cancellation and cleanup",
           {
             "heading": "Cancel after startup and wait for cleanup",
             "paragraphs": [
-              "cancel requests cancellation. The task normally receives CancelledError at a suspension point. Always wait for it to settle before declaring cleanup complete. An Event here signals that the worker has entered its protected region. This avoids a timing guess about whether cancellation arrives too early.",
-              "For related tasks on Python 3.11+, TaskGroup normally cancels remaining siblings when one fails with an ordinary exception and reports the failures as a group after cleanup. Default gather propagates the first exception without automatically cancelling the other jobs. Choose the failure policy explicitly."
+              "Choose a failure policy for related tasks. On Python 3.11+, TaskGroup normally cancels remaining siblings after an ordinary exception and reports failures together after cleanup. Default gather propagates the first exception without automatically cancelling the others."
             ],
             "code": {
               "language": "python",
               "label": "Wait for a cancelled worker",
               "source": "import asyncio\n\nasync def worker(started):\n    try:\n        started.set()\n        await asyncio.Event().wait()\n    finally:\n        print(\"released\")\n\nasync def main():\n    started = asyncio.Event()\n    job = asyncio.create_task(worker(started))\n    await started.wait()\n    job.cancel()\n    try:\n        await job\n    except asyncio.CancelledError:\n        print(\"cancelled\")\n\nasyncio.run(main())",
               "output": "released\ncancelled"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Wait for `started`. This event signals that the worker has entered its protected region, so you can avoid guessing how long startup takes.",
+                  "Call `job.cancel()`. It requests cancellation. The worker normally receives `CancelledError` at a suspension point.",
+                  "Use `await job` to wait for cleanup. The worker’s `finally` prints `released` before the caller catches the exception and prints `cancelled`."
+                ]
+              }
+            ]
           },
           "Sharing and testing"
         ],
@@ -7556,7 +7762,8 @@
         {
           "heading": "Check the running interpreter",
           "paragraphs": [
-            "The example displays the running interpreter’s major and minor versions. Its exact output depends on your environment; for example, a Python 3.15 interpreter prints 3 15. sys.version_info is useful for a compatibility check, but use feature detection when it communicates the real requirement. Test both the minimum version and current supported releases. Running examples under one interpreter cannot prove compatibility with every operating system, implementation, or dependency combination.",
+            "The example displays the running interpreter’s major and minor versions. Its exact output depends on your environment; for example, a Python 3.15 interpreter prints 3 15. sys.version_info is useful for a compatibility check, but use feature detection when it communicates the real requirement.",
+            "Test both the minimum version and current supported releases. Running examples under one interpreter cannot prove compatibility with every operating system, implementation, or dependency combination.",
             "Expected output depends on your interpreter version."
           ],
           "code": {
@@ -7574,7 +7781,8 @@
         {
           "heading": "Keep examples portable",
           "paragraphs": [
-            "This course’s core executable examples target Python 3.10 and newer, with newer-only behavior called out separately. Explicit UTF-8 encodings remain useful when data has a known encoding even if the interpreter defaults to UTF-8. Avoid assuming a new feature exists just because it appears in current online documentation; select the documentation version matching the target interpreter. Add automated checks for supported versions and record which environments actually ran before describing a release as verified. Verify supported interpreters in continuous integration and revisit the policy as Python releases reach end of support."
+            "This course’s core executable examples target Python 3.10 and newer, with newer-only behavior called out separately. Explicit UTF-8 encodings remain useful when data has a known encoding even if the interpreter defaults to UTF-8. Avoid assuming a new feature exists just because it appears in current online documentation; select the documentation version matching the target interpreter.",
+            "Add automated checks for supported versions and record which environments actually ran before describing a release as verified. Verify supported interpreters in continuous integration and revisit the policy as Python releases reach end of support."
           ]
         }
       ],
@@ -7606,23 +7814,41 @@
           {
             "heading": "Separate the learning baseline from support policy",
             "paragraphs": [
-              "The main examples use syntax available in Python 3.10. Examples using except* need 3.11 or newer. For a new installation choose a maintained Python release. Check the official version status for maintenance and end-of-life dates. A historical interpreter can be useful for compatibility testing even after support ends.",
-              "Choose a floor that your dependencies and users can actually meet. A project may choose 3.11 for standard-library TOML support even when most of its code runs on older Python. Record this decision in the README, project metadata and test matrix. A version claim covers importing and using the package as well as installing it."
+              "Choose a maintained Python release for a new installation. Check the official version status for maintenance and end-of-life dates. An older interpreter can remain useful for compatibility testing after support ends."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "For the course, the main examples use Python 3.10 syntax. Examples with `except*` need 3.11 or newer.",
+                  "For your project, check what users and dependencies can support. Standard-library TOML support might justify a 3.11 minimum even if the rest of the code runs on older versions.",
+                  "Record the minimum in the README, project metadata and test matrix. Verify installation, imports and actual use."
+                ]
+              }
             ]
           },
           "Check the running interpreter",
           {
             "heading": "Compare version numbers as numbers",
             "paragraphs": [
-              "Lexical order compares characters left to right. At the first unequal character a 1 sorts before a 9, so \"3.10\" sorts earlier than \"3.9\". sys.version_info[:2] yields two integers and tuple comparison does what we want. Avoid parsing human-readable sys.version text.",
-              "If all you need is one optional capability, it is often clearer to test for that capability. A version alone may tell you little about optional modules built into a particular interpreter."
+              "Version numbers can look like ordinary text. Decide whether you need a version comparison or a specific capability."
             ],
             "code": {
               "language": "python",
               "label": "Compare on Python 3.10 or newer",
               "source": "import sys\n\nprint(\"3.10\" < \"3.9\")\nprint((3, 10) < (3, 9))\nprint(sys.version_info[:2] >= (3, 10))",
               "output": "True\nFalse\nTrue"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`\"3.10\" < \"3.9\"` is true because text comparison reaches the character 1 before 9.",
+                  "`(3, 10) < (3, 9)` is false. Compare the two integers from `sys.version_info[:2]` directly. Avoid parsing the human-readable `sys.version`.",
+                  "For an optional module or attribute, check for the capability itself. Builds of the same interpreter version can differ."
+                ]
+              }
+            ]
           },
           {
             "heading": "Choose a compatible implementation",
@@ -7640,14 +7866,24 @@
           {
             "heading": "Rehearse a version change",
             "paragraphs": [
-              "Create one fresh environment per target interpreter. Run the same commands below in the project directory using each environment’s Python. compileall checks syntax, importing the application exercises initialization, and tests cover behavior. A parse-only check can miss a removed library, and passing tests can miss untested entry points.",
-              "Review warnings and the porting section of the target release notes. Include the oldest supported version and a recent supported version in automation. If operating system behavior matters, repeat the command-line fixture on those systems. Record exactly which combinations passed."
+              "Create one fresh environment per target interpreter. Run the same checks from the project directory using each environment’s Python. Include your oldest and a recent supported version in automation."
             ],
             "code": {
               "language": "shell",
               "label": "Terminal · run from a source folder containing tests",
               "source": "python -m compileall -q .\npython -W default -m unittest discover -v"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Run `compileall` to catch syntax errors. Import the application too, since parsing alone can miss a removed library or initialization failure.",
+                  "Run the tests with warnings enabled. Exercise entry points the tests don’t reach.",
+                  "Review warnings alongside the porting section of the target release notes.",
+                  "Repeat the command-line fixture on each relevant operating system and record the combinations that passed."
+                ]
+              }
+            ]
           },
           "Keep examples portable"
         ],
@@ -7704,7 +7940,8 @@
         {
           "heading": "Dates and time zones",
           "paragraphs": [
-            "datetime represents dates and times; timezone-aware values identify an offset, while naive values do not carry enough information to identify a unique instant. Store an unambiguous instant in UTC where the application requires it, and use zoneinfo for named time zones. Daylight-saving transitions can make local times ambiguous or nonexistent; define a policy rather than assuming every local clock reading uniquely identifies an instant. Use ISO-formatted strings when an interoperable text representation is needed."
+            "datetime represents dates and times; timezone-aware values identify an offset, while naive values do not carry enough information to identify a unique instant. Store an unambiguous instant in UTC where the application requires it, and use zoneinfo for named time zones.",
+            "Daylight-saving transitions can make local times ambiguous or nonexistent; define a policy rather than assuming every local clock reading uniquely identifies an instant. Use ISO-formatted strings when an interoperable text representation is needed."
           ],
           "notes": [
             {
@@ -7717,7 +7954,8 @@
         {
           "heading": "Choose numeric semantics",
           "paragraphs": [
-            "Binary floating-point arithmetic can round decimal fractions because many decimal values have no exact binary representation. Use decimal.Decimal when decimal arithmetic and an explicit rounding policy are needed. Construct Decimal from a decimal string when the source is decimal text; passing an already rounded float preserves that float’s approximation. The example prints 0.3. Decimal is not a universal fix: decide precision, rounding, units, and handling of exceptional values according to the domain.",
+            "Binary floating-point arithmetic can round decimal fractions because many decimal values have no exact binary representation. Use decimal.Decimal when decimal arithmetic and an explicit rounding policy are needed.",
+            "Construct Decimal from a decimal string when the source is decimal text; passing an already rounded float preserves that float’s approximation. The example prints 0.3. Decimal is not a universal fix: decide precision, rounding, units, and handling of exceptional values according to the domain.",
             "Compare Decimal(\"0.1\") with Decimal(0.1). The second constructor receives the nearest representable binary float. Formatting that float with one decimal place can hide the difference without changing its stored value."
           ],
           "code": {
@@ -7730,13 +7968,15 @@
         {
           "heading": "Random versus secret",
           "paragraphs": [
-            "The random module is useful for simulations and reproducible examples; a chosen seed can make a sequence repeatable in a given environment. Its pseudorandom generator is not suitable for passwords, reset links, or authentication tokens. Use the secrets module for security-sensitive randomness and consult its documentation for appropriate token lengths. Never log generated secrets or use predictable seeds as a security mechanism."
+            "The random module is useful for simulations and reproducible examples; a chosen seed can make a sequence repeatable in a given environment. Its pseudorandom generator is not suitable for passwords, reset links, or authentication tokens.",
+            "Use the secrets module for security-sensitive randomness and consult its documentation for appropriate token lengths. Never log generated secrets or use predictable seeds as a security mechanism."
           ]
         },
         {
           "heading": "Test the boundaries",
           "paragraphs": [
-            "Test leap days, time-zone transitions, zero, negative values when relevant, decimal rounding boundaries, and missing values. Separate time acquisition from calculations so tests can supply a fixed clock. A test for a randomized algorithm can use a seeded generator or a fake input while separately checking that the production source is appropriate. Document assumptions about currency, locale, precision, and time zone rather than guessing from the host machine. When reporting elapsed durations, use a monotonic clock appropriate for measuring intervals instead of subtracting local clock values that can change."
+            "Test leap days, time-zone transitions, zero, negative values when relevant, decimal rounding boundaries, and missing values. Separate time acquisition from calculations so tests can supply a fixed clock. A test for a randomized algorithm can use a seeded generator or a fake input while separately checking that the production source is appropriate.",
+            "Document assumptions about currency, locale, precision, and time zone rather than guessing from the host machine. When reporting elapsed durations, use a monotonic clock appropriate for measuring intervals instead of subtracting local clock values that can change."
           ]
         }
       ],
@@ -7772,43 +8012,71 @@
           {
             "heading": "Separate a calendar label from an instant",
             "paragraphs": [
-              "Use date for a calendar day. Adding a timedelta of one day lets the calendar handle leap years. A datetime includes a clock reading. fromisoformat reads the explicit offset below. astimezone converts the same instant to another time zone, which can change the calendar day. Simply replacing tzinfo would relabel the clock reading and could change the instant.",
-              "An offset such as +05:30 specifies a displacement at one instant. A named ZoneInfo such as Asia/Kolkata uses region rules from a time zone database. For a repeated wall-clock time, fold can distinguish earlier and later occurrences. When measuring elapsed time across clock changes, convert both aware endpoints to UTC first."
+              "Use a date for a calendar day and a datetime when you need a clock reading too. An offset such as +05:30 describes a displacement at one instant. A named ZoneInfo such as Asia/Kolkata uses rules from a time zone database. For a repeated wall-clock time, fold can distinguish the two occurrences."
             ],
             "code": {
               "language": "python",
               "label": "Cross midnight without changing the instant",
               "source": "from datetime import date, datetime, timedelta, timezone\n\nprint(date(2024, 2, 28) + timedelta(days=1))\nstart = datetime.fromisoformat(\"2024-03-01T00:15:00+05:30\")\nutc = start.astimezone(timezone.utc)\nprint(utc.isoformat())\nend = datetime.fromisoformat(\"2024-02-29T19:15:00+00:00\")\nprint((end - utc).total_seconds() / 60)",
               "output": "2024-02-29\n2024-02-29T18:45:00+00:00\n30.0"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Add `timedelta(days=1)` to February 28, 2024. Calendar arithmetic accounts for leap day.",
+                  "Parse the March 1 timestamp with `fromisoformat`. Its explicit offset identifies an instant.",
+                  "Use `astimezone` to express the same instant in UTC. The date moves back to February 29. Simply replacing `tzinfo` would relabel the clock reading and could change the instant.",
+                  "For elapsed time across clock changes, convert both aware endpoints to UTC before subtracting. Here 18:45 to 19:15 gives 30 minutes."
+                ]
+              }
+            ]
           },
           "Choose numeric semantics",
           {
             "heading": "Specify when and how to round",
             "paragraphs": [
-              "For approximate measurements, compare with math.isclose using tolerances appropriate to the units. Near zero an absolute tolerance matters. For exact decimal input, quantize sets the desired exponent. ROUND_HALF_EVEN chooses the even neighbor on an exact tie. ROUND_HALF_UP takes ties away from zero.",
-              "Rounding each entry can produce a different result from rounding the final total. With two entries of 1.005, rounding each to two places with half-even gives a total of 2.00. Adding first gives 2.010, which rounds to 2.01. Document the rule before coding."
+              "For approximate measurements, choose tolerances appropriate to the units with math.isclose. Near zero, an absolute tolerance matters. For exact decimal inputs, use quantize to set the exponent. Document both the tie rule and when to round."
             ],
             "code": {
               "language": "python",
               "label": "Check the halfway case",
               "source": "from decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP\nfrom math import isclose\n\nprint(isclose(0.1 + 0.2, 0.3, abs_tol=1e-12))\nx, unit = Decimal(\"1.005\"), Decimal(\"0.01\")\nprint(x.quantize(unit, rounding=ROUND_HALF_EVEN))\nprint(x.quantize(unit, rounding=ROUND_HALF_UP))\nprint((x + x).quantize(unit, rounding=ROUND_HALF_EVEN))",
               "output": "True\n1.00\n1.01\n2.01"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`ROUND_HALF_EVEN` picks the even neighbor on an exact tie. With two decimal places, `1.005` becomes `1.00`.",
+                  "`ROUND_HALF_UP` takes ties away from zero. The same value becomes `1.01`.",
+                  "With half-even, rounding two entries separately gives `2.00` in total. Adding first gives `2.010`, which rounds to `2.01`."
+                ]
+              }
+            ]
           },
           "Random versus secret",
           {
             "heading": "Inject a source of randomness",
             "paragraphs": [
-              "Random(seed) creates an independent generator whose state advances on each draw. choice selects one element. sample selects positions without replacement. Two equal values can still be drawn if the population contains duplicates. Seed separate generators identically to reproduce an experiment in the same environment.",
-              "A test tied to an exact sequence of sample results can be fragile across versions. Test properties such as membership and count as well. For a deterministic unit test you can also supply a fake chooser that always selects the first element."
+              "Each independent Random generator advances its own state on every draw. Choose the operation and test based on the property you care about."
             ],
             "code": {
               "language": "python",
               "label": "Check properties of a sample",
               "source": "from random import Random\n\ndef select(rng):\n    return rng.sample([\"A\", \"B\", \"C\"], 2)\n\npair = select(Random(17))\nprint(pair == select(Random(17)))\nprint(len(set(pair)), set(pair) <= {\"A\", \"B\", \"C\"})",
               "output": "True\n2 True"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`choice` selects one element. `sample` selects positions without replacement. Equal values can still appear twice when the population contains duplicates.",
+                  "Seed separate generators identically to repeat an experiment in the same environment. Exact samples can be fragile across versions.",
+                  "Check membership and count as well. For a deterministic test of a single choice, supply a fake chooser that always picks the first element."
+                ]
+              }
+            ]
           },
           "Test the boundaries"
         ],
@@ -7869,7 +8137,8 @@
         {
           "heading": "Record useful events",
           "paragraphs": [
-            "The logging module lets an application classify events by severity and send them to configured destinations. A library should normally create a named logger and let its host application configure handlers and levels. Log useful context such as an operation and failure category, while avoiding passwords, access tokens, private data, and entire untrusted payloads. Logging is not a replacement for actionable error handling: callers still need a documented success or failure result."
+            "The logging module lets an application classify events by severity and send them to configured destinations. A library should normally create a named logger and let its host application configure handlers and levels.",
+            "Log useful context such as an operation and failure category, while avoiding passwords, access tokens, private data, and entire untrusted payloads. Logging is not a replacement for actionable error handling: callers still need a documented success or failure result."
           ],
           "notes": [
             {
@@ -7893,13 +8162,15 @@
         {
           "heading": "Make changes with evidence",
           "paragraphs": [
-            "A slow program can be limited by network calls, disk access, an algorithm, memory pressure, or startup cost. Measure a realistic workload before selecting an optimization. Compare equivalent results, keep correctness tests, and repeat measurements under similar conditions. Big-O analysis helps explain how work scales as input grows, but constants, data shape, and I/O also matter. Avoid reporting one timing as a guaranteed speedup for every machine or dataset."
+            "A slow program can be limited by network calls, disk access, an algorithm, memory pressure, or startup cost. Measure a realistic workload before selecting an optimization. Compare equivalent results, keep correctness tests, and repeat measurements under similar conditions.",
+            "Big-O analysis helps explain how work scales as input grows, but constants, data shape, and I/O also matter. Avoid reporting one timing as a guaranteed speedup for every machine or dataset."
           ]
         },
         {
           "heading": "Maintain and observe",
           "paragraphs": [
-            "Choose log levels and retention policies appropriate to the application, and use structured data when the logging destination supports it. Avoid high-volume logging inside a tight loop. Recheck dependencies and runtime support over time, and write a short troubleshooting guide describing how to reproduce failures and where to find diagnostics. Test failure paths and redaction with harmless fixtures. Profiling and logs can contain sensitive information, so restrict access and handle them according to your application’s data policy. Check that diagnostic messages remain understandable when optional context is unavailable."
+            "Choose log levels and retention policies appropriate to the application, and use structured data when the logging destination supports it. Avoid high-volume logging inside a tight loop. Recheck dependencies and runtime support over time, and write a short troubleshooting guide describing how to reproduce failures and where to find diagnostics.",
+            "Test failure paths and redaction with harmless fixtures. Profiling and logs can contain sensitive information, so restrict access and handle them according to your application’s data policy. Check that diagnostic messages remain understandable when optional context is unavailable."
           ]
         }
       ],
@@ -7935,42 +8206,71 @@
           {
             "heading": "Follow a record from logger to destination",
             "paragraphs": [
-              "Application startup configures logging. A logger decides whether a message meets the effective level. A handler sends the record to a destination and can apply its own level. A formatter decides how the record looks. A record may also propagate to ancestor handlers. Attaching handlers to both child and root can duplicate output.",
-              "Typical levels increase from DEBUG to INFO, WARNING, ERROR and CRITICAL. Choose WARNING when a row was skipped but the job can continue. The example uses a private stream to make output testable. The percent placeholders leave interpolation to logging. Omit raw row contents entirely."
+              "Configure logging at application startup. The usual levels increase from DEBUG through INFO, WARNING and ERROR to CRITICAL. A skipped row that lets the job continue merits a warning. Leave raw row contents out of the message."
             ],
             "code": {
               "language": "python",
               "label": "Capture and inspect diagnostics",
               "source": "import logging\nfrom io import StringIO\n\nbuffer = StringIO()\nhandler = logging.StreamHandler(buffer)\nhandler.setFormatter(logging.Formatter(\"%(levelname)s %(message)s\"))\nlog = logging.getLogger(\"reading.import\")\nlog.setLevel(logging.INFO)\nlog.propagate = False\nlog.addHandler(handler)\ntry:\n    log.debug(\"starting\")\n    log.warning(\"skipped row %d\", 4)\n    log.info(\"accepted %d\", 3)\nfinally:\n    log.removeHandler(handler)\nprint(buffer.getvalue(), end=\"\")",
               "output": "WARNING skipped row 4\nINFO accepted 3"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "The logger checks its effective level. Here `INFO` filters out the debug message while admitting the warning and the final count.",
+                  "The handler sends records to a destination. It can also impose a level. This example uses a private stream so you can test the output.",
+                  "The formatter determines how each record looks. The `%d` placeholders leave interpolation to logging.",
+                  "Check whether records propagate to ancestor handlers. Attaching handlers to both a child and the root can duplicate output. This example disables propagation."
+                ]
+              }
+            ]
           },
           {
             "heading": "Decide what to measure",
             "paragraphs": [
-              "Use perf_counter for elapsed intervals. Subtract the earlier reading from the later one. The absolute clock origin has no useful meaning here. For a tiny operation most of a single observation can be noise. The example below only checks that elapsed time is nonnegative.",
-              "For an entire script, run python3 -m cProfile -s cumulative report.py with representative arguments. Look for functions with high cumulative time including callees, then inspect their own time and call counts. A cheap operation repeated thousands of times may matter more than one slow call."
+              "Choose a measurement based on the question. A single observation of a tiny operation can be mostly noise."
             ],
             "code": {
               "language": "python",
               "label": "Measure an elapsed interval",
               "source": "from time import perf_counter\n\nstart = perf_counter()\nsum(range(100))\nelapsed = perf_counter() - start\nprint(elapsed >= 0)",
               "output": "True"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "For elapsed time, subtract two `perf_counter()` readings. The clock origin has no useful meaning here. This example checks only that the elapsed time is nonnegative.",
+                  "For a whole script, run `python3 -m cProfile -s cumulative report.py` with representative arguments. High cumulative time includes work done by callees.",
+                  "For a candidate function, inspect its own time and call count. A cheap operation repeated thousands of times can outweigh a single slow call."
+                ]
+              }
+            ]
           },
           "Make changes with evidence",
           {
             "heading": "Compare equivalent implementations",
             "paragraphs": [
-              "Suppose a report repeatedly asks whether a title is allowed. Scanning a list can take one comparison per element for a miss. A set usually supports constant-time membership after construction. Decide whether the real workload rebuilds the set on each report or reuses it. Here each timed call pays the construction cost once.",
-              "Both functions must agree before comparing samples. repeat runs several batches. Divide one batch time by number to estimate seconds per call. Remove the final print and display the samples locally. Vary list size, query count and how many queries miss. There is no fixed winning ratio."
+              "A membership miss can scan every element of a list. A set normally provides constant-time membership after construction. Here each timed call pays the construction cost once. Check whether your real workload rebuilds the set or reuses it."
             ],
             "code": {
               "language": "python",
               "label": "Time batches without asserting a winner",
               "source": "from timeit import repeat\n\nallowed = list(range(500))\nqueries = [2, 400, 501] * 20\n\ndef scan():\n    return [q in allowed for q in queries]\n\ndef index():\n    keys = set(allowed)\n    return [q in keys for q in queries]\n\nassert scan() == index()\nfor fn in [scan, index]:\n    samples = repeat(fn, number=10, repeat=3)\n    print(fn.__name__, len(samples), min(samples) >= 0)",
               "output": "scan 3 True\nindex 3 True"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Verify `scan() == index()` before timing either implementation.",
+                  "Run `repeat` for several batches. Replace the final print with `print(samples)` to inspect local timings.",
+                  "Divide each batch time by `number`, here 10, to estimate seconds per call.",
+                  "Vary the list size, query count and fraction of misses. The ratio can change with the workload."
+                ]
+              }
+            ]
           },
           "Maintain and observe"
         ],
