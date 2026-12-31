@@ -453,7 +453,8 @@
         {
           "heading": "Understand the tools",
           "paragraphs": [
-            "A Java program begins as source text, but the source file and the running program are different things. The Java Development Kit provides tools for developing and running Java applications. One of those tools is a compiler, and the Java Virtual Machine is the execution environment for compiled Java bytecode. Keeping these roles separate helps you diagnose failures. A missing tool command is an environment problem; a malformed statement is a source-code problem; an exception during execution is a runtime problem."
+            "A Java program begins as source text, but the source file and the running program are different things. The Java Development Kit provides tools for developing and running Java applications. One of those tools is a compiler, and the Java Virtual Machine is the execution environment for compiled Java bytecode.",
+            "Keeping these roles separate helps you diagnose failures. A missing tool command is an environment problem; a malformed statement is a source-code problem; an exception during execution is a runtime problem."
           ],
           "notes": [
             {
@@ -471,25 +472,29 @@
           "code": {
             "language": "java",
             "source": "public class Hello {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, OpenLearning!\");\n    }\n}\n// Save as Hello.java, then run: javac Hello.java\n// Start the compiled class with: java Hello",
-            "label": "Illustrative Java 17 example (may require surrounding code)"
+            "label": "Hello.java",
+            "output": "Hello, OpenLearning!"
           }
         },
         {
           "heading": "Compile and inspect feedback",
           "paragraphs": [
-            "In the traditional workflow, javac compiles source into class files containing bytecode. The compiler checks syntax and many type rules before the program runs. Read the first relevant diagnostic and its location rather than changing several lines at random. One missing delimiter can lead to additional messages farther down the file. Compilation succeeding means those checks passed; it does not prove that the program computes the intended result or handles every input correctly."
+            "In the traditional workflow, javac compiles source into class files containing bytecode. The compiler checks syntax and many type rules before the program runs. Read the first relevant diagnostic and its location rather than changing several lines at random.",
+            "One missing delimiter can lead to additional messages farther down the file. Compilation succeeding means those checks passed; it does not prove that the program computes the intended result or handles every input correctly."
           ]
         },
         {
           "heading": "Launch the program",
           "paragraphs": [
-            "The java launcher starts the runtime and executes the selected entry point. The launcher may also support running a source file directly, depending on the program form and installed JDK. Do not confuse a source filename with a class name in commands that expect different inputs. Work from a known directory and keep the first exercise free of external libraries. This makes class-path and project-tool issues easier to distinguish from basic language mistakes."
+            "The java launcher starts the runtime and executes the selected entry point. The launcher may also support running a source file directly, depending on the program form and installed JDK.",
+            "Do not confuse a source filename with a class name in commands that expect different inputs. Work from a known directory and keep the first exercise free of external libraries. This makes class-path and project-tool issues easier to distinguish from basic language mistakes."
           ]
         },
         {
           "heading": "Build a diagnostic habit",
           "paragraphs": [
-            "Check the installed tool versions and keep the official documentation for that version nearby. If the compiler command is unavailable, inspect installation and command-search configuration before rewriting the program. If execution starts but reports an exception, read the exception type and the frames involving your code. Once the greeting works, deliberately introduce one syntax mistake, correct it, and then introduce one runtime failure. Observing each category safely builds a reusable debugging model."
+            "Check the installed tool versions and keep the official documentation for that version nearby. If the compiler command is unavailable, inspect installation and command-search configuration before rewriting the program.",
+            "If execution starts but reports an exception, read the exception type and the frames involving your code. Once the greeting works, deliberately introduce one syntax mistake, correct it, and then introduce one runtime failure. Observing each category safely builds a reusable debugging model."
           ]
         }
       ],
@@ -507,7 +512,115 @@
           "url": "https://dev.java/learn/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "course": {
+        "summary": "Build a greeting from source, find the file the JVM runs and diagnose three different failures.",
+        "duration": "35 min",
+        "prerequisite": "You can create a text file and open a terminal. No prior programming experience is needed.",
+        "objectives": [
+          "Check both JDK tools",
+          "Read the parts of main",
+          "Compile, change and relaunch a program"
+        ],
+        "sections": [
+          "Understand the tools",
+          {
+            "heading": "Prepare a clean workspace",
+            "paragraphs": [
+              "Use a JDK with Java 17 support. The labs use the traditional class entry point and work with JDK 17. Start in an empty folder so a previously compiled file cannot disguise a mistake. You can use a plain text editor or an IDE that shows the project JDK."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Install a JDK for your operating system using the linked getting started guide. Reopen your terminal. Run `java -version` and `javac -version`. Check that both select the intended installation.",
+                  "If a command is missing, check your PATH and the JDK’s bin folder. Use `where.exe javac` on Windows or `which javac` on macOS and Linux.",
+                  "Create a folder with `mkdir reading-lab`. Enter it with `cd reading-lab`. Save the example there as `Hello.java` with that exact case."
+                ]
+              }
+            ]
+          },
+          {
+            "heading": "Read main from the outside in",
+            "paragraphs": [
+              "A class groups code under a name. Braces delimit the class and the method inside it. The launcher looks for an entry point called main. Before you write your own methods, keep its declaration intact and experiment with the statements inside."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`public` makes this entry point accessible. `static` lets the launcher call it without constructing a Hello object.",
+                  "`void` means the method supplies no result to its caller. Printing text is a separate effect.",
+                  "`String[] args` holds command arguments. Empty parentheses on a call such as `println()` pass no arguments.",
+                  "`System.out` is the standard output stream. `println` writes a value and a line ending. Quotes delimit text, and a semicolon ends this statement."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Hello.java",
+              "source": "public class Hello {\n    public static void main(String[] args) throws Exception {\n        System.out.println(\"Hello, OpenLearning!\");\n    }\n}",
+              "output": "Hello, OpenLearning!"
+            }
+          },
+          "Compile and inspect feedback",
+          {
+            "heading": "Run the experiment twice",
+            "paragraphs": [
+              "Enter these commands separately. The first creates Hello.class. The second tells Java to search the current folder, represented by a dot, for Hello. Later, a package name will become part of this lookup."
+            ],
+            "code": {
+              "language": "shell",
+              "label": "Terminal in reading-lab",
+              "source": "javac --release 17 Hello.java\njava -cp . Hello"
+            }
+          },
+          "Launch the program",
+          {
+            "heading": "Diagnose a change that seems to do nothing",
+            "paragraphs": [
+              "Save a new greeting. Launch the old class once before recompiling and explain its output. Recompile and run again. Throughout this course, save each complete example under the filename on its code block. For a single file you can also use source mode, such as java Hello.java."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "Remove the semicolon and compile. A diagnostic points near the first statement the compiler cannot finish. Repair it before launching.",
+                  "Print `args[0]` with no arguments. Compilation succeeds, then execution fails because position zero is absent. Run `java Hello Ada` to supply a value.",
+                  "If the class cannot be found, confirm your working folder, spelling and class path. A source edit alone cannot repair a launch path."
+                ]
+              }
+            ]
+          },
+          "Build a diagnostic habit"
+        ],
+        "check": {
+          "question": "What does javac normally produce from Java source?",
+          "options": [
+            "Bytecode in class files",
+            "A running browser window",
+            "A database table"
+          ],
+          "answer": 0,
+          "feedback": "The compiler translates Java source into bytecode that the JVM can execute."
+        },
+        "exercise": {
+          "format": "local",
+          "prompt": "Print two lines, Reading log and Ready, then change only the second line. Explain which command makes the compiled version change.",
+          "hints": [
+            "Keep both print calls inside the braces of main.",
+            "Save Practice.java, compile it and launch Practice again after editing."
+          ],
+          "solution": "public class Practice {\n    public static void main(String[] args) throws Exception {\n        System.out.println(\"Reading log\");\n        System.out.println(\"Ready\");\n    }\n}",
+          "output": "Reading log\nReady",
+          "explanation": "Each println ends one line. In the two-command workflow javac updates Practice.class. Launching an older class can display an older message."
+        },
+        "recap": [
+          "Save the public class under its exact name with the .java extension.",
+          "Compile source with javac and launch the compiled class with java.",
+          "Use the first failing stage to decide what to inspect."
+        ]
+      }
     },
     {
       "id": "java-classes-and-constructors",
@@ -523,19 +636,22 @@
         {
           "heading": "Start with a responsibility",
           "paragraphs": [
-            "A class is useful when some state and the operations that govern it belong together. Consider a library copy with an identifier and a loan status. The important design question is not simply which nouns appear in the description. Ask which component should decide whether lending is allowed and how a return changes the state. A class that merely exposes every field may move the validation burden to every caller, producing inconsistent rules across the application."
+            "A class is useful when some state and the operations that govern it belong together. Consider a library copy with an identifier and a loan status. The important design question is not simply which nouns appear in the description.",
+            "Ask which component should decide whether lending is allowed and how a return changes the state. A class that merely exposes every field may move the validation burden to every caller, producing inconsistent rules across the application."
           ]
         },
         {
           "heading": "Separate the class from its objects",
           "paragraphs": [
-            "The class describes fields, constructors, and methods; an object is a particular runtime instance. Two objects can share a class while holding different identifiers or states. Reference variables can refer to an object, and copying a reference does not create an independent object. This distinction matters when one part of the application changes a shared instance. Decide whether you need one shared entity or an independent value before choosing how to pass it around."
+            "The class describes fields, constructors, and methods; an object is a particular runtime instance. Two objects can share a class while holding different identifiers or states. Reference variables can refer to an object, and copying a reference does not create an independent object.",
+            "This distinction matters when one part of the application changes a shared instance. Decide whether you need one shared entity or an independent value before choosing how to pass it around."
           ]
         },
         {
           "heading": "Use construction to establish rules",
           "paragraphs": [
-            "A constructor initializes a new object. It should establish the conditions required for public operations to work sensibly, such as a nonempty identifier or a nonnegative capacity. If a required value is invalid, reject it through an intentional error contract rather than creating an object that will fail unpredictably later. Avoid doing unrelated network work during simple object construction. Dependencies and failures become easier to understand when creation has a focused responsibility."
+            "A constructor initializes a new object. It should establish the conditions required for public operations to work sensibly, such as a nonempty identifier or a nonnegative capacity.",
+            "If a required value is invalid, reject it through an intentional error contract rather than creating an object that will fail unpredictably later. Avoid doing unrelated network work during simple object construction. Dependencies and failures become easier to understand when creation has a focused responsibility."
           ],
           "notes": [
             {
@@ -548,13 +664,15 @@
         {
           "heading": "Expose operations that preserve invariants",
           "paragraphs": [
-            "An invariant is a condition that should remain true after each public operation completes. If availableCopies must never be negative, a borrowing method should check availability before decreasing the count. Merely making a field private is not enough when a public setter can assign any value without validation. Offer operations that express domain actions, and return or throw a meaningful result when the action cannot be performed. Keep the rule in one place."
+            "An invariant is a condition that should remain true after each public operation completes. If availableCopies must never be negative, a borrowing method should check availability before decreasing the count.",
+            "Merely making a field private is not enough when a public setter can assign any value without validation. Offer operations that express domain actions, and return or throw a meaningful result when the action cannot be performed. Keep the rule in one place."
           ]
         },
         {
           "heading": "Test the lifecycle",
           "paragraphs": [
-            "Create an object with valid initial data, perform a permitted action, and verify the resulting behavior. Then attempt the same action at a boundary where it should fail. Include construction with invalid values and repeated transitions, such as returning an item that is already available. Tests should describe public behavior rather than depend on the exact names of private fields. This allows internal representation to improve while callers continue to rely on the same contract."
+            "Create an object with valid initial data, perform a permitted action, and verify the resulting behavior. Then attempt the same action at a boundary where it should fail. Include construction with invalid values and repeated transitions, such as returning an item that is already available.",
+            "Tests should describe public behavior rather than depend on the exact names of private fields. This allows internal representation to improve while callers continue to rely on the same contract."
           ]
         }
       ],
@@ -568,7 +686,88 @@
           "url": "https://dev.java/learn/language/oop/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "course": {
+        "summary": "Build two independent counters and decide which rules belong at construction time.",
+        "duration": "40 min",
+        "prerequisite": "You can trace a method call and distinguish a value from a reference.",
+        "objectives": [
+          "Initialize a field with this",
+          "Delegate between constructors",
+          "Separate class state from instance state"
+        ],
+        "sections": [
+          "Start with a responsibility",
+          "Separate the class from its objects",
+          {
+            "heading": "Trace two independent objects",
+            "paragraphs": [
+              "A new expression allocates an instance and invokes a constructor. The constructor has the class name and no return type. Its parameter can have the same name as a field. Use this to select the field on the receiving instance. Each instance begins with its own field values."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Create a counter with two seats and a second counter with the default of one. The zero-argument constructor delegates through `this(1)`.",
+                  "Call reserve twice on the first object. Its remaining count falls to zero. Check what the other object still owns.",
+                  "A third request returns false before it could violate the rule. The caller can report that result without touching a field."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Seats.java",
+              "source": "public class Seats {\n    static class Counter {\n        private int left;\n\n        Counter() { this(1); }\n        Counter(int left) {\n            if (left < 0) throw new IllegalArgumentException(\"capacity\");\n            this.left = left;\n        }\n\n        boolean reserve() {\n            if (left == 0) return false;\n            left--;\n            return true;\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        Counter a = new Counter(2);\n        Counter b = new Counter();\n        System.out.println(a.reserve());\n        System.out.println(a.reserve());\n        System.out.println(a.reserve());\n        System.out.println(a.left + \" \" + b.left);\n    }\n}",
+              "output": "true\ntrue\nfalse\n0 1"
+            }
+          },
+          "Use construction to establish rules",
+          "Expose operations that preserve invariants",
+          {
+            "heading": "Decide who owns each value",
+            "paragraphs": [
+              "The small class lives inside the example class so both compile from one file. Its static declaration means it needs no surrounding Seats instance. That is independent of whether its own fields belong to the class or an instance."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "A nonstatic field belongs to one object. Making `left` static would make every counter share one balance.",
+                  "A `static final` constant can describe a shared default. A final instance field can instead record the original capacity of just one object.",
+                  "Declaring any constructor removes the automatically supplied no-argument constructor. Add one explicitly when a sensible default exists."
+                ]
+              }
+            ]
+          },
+          "Test the lifecycle"
+        ],
+        "check": {
+          "question": "Why validate constructor arguments?",
+          "options": [
+            "To avoid creating any objects",
+            "To prevent an object from starting in an invalid state",
+            "To make every field public"
+          ],
+          "answer": 1,
+          "feedback": "Constructors can enforce an object’s initial invariants."
+        },
+        "exercise": {
+          "format": "local",
+          "prompt": "Create a shelf with capacity three. Reject negative capacities, allow exactly three additions and print the result of the fourth attempt and the final size.",
+          "hints": [
+            "Keep capacity fixed and count successful additions separately.",
+            "Return false at the limit before incrementing size."
+          ],
+          "solution": "public class Practice {\n    static class Shelf {\n        private final int capacity;\n        private int size;\n        Shelf(int capacity) {\n            if (capacity < 0) throw new IllegalArgumentException();\n            this.capacity = capacity;\n        }\n        boolean add() {\n            if (size == capacity) return false;\n            size++;\n            return true;\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        Shelf shelf = new Shelf(3);\n        for (int i = 0; i < 3; i++) shelf.add();\n        System.out.println(shelf.add());\n        System.out.println(shelf.size);\n    }\n}",
+          "output": "false\n3",
+          "explanation": "The constructor makes the initial state legal. The guard then keeps size between zero and capacity across any sequence of calls."
+        },
+        "recap": [
+          "Construct a valid object before sharing it.",
+          "Use this to name the receiver.",
+          "Check two instances to expose unintended shared fields."
+        ]
+      }
     },
     {
       "id": "cpp-object-lifetime-and-raii",
@@ -2984,24 +3183,28 @@
         {
           "heading": "Start with the question the data must answer",
           "paragraphs": [
-            "A course application has several collections with different meanings. The visible lesson sequence needs an order and may use position-based access. Completed lesson identifiers need uniqueness. A lookup from lesson identifier to title needs one associated title per key. These requirements suggest List, Set, and Map respectively. Choosing HashMap or ArrayList before stating the contract reverses the reasoning. Interfaces describe useful promises; implementations add performance characteristics and other constraints that you must inspect for the actual workload."
+            "A course application has several collections with different meanings. The visible lesson sequence needs an order and may use position-based access. Completed lesson identifiers need uniqueness. A lookup from lesson identifier to title needs one associated title per key.",
+            "These requirements suggest List, Set, and Map respectively. Choosing HashMap or ArrayList before stating the contract reverses the reasoning. Interfaces describe useful promises; implementations add performance characteristics and other constraints that you must inspect for the actual workload."
           ]
         },
         {
           "heading": "Trace duplicates without guessing",
           "paragraphs": [
-            "Put lesson-A, lesson-B, and lesson-A into an ordinary list: all three entries can remain in their inserted order. Add those identifiers to a set and there are two distinct elements under its equality rules. Put key lesson-A with title Intro into a map, then put the same key with title Introduction: the second put replaces the associated value. A map does not hold two separate mappings for the same key. If your domain allows several revisions per lesson, model the revision in the key or store an explicit collection of revisions."
+            "Put lesson-A, lesson-B, and lesson-A into an ordinary list: all three entries can remain in their inserted order. Add those identifiers to a set and there are two distinct elements under its equality rules.",
+            "Put key lesson-A with title Intro into a map, then put the same key with title Introduction: the second put replaces the associated value. A map does not hold two separate mappings for the same key. If your domain allows several revisions per lesson, model the revision in the key or store an explicit collection of revisions."
           ],
           "code": {
             "language": "java",
             "source": "import java.util.HashMap;\nimport java.util.Map;\n\nclass Titles {\n    public static void main(String[] args) {\n        Map<String, String> titles = new HashMap<>();\n        titles.put(\"lesson-A\", \"Intro\");\n        titles.put(\"lesson-A\", \"Introduction\");\n        System.out.println(titles.size());  // 1\n        System.out.println(titles.get(\"lesson-A\"));  // Introduction\n    }\n}",
-            "label": "Illustrative Java 17 example (may require surrounding code)"
+            "label": "Titles.java",
+            "output": "1\nIntroduction"
           }
         },
         {
           "heading": "Equality is part of the design",
           "paragraphs": [
-            "Hash-based collections depend on compatible equals and hashCode behavior. Imagine a mutable key whose equality depends on a title field. Insert the key while its title is Intro, then change the field to Basics. The key is still an object, but the collection’s lookup assumptions may no longer hold because the value affecting equality changed while it was stored. Prefer stable identifiers as keys, and define equality deliberately for domain types. A field used only for display often makes a poor identity."
+            "Hash-based collections depend on compatible equals and hashCode behavior. Imagine a mutable key whose equality depends on a title field. Insert the key while its title is Intro, then change the field to Basics.",
+            "The key is still an object, but the collection’s lookup assumptions may no longer hold because the value affecting equality changed while it was stored. Prefer stable identifiers as keys, and define equality deliberately for domain types. A field used only for display often makes a poor identity."
           ],
           "notes": [
             {
@@ -3014,13 +3217,15 @@
         {
           "heading": "Do not infer order or immutability from appearance",
           "paragraphs": [
-            "A HashMap does not promise the presentation order a learner expects. If the interface needs lesson order, store or derive that order using a structure with an appropriate guarantee. Likewise, an unmodifiable collection prevents supported structural changes through that collection, but does not automatically make mutable element objects immutable. A copied outer collection can still refer to shared elements. Separate the ownership and mutability of the container from those of the objects it contains when designing an API boundary."
+            "A HashMap does not promise the presentation order a learner expects. If the interface needs lesson order, store or derive that order using a structure with an appropriate guarantee. Likewise, an unmodifiable collection prevents supported structural changes through that collection, but does not automatically make mutable element objects immutable.",
+            "A copied outer collection can still refer to shared elements. Separate the ownership and mutability of the container from those of the objects it contains when designing an API boundary."
           ]
         },
         {
           "heading": "Choose a small behavior test",
           "paragraphs": [
-            "Write tests for the domain promise rather than for a coincidental internal layout. Verify that completing a lesson twice does not increase a distinct-completion count, that a course sequence preserves the published order, and that renaming a title does not lose lookup by stable lesson identifier. Then measure if performance becomes a real concern. Different implementations can have different costs for lookup, insertion, and iteration. A well-chosen contract gives you room to change implementation while preserving what callers can rely on."
+            "Write tests for the domain promise rather than for a coincidental internal layout. Verify that completing a lesson twice does not increase a distinct-completion count, that a course sequence preserves the published order, and that renaming a title does not lose lookup by stable lesson identifier.",
+            "Then measure if performance becomes a real concern. Different implementations can have different costs for lookup, insertion, and iteration. A well-chosen contract gives you room to change implementation while preserving what callers can rely on."
           ]
         }
       ],
@@ -3042,7 +3247,93 @@
           "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "course": {
+        "summary": "Represent a reading history, a completion register and a title lookup without losing the distinctions between them.",
+        "duration": "35 min",
+        "prerequisite": "You can compare references, call methods and read a loop over an array.",
+        "objectives": [
+          "Choose an interface by the question",
+          "Predict a repeated insertion",
+          "Distinguish a view from a snapshot"
+        ],
+        "sections": [
+          "Start with the question the data must answer",
+          {
+            "heading": "Feed the same events into three structures",
+            "paragraphs": [
+              "Angle brackets describe the kind of value a collection holds. List<String> is a list of strings. The interface on the left states what the caller needs. The constructor on the right chooses an implementation. The diamond lets the compiler infer the element type."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "Use a list for visits in order, including repeats. Read a position with `get(index)`.",
+                  "Use a set for distinct IDs. The boolean result of `add` reveals whether the set changed.",
+                  "Use a map for the latest information under each ID. `put` returns the previous value, or null when there was no previous non-null value."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Visits.java",
+              "source": "import java.util.*;\n\npublic class Visits {\n    public static void main(String[] args) throws Exception {\n        List<String> history = new ArrayList<>();\n        Set<String> unique = new LinkedHashSet<>();\n        Map<String, Integer> last = new LinkedHashMap<>();\n        for (String id : new String[]{\"A\", \"B\", \"A\"}) {\n            history.add(id);\n            unique.add(id);\n            last.put(id, history.size());\n        }\n        System.out.println(history);\n        System.out.println(unique);\n        System.out.println(last);\n    }\n}",
+              "output": "[A, B, A]\n[A, B]\n{A=3, B=2}"
+            }
+          },
+          "Trace duplicates without guessing",
+          "Equality is part of the design",
+          "Do not infer order or immutability from appearance",
+          {
+            "heading": "Take a snapshot at the right moment",
+            "paragraphs": [
+              "A read-only view prevents edits through one handle. The owner can still edit the original collection. A snapshot can freeze the membership for a report, although a mutable element inside it could still change."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Create both results from the same list before a second visit.",
+                  "Append through the original reference. Inspect each result. Which one would you send to someone reviewing yesterday’s report?"
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "History.java",
+              "source": "import java.util.*;\n\npublic class History {\n    public static void main(String[] args) throws Exception {\n        var history = new ArrayList<>(List.of(\"A\"));\n        var view = Collections.unmodifiableList(history);\n        var saved = List.copyOf(history);\n        history.add(\"B\");\n        System.out.println(view);\n        System.out.println(saved);\n    }\n}",
+              "output": "[A, B]\n[A]"
+            }
+          },
+          "Choose a small behavior test"
+        ],
+        "check": {
+          "question": "Which collection models unique completed lesson IDs?",
+          "options": [
+            "A List chosen only for positional access",
+            "A single String",
+            "A Set"
+          ],
+          "answer": 2,
+          "feedback": "A set represents unique elements according to its equality rules."
+        },
+        "exercise": {
+          "format": "local",
+          "prompt": "Store visits A, B, A. Print the number of distinct IDs, then look up the revised title of A after replacing Intro with Start.",
+          "hints": [
+            "Use a set to count IDs and a map for the title.",
+            "Keep stable IDs as keys so changing a title changes only a value."
+          ],
+          "solution": "import java.util.*;\n\npublic class Practice {\n    public static void main(String[] args) throws Exception {\n        Set<String> ids = new HashSet<>(List.of(\"A\", \"B\", \"A\"));\n        Map<String, String> names = new HashMap<>();\n        names.put(\"A\", \"Intro\");\n        names.put(\"A\", \"Start\");\n        System.out.println(ids.size());\n        System.out.println(names.get(\"A\"));\n    }\n}",
+          "output": "2\nStart",
+          "explanation": "Set membership collapses a repeated ID. Replacing a value preserves the key. A list alone would have needed a search for each lookup."
+        },
+        "recap": [
+          "History, membership and lookup answer different questions.",
+          "Choose ordering explicitly.",
+          "A read-only view can reflect changes made elsewhere."
+        ]
+      }
     },
     {
       "id": "cpp-values-and-ownership",
@@ -9190,8 +9481,10 @@
         {
           "heading": "A type describes a value",
           "paragraphs": [
-            "A variable declaration names a value and gives it a type. Java has eight primitive types: byte, short, int, long, float, double, char, and boolean. A primitive variable stores a primitive value; a variable of a reference type refers to an object or can be null. Choose a type for the domain, expected range, and required operations.",
-            "For example, int can represent a whole-number count, while boolean can represent whether an item is available. char represents a UTF-16 code unit, so one char does not necessarily represent a whole user-perceived character. String is a reference type, not a primitive type. A local variable must be definitely assigned before it is read."
+            "A variable declaration names a value and gives it a type. Java has eight primitive types: byte, short, int, long, float, double, char, and boolean.",
+            "A primitive variable stores a primitive value; a variable of a reference type refers to an object or can be null. Choose a type for the domain, expected range, and required operations.",
+            "For example, int can represent a whole-number count, while boolean can represent whether an item is available. char represents a UTF-16 code unit, so one char does not necessarily represent a whole user-perceived character.",
+            "String is a reference type, not a primitive type. A local variable must be definitely assigned before it is read."
           ],
           "notes": [
             {
@@ -9205,7 +9498,8 @@
           "heading": "Assign and calculate",
           "paragraphs": [
             "An assignment evaluates the expression on the right and stores the result in a compatible variable on the left. Integer division discards the fractional part: 7 / 2 produces 3, while 7.0 / 2 produces 3.5. Floating-point values are approximate, so do not treat them as exact decimal currency.",
-            "To trace the example, first store 7 in total and 2 in count. The first expression has two integer operands, so its result is the integer 3. In the second expression, the cast converts total before division, so the operation uses a floating-point operand and produces 3.5. Casting the already-computed result of total / count would instead convert 3 to 3.0.",
+            "To trace the example, first store 7 in total and 2 in count. The first expression has two integer operands, so its result is the integer 3.",
+            "In the second expression, the cast converts total before division, so the operation uses a floating-point operand and produces 3.5. Casting the already-computed result of total / count would instead convert 3 to 3.0.",
             "Save this complete example using the filename shown, compile it with javac, and run the class with java. It uses Java syntax supported by JDK 8 and later."
           ],
           "code": {
@@ -9218,8 +9512,10 @@
         {
           "heading": "Conversions and boundaries",
           "paragraphs": [
-            "A widening primitive conversion, such as int to long, is permitted without an explicit cast; some widening conversions to floating-point types can still lose precision. Narrowing a numeric value, such as long to int, generally requires a cast and can lose information. Check the range before narrowing rather than assuming that a cast validates it.",
-            "Consider a value stored in a long that does not fit in an int. An explicit cast can produce a different value; it does not report the loss as an exception. Compare against Integer.MIN_VALUE and Integer.MAX_VALUE before casting when preserving the value is required. Integral arithmetic can also overflow during an operation, even when the eventual result is assigned to a wider variable."
+            "A widening primitive conversion, such as int to long, is permitted without an explicit cast; some widening conversions to floating-point types can still lose precision.",
+            "Narrowing a numeric value, such as long to int, generally requires a cast and can lose information. Check the range before narrowing rather than assuming that a cast validates it.",
+            "Consider a value stored in a long that does not fit in an int. An explicit cast can produce a different value; it does not report the loss as an exception.",
+            "Compare against Integer.MIN_VALUE and Integer.MAX_VALUE before casting when preserving the value is required. Integral arithmetic can also overflow during an operation, even when the eventual result is assigned to a wider variable."
           ],
           "notes": [
             {
@@ -9252,7 +9548,100 @@
           "url": "https://dev.java/learn/language-basics/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "course": {
+        "summary": "Choose a type for a measurement, predict which arithmetic runs and catch mistakes that survive compilation.",
+        "duration": "40 min",
+        "prerequisite": "You can run a file with a main method and read printed output.",
+        "objectives": [
+          "Distinguish primitive values and references",
+          "Widen before division",
+          "Detect overflow and narrowing"
+        ],
+        "sections": [
+          "A type describes a value",
+          {
+            "heading": "Choose from the eight primitive types",
+            "paragraphs": [
+              "A variable declaration gives a name a type. An initializer supplies its first value. A later assignment must still fit the declared type. A local variable needs a definite assignment before its first read, even when a field of the same type would start at zero."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`byte`, `short`, `int` and `long` are signed integers with 8, 16, 32 and 64 bits. Use an uppercase `L` for a long literal such as `3_000_000_000L`.",
+                  "`float` and `double` approximate many fractions. A decimal literal defaults to double. Use `0.5F` for a float.",
+                  "`char` holds one UTF-16 code unit, such as `'A'`. `boolean` holds true or false. An integer cannot stand in for a condition.",
+                  "`String` is a reference type. A variable can hold a reference to text or the special value `null`. A primitive int cannot hold null."
+                ]
+              }
+            ]
+          },
+          "Assign and calculate",
+          {
+            "heading": "Move the conversion across the division",
+            "paragraphs": [
+              "The operands determine the calculation. The destination type takes effect when assignment happens. A cast introduces a requested conversion at the position where you write it. Predict which lines lose a half before the result ever reaches the variable."
+            ],
+            "code": {
+              "language": "java",
+              "label": "Shares.java",
+              "source": "public class Shares {\n    public static void main(String[] args) throws Exception {\n        int pages = 7;\n        double first = pages / 2;\n        System.out.println(first);\n        System.out.println((double) (pages / 2));\n        System.out.println((double) pages / 2);\n        System.out.println(pages % 2);\n    }\n}",
+              "output": "3.0\n3.0\n3.5\n1"
+            }
+          },
+          "Conversions and boundaries",
+          {
+            "heading": "Measure where the range ends",
+            "paragraphs": [
+              "Ordinary int arithmetic wraps around on overflow. A wider destination cannot undo a multiplication that already overflowed. Widen an operand first, or use Math.multiplyExact when overflow should be reported as an exception."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Multiply as two ints and compare the negative result with the expected positive product.",
+                  "Make one operand a long. The intermediate calculation now fits.",
+                  "Narrow 130 to a signed byte. Keeping the low eight bits gives −126. A cast can discard data even when compilation succeeds."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Ranges.java",
+              "source": "public class Ranges {\n    public static void main(String[] args) throws Exception {\n        int n = 50_000;\n        System.out.println(n * n);\n        System.out.println((long) n * n);\n        System.out.println((byte) 130);\n    }\n}",
+              "output": "-1794967296\n2500000000\n-126"
+            }
+          },
+          "Use names to explain intent"
+        ],
+        "check": {
+          "question": "What does the integer expression 9 / 2 evaluate to in Java?",
+          "options": [
+            "4",
+            "4.5",
+            "5"
+          ],
+          "answer": 0,
+          "feedback": "Integer division discards the fractional part; 9.0 / 2 produces 4.5."
+        },
+        "exercise": {
+          "format": "local",
+          "prompt": "Distribute 17 pages across five days. Print whole pages per day, leftover pages and the unrounded average. Try a case with no remainder too.",
+          "hints": [
+            "Use / and % with integer operands for the first two answers.",
+            "Cast one operand before computing the average. Decide how to reject zero days before dividing."
+          ],
+          "solution": "public class Practice {\n    public static void main(String[] args) throws Exception {\n        int pages = 17;\n        int days = 5;\n        if (days <= 0) throw new IllegalArgumentException(\"days\");\n        System.out.println(pages / days);\n        System.out.println(pages % days);\n        System.out.println((double) pages / days);\n    }\n}",
+          "output": "3\n2\n3.4",
+          "explanation": "Five groups of three use fifteen pages and leave two. The average measures the entire workload, including those two pages."
+        },
+        "recap": [
+          "Select a type for the range and meaning of the data.",
+          "Convert an operand before the operation that needs more precision.",
+          "Test the largest value and the first value outside the intended range."
+        ]
+      }
     },
     {
       "id": "java-control-flow-and-methods",
@@ -9269,7 +9658,8 @@
           "heading": "Choose a branch",
           "paragraphs": [
             "An if statement evaluates a boolean condition. Its block runs when the condition is true; an else block can handle the other case. Trace threshold values on both sides of a comparison and the value exactly on the boundary.",
-            "Conditions can combine comparisons with && and ||. These operators short-circuit: Java evaluates the right operand only when the left operand does not already determine the result. For example, check that a reference is not null before calling a method on it. Use parentheses and meaningful names to make a complicated condition easy to review."
+            "Conditions can combine comparisons with && and ||. These operators short-circuit: Java evaluates the right operand only when the left operand does not already determine the result.",
+            "For example, check that a reference is not null before calling a method on it. Use parentheses and meaningful names to make a complicated condition easy to review."
           ],
           "notes": [
             {
@@ -9283,7 +9673,8 @@
           "heading": "Repeat deliberately",
           "paragraphs": [
             "A for loop has initialization, a condition, and an update. The condition is checked before each iteration. Choose a stopping condition that works for an empty range and ensure the update moves toward termination.",
-            "In the example, total begins at zero. The loop adds 1, then 2, then 3; after number becomes 4 the condition fails and execution continues after the loop. With an upper bound of zero, the body does not run and the initial total remains zero. Accidentally using a condition that never becomes false can make a program run indefinitely.",
+            "In the example, total begins at zero. The loop adds 1, then 2, then 3; after number becomes 4 the condition fails and execution continues after the loop.",
+            "With an upper bound of zero, the body does not run and the initial total remains zero. Accidentally using a condition that never becomes false can make a program run indefinitely.",
             "Save this complete example using the filename shown, compile it with javac, and run the class with java. It uses Java syntax supported by JDK 8 and later."
           ],
           "code": {
@@ -9297,7 +9688,8 @@
           "heading": "Extract a method",
           "paragraphs": [
             "A method names an operation and declares the types of its parameters and return value. Parameters are local names in the definition; arguments are values provided by the caller. Return sends a result back to the caller. A void method does not return a value.",
-            "For example, a method can accept width and height and return their product. The caller decides whether to print, store, or compare the result. Java passes argument values to methods; for an object reference, the value passed is the reference. A method can mutate the referenced object when permitted, but reassigning its local parameter does not reassign the caller’s variable."
+            "For example, a method can accept width and height and return their product. The caller decides whether to print, store, or compare the result.",
+            "Java passes argument values to methods; for an object reference, the value passed is the reference. A method can mutate the referenced object when permitted, but reassigning its local parameter does not reassign the caller’s variable."
           ],
           "notes": [
             {
@@ -9330,7 +9722,99 @@
           "url": "https://dev.java/learn/language-basics/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "course": {
+        "summary": "Follow loop state through the last successful iteration and return the result from a named method.",
+        "duration": "45 min",
+        "prerequisite": "You can read boolean comparisons and group related conditions.",
+        "objectives": [
+          "Select for, while or do-while",
+          "Reason about termination",
+          "Test a method on empty input"
+        ],
+        "sections": [
+          "Choose a branch",
+          "Repeat deliberately",
+          {
+            "heading": "Follow the three parts of a for loop",
+            "paragraphs": [
+              "Initialization happens once. Java checks the condition before every pass and runs the update after the body. A variable declared in the header is local to the loop. Put the total outside so it survives the last iteration."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Start number at one and total at zero. Before each pass, the total accounts for every smaller positive number.",
+                  "Visit 1, 2 and 3 in order. After adding each value, advance number with `number++`.",
+                  "The test fails at 4. Change `<=` to `<` and check which contribution disappears."
+                ]
+              }
+            ]
+          },
+          {
+            "heading": "Choose what controls repetition",
+            "paragraphs": [
+              "Use while when the next action depends on changing state. A do-while checks after its body, so even zero starting work would cause one pass. For each loop decide what must move toward the stopping condition."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`continue` skips the rest of the current pass. In a for loop the update still runs. In a while loop an update placed after continue can be skipped forever.",
+                  "`break` leaves the nearest loop. In a nested search the outer loop can keep running.",
+                  "A running sum needs its initializer once. Resetting it inside the loop forgets earlier contributions."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Blocks.java",
+              "source": "public class Blocks {\n    public static void main(String[] args) throws Exception {\n        int remaining = 23;\n        while (remaining > 0) {\n            int block = Math.min(10, remaining);\n            remaining -= block;\n            System.out.println(block);\n        }\n    }\n}",
+              "output": "10\n10\n3"
+            }
+          },
+          "Extract a method",
+          {
+            "heading": "Hand a result back to the caller",
+            "paragraphs": [
+              "The parameter limit receives the argument value for each call. The local accumulator starts over every time. This method adds only even numbers. Starting at two and advancing by two makes that property visible in the loop itself."
+            ],
+            "code": {
+              "language": "java",
+              "label": "EvenSum.java",
+              "source": "public class EvenSum {\n    static long evenSum(int limit) {\n        long sum = 0;\n        for (long n = 2; n <= limit; n += 2) {\n            sum += n;\n        }\n        return sum;\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(evenSum(0));\n        System.out.println(evenSum(5));\n    }\n}",
+              "output": "0\n6"
+            }
+          },
+          "Test the contract"
+        ],
+        "check": {
+          "question": "Why place a calculation in a named method?",
+          "options": [
+            "To guarantee every input is valid",
+            "To give it a clear responsibility and make it reusable",
+            "To prevent tests from calling it"
+          ],
+          "answer": 1,
+          "feedback": "A named method can express and isolate a responsibility while accepting inputs and returning results."
+        },
+        "exercise": {
+          "format": "local",
+          "prompt": "Write sumTo(int limit) for nonnegative limits. Include the limit, return zero for zero, and reject a negative limit. Print the results for 0 and 3.",
+          "hints": [
+            "Initialize the total before the loop. Use a long accumulator and counter.",
+            "The final accepted value equals the limit. Check the first excluded value on paper."
+          ],
+          "solution": "public class Practice {\n    static long sumTo(int limit) {\n        if (limit < 0) throw new IllegalArgumentException(\"negative limit\");\n        long total = 0;\n        for (long n = 1; n <= limit; n++) total += n;\n        return total;\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(sumTo(0));\n        System.out.println(sumTo(3));\n    }\n}",
+          "output": "0\n6",
+          "explanation": "The initial sum already answers the empty case. A long counter can step beyond the largest int without wrapping back to a negative number."
+        },
+        "recap": [
+          "Write the state that must hold at the start of each pass.",
+          "Check whether the bound itself belongs in the result.",
+          "Return a value when the caller needs to reuse it."
+        ]
+      }
     },
     {
       "id": "aws-regions-and-availability-zones",
@@ -9554,7 +10038,93 @@
           "url": "https://dev.java/learn/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "course": {
+        "summary": "Trace an array alias, copy the right level of data and measure the difference between a character and a UTF-16 unit.",
+        "duration": "40 min",
+        "prerequisite": "You can repeat an operation and read a complete line of text.",
+        "objectives": [
+          "Read and replace array elements",
+          "Predict changes through an alias",
+          "Count code points and search text"
+        ],
+        "sections": [
+          "Fixed-size sequences",
+          {
+            "heading": "Trace an array update",
+            "paragraphs": [
+              "An array variable holds a reference. A new int array contains zeros until you replace them. An initializer can supply values immediately. Use length for the number of elements and a strict less-than test for the next index."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Create an alias by assignment. Both names now reach the same object.",
+                  "Clone the array before editing. The primitive values in the clone live in separate slots.",
+                  "Try `new int[0]`. Iteration has nothing to visit. Reading position zero would throw an exception."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Slots.java",
+              "source": "import java.util.Arrays;\n\npublic class Slots {\n    public static void main(String[] args) throws Exception {\n        int[] days = {10, 0, 15};\n        int[] alias = days;\n        int[] copy = days.clone();\n        alias[1] = 7;\n        System.out.println(Arrays.toString(days));\n        System.out.println(Arrays.toString(copy));\n    }\n}",
+              "output": "[10, 7, 15]\n[10, 0, 15]"
+            }
+          },
+          "Strings are immutable",
+          "Count deliberately",
+          {
+            "heading": "Take a substring and build a new label",
+            "paragraphs": [
+              "String indexes and substring boundaries use UTF-16 code units. A supplementary character uses two units. Splitting between those units creates an incomplete pair. Even a count of code points can differ from what a reader perceives as one symbol."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`length` is an array field. `length()` is a String method. Both give an exclusive upper bound.",
+                  "`substring(0, 2)` includes positions zero and one. Compute boundaries with `offsetByCodePoints` when working in code points.",
+                  "For repeated edits append to a local `StringBuilder`. Call `toString()` to obtain the finished, immutable text."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Label.java",
+              "source": "public class Label {\n    public static void main(String[] args) throws Exception {\n        String text = \"A📘B\";\n        System.out.println(text.length());\n        System.out.println(text.codePointCount(0, text.length()));\n        int end = text.offsetByCodePoints(0, 2);\n        StringBuilder label = new StringBuilder(text.substring(0, end));\n        System.out.println(label.append('!').toString());\n    }\n}",
+              "output": "4\n3\nA📘!"
+            }
+          },
+          "Test boundaries"
+        ],
+        "check": {
+          "question": "What is the last valid index of an array with length 5?",
+          "options": [
+            "5",
+            "1",
+            "4"
+          ],
+          "answer": 2,
+          "feedback": "Java array indexes start at zero, so a length of five gives indexes zero through four."
+        },
+        "exercise": {
+          "format": "local",
+          "prompt": "Write a method to count English vowels without regard to case. Test Ae!, an empty string and BOOK.",
+          "hints": [
+            "Normalize using Locale.ROOT.",
+            "Check indexOf against zero with >= so the first vowel counts."
+          ],
+          "solution": "import java.util.Locale;\n\npublic class Practice {\n    static int count(String text) {\n        int result = 0;\n        String lower = text.toLowerCase(Locale.ROOT);\n        for (int i = 0; i < lower.length(); i++) {\n            if (\"aeiou\".indexOf(lower.charAt(i)) >= 0) result++;\n        }\n        return result;\n    }\n\n    public static void main(String[] args) throws Exception {\n        for (String text : new String[]{\"Ae!\", \"\", \"BOOK\"}) System.out.println(count(text));\n    }\n}",
+          "output": "2\n0\n2",
+          "explanation": "The contract deliberately counts only a, e, i, o and u. Use a different normalization policy for accented spellings."
+        },
+        "recap": [
+          "Keep array indexes below length.",
+          "A copied reference shares an object. A shallow array clone still shares nested objects.",
+          "Specify what you mean by a character before counting."
+        ]
+      }
     },
     {
       "id": "java-encapsulation-and-validation",
@@ -9622,7 +10192,87 @@
           "url": "https://dev.java/learn/language/oop/classes/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "course": {
+        "summary": "Protect a booking when one change depends on two fields and verify the state after rejection.",
+        "duration": "35 min",
+        "prerequisite": "You can define a class, construct it and call an instance method.",
+        "objectives": [
+          "Specify a cross-field rule",
+          "Validate before mutation",
+          "Prevent a mutable reference from escaping"
+        ],
+        "sections": [
+          "Own the invariant",
+          "Keep state private",
+          {
+            "heading": "Check the complete proposed state",
+            "paragraphs": [
+              "A booking has two related counts. Capacity must cover all existing reservations, and reservations must be nonnegative. Testing only the first field against zero would allow shrinking a room below the number of people already booked."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Give the constructor and later edits the same validation path. A private helper can check both proposed values before storing either.",
+                  "Try shrinking from five to two with three reservations. Catch just the expected validation error and inspect both original values.",
+                  "Try shrinking to three. Equality is allowed. A strict greater-than check would reject a full room."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "BookingDemo.java",
+              "source": "public class BookingDemo {\n    static final class Booking {\n        private int capacity, booked;\n        Booking(int capacity, int booked) { set(capacity, booked); }\n        private void set(int size, int taken) {\n            if (taken < 0 || size < taken) throw new IllegalArgumentException();\n            capacity = size;\n            booked = taken;\n        }\n        void resize(int size) { set(size, booked); }\n        String describe() { return capacity + \"/\" + booked; }\n    }\n\n    public static void main(String[] args) throws Exception {\n        Booking b = new Booking(5, 3);\n        try {\n            b.resize(2);\n        } catch (IllegalArgumentException error) {\n            System.out.println(\"rejected\");\n        }\n        System.out.println(b.describe());\n        b.resize(3);\n        System.out.println(b.describe());\n    }\n}",
+              "output": "rejected\n5/3\n3/3"
+            }
+          },
+          "Expose meaningful operations",
+          {
+            "heading": "Close the other route to mutation",
+            "paragraphs": [
+              "A caller can change an object indirectly if you store its input array and later trust those entries. A private field protects the name. To control changes to the underlying object, decide who may hold a writable reference."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "For a primitive array, `values.clone()` on input protects against later edits by the supplier.",
+                  "Return a separate clone or answer a narrower question such as `size()`. Copying only on input leaves an exposed getter vulnerable.",
+                  "For nested arrays, clone each mutable row that needs isolation. Copying an outer reference alone leaves a shared path."
+                ]
+              }
+            ]
+          },
+          "Test invariants"
+        ],
+        "check": {
+          "question": "What is the purpose of a private field?",
+          "options": [
+            "Control access through the class’s public behavior",
+            "Guarantee the value can never change",
+            "Allow every caller to change it directly"
+          ],
+          "answer": 0,
+          "feedback": "Private fields help the class preserve its invariants through controlled operations."
+        },
+        "exercise": {
+          "format": "local",
+          "prompt": "Write a constructor that stores three seat numbers from an array and a getter that returns a snapshot. Change the input and the snapshot. Print the original first seat after both changes.",
+          "hints": [
+            "Use clone twice at different boundaries.",
+            "A final field prevents reassignment of the array reference but allows element edits."
+          ],
+          "solution": "public class Practice {\n    static final class Rows {\n        private final int[] ids;\n        Rows(int[] ids) { this.ids = ids.clone(); }\n        int[] seats() { return ids.clone(); }\n    }\n\n    public static void main(String[] args) throws Exception {\n        int[] ids = {7, 8, 9};\n        Rows rows = new Rows(ids);\n        ids[0] = 1;\n        int[] snapshot = rows.seats();\n        snapshot[0] = 2;\n        System.out.println(rows.seats()[0]);\n    }\n}",
+          "output": "7",
+          "explanation": "Each boundary copies the primitive elements. Neither outside reference reaches the internal storage."
+        },
+        "recap": [
+          "Validate the entire next state before assigning fields.",
+          "Test that rejection preserves the last valid state.",
+          "Protect both incoming and outgoing mutable data."
+        ]
+      }
     },
     {
       "id": "java-interfaces-and-polymorphism",
@@ -9691,7 +10341,87 @@
           "url": "https://dev.java/learn/language/oop/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "course": {
+        "summary": "Send a library notice through interchangeable implementations and test delivery without a network.",
+        "duration": "35 min",
+        "prerequisite": "You can instantiate a class and pass an object into a method.",
+        "objectives": [
+          "Implement an interface",
+          "Predict runtime dispatch",
+          "Verify an observable interaction"
+        ],
+        "sections": [
+          "Define a contract",
+          "Provide implementations",
+          {
+            "heading": "Follow a call through its declared type",
+            "paragraphs": [
+              "The caller knows the Sender interface. The compiler checks that send exists there and that its argument is a string. At runtime the receiver supplies the implementation. Changing the object behind the variable changes the behavior without changing the call site."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Read `notifyReader` before reading either implementation. What operations could it call on sender?",
+                  "Pass Console, which writes immediately. Pass Recorder next, which only stores the message.",
+                  "Read the saved message through the Recorder variable. The Sender interface alone offers no access to last."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Notice.java",
+              "source": "public class Notice {\n    interface Sender { void send(String text); }\n    static class Console implements Sender {\n        public void send(String text) { System.out.println(text); }\n    }\n    static class Recorder implements Sender {\n        String last;\n        public void send(String text) { last = text; }\n    }\n    static void notifyReader(Sender sender) {\n        sender.send(\"Due today\");\n    }\n\n    public static void main(String[] args) throws Exception {\n        notifyReader(new Console());\n        Recorder fake = new Recorder();\n        notifyReader(fake);\n        System.out.println(\"saved \" + fake.last);\n    }\n}",
+              "output": "Due today\nsaved Due today"
+            }
+          },
+          "Specify behavior",
+          {
+            "heading": "Choose the smallest useful interface",
+            "paragraphs": [
+              "Interface methods such as send are public. An implementing method must keep that visibility. An interface can also provide a default implementation built from its other operations, or a static factory called on the interface itself."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "Use a default method when the behavior makes sense for every implementation. An implementation can override it.",
+                  "When two unrelated interfaces provide the same default signature, the implementing class must resolve the conflict explicitly.",
+                  "Separate delivery from history queries. Otherwise a console sender might have to pretend it can retrieve messages."
+                ]
+              }
+            ]
+          },
+          "Test the boundary"
+        ],
+        "check": {
+          "question": "Why depend on an interface in a service?",
+          "options": [
+            "The service can never be tested",
+            "Different implementations can satisfy the same contract",
+            "All implementations must be the same class"
+          ],
+          "answer": 1,
+          "feedback": "An interface defines behavior that different implementations can provide."
+        },
+        "exercise": {
+          "format": "local",
+          "prompt": "Create a Sender that counts messages. Have a service send two reminders, then verify both the count and final text without writing from send itself.",
+          "hints": [
+            "Put the counter and last message on the test object.",
+            "Pass it into a method that accepts the interface. Inspect the concrete object after the call."
+          ],
+          "solution": "public class Practice {\n    interface Sender { void send(String text); }\n    static class Recorder implements Sender {\n        int calls;\n        String last;\n        public void send(String text) {\n            calls++;\n            last = text;\n        }\n    }\n    static void remind(Sender target) {\n        target.send(\"Soon\");\n        target.send(\"Due\");\n    }\n\n    public static void main(String[] args) throws Exception {\n        Recorder log = new Recorder();\n        remind(log);\n        System.out.println(log.calls + \" \" + log.last);\n    }\n}",
+          "output": "2 Due",
+          "explanation": "The service uses only the delivery contract. The recorder exposes enough evidence to catch missing, duplicate or reordered reminders."
+        },
+        "recap": [
+          "Declared types determine which calls compile.",
+          "The runtime receiver selects an overridden instance method.",
+          "A test implementation can record effects for inspection."
+        ]
+      }
     },
     {
       "id": "java-inheritance-and-composition",
@@ -9760,7 +10490,93 @@
           "url": "https://dev.java/learn/inheritance/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "course": {
+        "summary": "Compare a subclass that specializes a method with a report that delegates a formatting choice.",
+        "duration": "40 min",
+        "prerequisite": "You can implement an interface and call it through a reference.",
+        "objectives": [
+          "Read super and override",
+          "Preserve a base contract",
+          "Inject an interchangeable collaborator"
+        ],
+        "sections": [
+          "Distinguish relationships",
+          {
+            "heading": "Trace construction before dispatch",
+            "paragraphs": [
+              "An abstract class can supply shared state and require subclasses to finish a method. It cannot be instantiated directly. Here the base constructor stores the title. The base render method later calls an operation supplied by the subclass."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "`super(title)` initializes the base portion of the same object. In Java 17 this explicit constructor call comes first.",
+                  "`@Override` lets the compiler catch a misspelled signature. A method with different parameters would be an overload.",
+                  "Call render after construction. Calling an overridable method from a base constructor risks reading fields the subclass has yet to initialize."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Headings.java",
+              "source": "import java.util.Locale;\n\npublic class Headings {\n    static abstract class Heading {\n        private final String title;\n        Heading(String title) { this.title = title; }\n        abstract String format(String value);\n        final String render() { return \"[\" + format(title) + \"]\"; }\n    }\n    static final class Loud extends Heading {\n        Loud(String title) { super(title); }\n        @Override String format(String value) {\n            return value.toUpperCase(Locale.ROOT);\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        Heading h = new Loud(\"River\");\n        System.out.println(h.render());\n    }\n}",
+              "output": "[RIVER]"
+            }
+          },
+          "Delegate behavior",
+          {
+            "heading": "Move the choice into a collaborator",
+            "paragraphs": [
+              "A report can own a formatter and ask it to transform text. This separates the decision about presentation from the rules for assembling a report. Pick and validate a dependency when building the object."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "A class extends one direct superclass and can implement multiple interfaces. Inherit only where the subtype keeps all promises of the base.",
+                  "Use `final` on a method to prevent overrides, or on a class to prevent subclassing.",
+                  "For an independent behavior such as title formatting, inject a formatter. You can switch it without creating a new family of reports."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "ReportDemo.java",
+              "source": "import java.util.Locale;\n\npublic class ReportDemo {\n    interface Format { String apply(String title); }\n    static class Plain implements Format {\n        public String apply(String title) { return title; }\n    }\n    static class Lower implements Format {\n        public String apply(String title) { return title.toLowerCase(Locale.ROOT); }\n    }\n    static class Report {\n        private final Format format;\n        Report(Format format) { this.format = java.util.Objects.requireNonNull(format); }\n        String render(String s) { return \"[\" + format.apply(s) + \"]\"; }\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(new Report(new Plain()).render(\"River\"));\n        System.out.println(new Report(new Lower()).render(\"River\"));\n    }\n}",
+              "output": "[River]\n[river]"
+            }
+          },
+          "Watch coupling",
+          "Choose using behavior"
+        ],
+        "check": {
+          "question": "What does composition let an object do?",
+          "options": [
+            "Automatically inherit every possible class",
+            "Eliminate all interfaces",
+            "Delegate behavior to another object"
+          ],
+          "answer": 2,
+          "feedback": "Composition assembles behavior from collaborating objects and can make substitution explicit."
+        },
+        "exercise": {
+          "format": "local",
+          "prompt": "Give a label maker a formatter. Supply an uppercase implementation and print a bracketed title. Keep the brackets in the label maker.",
+          "hints": [
+            "Pass a Format object into the constructor.",
+            "Have the caller choose the implementation. Use Locale.ROOT for the conversion."
+          ],
+          "solution": "public class Practice {\n    interface Format { String apply(String text); }\n    static class Upper implements Format {\n        public String apply(String text) {\n            return text.toUpperCase(java.util.Locale.ROOT);\n        }\n    }\n    static class Label {\n        private final Format format;\n        Label(Format format) { this.format = java.util.Objects.requireNonNull(format); }\n        String render(String text) { return \"[\" + format.apply(text) + \"]\"; }\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(new Label(new Upper()).render(\"River\"));\n    }\n}",
+          "output": "[RIVER]",
+          "explanation": "There is one place to change the surrounding label. New formatters can change the text without duplicating that rule."
+        },
+        "recap": [
+          "Use a subclass when every base promise still holds.",
+          "Construct base state before depending on subclass behavior.",
+          "Delegate independent decisions to collaborators."
+        ]
+      }
     },
     {
       "id": "java-lists-sets-and-maps",
@@ -9829,7 +10645,94 @@
           "url": "https://dev.java/learn/api/collections-and-streams/collections-framework/intro/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "course": {
+        "summary": "Implement a frequency index, find a subtle removal bug and compare the cost of common collection operations.",
+        "duration": "40 min",
+        "prerequisite": "You know when to use a list, a set or a map.",
+        "objectives": [
+          "Distinguish the remove overloads",
+          "Update a frequency map",
+          "Preserve predictable iteration order"
+        ],
+        "sections": [
+          "Choose by contract",
+          "Choose ordering explicitly",
+          {
+            "heading": "Remove a position or a value",
+            "paragraphs": [
+              "An ArrayList stores an ordered sequence backed by a resizable array. Indexed reads take constant time. Appending is amortized constant time because an occasional expansion copies the elements. Removing near the front shifts later slots."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Call `remove(1)` on a list of integers. The primitive argument selects the overload that removes an index.",
+                  "Use `Integer.valueOf(1)` to choose removal by value. The result now tells you whether a match existed.",
+                  "Try `removeIf` to remove every matching value. Avoid structurally editing an ArrayList from an enhanced for loop over that list."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Remove.java",
+              "source": "import java.util.*;\n\npublic class Remove {\n    public static void main(String[] args) throws Exception {\n        var numbers = new ArrayList<>(List.of(1, 9, 1));\n        System.out.println(numbers.remove(1));\n        System.out.println(numbers);\n        System.out.println(numbers.remove(Integer.valueOf(1)));\n        System.out.println(numbers);\n    }\n}",
+              "output": "9\n[1, 1]\ntrue\n[1]"
+            }
+          },
+          "Count with a map",
+          {
+            "heading": "Keep the first encounter order",
+            "paragraphs": [
+              "A hash map normally gives fast lookup with well-distributed hashes. A LinkedHashMap also maintains insertion order. A TreeMap keeps keys in sorted order with logarithmic lookup. Choose how the report should read before choosing the implementation."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`getOrDefault(key, 0)` leaves the map alone. Add one and store the result with `put`.",
+                  "`merge(key, 1, Integer::sum)` expresses that same frequency update here. The method reference supplies an addition rule when a count already exists.",
+                  "Use `containsKey` when null values are permitted and absence must be distinguished from a stored null."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Counts.java",
+              "source": "import java.util.*;\n\npublic class Counts {\n    public static void main(String[] args) throws Exception {\n        Map<String, Integer> counts = new LinkedHashMap<>();\n        for (String word : List.of(\"Red\", \"blue\", \"RED\")) {\n            String key = word.toLowerCase(Locale.ROOT);\n            counts.put(key, counts.getOrDefault(key, 0) + 1);\n        }\n        System.out.println(counts);\n    }\n}",
+              "output": "{red=2, blue=1}"
+            }
+          },
+          "Normalize thoughtfully",
+          "Check edge cases"
+        ],
+        "check": {
+          "question": "What does a Map associate?",
+          "options": [
+            "Keys with values",
+            "Only unique array positions with no values",
+            "A source file with a JVM process"
+          ],
+          "answer": 0,
+          "feedback": "A map associates keys with values; sets and lists serve different collection needs."
+        },
+        "exercise": {
+          "format": "local",
+          "prompt": "Count the nonblank words in {\" b \", \"A\", \"a\", \"\"} without regard to case. Print keys in alphabetical order.",
+          "hints": [
+            "Normalize whitespace and case once per word.",
+            "A TreeMap orders the stored keys. Increment each count with merge."
+          ],
+          "solution": "import java.util.*;\n\npublic class Practice {\n    public static void main(String[] args) throws Exception {\n        Map<String, Integer> counts = new TreeMap<>();\n        for (String raw : List.of(\" b \", \"A\", \"a\", \"\")) {\n            String key = raw.strip().toLowerCase(Locale.ROOT);\n            if (!key.isEmpty()) counts.merge(key, 1, Integer::sum);\n        }\n        System.out.println(counts);\n    }\n}",
+          "output": "{a=2, b=1}",
+          "explanation": "Trimming before the empty check also excludes whitespace-only input. Sorting happens on the normalized keys."
+        },
+        "recap": [
+          "Check which overload the argument type selects.",
+          "Normalize before grouping.",
+          "Use an ordered map when the output contract specifies an order."
+        ]
+      }
     },
     {
       "id": "java-generics-and-type-safety",
@@ -9898,7 +10801,93 @@
           "url": "https://dev.java/learn/generics/type-erasure/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "course": {
+        "summary": "Build a generic container and decide where a method may safely read or write values.",
+        "duration": "45 min",
+        "prerequisite": "You can use typed collections and read a method signature.",
+        "objectives": [
+          "Relate input and output types",
+          "Read wildcard bounds",
+          "Explain a compiler rejection"
+        ],
+        "sections": [
+          "Parameterize types",
+          "Avoid raw types",
+          {
+            "heading": "Keep one type connected across operations",
+            "paragraphs": [
+              "The T on the class declaration introduces a type parameter. For a Box of strings, the constructor expects a string and get returns one. A generic method declares its own parameter before the result type. The compiler can infer that parameter from the argument."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Trace the string through `Box<String>` and into `first`. Which declared type makes length available without a cast?",
+                  "Replace the constructor argument with 42 while keeping the declared box type. Read the compiler diagnostic before reverting the edit.",
+                  "Call first on an empty list. A matching type alone cannot guarantee that an element exists."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Boxes.java",
+              "source": "import java.util.*;\n\npublic class Boxes {\n    static class Box<T> {\n        private final T value;\n        Box(T value) { this.value = value; }\n        T get() { return value; }\n    }\n    static <T> T first(List<T> items) {\n        if (items.isEmpty()) throw new IllegalArgumentException(\"empty\");\n        return items.get(0);\n    }\n\n    public static void main(String[] args) throws Exception {\n        Box<String> title = new Box<>(\"River\");\n        System.out.println(first(List.of(title.get())).length());\n        System.out.println(first(List.of(7, 9)));\n    }\n}",
+              "output": "5\n7"
+            }
+          },
+          "Understand limits",
+          {
+            "heading": "Choose bounds by the direction of travel",
+            "paragraphs": [
+              "A List of Integer cannot be substituted for a mutable List of Number. The recipient could add a Double and violate the original promise. A wildcard narrows what the recipient may do. Most generic arguments are erased during compilation, so runtime checks cannot generally distinguish List of Integer from List of String."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`? extends Number` lets the method read numbers from lists with different numeric element types. The specific subtype is unknown, so adding an arbitrary Integer is unsafe.",
+                  "`? super Integer` lets the method add an Integer to an accepting destination. A value read back is guaranteed only as Object.",
+                  "Use `<T extends Number>` when you need to name the same type in several places. A wildcard describes one unknown position."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Transfer.java",
+              "source": "import java.util.*;\n\npublic class Transfer {\n    static <T> void copy(List<? extends T> source, List<? super T> target) {\n        for (T value : source) target.add(value);\n    }\n\n    public static void main(String[] args) throws Exception {\n        List<Number> result = new ArrayList<>();\n        copy(List.of(2, 4), result);\n        System.out.println(result);\n    }\n}",
+              "output": "[2, 4]"
+            }
+          },
+          "Design the API"
+        ],
+        "check": {
+          "question": "Why does List<String> reject an int value?",
+          "options": [
+            "All lists store only numbers",
+            "Its generic element type is String",
+            "Generics convert integers to strings automatically"
+          ],
+          "answer": 1,
+          "feedback": "Generic types let the compiler check the expected element type."
+        },
+        "exercise": {
+          "format": "local",
+          "prompt": "Write total(List<? extends Number>) and add the doubleValue of each element. Test integer, decimal and empty lists.",
+          "hints": [
+            "Read each element into a Number variable.",
+            "Start a double accumulator at zero. Do not add elements to the input."
+          ],
+          "solution": "import java.util.*;\n\npublic class Practice {\n    static double total(List<? extends Number> values) {\n        double sum = 0;\n        for (Number n : values) sum += n.doubleValue();\n        return sum;\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(total(List.of(2, 3)));\n        System.out.println(total(List.of(1.5, 2.0)));\n        System.out.println(total(List.of()));\n    }\n}",
+          "output": "5.0\n3.5\n0.0",
+          "explanation": "Both numeric element types supply doubleValue. The wildcard lets the caller keep the original element type while this method reads it."
+        },
+        "recap": [
+          "Name a type variable when positions must agree.",
+          "Read from an upper bound and write to a suitable lower bound.",
+          "Generic types cannot establish nonempty input."
+        ]
+      }
     },
     {
       "id": "java-exceptions-and-resource-handling",
@@ -10363,7 +11352,93 @@
           "url": "https://dev.java/learn/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "course": {
+        "summary": "Build a validated record and test whether changes to a caller’s list can alter its meaning.",
+        "duration": "35 min",
+        "prerequisite": "You can construct an object and make a snapshot of a list.",
+        "objectives": [
+          "Read component accessors",
+          "Validate a compact constructor",
+          "Detect shallow copying"
+        ],
+        "sections": [
+          "Describe values",
+          "Validate construction",
+          {
+            "heading": "Observe the constructor boundary",
+            "paragraphs": [
+              "In a compact constructor the component names refer to incoming parameters. After the body succeeds, Java stores those parameter values in the final fields. Reassigning a parameter to a cleaned value changes what will be stored. The accessor uses the component name followed by parentheses."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Build an Event from a padded title and a mutable list of tags. Trim the title before storage.",
+                  "Append a tag to the caller’s list. Compare the stored snapshot with the input.",
+                  "Construct a second event from equivalent component values. Compare equality and identity independently."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Events.java",
+              "source": "import java.util.*;\n\npublic class Events {\n    record Event(String title, List<String> tags) {\n        Event {\n            if (title == null || title.isBlank()) throw new IllegalArgumentException();\n            title = title.strip();\n            tags = List.copyOf(tags);\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        var tags = new ArrayList<>(List.of(\"new\"));\n        Event a = new Event(\" Books \", tags);\n        tags.add(\"late\");\n        Event b = new Event(\"Books\", List.of(\"new\"));\n        System.out.println(a.title());\n        System.out.println(a.tags());\n        System.out.println(a.equals(b));\n        System.out.println(a == b);\n    }\n}",
+              "output": "Books\n[new]\ntrue\nfalse"
+            }
+          },
+          "Copy at the boundary",
+          {
+            "heading": "Look through a second layer",
+            "paragraphs": [
+              "Copying a list of mutable elements copies the references to those elements. The new list can reject additions and still expose a mutable object. Records with array components also use ordinary array equality, which compares the array references."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "For a list of editable buffers, store independent string values if only the finished text matters.",
+                  "For an array, consider copies on input and output and explicitly define content equality, or use an immutable list of values.",
+                  "Choose a normal class for a long-lived entity whose identity stays fixed as its state evolves."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Nested.java",
+              "source": "import java.util.*;\n\npublic class Nested {\n    public static void main(String[] args) throws Exception {\n        var text = new StringBuilder(\"A\");\n        var snapshot = List.copyOf(List.of(text));\n        text.append(\"B\");\n        System.out.println(snapshot);\n    }\n}",
+              "output": "[AB]"
+            }
+          },
+          "Test value semantics"
+        ],
+        "check": {
+          "question": "Why defensively copy a mutable list passed to a record?",
+          "options": [
+            "Because records cannot hold lists",
+            "To guarantee all nested values are deeply immutable",
+            "To prevent later external mutations from changing its contents"
+          ],
+          "answer": 2,
+          "feedback": "A record’s fields are final, but referenced mutable objects can still change unless copied appropriately."
+        },
+        "exercise": {
+          "format": "local",
+          "prompt": "Define a Reading record with a nonblank trimmed title and nonnegative minutes. Print the cleaned title for zero minutes, then demonstrate rejection of −1.",
+          "hints": [
+            "Use the compact constructor to replace the title parameter.",
+            "Validate before the generated field assignments run."
+          ],
+          "solution": "public class Practice {\n    record Reading(String title, int minutes) {\n        Reading {\n            if (title == null || title.isBlank() || minutes < 0)\n                throw new IllegalArgumentException();\n            title = title.strip();\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(new Reading(\" Hill \", 0).title());\n        try { new Reading(\"Hill\", -1); }\n        catch (IllegalArgumentException e) { System.out.println(\"invalid\"); }\n    }\n}",
+          "output": "Hill\ninvalid",
+          "explanation": "The valid zero survives. A negative count interrupts construction before a caller can observe an invalid reading."
+        },
+        "recap": [
+          "Component accessors expose stored values.",
+          "A compact constructor can normalize parameters before storage.",
+          "A final reference alone cannot freeze a mutable child."
+        ]
+      }
     },
     {
       "id": "java-database-access-with-jdbc",
@@ -10633,13 +11708,15 @@
         {
           "heading": "Name the valid choices",
           "paragraphs": [
-            "An enum describes a fixed set of named constants. A loan status such as AVAILABLE, ON_LOAN, and LOST is clearer than unrelated integers or unrestricted strings, because a variable of that type can express only its declared constants or null. Enum constants are objects, and an enum can also declare fields, methods, and constructors when the values need associated behavior."
+            "An enum describes a fixed set of named constants. A loan status such as AVAILABLE, ON_LOAN, and LOST is clearer than unrelated integers or unrestricted strings, because a variable of that type can express only its declared constants or null.",
+            "Enum constants are objects, and an enum can also declare fields, methods, and constructors when the values need associated behavior."
           ]
         },
         {
           "heading": "Compare and branch",
           "paragraphs": [
-            "Compare enum constants using ==, which checks the identity of the unique constant. A switch expression can translate a status into a message or a permitted action. The compiler requires switch expressions to be exhaustive: cover the constants explicitly or provide a suitable default. For a statement switch, understand the syntax used; older colon cases can fall through unless execution is terminated."
+            "Compare enum constants using ==, which checks the identity of the unique constant. A switch expression can translate a status into a message or a permitted action.",
+            "The compiler requires switch expressions to be exhaustive: cover the constants explicitly or provide a suitable default. For a statement switch, understand the syntax used; older colon cases can fall through unless execution is terminated."
           ]
         },
         {
@@ -10656,13 +11733,15 @@
         {
           "heading": "Handle external input",
           "paragraphs": [
-            "When a status arrives from a file or network, validate the text at the boundary. Enum.valueOf expects the declared constant name and throws for an unknown value; calling it blindly makes malformed input an application error. Decide how casing, whitespace, and future unknown values should be handled. Return a useful validation message without exposing internal implementation details to an end user."
+            "When a status arrives from a file or network, validate the text at the boundary. Enum.valueOf expects the declared constant name and throws for an unknown value; calling it blindly makes malformed input an application error.",
+            "Decide how casing, whitespace, and future unknown values should be handled. Return a useful validation message without exposing internal implementation details to an end user."
           ]
         },
         {
           "heading": "Consider change",
           "paragraphs": [
-            "Adding an enum constant can affect exhaustive switches and stored representations. Saving ordinal values is fragile because changing the declaration order can change their meaning. Prefer a stable explicit code when a value must be persisted or exchanged, and document its mapping. Test each current status and an unknown external code so that behavior remains predictable when a new value is introduced."
+            "Adding an enum constant can affect exhaustive switches and stored representations. Saving ordinal values is fragile because changing the declaration order can change their meaning.",
+            "Prefer a stable explicit code when a value must be persisted or exchanged, and document its mapping. Test each current status and an unknown external code so that behavior remains predictable when a new value is introduced."
           ]
         }
       ],
@@ -10676,7 +11755,87 @@
           "url": "https://dev.java/learn/classes-objects/enums/"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "course": {
+        "summary": "Turn a small set of loan states into an explicit transition rule and handle unknown labels.",
+        "duration": "30 min",
+        "prerequisite": "You can define a class, call an instance method and branch on a condition.",
+        "objectives": [
+          "Declare enum values",
+          "Read an exhaustive switch expression",
+          "Validate a transition before changing state"
+        ],
+        "sections": [
+          "Name the valid choices",
+          "Compare and branch",
+          {
+            "heading": "Separate the state from the event",
+            "paragraphs": [
+              "A status tells us where a copy is now. A borrow request asks to move it. A switch expression must produce a value or throw for every possible enum constant. Arrow cases avoid accidental fall-through. A block case can use yield to provide its result."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Call borrow on AVAILABLE and capture the returned status.",
+                  "Call it on the new status. The method rejects this request with a specific reason. No assignment can replace the prior value on failure.",
+                  "Consider adding a REPAIR state. With no catch-all default, recompiling exposes any missing case in the expression."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Transitions.java",
+              "source": "public class Transitions {\n    enum Status { AVAILABLE, ON_LOAN, LOST }\n    static Status borrow(Status current) {\n        return switch (current) {\n            case AVAILABLE -> Status.ON_LOAN;\n            case ON_LOAN -> throw new IllegalStateException(\"already out\");\n            case LOST -> throw new IllegalStateException(\"missing\");\n        };\n    }\n\n    public static void main(String[] args) throws Exception {\n        Status copy = borrow(Status.AVAILABLE);\n        System.out.println(copy);\n        try {\n            copy = borrow(copy);\n        } catch (IllegalStateException error) {\n            System.out.println(error.getMessage());\n        }\n        System.out.println(copy);\n    }\n}",
+              "output": "ON_LOAN\nalready out\nON_LOAN"
+            }
+          },
+          "Handle external input",
+          {
+            "heading": "Keep stored labels stable",
+            "paragraphs": [
+              "An enum can hold fields and behavior. A short external code can stay stable even if the internal name changes. Parse a known code at the boundary and give the rest of the program a typed value."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`valueOf` requires an exact declared name. An unknown name raises IllegalArgumentException. Reject missing text before switching on it.",
+                  "`ordinal()` reflects declaration order. Inserting a constant changes later positions, so using these numbers in a saved file can corrupt its meaning.",
+                  "Map a stable external code explicitly and test unknown values with a useful diagnostic."
+                ]
+              }
+            ]
+          },
+          "Consider change"
+        ],
+        "check": {
+          "question": "Why model loan status with an enum?",
+          "options": [
+            "It permits any arbitrary integer automatically",
+            "It gives a closed set of named values",
+            "It makes input validation unnecessary"
+          ],
+          "answer": 1,
+          "feedback": "Enums make the allowed named choices explicit; external input still needs validation."
+        },
+        "exercise": {
+          "format": "local",
+          "prompt": "Implement a return operation. Move ON_LOAN to AVAILABLE, reject the other two states and print one outcome for each starting state.",
+          "hints": [
+            "Use an exhaustive switch expression.",
+            "Combine the two rejecting cases with a comma when they share a rule."
+          ],
+          "solution": "public class Practice {\n    enum Status { AVAILABLE, ON_LOAN, LOST }\n    static Status giveBack(Status state) {\n        return switch (state) {\n            case ON_LOAN -> Status.AVAILABLE;\n            case AVAILABLE, LOST -> throw new IllegalStateException();\n        };\n    }\n\n    public static void main(String[] args) throws Exception {\n        for (Status s : Status.values()) {\n            try { System.out.println(giveBack(s)); }\n            catch (IllegalStateException e) { System.out.println(\"rejected\"); }\n        }\n    }\n}",
+          "output": "rejected\nAVAILABLE\nrejected",
+          "explanation": "The caller handles a rejected transition separately from a valid new status. Iterating values exercises every defined state."
+        },
+        "recap": [
+          "Model states and actions separately.",
+          "Use exhaustive expressions for a closed set of choices.",
+          "Keep external identifiers independent of enum order."
+        ]
+      }
     },
     {
       "id": "java-equality-and-hashing",
@@ -10691,13 +11850,15 @@
         {
           "heading": "Identity and equality",
           "paragraphs": [
-            "For reference values, == asks whether two references point to the same object; it does not generally compare their contents. equals can define a meaningful notion of value equality for a class. String implements value equality, so two distinct String objects containing the same characters can be equal. For a potentially null reference, Objects.equals safely handles null on either side."
+            "For reference values, == asks whether two references point to the same object; it does not generally compare their contents. equals can define a meaningful notion of value equality for a class.",
+            "String implements value equality, so two distinct String objects containing the same characters can be equal. For a potentially null reference, Objects.equals safely handles null on either side."
           ]
         },
         {
           "heading": "Follow the contract",
           "paragraphs": [
-            "A correct equals implementation must be reflexive, symmetric, transitive, and consistent while the values involved remain unchanged; a non-null value is not equal to null. Choose the fields that define the domain identity of the object and use them consistently. An ISBN might identify a book edition, but it does not necessarily identify a particular physical copy in a library."
+            "A correct equals implementation must be reflexive, symmetric, transitive, and consistent while the values involved remain unchanged; a non-null value is not equal to null.",
+            "Choose the fields that define the domain identity of the object and use them consistently. An ISBN might identify a book edition, but it does not necessarily identify a particular physical copy in a library."
           ]
         },
         {
@@ -10714,13 +11875,15 @@
         {
           "heading": "Avoid mutable keys",
           "paragraphs": [
-            "Changing fields used by equals or hashCode while an object is a map key or set element can make lookups behave unexpectedly. Prefer immutable key values, or remove the object before changing a key field and add it again afterward. Records provide component-based equality and hashing, but a record is only shallowly immutable if its components refer to mutable objects."
+            "Changing fields used by equals or hashCode while an object is a map key or set element can make lookups behave unexpectedly. Prefer immutable key values, or remove the object before changing a key field and add it again afterward.",
+            "Records provide component-based equality and hashing, but a record is only shallowly immutable if its components refer to mutable objects."
           ]
         },
         {
           "heading": "Define ordering carefully",
           "paragraphs": [
-            "Comparable defines a natural ordering through compareTo; Comparator provides a separate ordering policy. Sorting by title alone can return zero for different books with the same title, so consider a stable tie-breaker where distinct ordering matters. Sorted sets and maps use their ordering to determine whether entries compare as the same position. Test equal values, unequal values, null policy, and ordering ties."
+            "Comparable defines a natural ordering through compareTo; Comparator provides a separate ordering policy. Sorting by title alone can return zero for different books with the same title, so consider a stable tie-breaker where distinct ordering matters.",
+            "Sorted sets and maps use their ordering to determine whether entries compare as the same position. Test equal values, unequal values, null policy, and ordering ties."
           ]
         }
       ],
@@ -10734,7 +11897,93 @@
           "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "course": {
+        "summary": "Predict when two book keys match and design a ranking that keeps tied books distinct.",
+        "duration": "40 min",
+        "prerequisite": "You can store records in a set and compare two references.",
+        "objectives": [
+          "Check equality and hash contracts",
+          "Distinguish hash collisions from duplicates",
+          "Build a comparator with a tie breaker"
+        ],
+        "sections": [
+          "Identity and equality",
+          "Follow the contract",
+          {
+            "heading": "Find a record using an equal key",
+            "paragraphs": [
+              "A key lookup uses hashing to narrow the candidates and equality to identify a match. A second instance can retrieve an entry when it represents the same key. Keep the identifying fields stable for the whole time the key lives in the map."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Create two distinct values for the same copy ID. Record equality compares the components.",
+                  "Insert through one reference and look up through the other.",
+                  "Compare the hashes of the strings Aa and BB. They collide, yet equality can still distinguish them. Check the final set size."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Keys.java",
+              "source": "import java.util.*;\n\npublic class Keys {\n    record Key(String id) {}\n\n    public static void main(String[] args) throws Exception {\n        Key a = new Key(\"B1\");\n        Key b = new Key(\"B1\");\n        System.out.println(a == b);\n        System.out.println(a.equals(b));\n        Map<Key, String> titles = Map.of(a, \"River\");\n        System.out.println(titles.get(b));\n        System.out.println(\"Aa\".hashCode() == \"BB\".hashCode());\n        System.out.println(new HashSet<>(List.of(\"Aa\", \"BB\")).size());\n    }\n}",
+              "output": "false\ntrue\nRiver\ntrue\n2"
+            }
+          },
+          "Avoid mutable keys",
+          "Define ordering carefully",
+          {
+            "heading": "Prevent a sorted set from swallowing a tie",
+            "paragraphs": [
+              "A TreeSet treats comparison result zero as the same position. If the comparator uses only minutes, two distinct books can occupy that position. Decide what a tie means for your collection before using an ordering as its identity rule."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "Use `Comparator.comparingInt` or `Integer.compare` to avoid overflow from subtracting two scores.",
+                  "Apply `reversed()` to the primary rule before adding the title rule when only the scores should descend.",
+                  "Use a stable ID as a final tie breaker if different copies can share both score and title."
+                ]
+              }
+            ],
+            "code": {
+              "language": "java",
+              "label": "Ties.java",
+              "source": "import java.util.*;\n\npublic class Ties {\n    record Visit(String id, int minutes) {}\n\n    public static void main(String[] args) throws Exception {\n        var byTime = Comparator.comparingInt(Visit::minutes);\n        var visits = List.of(new Visit(\"A\", 5), new Visit(\"B\", 5));\n        var one = new TreeSet<>(byTime);\n        one.addAll(visits);\n        var both = new TreeSet<>(byTime.thenComparing(Visit::id));\n        both.addAll(visits);\n        System.out.println(one.size());\n        System.out.println(both.size());\n    }\n}",
+              "output": "1\n2"
+            }
+          }
+        ],
+        "check": {
+          "question": "What must hold when two objects are equal according to equals?",
+          "options": [
+            "They must be the same reference",
+            "Their hashCode values must always be unique",
+            "Their hashCode values must be equal"
+          ],
+          "answer": 2,
+          "feedback": "Equal objects must have equal hash codes; unequal objects may still share a hash code."
+        },
+        "exercise": {
+          "format": "local",
+          "prompt": "Sort the visits B=5, C=7 and A=5 by descending minutes, then ascending ID. Print the IDs in order.",
+          "hints": [
+            "Make a mutable copy before sorting.",
+            "Reverse only the minute comparison, then add the ID comparison."
+          ],
+          "solution": "import java.util.*;\n\npublic class Practice {\n    record Visit(String id, int minutes) {}\n\n    public static void main(String[] args) throws Exception {\n        var rows = new ArrayList<>(List.of(new Visit(\"B\", 5), new Visit(\"C\", 7), new Visit(\"A\", 5)));\n        rows.sort(Comparator.comparingInt(Visit::minutes).reversed().thenComparing(Visit::id));\n        for (Visit row : rows) System.out.println(row.id());\n    }\n}",
+          "output": "C\nA\nB",
+          "explanation": "C has the highest score. The secondary rule puts A before B even though B arrived first."
+        },
+        "recap": [
+          "Equal keys must have equal hashes. Collisions remain possible.",
+          "Keep key fields stable.",
+          "A sorted set uses the ordering to decide when two entries coincide."
+        ]
+      }
     },
     {
       "id": "java-http-client",

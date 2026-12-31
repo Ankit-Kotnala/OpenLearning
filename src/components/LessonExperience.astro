@@ -10,11 +10,16 @@ import NoteBlocks from "./NoteBlocks.astro";
 import StudyCode from "./StudyCode.astro";
 import LessonTrace from "./LessonTrace.astro";
 import { pythonTraces } from "../content/visuals/python";
+import { javaTraces } from "../content/visuals/java";
+import { starterChapters } from "../data/library";
 import { annotatePythonSections } from "../utils/python-glossary";
 
 interface Props { lesson: Lesson; path: LearningPath }
 const { lesson, path } = Astro.props;
-const trace = pythonTraces[lesson.slug];
+const trace = pythonTraces[lesson.slug] ?? javaTraces[lesson.slug];
+const isJava = path.slug === "java-programming-foundations";
+const javaTopic = isJava && starterChapters.some(item => item.id === lesson.slug && item.courseId === 'java');
+const javaSolution = isJava && lesson.exercise?.format === 'local';
 if (trace && !lesson.sections.some(section => section.heading === trace.heading)) {
   throw new Error(`Walkthrough needs a matching section in ${lesson.slug}: ${trace.heading}`);
 }
@@ -105,8 +110,8 @@ const usePythonEditor = pythonSolution && lesson.exercise?.format !== 'local';
           <div class="check-title">Practice</div>
           <h2 id="lesson-practice-heading">Try it yourself</h2><p class="practice-prompt">{lesson.exercise.prompt}</p>
           {path.slug === "cpp-programming-foundations" && <p>Use a local C++17 compiler to run the programs. This answer box is for notes and does not execute code.</p>}
-          {path.slug === "java-programming-foundations" && <p>Use a local JDK to run complete programs; some examples are fragments that need surrounding code. This answer box is for notes and does not run or check code.</p>}
-          {lesson.exercise.format === 'local' && <p>Run this exercise in a local terminal. Use the box below for your code or notes.</p>}
+          {javaSolution && <p>Save your answer as <code>Practice.java</code> and run <code>java Practice.java</code> in a terminal with JDK 17 or newer. Use the box below for code or notes.</p>}
+          {!isJava && lesson.exercise.format === 'local' && <p>Run this exercise in a local terminal. Use the box below for your code or notes.</p>}
           {usePythonEditor ? <div class="practice-editor" data-python-editor data-lesson-id={lesson.slug} data-python-check={lesson.slug === 'python-names-values-and-types' ? 'book-output' : undefined}>
             <div class="practice-editor-frame"><div class="practice-editor-heading"><label for="lesson-practice-answer"><span aria-hidden="true">●</span> Python</label><span>main.py</span></div>
               <textarea id="lesson-practice-answer" class="exercise-answer practice-code" data-python-source rows="7" placeholder="# Write your code here" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
@@ -120,14 +125,16 @@ const usePythonEditor = pythonSolution && lesson.exercise?.format !== 'local';
           <div class="hint-actions">{lesson.exercise.hints.map((hint, hintIndex) => <button type="button" class="hint-button" data-show-hint={hintIndex} data-hint-text={hint}>Show hint {hintIndex + 1}</button>)}<button type="button" class="solution-toggle" data-toggle-solution aria-expanded="false" aria-controls="lesson-practice-solution">Reveal an example answer</button></div>
           <div class="hint-response" data-hint-result role="status" hidden></div>
           <div class="hint-response" id="lesson-practice-solution" data-solution hidden>
-            {pythonSolution
+            {javaSolution
+              ? <StudyCode language="java" label="One possible answer · Practice.java" source={lesson.exercise.solution} output={lesson.exercise.output} />
+              : pythonSolution
               ? <StudyCode language="python" label="One possible answer" source={lesson.exercise.solution} output={lesson.exercise.output} />
               : <><strong>One possible answer</strong><p class="lesson-solution-text">{lesson.exercise.solution}</p></>}
             {lesson.exercise.explanation && <p>{lesson.exercise.explanation}</p>}
           </div>
         </section>}
         {lesson.recap && <section id="lesson-recap" class="lesson-section"><h2>Remember</h2><ul class="study-note-list">{lesson.recap.map(item => <li>{item}</li>)}</ul></section>}
-        {path.slug === "java-programming-foundations" && <p><a href={siteUrl(`/topics/java/${lesson.slug}/`)}>Read this as a standalone Java topic</a> · <a href={siteUrl("/practice/?subject=java")}>Explore practice questions</a></p>}
+        {isJava && <p><a href={siteUrl(javaTopic ? `/topics/java/${lesson.slug}/` : "/topics/java/")}>{javaTopic ? "Read this as a standalone Java topic" : "Explore Java topics"}</a> · <a href={siteUrl("/practice/?subject=java")}>Explore practice questions</a></p>}
         {path.slug === "build-your-first-web-app" && <p><a href={siteUrl("/practice/?subject=web-development")}>Practise web questions</a> · <a href={siteUrl("/practice/?subject=javascript-typescript")}>Practise JavaScript questions</a> · <a href={siteUrl("/practice/?subject=git-linux")}>Practise Git questions</a></p>}
         {path.slug === "cpp-programming-foundations" && <p><a href={siteUrl("/topics/cpp/")}>Explore C++ topics</a> · <a href={siteUrl("/practice/?subject=cpp")}>Practise C++ questions</a></p>}
         {path.slug === "aws-cloud-foundations" && <p><a href={siteUrl("/topics/aws/")}>Explore AWS topics</a> · <a href={siteUrl("/practice/?subject=aws")}>Practise AWS questions</a></p>}

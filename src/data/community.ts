@@ -7,7 +7,7 @@ export const contributionGuideUrl = `${repositoryUrl}/blob/${repositoryBranch}/C
 const registryLessons = new Set(starterChapters.filter(chapter => chapter.course).map(chapter => chapter.id));
 
 function lessonFile(slug: string): string {
-  return slug.startsWith("java-") || registryLessons.has(slug)
+  return registryLessons.has(slug)
     ? "content-library/lesson-drafts.json"
     : `src/content/lessons/${encodeURIComponent(slug)}.ts`;
 }

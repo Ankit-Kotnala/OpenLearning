@@ -1,5 +1,5 @@
 import privateRelease from 'virtual:openlearning-private-content';
-import { starterChapters, topicDomains } from './library';
+import { starterChapters } from './library';
 import { javaLessonChecks } from './java-lesson-checks';
 
 export type ContentStatus = "complete" | "preview" | "curated" | "coming-soon";
@@ -64,7 +64,43 @@ const pythonLessonSlugs = [
   "python-logging-and-performance", "python-version-compatibility", "python-packaging-and-documentation",
   "python-mini-project-data-summary",
 ];
-const javaLessonSlugs = topicDomains.find(domain => domain.id === "java")!.modules.flatMap(module => module.lessons.map(lesson => lesson.id));
+const javaLessonSlugs = [
+  "java-jdk-compilation-and-execution",
+  "java-variables-and-primitive-types",
+  "java-conditions-and-operators",
+  "java-control-flow-and-methods",
+  "java-console-input",
+  "java-arrays-and-strings",
+  "java-methods-and-recursion",
+  "java-array-algorithms",
+  "java-classes-and-constructors",
+  "java-encapsulation-and-validation",
+  "java-interfaces-and-polymorphism",
+  "java-inheritance-and-composition",
+  "java-enums-and-switch",
+  "java-collections-and-contracts",
+  "java-lists-sets-and-maps",
+  "java-records-and-immutable-data",
+  "java-equality-and-hashing",
+  "java-generics-and-type-safety",
+  "java-exceptions-and-resource-handling",
+  "java-streams-and-lambdas",
+  "java-optional-and-null",
+  "java-regular-expressions",
+  "java-decimal-precision",
+  "java-date-time-and-zones",
+  "java-files-and-text-io",
+  "java-packages-and-project-structure",
+  "java-testing-and-debugging",
+  "java-build-tools-and-dependencies",
+  "java-modules-and-annotations",
+  "java-database-access-with-jdbc",
+  "java-http-client",
+  "java-concurrency-foundations",
+  "java-executors-and-futures",
+  "java-jvm-observation",
+  "java-mini-project-library-tracker",
+];
 const cppLessonSlugs = [
   "cpp-course-first-program", "cpp-course-values", "cpp-course-control-flow", "cpp-course-functions", "cpp-course-strings", "cpp-course-vectors",
   "cpp-course-iteration", "cpp-course-algorithms", "cpp-course-maps", "cpp-course-classes", "cpp-course-ownership", "cpp-course-copy-move",
@@ -308,60 +344,58 @@ const publicLessons: Lesson[] = Object.entries(lessonModules).map(([file, module
   return lesson;
 });
 
-// The Java guided course uses the same authored chapters as the standalone notes,
-// retaining a single source for corrections and examples.
+// The guided order can include independent labs between lessons that share topic sections.
 const javaCourse = paths.find(path => path.slug === "java-programming-foundations")!;
-const javaLessons: Lesson[] = javaCourse.lessonSlugs.map(slug => {
-  const chapter = starterChapters.find(item => item.courseId === "java" && item.id === slug);
-  if (!chapter) throw new Error(`Java course needs an authored chapter for ${slug}.`);
-  const practice = javaLessonChecks[slug];
-  if (!practice) throw new Error(`Java course needs a knowledge check and hints for ${slug}.`);
-  return {
-    slug, pathSlug: javaCourse.slug, title: chapter.title, duration: "Self-paced",
-    summary: chapter.summary, objectives: chapter.objectives,
-    sections: chapter.sections.map(section => ({ heading: section.heading, body: section.paragraphs, notes: section.notes, code: section.code && { ...section.code, label: section.code.label ?? "Example" } })),
-    recap: chapter.recap,
-    check: practice.check, exercise: { ...chapter.exercise, hints: practice.hints }, sources: chapter.references,
-    contributors: chapter.contributors,
-  };
-});
 const pythonCourse = paths.find(path => path.slug === "python-and-data-foundations")!;
-const pythonLessons: Lesson[] = pythonCourse.lessonSlugs.map(slug => {
-  const directLesson = publicLessons.find(lesson => lesson.slug === slug);
-  if (directLesson) return directLesson;
-  const chapter = starterChapters.find(item => item.courseId === "python" && item.id === slug);
-  const course = chapter?.course;
-  if (!chapter || !course) throw new Error(`Python course needs a guided lesson for ${slug}.`);
-  return {
-    slug,
-    pathSlug: pythonCourse.slug,
-    title: course.title ?? chapter.title,
-    duration: course.duration,
-    summary: course.summary ?? chapter.summary,
-    objectives: course.objectives,
-    prerequisite: course.prerequisite,
-    sections: course.sections.map(entry => {
-      const section = typeof entry === "string" ? chapter.sections.find(item => item.heading === entry) : entry;
-      if (!section) throw new Error(`Missing topic section "${entry}" in ${slug}.`);
+function guidedLessons(path: LearningPath, domain: string): Lesson[] {
+  return path.lessonSlugs.map(slug => {
+    const directLesson = publicLessons.find(lesson => lesson.slug === slug);
+    if (directLesson) return directLesson;
+    const chapter = starterChapters.find(item => item.courseId === domain && item.id === slug);
+    const course = chapter?.course;
+    if (chapter && domain === "java" && !course) {
+      const practice = javaLessonChecks[slug];
       return {
-        heading: section.heading,
-        body: section.paragraphs,
-        notes: section.notes,
-        code: section.code && { ...section.code, label: section.code.label ?? "Example" },
+        slug, pathSlug: path.slug, title: chapter.title, duration: "Self-paced",
+        summary: chapter.summary, objectives: chapter.objectives,
+        sections: chapter.sections.map(section => ({ heading: section.heading, body: section.paragraphs, notes: section.notes, code: section.code && { ...section.code, label: section.code.label ?? "Example" } })),
+        recap: chapter.recap,
+        check: practice.check, exercise: { ...chapter.exercise, hints: practice.hints }, sources: chapter.references,
+        contributors: chapter.contributors,
       };
-    }),
-    recap: course.recap ?? chapter.recap,
-    check: course.check,
-    exercise: course.exercise,
-    sources: course.sources ?? chapter.references,
-    contributors: chapter.contributors,
-  };
-});
+    }
+    if (!chapter || !course) throw new Error(`Missing guided lesson for ${slug}.`);
+    return {
+      slug,
+      pathSlug: path.slug,
+      title: course.title ?? chapter.title,
+      duration: course.duration,
+      summary: course.summary ?? chapter.summary,
+      objectives: course.objectives,
+      prerequisite: course.prerequisite,
+      sections: course.sections.map(entry => {
+        const section = typeof entry === "string" ? chapter.sections.find(item => item.heading === entry) : entry;
+        if (!section) throw new Error(`Missing topic section "${entry}" in ${slug}.`);
+        return {
+          heading: section.heading,
+          body: section.paragraphs,
+          notes: section.notes,
+          code: section.code && { ...section.code, label: section.code.label ?? "Example" },
+        };
+      }),
+      recap: course.recap ?? chapter.recap,
+      check: course.check,
+      exercise: course.exercise,
+      sources: course.sources ?? chapter.references,
+      contributors: chapter.contributors,
+    };
+  });
+}
 
 export const lessons: Lesson[] = [
-  ...publicLessons.filter(lesson => lesson.pathSlug !== pythonCourse.slug),
-  ...pythonLessons,
-  ...javaLessons,
+  ...publicLessons.filter(lesson => lesson.pathSlug !== pythonCourse.slug && lesson.pathSlug !== javaCourse.slug),
+  ...guidedLessons(pythonCourse, "python"),
+  ...guidedLessons(javaCourse, "java"),
   ...approvedPrivateLessons,
 ];
 if (new Set(lessons.map(lesson => lesson.slug)).size !== lessons.length) {
