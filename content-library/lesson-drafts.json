@@ -4470,7 +4470,8 @@
         {
           "heading": "Paths, text, and encodings",
           "paragraphs": [
-            "A path identifies a location in a filesystem. A relative path is interpreted from the process’s current working directory, which may differ from the directory containing your script. pathlib.Path makes common operations readable, but a path object does not guarantee that a file exists. Text files store bytes; an encoding translates between bytes and characters. Select UTF-8 explicitly for portable examples, and handle UnicodeDecodeError when input may not use that encoding."
+            "A path identifies a location in a filesystem. A relative path is interpreted from the process’s current working directory, which may differ from the directory containing your script. pathlib.Path makes common operations readable, but a path object does not guarantee that a file exists.",
+            "Text files store bytes; an encoding translates between bytes and characters. Select UTF-8 explicitly for portable examples, and handle UnicodeDecodeError when input may not use that encoding."
           ],
           "notes": [
             {
@@ -4483,7 +4484,8 @@
         {
           "heading": "Read safely",
           "paragraphs": [
-            "The with statement acquires a resource and calls its cleanup method when the block exits, including when an exception occurs. The example reads two lines and prints 12. When the block ends the file is closed. This example creates a temporary directory, so it can run without a prepared fixture and does not overwrite a learner’s files. For large files, iterate over the open file rather than reading everything into memory."
+            "The with statement acquires a resource and calls its cleanup method when the block exits, including when an exception occurs. The example reads two lines and prints 12. When the block ends the file is closed.",
+            "This example creates a temporary directory, so it can run without a prepared fixture and does not overwrite a learner’s files. For large files, iterate over the open file rather than reading everything into memory."
           ],
           "code": {
             "language": "python",
@@ -4495,13 +4497,15 @@
         {
           "heading": "Choose a mode",
           "paragraphs": [
-            "The r mode reads an existing file and fails if it is missing. The w mode creates a file or truncates an existing file immediately, so confirm the destination and overwrite policy before opening it. The a mode appends; x creates a new file and fails if it already exists. Use binary modes for bytes rather than passing an encoding. A context manager closes resources; it does not automatically validate the content or prevent unwanted overwrites."
+            "The r mode reads an existing file and fails if it is missing. The w mode creates a file or truncates an existing file immediately, so confirm the destination and overwrite policy before opening it.",
+            "The a mode appends; x creates a new file and fails if it already exists. Use binary modes for bytes rather than passing an encoding. A context manager closes resources; it does not automatically validate the content or prevent unwanted overwrites."
           ]
         },
         {
           "heading": "Handle failures and partial output",
           "paragraphs": [
-            "Catch an expected OSError near the file operation when the application can provide a useful message; invalid numeric lines raise ValueError separately. Do not silently turn a missing file into an empty report. For important output, write a complete temporary file in the destination directory and replace the destination after success, while accounting for platform and filesystem behavior. Test empty files, malformed lines, missing paths, and output collisions. Always state whether a failed import leaves existing data unchanged. Give users a path and a clear recovery action when possible."
+            "Catch an expected OSError near the file operation when the application can provide a useful message; invalid numeric lines raise ValueError separately. Do not silently turn a missing file into an empty report.",
+            "For important output, write a complete temporary file in the destination directory and replace the destination after success, while accounting for platform and filesystem behavior. Test empty files, malformed lines, missing paths, and output collisions. Always state whether a failed import leaves existing data unchanged. Give users a path and a clear recovery action when possible."
           ]
         }
       ],
@@ -4539,20 +4543,31 @@
           {
             "heading": "Follow the file position",
             "paragraphs": [
-              "The / operator on Path joins path components. mkdir creates the directory, and parents=True can create missing ancestors. Opening a text stream gives it a current position. readline advances through one line. A blank line includes a newline, while an empty string from readline signals the end. A final line without a newline is still a real line.",
-              "A second read starts where the first stopped. seek(0) returns a seekable file to its beginning. Reading an already closed file raises ValueError. If you pass an open file to another function, specify whether that function consumes all remaining lines."
+              "The / operator on Path joins path components. The mkdir method creates a directory, with parents=True to create missing ancestors too. Once you open a text stream, each read advances its current position."
             ],
             "code": {
               "language": "python",
               "label": "Read to the end and rewind",
               "source": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nwith TemporaryDirectory() as folder:\n    root = Path(folder) / \"logs\"\n    root.mkdir()\n    path = root / \"days.txt\"\n    path.write_text(\"Mon\\n\\nTue\", encoding=\"utf-8\")\n    with path.open(encoding=\"utf-8\") as f:\n        print(repr(f.readline()), repr(f.readline()))\n        print(repr(f.read()), repr(f.read()))\n        f.seek(0)\n        print(len(list(f)))\n    print(f.closed)",
               "output": "'Mon\\n' '\\n'\n'Tue' ''\n3\nTrue"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Call `readline()` twice. The first call reads Monday’s line. The second returns `\"\\n\"` for a blank line. An empty string would signal the end.",
+                  "Call `read()` twice. The first call returns `\"Tue\"`, a real line even without a final newline. The next call finds nothing left.",
+                  "Use `seek(0)` to rewind this seekable file. Counting from the beginning gives three lines.",
+                  "Leave the block. Reading the closed file now raises `ValueError`. When passing an open file to a function, state how much of it the function consumes."
+                ]
+              }
+            ]
           },
           {
             "heading": "Keep the row number with the problem",
             "paragraphs": [
-              "A text stream is an iterable, so a parser can accept either an open file or a list of example lines. Decide what to do with blank lines before filtering them out. Counting physical lines first gives a repairable location. strip removes surrounding spaces too, which suits a number but can change a meaningful field.",
+              "A text stream is an iterable, so a parser can accept either an open file or a list of example lines. Decide what to do with blank lines before filtering them out.",
+              "Counting physical lines first gives a repairable location. strip removes surrounding spaces too, which suits a number but can change a meaningful field.",
               "A successful sum requires consuming all the lines. When a late conversion raises, the caller never receives a partial result. Use the same technique with an open source inside its with block."
             ],
             "code": {
@@ -4565,29 +4580,47 @@
           {
             "heading": "Copy bytes in bounded chunks",
             "paragraphs": [
-              "Text mode translates between bytes and strings and may translate line endings. Binary mode gives you bytes directly. It is the right choice for a byte-for-byte copy. A reader can process a large file with a small fixed buffer by asking for another chunk until read returns empty bytes.",
-              "This example uses in-memory streams so you can see the exact byte values. Real files opened with rb and wb use the same read and write operations. The assignment expression := stores a value and also supplies it to the condition. An ordinary loop with a separate read and break works too."
+              "Text mode converts between bytes and strings and may translate line endings. For a byte-for-byte copy, use binary mode. These in-memory streams use the same operations as files opened with rb and wb."
             ],
             "code": {
               "language": "python",
               "label": "Copy bytes in bounded chunks",
               "source": "from io import BytesIO\n\nsource = BytesIO(b\"abc\\x00def\")\ntarget = BytesIO()\nwhile chunk := source.read(3):\n    print(len(chunk))\n    target.write(chunk)\nprint(target.getvalue())",
               "output": "3\n3\n1\nb'abc\\x00def'"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`read(3)` requests at most three bytes per pass. The small buffer keeps the copy loop’s memory needs bounded even for a large file.",
+                  "`:=` saves each chunk and supplies it to the condition. A separate read and an explicit `break` would also work.",
+                  "The chunk lengths are 3, 3 and 1. The embedded zero byte is data. Only empty bytes, `b\"\"`, end this loop."
+                ]
+              }
+            ]
           },
           "Handle failures and partial output",
           {
             "heading": "Publish only a finished report",
             "paragraphs": [
-              "A temporary file in the same directory lets the program finish writing and close the handle before replacing the destination. Use this pattern only when replacement is intended. Here a private temporary directory keeps the example isolated. Generate a unique staging name if concurrent writers are possible.",
-              "Path.replace asks the operating system to replace the target. Filesystem behavior and permissions matter. This operation alone cannot arbitrate simultaneous writers, preserve all metadata or guarantee durability after power loss. The finally block removes a leftover staging file if conversion fails."
+              "Use this pattern only when you intend to replace a report. The example works in a private directory. For concurrent writers, generate a unique staging name. Replacement alone cannot coordinate writers, preserve all metadata or guarantee durability after power loss."
             ],
             "code": {
               "language": "python",
               "label": "Try a failed update and a successful one",
               "source": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nwith TemporaryDirectory() as folder:\n    report = Path(folder) / \"report.txt\"\n    report.write_text(\"old\", encoding=\"utf-8\")\n    stage = report.with_suffix(\".tmp\")\n    for rows in [[\"5\", \"bad\"], [\"5\", \"7\"]]:\n        try:\n            with stage.open(\"x\", encoding=\"utf-8\") as out:\n                out.write(str(sum(int(row) for row in rows)))\n            stage.replace(report)\n        except ValueError:\n            print(\"invalid input\")\n        finally:\n            stage.unlink(missing_ok=True)\n        print(report.read_text(encoding=\"utf-8\"))",
               "output": "invalid input\nold\n12"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Open a temporary file in the same directory as the report. Write the whole result and close the handle.",
+                  "On the first attempt, `int(\"bad\")` fails. The `finally` block removes the leftover file, and the old report survives.",
+                  "On the second attempt, `stage.replace(report)` asks the operating system to replace the destination with the finished file. The result is `12`. Permissions and filesystem behavior still matter."
+                ]
+              }
+            ]
           }
         ],
         "exercise": {
@@ -4809,15 +4842,19 @@
         {
           "heading": "Tests are executable claims",
           "paragraphs": [
-            "A test arranges inputs, performs an operation and compares the observed behavior with an expected result. It is strongest when the expectation comes from the contract or an independently worked example rather than a copy of the implementation. Testing the sum function by repeating the same buggy sum loop in the expected-value calculation can make both sides agree for the wrong reason. Use small values whose correct answer you can explain manually.",
-            "Cover normal cases, boundary cases and the specified failure cases. For an average calculation, useful examples include several observations, one observation, zero-valued observations and no observations. For a validator, assert the exception type and a useful aspect of its message where appropriate. Avoid tests that depend on the current clock, a personal folder or a remote service unless that dependency is the actual subject of the test."
+            "A test arranges inputs, performs an operation and compares the observed behavior with an expected result. It is strongest when the expectation comes from the contract or an independently worked example rather than a copy of the implementation.",
+            "Testing the sum function by repeating the same buggy sum loop in the expected-value calculation can make both sides agree for the wrong reason. Use small values whose correct answer you can explain manually.",
+            "Cover normal cases, boundary cases and the specified failure cases. For an average calculation, useful examples include several observations, one observation, zero-valued observations and no observations.",
+            "For a validator, assert the exception type and a useful aspect of its message where appropriate. Avoid tests that depend on the current clock, a personal folder or a remote service unless that dependency is the actual subject of the test."
           ]
         },
         {
           "heading": "Test boundaries without coupling internals",
           "paragraphs": [
-            "A unit test usually focuses on a small behavior with controlled dependencies. An integration test checks that cooperating pieces work together, such as parsing a temporary file and feeding the resulting records into a report. Both are useful, but they answer different questions. A thousand isolated tests cannot prove that a command-line argument reaches the intended calculation if no test exercises that connection.",
-            "Do not test private implementation details just because they are easy to inspect. A refactoring that preserves the public contract should not require rewriting every assertion. Make the observable behavior clear: returned values, deliberate state changes and reported failures. Temporary directories isolate file tests, and injected collaborators can avoid unnecessary real network calls. A test suite is also code, so keep its data and names readable.",
+            "A unit test usually focuses on a small behavior with controlled dependencies. An integration test checks that cooperating pieces work together, such as parsing a temporary file and feeding the resulting records into a report.",
+            "Both are useful, but they answer different questions. A thousand isolated tests cannot prove that a command-line argument reaches the intended calculation if no test exercises that connection.",
+            "Do not test private implementation details just because they are easy to inspect. A refactoring that preserves the public contract should not require rewriting every assertion.",
+            "Make the observable behavior clear: returned values, deliberate state changes and reported failures. Temporary directories isolate file tests, and injected collaborators can avoid unnecessary real network calls. A test suite is also code, so keep its data and names readable.",
             "Expected result: The runner reports 3 passing tests. Timing and formatting depend on the Python version."
           ],
           "code": {
@@ -4836,8 +4873,10 @@
         {
           "heading": "Type hints and feedback layers",
           "paragraphs": [
-            "Type annotations communicate intended shapes to readers and analysis tools. Ordinary Python does not enforce them automatically at runtime. A parameter annotated as int can still receive a string unless the caller or validation prevents it. Use annotations to clarify contracts and a static checker when the project benefits, while retaining runtime validation for external data. A successful type check and a successful test suite provide different kinds of evidence.",
-            "When a test fails, read the smallest relevant difference and repair the underlying behavior rather than loosening the assertion until it passes. Add a regression example for an actual defect, then consider the neighboring boundary. Passing tests do not prove a program has no defects; they show that the specified checked examples currently behave as expected. This honest limit helps you choose additional tests based on risk instead of chasing a decorative coverage number."
+            "Type annotations communicate intended shapes to readers and analysis tools. Ordinary Python does not enforce them automatically at runtime. A parameter annotated as int can still receive a string unless the caller or validation prevents it.",
+            "Use annotations to clarify contracts and a static checker when the project benefits, while retaining runtime validation for external data. A successful type check and a successful test suite provide different kinds of evidence.",
+            "When a test fails, read the smallest relevant difference and repair the underlying behavior rather than loosening the assertion until it passes. Add a regression example for an actual defect, then consider the neighboring boundary.",
+            "Passing tests do not prove a program has no defects; they show that the specified checked examples currently behave as expected. This honest limit helps you choose additional tests based on risk instead of chasing a decorative coverage number."
           ]
         }
       ],
@@ -4873,40 +4912,69 @@
           {
             "heading": "Reduce a bug before fixing it",
             "paragraphs": [
-              "Suppose an average unexpectedly ignores days with zero minutes. [0, 10] should produce 5. The implementation below prints 10.0. Try [10] and [0] separately. Only one of those cases exposes the failure. A test using only positive values would miss the bug entirely.",
-              "Save this deliberately faulty program as average_bug.py. A minimal reproducer gives you a small number of possible causes. Predict the intermediate list before moving on."
+              "Save the deliberately faulty program below as average_bug.py. A minimal reproducer narrows down the possible causes."
             ],
             "code": {
               "language": "python",
               "label": "average_bug.py · observed incorrect result",
               "source": "def average(values):\n    kept = [v for v in values if v]\n    return sum(kept) / len(kept) if kept else None\n\nprint(average([0, 10]))",
               "output": "10.0"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Run `average([0, 10])`. The expected average is 5. The program prints 10.0.",
+                  "Try `[10]` alone. It passes, which explains why testing only positive values misses the bug.",
+                  "Try `[0]` alone. Predict the contents of `kept` before you open the debugger. Which reading disappeared?"
+                ]
+              }
+            ]
           },
           {
             "heading": "Inspect the first wrong value",
             "paragraphs": [
-              "Start python3 -m pdb average_bug.py in a terminal, or py -m pdb average_bug.py on Windows. At the debugger prompt, enter these commands one at a time. The breakpoint pauses before line 3. p values shows [0, 10], while p kept shows [10]. The first wrong result has already appeared on line 2. Division works on the wrong data.",
-              "Use n to run the current line, s to step into a call, where to inspect frames and q to quit. In a disposable local script breakpoint() can enter the debugger at a suspected line. Remove it before sharing the script. The repair here is to remove the filter because the input contract already guarantees valid numbers."
+              "Start python3 -m pdb average_bug.py in a terminal, or py -m pdb average_bug.py on Windows. In a disposable script you can also insert breakpoint() at a suspected line. Remove it before sharing."
             ],
             "code": {
               "language": "text",
               "label": "Commands at the Pdb prompt",
               "source": "break 3\ncontinue\np values\np kept\nwhere\nq"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Enter `break 3` and then `continue`. Execution pauses before the division on line 3.",
+                  "Run `p values` and `p kept`. The input is `[0, 10]`, but the intermediate list is `[10]`. The first wrong value appeared on line 2.",
+                  "Use `where` to inspect the frames. In another run, try `n` to run the current line or `s` to step into a call.",
+                  "Quit with `q`. Remove the filter. The contract already guarantees valid numbers, and division was working with the wrong data."
+                ]
+              }
+            ]
           },
           "Test boundaries without coupling internals",
           {
             "heading": "Read the runner and keep the regression",
             "paragraphs": [
-              "Save the repaired example above as test_average.py. Run python3 -m unittest -v test_average from its folder. Discovery loads the module and finds methods beginning with test on TestCase subclasses. The main guard prevents the imported module from launching a second runner. A failure reports an assertion mismatch. An error usually means an unexpected exception prevented the assertion from completing.",
-              "Add the smallest failing pair to a regression test, which protects against the same mistake returning. subTest identifies which example failed inside one method. assertRaises checks the failure contract. For approximate arithmetic choose an explicit tolerance. A plain assert in application code can disappear under optimization, so keep input validation explicit."
+              "Save the repaired example below as test_average.py. Run python3 -m unittest -v test_average from its folder. The runner loads the module and finds methods beginning with test on TestCase subclasses. The main guard prevents a second runner from starting on import."
             ],
             "code": {
               "language": "python",
               "label": "test_regression.py · two tests, three subtests in the first",
               "source": "import unittest\n\ndef average(values):\n    if any(v < 0 for v in values):\n        raise ValueError(\"negative reading\")\n    return sum(values) / len(values) if values else None\n\nclass RegressionTests(unittest.TestCase):\n    def test_examples(self):\n        for values, expected in [([0, 10], 5), ([0], 0), ([], None)]:\n            with self.subTest(values=values):\n                self.assertEqual(average(values), expected)\n\n    def test_negative(self):\n        with self.assertRaisesRegex(ValueError, \"negative\"):\n            average([-1])\n\nif __name__ == \"__main__\":\n    unittest.main()"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "A failure reports an assertion mismatch. An error usually means an unexpected exception interrupted the test.",
+                  "Keep `[0, 10]` as a regression case. If the bug returns, `subTest` identifies which example failed inside the method.",
+                  "Use `assertRaises` for the expected exception or `assertRaisesRegex` to check the message too. Choose an explicit tolerance for approximate arithmetic.",
+                  "Keep input validation explicit. Optimization can remove a plain `assert` in application code."
+                ]
+              }
+            ]
           },
           "Type hints and feedback layers"
         ],
@@ -5166,7 +5234,8 @@
         {
           "heading": "Parsing is not validation",
           "paragraphs": [
-            "CSV represents tabular records; JSON represents values such as arrays, objects, strings, numbers, booleans, and null. Both parsers can accept values that violate an application’s rules. A valid JSON record with a negative duration still needs rejection if the domain requires nonnegative minutes. Define the expected fields, types, optional values, and behavior for duplicates before aggregating records. Validate every row before using it; report the row number when a file needs correction."
+            "CSV represents tabular records; JSON represents values such as arrays, objects, strings, numbers, booleans, and null. Both parsers can accept values that violate an application’s rules. A valid JSON record with a negative duration still needs rejection if the domain requires nonnegative minutes.",
+            "Define the expected fields, types, optional values, and behavior for duplicates before aggregating records. Validate every row before using it; report the row number when a file needs correction."
           ],
           "notes": [
             {
@@ -5179,7 +5248,8 @@
         {
           "heading": "Read CSV with a parser",
           "paragraphs": [
-            "CSV fields can contain commas and quotes, so splitting a line on commas is not a reliable parser. The example reads an in-memory CSV fixture and prints Networks, gently followed by 30. DictReader uses the header to map fields to strings; convert and validate numeric values explicitly. When opening a real CSV file, use encoding='utf-8' and newline='' as recommended by the csv documentation. Check required headers and decide what to do with missing or extra fields."
+            "CSV fields can contain commas and quotes, so splitting a line on commas is not a reliable parser. The example reads an in-memory CSV fixture and prints Networks, gently followed by 30.",
+            "DictReader uses the header to map fields to strings; convert and validate numeric values explicitly. When opening a real CSV file, use encoding='utf-8' and newline='' as recommended by the csv documentation. Check required headers and decide what to do with missing or extra fields."
           ],
           "code": {
             "language": "python",
@@ -5191,13 +5261,15 @@
         {
           "heading": "Read and write JSON",
           "paragraphs": [
-            "json.loads parses JSON text into Python values; json.dumps returns JSON text. For files, load and dump work with file objects. The result may be a list, dictionary, or another JSON value, so check the top-level shape before accessing fields. JSON object keys are strings. Decide whether duplicate keys and nonstandard numeric values are acceptable for your use case; the default decoder’s behavior is not a substitute for a declared data contract. Avoid deserializing untrusted data without considering size limits."
+            "json.loads parses JSON text into Python values; json.dumps returns JSON text. For files, load and dump work with file objects. The result may be a list, dictionary, or another JSON value, so check the top-level shape before accessing fields. JSON object keys are strings.",
+            "Decide whether duplicate keys and nonstandard numeric values are acceptable for your use case; the default decoder’s behavior is not a substitute for a declared data contract. Avoid deserializing untrusted data without considering size limits."
           ]
         },
         {
           "heading": "Protect the data",
           "paragraphs": [
-            "When exporting, build and validate the complete output before replacing an existing file. Preserve Unicode by choosing an encoding and appropriate json options. A CSV field intended for a spreadsheet may be interpreted as a formula by some spreadsheet applications; account for the destination’s rules when exporting untrusted text. Test empty input, quoted commas, missing headers, wrong field types, zero, and negative values. A clear error is better than silently dropping malformed rows from a summary."
+            "When exporting, build and validate the complete output before replacing an existing file. Preserve Unicode by choosing an encoding and appropriate json options. A CSV field intended for a spreadsheet may be interpreted as a formula by some spreadsheet applications; account for the destination’s rules when exporting untrusted text.",
+            "Test empty input, quoted commas, missing headers, wrong field types, zero, and negative values. A clear error is better than silently dropping malformed rows from a summary."
           ]
         }
       ],
@@ -5235,37 +5307,65 @@
           {
             "heading": "Write the contract before the converter",
             "paragraphs": [
-              "One accepted row has exactly a trimmed nonblank text title and a nonnegative whole number of minutes. Titles are case sensitive. Keep row order and duplicates. A missing duration is an error. The entire conversion fails on the first invalid record. This differs from a report that intentionally skips bad rows and tells its reader how many were skipped.",
-              "A CSV adapter starts with text and must convert the duration. A JSON adapter can already receive an integer. Applying int to both blindly would also accept true and truncate a JSON float. Put source-specific conversions before a shared domain check."
+              "Decide what one accepted row means before writing the converter. Here the first invalid record fails the whole conversion. A report that skips bad rows and tells the reader how many it skipped has a different contract."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "Require exactly a trimmed, nonblank text title and a nonnegative whole number of minutes. Reject a missing duration.",
+                  "Treat titles as case sensitive. Preserve row order and duplicate visits.",
+                  "Convert the CSV duration from text. Check a decoded JSON integer directly. Calling `int` on everything would also accept `true` and truncate a float. Apply shared rules after handling the source-specific differences."
+                ]
+              }
             ]
           },
           "Read CSV with a parser",
           {
             "heading": "Convert fields once",
             "paragraphs": [
-              "This converter accepts only ASCII decimal digits in the CSV minutes column. That policy rules out whitespace, signs and decimal points. A stricter header order keeps the teaching example short. DictReader exposes short and surplus rows, which must fail before numeric conversion.",
-              "The list is built in memory for a small file. Only after the loop completes do we serialize it. Replace the final 0 with a blank and locate the first failing check. No JSON has been printed at that point."
+              "This example keeps a small file in memory. It requires a fixed header order and accepts only ASCII decimal digits in the minutes field."
             ],
             "code": {
               "language": "python",
               "label": "Create a JSON array in source order",
               "source": "import csv\nimport json\nfrom io import StringIO\n\ndef convert(text):\n    reader = csv.DictReader(StringIO(text, newline=\"\"), strict=True)\n    if reader.fieldnames != [\"title\", \"minutes\"]:\n        raise ValueError(\"wrong header\")\n    result = []\n    for i, row in enumerate(reader, 1):\n        title = row[\"title\"].strip()\n        raw = row[\"minutes\"]\n        if None in row or not title or not raw or not raw.isascii() or not raw.isdecimal():\n            raise ValueError(f\"check record {i}\")\n        result.append({\"title\": title, \"minutes\": int(raw)})\n    return json.dumps(result, ensure_ascii=False, allow_nan=False)\n\ntext = 'title,minutes\\n\"River, part 1\",05\\nHill,0\\n'\nprint(convert(text))",
               "output": "[{\"title\": \"River, part 1\", \"minutes\": 5}, {\"title\": \"Hill\", \"minutes\": 0}]"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Check the header against `[\"title\", \"minutes\"]`. Reject short or surplus rows exposed by `DictReader` before converting any numbers.",
+                  "Trim the title and reject blanks. Check the raw minutes for missing text, whitespace, signs or decimal points.",
+                  "Convert `\"05\"` to 5 and append each validated row. Serialize only when the loop finishes.",
+                  "Replace the final zero with a blank. Locate the check that fails. At that point no JSON has been printed."
+                ]
+              }
+            ]
           },
           "Read and write JSON",
           {
             "heading": "Compare meanings after decoding",
             "paragraphs": [
-              "Do not compare raw strings to check a migration. Indentation, key order and escaping can differ. Check the decoded structure against a hand-written fixture and inspect sensitive types explicitly. In Python True equals 1, so equality alone could allow the wrong type through.",
-              "Here we also check a total, which provides an independent business check. A total alone would miss a dropped zero row or two swapped titles. Keep a small set of rows that expose both mistakes."
+              "Indentation, key order and escaping can change during a migration. Decode the output and check its meaning in several ways."
             ],
             "code": {
               "language": "python",
               "label": "Verify shape, types and totals",
               "source": "import json\n\nrows = json.loads('[{\"minutes\": 5, \"title\": \"A\"}, {\"minutes\": 0, \"title\": \"B\"}]')\nexpected = [{\"title\": \"A\", \"minutes\": 5}, {\"title\": \"B\", \"minutes\": 0}]\nprint(rows == expected, all(type(r[\"minutes\"]) is int for r in rows))\nprint(len(rows), sum(r[\"minutes\"] for r in rows))",
               "output": "True True\n2 5"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "Compare the records to a hand-written fixture. Include two different titles to catch a swap.",
+                  "Check `type(r[\"minutes\"]) is int` explicitly. Equality alone could miss a Boolean because `True == 1`.",
+                  "Check both the count and the sum. Dropping a zero-minute row changes the count while leaving the total unchanged."
+                ]
+              }
+            ]
           },
           "Protect the data"
         ],
@@ -5304,13 +5404,15 @@
         {
           "heading": "The command boundary",
           "paragraphs": [
-            "A command-line program turns arguments into inputs, calls application logic, displays results, and signals success or failure. Keep argument parsing and printing at the boundary; a function that accepts values and returns a result is easier to reuse and test. Users need help text, predictable defaults, and understandable failures. Avoid assuming the working directory is the script’s directory; document how paths are resolved."
+            "A command-line program turns arguments into inputs, calls application logic, displays results, and signals success or failure. Keep argument parsing and printing at the boundary; a function that accepts values and returns a result is easier to reuse and test.",
+            "Users need help text, predictable defaults, and understandable failures. Avoid assuming the working directory is the script’s directory; document how paths are resolved."
           ]
         },
         {
           "heading": "Parse arguments",
           "paragraphs": [
-            "argparse generates usage and validates declared argument types. Save this example as total.py and run python3 total.py 20 35: it prints 55. Running python3 total.py --help shows usage. Negative values produce a message and a nonzero exit. The positional argument accepts zero or more numbers, so an empty invocation returns zero; change nargs and the contract if at least one value is required."
+            "argparse generates usage and validates declared argument types. Save this example as total.py and run python3 total.py 20 35: it prints 55. Running python3 total.py --help shows usage.",
+            "Negative values produce a message and a nonzero exit. The positional argument accepts zero or more numbers, so an empty invocation returns zero; change nargs and the contract if at least one value is required."
           ],
           "code": {
             "language": "python",
@@ -5322,7 +5424,8 @@
         {
           "heading": "Output and exit status",
           "paragraphs": [
-            "A successful command normally exits with status zero; an unsuccessful command uses a nonzero status. Put normal output on standard output and diagnostics on standard error so another program can consume the result without mixing it with error messages. argparse handles its own usage errors. Do not catch every exception and report success: unexpected defects need a traceback during development. Avoid printing credentials or private input as part of diagnostic messages."
+            "A successful command normally exits with status zero; an unsuccessful command uses a nonzero status. Put normal output on standard output and diagnostics on standard error so another program can consume the result without mixing it with error messages. argparse handles its own usage errors.",
+            "Do not catch every exception and report success: unexpected defects need a traceback during development. Avoid printing credentials or private input as part of diagnostic messages."
           ],
           "notes": [
             {
@@ -5335,7 +5438,8 @@
         {
           "heading": "Exercise the interface",
           "paragraphs": [
-            "Test the pure function with normal, empty, zero, and negative inputs. Then invoke the script as a subprocess to check its output, help text, and exit status. Include paths with spaces when accepting filenames, and use argument lists instead of constructing a shell command from untrusted strings. Document the Python version and command examples in the README. If a future interface needs international text, confirm that encoding and message display work in its supported environments. Check that invalid input leaves no partially written report, and use a temporary directory for filesystem tests. Run the same command on each supported operating system before promising platform-specific behavior."
+            "Test the pure function with normal, empty, zero, and negative inputs. Then invoke the script as a subprocess to check its output, help text, and exit status. Include paths with spaces when accepting filenames, and use argument lists instead of constructing a shell command from untrusted strings. Document the Python version and command examples in the README.",
+            "If a future interface needs international text, confirm that encoding and message display work in its supported environments. Check that invalid input leaves no partially written report, and use a temporary directory for filesystem tests. Run the same command on each supported operating system before promising platform-specific behavior."
           ]
         }
       ],
@@ -5371,37 +5475,66 @@
           {
             "heading": "Turn a shell command into values",
             "paragraphs": [
-              "When you run python3 total.py 20 35 the shell supplies strings. The program name is normally sys.argv[0] and the two values follow it. ArgumentParser.parse_args() reads those values by default. Supplying a list instead lets us rehearse an invocation without launching another program.",
-              "A positional argument gets meaning from its location. Options such as --minimum carry a name. action=\"store_true\" creates a flag that defaults to False. type=int converts text. nargs=\"*\" accepts zero or more values, while \"+\" requires at least one. argparse also creates a help option."
+              "When you run python3 total.py 20 35, the shell supplies strings. The program name is normally sys.argv[0] and the two values follow it. Calling parse_args() reads those values by default. Passing a list lets you rehearse the command in this process."
             ],
             "code": {
               "language": "python",
               "label": "Parse an explicit argument list",
               "source": "import argparse\n\nparser = argparse.ArgumentParser(prog=\"report\")\nparser.add_argument(\"minutes\", nargs=\"+\", type=int)\nparser.add_argument(\"--minimum\", type=int, default=0)\nparser.add_argument(\"--verbose\", action=\"store_true\")\nargs = parser.parse_args([\"0\", \"20\", \"35\", \"--minimum\", \"20\"])\nprint(args.minimum, args.verbose)\nprint([m for m in args.minutes if m >= args.minimum])",
               "output": "20 False\n[20, 35]"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "A positional argument gets its meaning from its location. `nargs=\"+\"` requires at least one value. `nargs=\"*\"` allows zero or more.",
+                  "A named option such as `--minimum` carries a value. Here `type=int` converts the text for both the option and the positional minutes.",
+                  "A flag such as `--verbose` needs no value. With `action=\"store_true\"` it defaults to `False` and switches on when present.",
+                  "`argparse` also creates a help option. Try `--help` to see what a caller sees."
+                ]
+              }
+            ]
           },
           "Parse arguments",
           "Output and exit status",
           {
             "heading": "Follow a failure to the shell",
             "paragraphs": [
-              "Call total.py with 10 -1. Both arguments are integers, so parsing succeeds. total_minutes then raises ValueError and parser.error writes a usage diagnostic to standard error and exits with status 2. A malformed integer such as ten fails earlier, during parsing. --help prints usage to standard output and exits with status 0.",
-              "The two passes in total_minutes work because argparse gives it a list. Passing a one-shot iterator would allow any to consume the numbers before sum. If you advertise an iterable API, validate and add in the same loop or materialize a bounded input first."
+              "Trace the command from parsing to exit status. The two passes inside total_minutes work because argparse supplies a list. With a one-shot iterator, any could consume values before sum. For an iterable interface, validate and add in one loop or materialize a bounded input first."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Call the script with `10 -1`. Both values parse as integers, then `total_minutes` raises `ValueError`.",
+                  "Follow the error into `parser.error`. It writes a usage diagnostic to standard error and exits with status 2.",
+                  "Try `ten`. It fails earlier, during integer parsing.",
+                  "Try `--help`. Usage now goes to standard output and the program exits with status 0."
+                ]
+              }
             ]
           },
           {
             "heading": "Exercise the installed interpreter",
             "paragraphs": [
-              "Save this next file beside total.py and run it from that directory. sys.executable selects the same Python. Each argument occupies its own list element, so a file path with spaces stays one argument. capture_output collects the two streams separately and text=True decodes them.",
-              "A subprocess check observes what an actual caller receives. A nonzero exit is expected in the second case. Check its diagnostic and its empty output separately. A test that only looks for the word minutes might accidentally pass on a usage banner."
+              "Save this next file beside total.py and run it from that directory. sys.executable selects the same Python. Each argument occupies its own list element, so a file path with spaces stays one argument. capture_output collects the two streams separately and text=True decodes them."
             ],
             "code": {
               "language": "python",
               "label": "probe.py · requires total.py",
               "source": "import subprocess\nimport sys\n\nfor args in [[\"20\", \"35\"], [\"10\", \"-1\"], []]:\n    result = subprocess.run(\n        [sys.executable, \"total.py\", *args],\n        capture_output=True, text=True, timeout=5,\n    )\n    print(result.returncode, repr(result.stdout.strip()),\n          \"minutes must not be negative\" in result.stderr)",
               "output": "0 '55' False\n2 '' True\n0 '0' False"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "For `20 35`, check for a successful status and a total of 55 on standard output.",
+                  "For `10 -1`, expect a nonzero exit. Check the specific diagnostic and the empty standard output separately.",
+                  "With no arguments, look for a usage error. Searching only for the word `minutes` could accidentally match the usage banner."
+                ]
+              }
+            ]
           },
           "Exercise the interface"
         ],
@@ -5651,13 +5784,15 @@
         {
           "heading": "Describe a contract",
           "paragraphs": [
-            "A function contract states what inputs mean, what output means, and which conditions cause failure. Type hints make part of that contract visible to readers, editors, and static analysis tools. For example, list[int] describes a list of integers on Python 3.9 and later, and int | None expresses a union on Python 3.10 and later. A docstring should also explain rules that a type alone cannot express, such as whether a negative duration is allowed."
+            "A function contract states what inputs mean, what output means, and which conditions cause failure. Type hints make part of that contract visible to readers, editors, and static analysis tools.",
+            "For example, list[int] describes a list of integers on Python 3.9 and later, and int | None expresses a union on Python 3.10 and later. A docstring should also explain rules that a type alone cannot express, such as whether a negative duration is allowed."
           ]
         },
         {
           "heading": "Annotations do not validate data",
           "paragraphs": [
-            "Python normally stores annotations without enforcing them when a function is called. The example prints 3 for the valid input and catches a ValueError for the negative input. Passing a string would fail during the explicit validation. External JSON can also produce booleans, which are instances of int in Python; the exact-type check here deliberately excludes them. This is a domain choice, not a universal rule for every integer API."
+            "Python normally stores annotations without enforcing them when a function is called. The example prints 3 for the valid input and catches a ValueError for the negative input. Passing a string would fail during the explicit validation.",
+            "External JSON can also produce booleans, which are instances of int in Python; the exact-type check here deliberately excludes them. This is a domain choice, not a universal rule for every integer API."
           ],
           "code": {
             "language": "python",
@@ -5676,13 +5811,15 @@
         {
           "heading": "Use a type checker thoughtfully",
           "paragraphs": [
-            "A static checker examines annotated code without needing every path to execute. It can reveal a call that passes a string where an integer is expected or a branch that returns an unexpected value. The checker is an additional tool, not proof that a program behaves correctly for all inputs. Configure it for the Python versions and dependencies your project supports, and read its documentation for installation and invocation. Keep annotations accurate as code changes."
+            "A static checker examines annotated code without needing every path to execute. It can reveal a call that passes a string where an integer is expected or a branch that returns an unexpected value.",
+            "The checker is an additional tool, not proof that a program behaves correctly for all inputs. Configure it for the Python versions and dependencies your project supports, and read its documentation for installation and invocation. Keep annotations accurate as code changes."
           ]
         },
         {
           "heading": "Test the actual boundary",
           "paragraphs": [
-            "Validate data where it enters the system: after decoding a file, receiving input, or calling an external service. Tests should cover valid values, empty collections, missing fields, incorrect types, zero, and negative numbers where relevant. Compare expected results calculated independently. An annotation does not replace a test, and a passing test does not describe every possible behavior. Prefer clear error messages and stable documented behavior over exposing incidental implementation details. A small independent check can call the function with [0, 2] and expect 2, then verify that a negative value raises the documented error."
+            "Validate data where it enters the system: after decoding a file, receiving input, or calling an external service. Tests should cover valid values, empty collections, missing fields, incorrect types, zero, and negative numbers where relevant. Compare expected results calculated independently.",
+            "An annotation does not replace a test, and a passing test does not describe every possible behavior. Prefer clear error messages and stable documented behavior over exposing incidental implementation details. A small independent check can call the function with [0, 2] and expect 2, then verify that a negative value raises the documented error."
           ]
         }
       ],
@@ -5718,37 +5855,65 @@
           {
             "heading": "Read a signature from left to right",
             "paragraphs": [
-              "A parameter annotation follows its name. The arrow describes the normal return value. A function returning None when there is no data needs to make that possibility visible. An argument typed int ",
-              " None accepts None, but callers still have to supply it unless a default is specified.",
-              "A type checker can narrow the type inside a branch after a test such as is None. The explicit check also preserves the valid score zero. If you removed it, multiplying the result for an empty input would raise TypeError."
+              "A parameter annotation follows its name. The arrow describes the normal return value. Read the two signatures together to see what happens when there are no scores."
             ],
             "code": {
               "language": "python",
               "label": "Narrow a possibly missing result",
               "source": "def best(values: list[int]) -> int | None:\n    return max(values, default=None)\n\ndef describe(score: int | None) -> str:\n    if score is None:\n        return \"no data\"\n    return f\"double {score * 2}\"\n\nprint(describe(best([])))\nprint(describe(best([0])))",
               "output": "no data\ndouble 0"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`values: list[int]` describes the input to `best`. The return annotation `int | None` covers both the maximum and an empty input.",
+                  "`score: int | None` accepts either value. The argument is still required because the signature provides no default.",
+                  "`if score is None` handles absence before multiplication. A checker can narrow the remaining type to `int`. Without this branch, an empty input would cause `TypeError`.",
+                  "A score of zero follows the numeric path. The result `\"double 0\"` is a string, as promised by `-> str`."
+                ]
+              }
+            ]
           },
           "Annotations do not validate data",
           "Use a type checker thoughtfully",
           {
             "heading": "Model a record after validation",
             "paragraphs": [
-              "A TypedDict describes named keys with different value types. At runtime a constructed record is still an ordinary dict. Treat incoming data as object until tests establish what is safe. By contrast Any allows most operations without a complaint from a static checker. Use that escape hatch sparingly.",
-              "The decoder builds a fresh record after checking every value. If unknown keys should be an error, compare the key set as well. A type cast would only change the checker’s view and would leave a malformed value untouched."
+              "A TypedDict describes named keys with different value types. At runtime the record remains an ordinary dictionary. Start with object for unverified input. Any lets most operations pass a static checker, so use it sparingly."
             ],
             "code": {
               "language": "python",
               "label": "Validate before constructing a typed record",
               "source": "from typing import TypedDict\n\nclass Session(TypedDict):\n    title: str\n    minutes: int\n\ndef decode(raw: object) -> Session:\n    if not isinstance(raw, dict):\n        raise ValueError(\"expected object\")\n    title, minutes = raw.get(\"title\"), raw.get(\"minutes\")\n    if not isinstance(title, str) or not title.strip():\n        raise ValueError(\"expected title\")\n    if type(minutes) is not int or minutes < 0:\n        raise ValueError(\"expected minutes\")\n    return {\"title\": title.strip(), \"minutes\": minutes}\n\nprint(decode({\"title\": \" Hill \", \"minutes\": 0}))",
               "output": "{'title': 'Hill', 'minutes': 0}"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Check that `raw` is a dictionary before reading fields. If extra keys are forbidden, compare its key set too.",
+                  "Require a nonblank text title and an exact, nonnegative integer duration. Keep zero.",
+                  "Build a fresh `Session` with the trimmed title. A cast alone would change only the checker’s view and leave malformed input untouched."
+                ]
+              }
+            ]
           },
           {
             "heading": "Get feedback before execution",
             "paragraphs": [
-              "Save the first program as scores.py. For a local static-checking experiment use an isolated environment and install mypy there with python -m pip install mypy. Run python -m mypy --strict scores.py using that environment’s interpreter. Then add print(describe(\"5\")) and check again. Expect an argument-type diagnostic because this call passes str where int or None is declared.",
-              "Now predict the runtime result of that extra line. The string \"5\" can be repeated with * 2, so the program can print double 55 without raising. Repair the input or convert and validate it at its source. Rerun the checker and the behavioral examples. A clean run of either one alone misses something."
+              "Save the first program as scores.py. Use an isolated environment for this local experiment and run the commands with that environment’s interpreter."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Install the checker with `python -m pip install mypy`. Run `python -m mypy --strict scores.py` to establish a baseline.",
+                  "Add `print(describe(\"5\"))`. Check again. Expect an argument-type diagnostic because the function accepts `int | None` and received `str`.",
+                  "Predict the runtime result, then run the file. Multiplication repeats the string, so Python can print `double 55` without raising.",
+                  "Repair or convert and validate the input at its source. Rerun both the checker and the behavioral examples. Each detects a different kind of mistake."
+                ]
+              }
             ]
           },
           "Test the actual boundary"
@@ -6733,7 +6898,8 @@
         {
           "heading": "Text and bytes",
           "paragraphs": [
-            "A str represents Unicode text; bytes represents integer byte values. Encoding turns text into bytes and decoding turns bytes into text. Specify the encoding at a file or network boundary rather than assuming that arbitrary bytes are UTF-8. Invalid bytes can raise UnicodeDecodeError. Python 3.15 defaults to UTF-8 in more situations, but explicit encodings still make a cross-version contract clear and do not make unknown input valid."
+            "A str represents Unicode text; bytes represents integer byte values. Encoding turns text into bytes and decoding turns bytes into text. Specify the encoding at a file or network boundary rather than assuming that arbitrary bytes are UTF-8.",
+            "Invalid bytes can raise UnicodeDecodeError. Python 3.15 defaults to UTF-8 in more situations, but explicit encodings still make a cross-version contract clear and do not make unknown input valid."
           ],
           "notes": [
             {
@@ -6746,13 +6912,15 @@
         {
           "heading": "Compare what you mean",
           "paragraphs": [
-            "Text that looks identical can have different Unicode representations. Casefold supports many case-insensitive comparisons, while unicodedata.normalize can normalize equivalent forms when that matches the application’s rules. Do not normalize security tokens or other exact identifiers without an explicit policy. Indexing a string operates on code points, not necessarily on user-perceived characters. Use an appropriate text processing library for grapheme-aware operations when needed."
+            "Text that looks identical can have different Unicode representations. Casefold supports many case-insensitive comparisons, while unicodedata.normalize can normalize equivalent forms when that matches the application’s rules.",
+            "Do not normalize security tokens or other exact identifiers without an explicit policy. Indexing a string operates on code points, not necessarily on user-perceived characters. Use an appropriate text processing library for grapheme-aware operations when needed."
           ]
         },
         {
           "heading": "Search with a pattern",
           "paragraphs": [
-            "The standard re module matches regular expressions. fullmatch requires the entire string to match; search looks anywhere, and match begins at the start. The example accepts ASCII digits only and prints True then False. A raw string prevents Python string escapes from obscuring the regular expression; it does not turn an untrusted pattern into a safe one. For simple checks, string methods may be clearer. Never assume a successful pattern match alone validates a numeric range."
+            "The standard re module matches regular expressions. fullmatch requires the entire string to match; search looks anywhere, and match begins at the start. The example accepts ASCII digits only and prints True then False.",
+            "A raw string prevents Python string escapes from obscuring the regular expression; it does not turn an untrusted pattern into a safe one. For simple checks, string methods may be clearer. Never assume a successful pattern match alone validates a numeric range."
           ],
           "code": {
             "language": "python",
@@ -6764,7 +6932,8 @@
         {
           "heading": "Bound inputs and validate",
           "paragraphs": [
-            "Use compiled patterns when a pattern is reused or named. Carefully review patterns applied to untrusted or very long input: ambiguous nested repetitions can take excessive time. Limit input size and choose simpler expressions where possible. Test an empty string, unexpected whitespace, Unicode characters, and long nonmatching values. A pattern such as [0-9]+ accepts digits but rejects a leading minus sign; decide deliberately whether that fits the domain. For incoming data, handle decoding errors explicitly and decide whether the application should reject invalid input or report it for correction. Test both short and long inputs."
+            "Use compiled patterns when a pattern is reused or named. Carefully review patterns applied to untrusted or very long input: ambiguous nested repetitions can take excessive time. Limit input size and choose simpler expressions where possible. Test an empty string, unexpected whitespace, Unicode characters, and long nonmatching values.",
+            "A pattern such as [0-9]+ accepts digits but rejects a leading minus sign; decide deliberately whether that fits the domain. For incoming data, handle decoding errors explicitly and decide whether the application should reject invalid input or report it for correction. Test both short and long inputs."
           ]
         }
       ],
@@ -6796,44 +6965,73 @@
           {
             "heading": "Count bytes, code points and displayed characters",
             "paragraphs": [
-              "UTF-8 uses a variable number of bytes per code point. Indexing bytes gives an integer. Indexing text gives a one-code-point string. In the example é occupies two bytes. Slicing through the middle of that pair leaves an incomplete encoding.",
-              "A network or file chunk can end at the same awkward place. Use a text stream or an incremental decoder to carry incomplete sequences across chunk boundaries. Silently ignoring decoding errors can change an identifier or merge distinct records."
+              "UTF-8 uses a variable number of bytes per code point. The word café shows why the length depends on what you measure."
             ],
             "code": {
               "language": "python",
               "label": "Decode the whole byte sequence",
               "source": "text = \"café\"\nraw = text.encode(\"utf-8\")\nprint(len(text), len(raw), raw[0])\ntry:\n    raw[:-1].decode(\"utf-8\")\nexcept UnicodeDecodeError:\n    print(\"incomplete character\")\nprint(raw.decode(\"utf-8\"))",
               "output": "4 5 99\nincomplete character\ncafé"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`len(text)` counts four code points. Indexing the text gives a one-code-point string.",
+                  "`len(raw)` counts five bytes. Indexing the bytes gives an integer. The final `é` occupies two bytes.",
+                  "`raw[:-1]` cuts that pair in half. Decoding fails. For file or network chunks, use a text stream or incremental decoder to carry incomplete sequences forward. Ignoring errors can change identifiers or merge distinct records."
+                ]
+              }
+            ]
           },
           "Compare what you mean",
           {
             "heading": "Build a comparison key",
             "paragraphs": [
-              "The second label spells the last character with an e followed by a combining accent. Unicode normalization in NFC composes the equivalent forms where possible. For a search index that ignores case, casefold can further remove case distinctions. Preserve the original when displaying results.",
-              "These transformations can create collisions. Decide whether to merge records, preserve both or ask for a more specific key. A visual match alone is insufficient for exact identifiers."
+              "The second label spells its final character using an e followed by a combining accent. The labels can look identical while comparing unequal. Keep the original for display."
             ],
             "code": {
               "language": "python",
               "label": "Compare two spellings",
               "source": "from unicodedata import normalize\n\na = \"café\"\nb = \"cafe\\u0301\"\nprint(len(a), len(b), a == b)\nprint(normalize(\"NFC\", b) == a)\nprint(\"Straße\".casefold())",
               "output": "4 5 False\nTrue\nstrasse"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Apply `normalize(\"NFC\", text)` to compose equivalent forms where possible.",
+                  "For a case-insensitive index, also apply `casefold()`. Watch how `ß` changes in the example.",
+                  "Check for collisions. Decide whether to merge records, preserve both or request a more specific key. A visual match alone cannot establish an exact identifier."
+                ]
+              }
+            ]
           },
           "Search with a pattern",
           "Bound inputs and validate",
           {
             "heading": "Read a pattern from left to right",
             "paragraphs": [
-              "A character class such as [A-Z] chooses one uppercase ASCII letter. Braces set minimum and maximum repetitions. A literal hyphen outside a class separates the fields. Parentheses of the form (?P<name>...) give a matching substring a name. A failed match returns None, so guard before extracting fields.",
-              "By default \\d in a text pattern accepts Unicode decimal digits. Use [0-9] for the narrower ASCII contract. A dot matches most single characters, so use re.escape for a literal delimiter supplied as data. finditer can locate successive matches and expose their positions with span()."
+              "The pattern gives each captured part a name using parentheses of the form (?P<name>...). Read the expression from left to right, then check the value separately."
             ],
             "code": {
               "language": "python",
               "label": "Check syntax and meaning separately",
               "source": "import re\n\ncode = re.compile(r\"(?P<shelf>[A-Z]{2})-(?P<slot>[0-9]{1,3})\")\nfor value in [\"AB-007\", \"AB-0\", \"AB-42x\"]:\n    match = code.fullmatch(value)\n    if match and 1 <= int(match[\"slot\"]) <= 100:\n        print(match[\"shelf\"], int(match[\"slot\"]))\n    else:\n        print(\"invalid\")",
               "output": "AB 7\ninvalid\ninvalid"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`[A-Z]{2}` matches exactly two uppercase ASCII letters and captures the shelf.",
+                  "The hyphen outside the character class is literal. A dot would match most single characters. Use `re.escape` for a literal delimiter supplied as data.",
+                  "`[0-9]{1,3}` accepts one to three ASCII digits. By default `\\d` in a text pattern also accepts other Unicode decimal digits.",
+                  "`fullmatch` returns `None` for a trailing character like the x in `AB-42x`. Check the match before reading fields. The separate range test rejects `AB-0`.",
+                  "For successive matches in longer text, `finditer` supplies match objects whose `span()` gives the positions."
+                ]
+              }
+            ]
           }
         ],
         "sources": [
@@ -8214,7 +8412,8 @@
         {
           "heading": "Make ownership explicit",
           "paragraphs": [
-            "A context manager defines what happens when entering and leaving a with block. This is useful for files, locks, temporary resources, or a scoped configuration change. The manager should acquire only what it owns, release it reliably, and document whether it suppresses errors. A with block provides structure around a resource; it does not make operations within the block transactional or safe unless the manager’s contract says so."
+            "A context manager defines what happens when entering and leaving a with block. This is useful for files, locks, temporary resources, or a scoped configuration change.",
+            "The manager should acquire only what it owns, release it reliably, and document whether it suppresses errors. A with block provides structure around a resource; it does not make operations within the block transactional or safe unless the manager’s contract says so."
           ],
           "notes": [
             {
@@ -8227,7 +8426,8 @@
         {
           "heading": "Use a generator manager",
           "paragraphs": [
-            "The contextlib.contextmanager decorator adapts a generator with one yield into a context manager. Code before yield runs on entry, and code in finally runs when the block exits, including after an exception. The example prints start, work, and finish. A generator context manager should yield exactly once for each use; create a fresh manager for a new with statement rather than assuming an exhausted generator can be reused."
+            "The contextlib.contextmanager decorator adapts a generator with one yield into a context manager. Code before yield runs on entry, and code in finally runs when the block exits, including after an exception.",
+            "The example prints start, work, and finish. A generator context manager should yield exactly once for each use; create a fresh manager for a new with statement rather than assuming an exhausted generator can be reused."
           ],
           "code": {
             "language": "python",
@@ -8239,13 +8439,15 @@
         {
           "heading": "Understand error handling",
           "paragraphs": [
-            "An exception in the with block is raised back into the generator at the yield point. If the generator catches it only to log or inspect it, it must re-raise unless suppression is intentional. Silently swallowing an unexpected error can make a failed operation look successful. A class-based manager implements __enter__ and __exit__; returning a true value from __exit__ suppresses the exception, so choose that behavior deliberately."
+            "An exception in the with block is raised back into the generator at the yield point. If the generator catches it only to log or inspect it, it must re-raise unless suppression is intentional.",
+            "Silently swallowing an unexpected error can make a failed operation look successful. A class-based manager implements __enter__ and __exit__; returning a true value from __exit__ suppresses the exception, so choose that behavior deliberately."
           ]
         },
         {
           "heading": "Test cleanup paths",
           "paragraphs": [
-            "Test normal exit and an exception raised within the with block. Confirm cleanup occurs exactly once and that the original exception remains visible when the manager should not suppress it. contextlib.ExitStack can manage a variable number of resources, while asynchronous resources may need async with and async context managers. Keep cleanup independent of the happy path, and avoid releasing a resource that belongs to a caller rather than the manager. When acquisition itself fails before yielding, cleanup must still cover anything already acquired. Build the manager incrementally and test partial acquisition so no resource remains open after an error."
+            "Test normal exit and an exception raised within the with block. Confirm cleanup occurs exactly once and that the original exception remains visible when the manager should not suppress it. contextlib.ExitStack can manage a variable number of resources, while asynchronous resources may need async with and async context managers.",
+            "Keep cleanup independent of the happy path, and avoid releasing a resource that belongs to a caller rather than the manager. When acquisition itself fails before yielding, cleanup must still cover anything already acquired. Build the manager incrementally and test partial acquisition so no resource remains open after an error."
           ]
         }
       ],
@@ -8277,30 +8479,49 @@
           {
             "heading": "Trace the class protocol",
             "paragraphs": [
-              "The expression after with creates a manager. Its __enter__ result is bound after as. The manager itself receives __exit__ once the block leaves after a successful entry. A normal exit supplies three None values. On failure the arguments describe the exception class, instance and traceback.",
-              "Returning a false value lets a pending exception escape. A true result suppresses it. If __enter__ raises, its own __exit__ is never reached. Code doing several operations in __enter__ must therefore arrange cleanup for any resources acquired before the failure."
+              "Follow the manager through a failure. A successful entry guarantees a call to the manager’s exit method when the block unwinds."
             ],
             "code": {
               "language": "python",
               "label": "Observe an exceptional exit",
               "source": "class Trace:\n    def __enter__(self):\n        print(\"enter\")\n        return \"handle\"\n\n    def __exit__(self, kind, error, traceback):\n        print(\"exit\", kind.__name__ if kind else \"ok\")\n        return False\n\ntry:\n    with Trace() as value:\n        print(value)\n        raise ValueError(\"bad row\")\nexcept ValueError:\n    print(\"caller saw failure\")",
               "output": "enter\nhandle\nexit ValueError\ncaller saw failure"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "`with Trace()` creates the manager. Its `__enter__` returns `\"handle\"`, which becomes the value after `as`.",
+                  "The block raises `ValueError`. Python passes the exception class, instance and traceback to `__exit__`. On normal exit all three would be `None`.",
+                  "The false return lets the error reach the caller. A true result would suppress it.",
+                  "If `__enter__` itself raises, Python skips that manager’s `__exit__`. Entry code must arrange cleanup for resources it acquired before the failure."
+                ]
+              }
+            ]
           },
           "Use a generator manager",
           "Understand error handling",
           {
             "heading": "Register cleanup as you acquire",
             "paragraphs": [
-              "ExitStack stores exit operations in reverse registration order. enter_context registers a manager after it enters successfully. If the third acquisition fails, the outer stack still unwinds the first two. This is useful when the number of files is known only at runtime.",
-              "callback registers a plain function to run on exit. It receives the arguments you saved with it and cannot suppress an exception by returning True. Cleanup functions can themselves fail, so keep them small and check the failure behavior."
+              "When you discover the number of files at runtime, ExitStack lets you register cleanup as you go. Exit operations run in reverse registration order."
             ],
             "code": {
               "language": "python",
               "label": "Unwind a partial acquisition",
               "source": "from contextlib import ExitStack, closing\nfrom io import StringIO\n\ntry:\n    with ExitStack() as stack:\n        first = stack.enter_context(closing(StringIO(\"A\")))\n        stack.callback(print, \"release first\")\n        second = stack.enter_context(closing(StringIO(\"B\")))\n        stack.callback(print, \"release second\")\n        raise OSError(\"third unavailable\")\nexcept OSError:\n    print(first.closed, second.closed)",
               "output": "release second\nrelease first\nTrue True"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`enter_context` registers each manager after successful entry. If the third acquisition fails, the stack still unwinds the second and first.",
+                  "`callback` saves a plain function and its arguments. Its return value cannot suppress a pending exception, even if it returns `True`.",
+                  "Predict the order of the two release messages, then check `first.closed` and `second.closed`. Cleanup functions can fail too, so keep them small and test failures."
+                ]
+              }
+            ]
           },
           "Test cleanup paths"
         ],
@@ -8339,7 +8560,8 @@
         {
           "heading": "Describe an interface",
           "paragraphs": [
-            "A type protocol describes the operations a cooperating object must support. A static checker can accept different classes that satisfy the protocol without requiring them to share an explicit base class. This is structural typing. A protocol is primarily a static contract; runtime isinstance checks have special requirements and do not perform deep type validation. Do not treat a protocol check as proof that external JSON, network data, or untrusted objects satisfy a full business rule."
+            "A type protocol describes the operations a cooperating object must support. A static checker can accept different classes that satisfy the protocol without requiring them to share an explicit base class. This is structural typing.",
+            "A protocol is primarily a static contract; runtime isinstance checks have special requirements and do not perform deep type validation. Do not treat a protocol check as proof that external JSON, network data, or untrusted objects satisfy a full business rule."
           ],
           "notes": [
             {
@@ -8352,7 +8574,8 @@
         {
           "heading": "Write a small contract",
           "paragraphs": [
-            "The example declares a protocol requiring a label method and a class that provides it. The program prints Python. On Python 3.10 and newer, annotations can use built-in generic types such as list[str]. Type hints do not change the implementation into a secure sandbox and do not enforce the return annotation on every call. Run a chosen static checker separately and configure it for the target interpreter version."
+            "The example declares a protocol requiring a label method and a class that provides it. The program prints Python. On Python 3.10 and newer, annotations can use built-in generic types such as list[str].",
+            "Type hints do not change the implementation into a secure sandbox and do not enforce the return annotation on every call. Run a chosen static checker separately and configure it for the target interpreter version."
           ],
           "code": {
             "language": "python",
@@ -8364,13 +8587,15 @@
         {
           "heading": "Express reusable types",
           "paragraphs": [
-            "TypeVar can relate the input and output types of a generic function. Generic annotations are useful when they capture a meaningful relationship, but they can become harder to understand than a straightforward concrete annotation. Python 3.12 introduced additional type parameter syntax; code using that syntax cannot be parsed by Python 3.10. Select syntax compatible with your minimum version and consult the typing documentation for version-specific behavior."
+            "TypeVar can relate the input and output types of a generic function. Generic annotations are useful when they capture a meaningful relationship, but they can become harder to understand than a straightforward concrete annotation.",
+            "Python 3.12 introduced additional type parameter syntax; code using that syntax cannot be parsed by Python 3.10. Select syntax compatible with your minimum version and consult the typing documentation for version-specific behavior."
           ]
         },
         {
           "heading": "Combine checks",
           "paragraphs": [
-            "Keep runtime validation at boundaries where data enters the application. Tests should include missing fields, unexpected types, and valid edge values, even if static checks pass. When accepting a sequence, decide whether a function needs a mutable list or only an iterable; a narrower requirement can make the function easier to reuse. Record version assumptions in project metadata and continuous integration, and treat static warnings as feedback to investigate rather than evidence that a program is automatically correct. A protocol should describe the smallest useful behavior rather than every method of a concrete implementation. Confirm that the documentation explains any preconditions that type annotations cannot encode."
+            "Keep runtime validation at boundaries where data enters the application. Tests should include missing fields, unexpected types, and valid edge values, even if static checks pass. When accepting a sequence, decide whether a function needs a mutable list or only an iterable; a narrower requirement can make the function easier to reuse.",
+            "Record version assumptions in project metadata and continuous integration, and treat static warnings as feedback to investigate rather than evidence that a program is automatically correct. A protocol should describe the smallest useful behavior rather than every method of a concrete implementation. Confirm that the documentation explains any preconditions that type annotations cannot encode."
           ]
         }
       ],
@@ -8403,35 +8628,63 @@
           {
             "heading": "Request only the operations you need",
             "paragraphs": [
-              "An Iterable lets you ask for successive elements. A Sequence adds indexed access and length. A list promises mutable operations such as append. If a function only reads the first item, requesting a list unnecessarily excludes tuples. Requiring Sequence also excludes a one-pass generator. Choose based on what the implementation actually does.",
-              "A TypeVar records a type relationship across positions. For a tuple of strings the element type can flow into the result as str. For integers it can be int. An independent object return annotation would lose that information. The TypeVar form here runs on Python 3.10."
+              "Choose the smallest interface that supports the operations the function needs. The TypeVar form below works on Python 3.10."
             ],
             "code": {
               "language": "python",
               "label": "A generic first element",
               "source": "from collections.abc import Sequence\nfrom typing import TypeVar\n\nT = TypeVar(\"T\")\n\ndef first(items: Sequence[T]) -> T | None:\n    return items[0] if items else None\n\nprint(first((\"A\", \"B\")))\nprint(first([0, 3]))\nprint(first([]))",
               "output": "A\n0\nNone"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`Iterable[T]` lets you request successive elements, including from a one-pass generator.",
+                  "`Sequence[T]` adds length and indexing. It accepts a tuple and excludes a one-pass generator. That suits this implementation of `first`.",
+                  "`list[T]` promises mutable operations such as `append`. Requiring it here would needlessly exclude tuples.",
+                  "`T | None` preserves the relationship between input and result. String elements can produce a string, integers can produce an integer, and empty input gives `None`. Returning `object` would lose that information."
+                ]
+              }
+            ]
           },
           "Express reusable types",
           {
             "heading": "Return the original subtype",
             "paragraphs": [
-              "Sometimes the bound should be more specific than object. A type variable bounded by Labelled lets the function call label and also promises to return the same item type. A function annotated simply as returning Labelled would expose only the protocol’s operations to its caller.",
-              "A Book need never mention the protocol in its base classes. Change label to require an extra language argument. A static checker can then reject the call because the protocol promises a zero-argument method. Method names alone are insufficient."
+              "A type variable bounded by Labelled gives the function access to label while preserving the input type for the caller. A return annotation of Labelled alone would expose only the protocol’s operations."
             ],
             "code": {
               "language": "python",
               "label": "Preserve the concrete result",
               "source": "from typing import Protocol, TypeVar\n\nclass Labelled(Protocol):\n    def label(self) -> str: ...\n\nL = TypeVar(\"L\", bound=Labelled)\n\ndef announce(item: L) -> L:\n    print(item.label())\n    return item\n\nclass Book:\n    pages = 90\n\n    def label(self) -> str:\n        return \"River\"\n\nprint(announce(Book()).pages)",
               "output": "River\n90"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Check `Book.label` against the protocol. Its signature fits without naming the protocol in the class definition.",
+                  "Call `announce(Book())`. The function prints the label and returns the book. The caller can still read `.pages`.",
+                  "Change `label` to require a language argument. A static checker can reject the call because the protocol promises a method callable without arguments. Matching the name alone is insufficient."
+                ]
+              }
+            ]
           },
           {
             "heading": "Check the direction of mutation",
             "paragraphs": [
-              "Suppose a function accepts a list of animals and appends a dog. Letting it receive a list promised to contain only cats would break that promise. Static checkers therefore treat list[T] as invariant. A read-only Sequence of animals can safely read a sequence of cats, an example of covariance.",
-              "A protocol can use a read-only property when consumers only inspect a value. Even a runtime_checkable protocol mainly checks attribute presence, so use explicit validation and contract tests when signatures or behavior matter."
+              "Suppose a function accepts a list of animals and appends a dog. Could you give it a list promised to contain only cats?"
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "A mutable `list[T]` is invariant. Accepting the cats-only list here would let the function break its promise by adding a dog.",
+                  "A read-only `Sequence` of animals can safely read a sequence of cats. This is covariance.",
+                  "For a protocol that only inspects a value, consider a read-only property. Even `runtime_checkable` mainly checks attribute presence. Use explicit validation and contract tests for signatures and behavior."
+                ]
+              }
             ]
           },
           "Combine checks"
@@ -8471,13 +8724,15 @@
         {
           "heading": "Keep tests independent",
           "paragraphs": [
-            "A test fixture prepares the data and resources a test needs, then cleans them up. TemporaryDirectory is useful for isolated files, while a small in-memory fake can stand in for a network service. Avoid contacting a real external API for every unit test: service availability, rate limits, and changing data make tests unreliable. Integration tests can exercise real boundaries separately with controlled credentials and an explicit environment."
+            "A test fixture prepares the data and resources a test needs, then cleans them up. TemporaryDirectory is useful for isolated files, while a small in-memory fake can stand in for a network service.",
+            "Avoid contacting a real external API for every unit test: service availability, rate limits, and changing data make tests unreliable. Integration tests can exercise real boundaries separately with controlled credentials and an explicit environment."
           ]
         },
         {
           "heading": "Substitute a dependency",
           "paragraphs": [
-            "The example accepts a fetch function as an argument and supplies a mock during the test. It prints Python and checks that the dependency was called once with the expected identifier. Dependency injection makes the substitution visible; it is often easier to understand than patching deep global state. A mock proves the interaction you assert, not that a real server will return data in the assumed shape."
+            "The example accepts a fetch function as an argument and supplies a mock during the test. It prints Python and checks that the dependency was called once with the expected identifier.",
+            "Dependency injection makes the substitution visible; it is often easier to understand than patching deep global state. A mock proves the interaction you assert, not that a real server will return data in the assumed shape."
           ],
           "code": {
             "language": "python",
@@ -8489,7 +8744,8 @@
         {
           "heading": "Patch the lookup location",
           "paragraphs": [
-            "When patching is necessary, patch the name where the code under test looks it up, not automatically where the original object was defined. Use a context manager or decorator to restore the original after the test. autospec can help detect invalid calls for supported objects, but no mock can establish that an external system honors your assumptions. Keep a small number of integration or contract checks for the actual boundary."
+            "When patching is necessary, patch the name where the code under test looks it up, not automatically where the original object was defined.",
+            "Use a context manager or decorator to restore the original after the test. autospec can help detect invalid calls for supported objects, but no mock can establish that an external system honors your assumptions. Keep a small number of integration or contract checks for the actual boundary."
           ],
           "notes": [
             {
@@ -8502,7 +8758,8 @@
         {
           "heading": "Test outcomes and cleanup",
           "paragraphs": [
-            "Cover success, timeout, malformed data, and explicit error responses. Prefer assertions about visible behavior over implementation details that may change during a harmless refactor. Use independent expected values so the test does not repeat the same bug as the code. Check that temporary resources and patches are cleaned up after failures. Never use production secrets or destructive production operations as ordinary test fixtures; use an isolated environment and deliberate permissions. If a fake response differs from the actual service contract, passing unit tests can still hide a production failure. Keep fixture examples current and verify assumptions with a separately configured integration check."
+            "Cover success, timeout, malformed data, and explicit error responses. Prefer assertions about visible behavior over implementation details that may change during a harmless refactor. Use independent expected values so the test does not repeat the same bug as the code. Check that temporary resources and patches are cleaned up after failures.",
+            "Never use production secrets or destructive production operations as ordinary test fixtures; use an isolated environment and deliberate permissions. If a fake response differs from the actual service contract, passing unit tests can still hide a production failure. Keep fixture examples current and verify assumptions with a separately configured integration check."
           ]
         }
       ],
@@ -8534,35 +8791,64 @@
           {
             "heading": "Give each test a clean workspace",
             "paragraphs": [
-              "A fixture is the starting state of a test. unittest constructs a fresh TestCase instance for each test method, calls setUp before the method and runs tearDown after a successful setup. Register cleanup as soon as acquisition succeeds. addCleanup still runs registered cleanups when a later part of setUp fails.",
-              "Save the example as test_fixture.py. Run either test in isolation and then both together. The directory is new each time, so the second test has no dependency on method ordering."
+              "A fixture is the starting state of a test. Save the example as test_fixture.py. Run either test on its own, then run both together."
             ],
             "code": {
               "language": "python",
               "label": "test_fixture.py · two passing tests",
               "source": "import unittest\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nclass FileTests(unittest.TestCase):\n    def setUp(self):\n        folder = TemporaryDirectory()\n        self.addCleanup(folder.cleanup)\n        self.path = Path(folder.name) / \"report.txt\"\n\n    def test_write(self):\n        self.path.write_text(\"5\", encoding=\"utf-8\")\n        self.assertEqual(self.path.read_text(encoding=\"utf-8\"), \"5\")\n\n    def test_absent(self):\n        self.assertFalse(self.path.exists())\n\nif __name__ == \"__main__\":\n    unittest.main()"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "For each test method, `unittest` creates a fresh `TestCase` and calls `setUp`. Here it makes a new temporary directory.",
+                  "Register `addCleanup` as soon as the directory exists. It still runs the registered cleanup if a later setup step fails.",
+                  "After successful setup, the runner calls the test method and then `tearDown`. The registered cleanup removes the directory afterward. Neither test depends on method order."
+                ]
+              }
+            ]
           },
           "Substitute a dependency",
           "Patch the lookup location",
           {
             "heading": "Patch a local binding for one block",
             "paragraphs": [
-              "from time import time binds a function to the local name now in this script. Replacing time.time in the original module afterwards would leave now bound to the old object. patch.object targets the current module object and restores its old attribute as the block exits.",
-              "The example checks restoration by identity without depending on an actual time of day. autospec=True can help enforce a Python function’s signature. It cannot check the business meaning of a response. Replace as little as possible to keep the test useful."
+              "The import binds the function to now in this module. Replacing time.time later would leave the existing binding alone. Patch the name that stamp actually reads."
             ],
             "code": {
               "language": "python",
               "label": "Patch the lookup in a script",
               "source": "import sys\nfrom time import time as now\nfrom unittest.mock import patch\n\ndef stamp():\n    return int(now())\n\noriginal = now\nwith patch.object(sys.modules[__name__], \"now\", return_value=42.8):\n    print(stamp())\nprint(now is original)",
               "output": "42\nTrue"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Save the original `now`. Use `patch.object` on the current module to supply the value 42.8.",
+                  "Call `stamp()` inside the block. Its integer conversion gives 42.",
+                  "After the block, check `now is original`. This proves restoration without depending on the time of day.",
+                  "Replace only the dependency the test needs. For Python functions, `autospec=True` can help enforce a signature. You still need assertions about the meaning of the response."
+                ]
+              }
+            ]
           },
           {
             "heading": "Choose what evidence to collect",
             "paragraphs": [
-              "A stub supplies a fixed result. A fake might implement a small in-memory store. A mock additionally records interactions. Assert call counts when duplicate work matters, such as charging a limited quota. For an internal helper whose invocation could change harmlessly, asserting the final result is often enough.",
-              "Mock(side_effect=[...]) consumes one item per call. An exception item is raised. A value is returned normally. Running out of items raises StopIteration, which can reveal an unexpected extra retry. Give retries a limit and explicitly test the exhausted path."
+              "Choose the evidence that would reveal a real bug. A final result is often enough when an internal helper could change harmlessly."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "A stub supplies a fixed answer, such as a known time.",
+                  "A fake implements a small working substitute, such as an in-memory store.",
+                  "A mock records interactions. Assert call counts when duplicate work matters, such as using up a limited quota.",
+                  "`Mock(side_effect=[...])` consumes one item per call. Exception items are raised and ordinary values are returned. Exhaustion raises `StopIteration`, which can expose an extra retry. Limit retries and test the exhausted path."
+                ]
+              }
             ]
           },
           "Test outcomes and cleanup"

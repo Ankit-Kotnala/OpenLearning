@@ -37,8 +37,7 @@ const lesson: Lesson = {
     {
       heading: "Distinguish records from lines",
       body: [
-        'A quoted field can contain the separator, a double quote represented by two quotes, or even a newline. Splitting on commas or calling splitlines before parsing can corrupt those fields. StringIO lets csv read the same format in memory. With files, newline="" lets the csv module control newline handling.',
-        "The header occupies physical line 1. The first record spans lines 2 and 3, so reader.line_num reaches 3 even though the record counter is only 1. A useful diagnostic can include both. Choose the delimiter and quote policy from the producer’s format.",
+        'A quoted CSV field can contain a comma, a doubled quote or even a newline. Splitting on commas or calling splitlines first can corrupt it. Match the producer’s delimiter and quoting policy. StringIO supplies an in-memory stream. With files, newline="" leaves newline handling to csv.',
       ],
       code: {
         language: "python",
@@ -47,6 +46,16 @@ const lesson: Lesson = {
           'import csv\nfrom io import StringIO\n\ntext = \'title,minutes\\n"River,\\nPart 2",20\\n"He said ""Go""",0\\n\'\nreader = csv.DictReader(StringIO(text, newline=""))\nfor record, row in enumerate(reader, 1):\n    print(record, reader.line_num, repr(row["title"]))',
         output: "1 3 'River,\\nPart 2'\n2 4 'He said \"Go\"'",
       },
+      notes: [
+        {
+          type: "steps",
+          items: [
+            "The header occupies physical line 1. It supplies the column names.",
+            "The quoted title in record 1 spans lines 2 and 3. At its end, `reader.line_num` is 3 while the record count is 1.",
+            "The next title contains doubled quotes. Inspect the decoded title and compare both counters. Include both in a diagnostic when a record spans several lines.",
+          ],
+        },
+      ],
     },
     {
       heading: "Validate before calculating",
@@ -65,8 +74,7 @@ const lesson: Lesson = {
     {
       heading: "Check the header before using a row",
       body: [
-        "A dictionary has one slot per distinct key. Repeated header names can therefore hide an earlier field. Compare the list length with its set length as well as checking required names. In this import column order is free, but extra columns are forbidden.",
-        "By default DictReader stores surplus fields under the key None and pads an absent field with None. An empty field is instead an empty string. strict=True catches some malformed quoting as csv.Error. It leaves column counts and value checks to the caller.",
+        "A dictionary has one slot per distinct key. Repeated header names can hide a field. Check the length and the set of names together. Here column order is free, but extra columns are forbidden. Even with strict=True, which catches some quoting errors as csv.Error, you still need to check each row.",
       ],
       code: {
         language: "python",
@@ -75,12 +83,21 @@ const lesson: Lesson = {
           'import csv\nfrom io import StringIO\n\nreader = csv.DictReader(StringIO("day,minutes\\nMon,\\nTue\\nWed,5,6\\n"), strict=True)\nheaders = reader.fieldnames or []\nif len(headers) != 2 or set(headers) != {"day", "minutes"}:\n    raise ValueError("check header")\nfor row in reader:\n    print(row["day"], repr(row["minutes"]), row.get(None))',
         output: "Mon '' None\nTue None None\nWed '5' ['6']",
       },
+      notes: [
+        {
+          type: "bullets",
+          items: [
+            '`Mon,` has an empty field. Its value is the empty string `""`.',
+            "`Tue` lacks the second field. By default `DictReader` pads it with `None`.",
+            "`Wed,5,6` has a surplus field. Look under the key `None` for the list of extras.",
+          ],
+        },
+      ],
     },
     {
       heading: "Write through the same format boundary",
       body: [
-        "DictWriter uses fieldnames to choose output order. writeheader emits the names once. writerow quotes fields when needed and converts numbers to text. The reader returns strings again. Convert numeric columns explicitly at the other end.",
-        "Avoid depending on a round trip to distinguish None from empty text with the default writer. Decide how to encode missing data. If the file will open in a spreadsheet, check how that application handles formula-like cells from external sources.",
+        "Before exporting, decide how to encode missing data. The default writer can collapse None and empty text into the same representation. For spreadsheet users, also check how their application handles formula-like cells from external sources.",
       ],
       code: {
         language: "python",
@@ -89,6 +106,16 @@ const lesson: Lesson = {
           'import csv\nfrom io import StringIO\n\nstream = StringIO(newline="")\nwriter = csv.DictWriter(stream, fieldnames=["day", "minutes"], lineterminator="\\n")\nwriter.writeheader()\nwriter.writerow({"minutes": 5, "day": "Mon, AM"})\nprint(stream.getvalue(), end="")\nstream.seek(0)\nprint(next(csv.DictReader(stream)))',
         output: "day,minutes\n\"Mon, AM\",5\n{'day': 'Mon, AM', 'minutes': '5'}",
       },
+      notes: [
+        {
+          type: "steps",
+          items: [
+            "Give `DictWriter` the field order and call `writeheader()` once.",
+            'Call `writerow`. The writer quotes `"Mon, AM"` to protect its comma and converts the number to text.',
+            "Rewind with `seek(0)` and read the row. Convert numeric fields explicitly because the default reader returns strings.",
+          ],
+        },
+      ],
     },
     {
       heading: "Check the result",
@@ -122,12 +149,7 @@ const lesson: Lesson = {
     explanation:
       "Monday and Wednesday contribute 20 and 0. Checking the row count catches an implementation that drops zero while accidentally computing the correct sum. The later project adds a warning for each skipped line.",
   },
-  sources: [
-    {
-      label: "Python: CSV files",
-      url: "https://docs.python.org/3/library/csv.html",
-    },
-  ],
+  sources: [{ label: "Python: CSV files", url: "https://docs.python.org/3/library/csv.html" }],
 };
 
 export default lesson;

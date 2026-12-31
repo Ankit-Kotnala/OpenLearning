@@ -44,8 +44,7 @@ const lesson: Lesson = {
     {
       heading: "Predict what survives a round trip",
       body: [
-        "In the default conversion, objects become dictionaries, arrays become lists, true and false become booleans, null becomes None, and numbers usually become int or float. A JSON document may also be a single number or string. Check the root before indexing.",
-        'A tuple returns as a list. Integer object keys become strings, so distinct Python keys such as 1 and "1" can collide in the encoded document. Use string keys from the start. ensure_ascii=False keeps Unicode characters visible in the returned text. Choose UTF-8 separately when saving that text.',
+        "A JSON document can be an object, an array or a single value such as a string or number. Check its root before indexing. Predict why this example prints False after a round trip.",
       ],
       code: {
         language: "python",
@@ -54,6 +53,17 @@ const lesson: Lesson = {
           'import json\n\ndata = {"title": "Café", "visits": (0, 5), "note": None}\ntext = json.dumps(data, ensure_ascii=False)\nprint(text)\nprint(json.loads(text) == data)',
         output: '{"title": "Café", "visits": [0, 5], "note": null}\nFalse',
       },
+      notes: [
+        {
+          type: "bullets",
+          items: [
+            'Objects become dictionaries. Integer keys become strings during encoding, so `1` and `"1"` can collide. Start with string keys.',
+            "Arrays become lists. The original tuple `(0, 5)` comes back as `[0, 5]`.",
+            "`true` and `false` become booleans, `null` becomes `None` and numbers usually become `int` or `float`.",
+            "`ensure_ascii=False` keeps Unicode characters visible in the returned text. Choose UTF-8 separately when saving the file.",
+          ],
+        },
+      ],
     },
     {
       heading: "Validate the data",
@@ -79,8 +89,7 @@ const lesson: Lesson = {
     {
       heading: "Distinguish absence from a supplied value",
       body: [
-        "A missing minutes field is different from explicit null. A zero-minute record is valid here, and false is a flag. Testing if value would collapse all four. Inspect membership before reading and use a type test that matches the domain.",
-        "For nested data repeat the process from outside in. Verify the root object, the sessions array and each record before inspecting its fields. This gives an error location even if an upstream producer changes the schema.",
+        "A truth test would collapse all four cases below. For nested data, check the root object, the sessions array and then each record. That order lets you locate an unexpected change in the input.",
       ],
       code: {
         language: "python",
@@ -89,12 +98,22 @@ const lesson: Lesson = {
           'import json\n\nrows = json.loads(\'[{}, {"m": null}, {"m": false}, {"m": 0}]\')\nfor row in rows:\n    if "m" not in row:\n        print("absent")\n    else:\n        print(type(row["m"]).__name__, row["m"])',
         output: "absent\nNoneType None\nbool False\nint 0",
       },
+      notes: [
+        {
+          type: "bullets",
+          items: [
+            "`{}` has no minutes key. Test membership before reading.",
+            '`{"m": null}` supplies a value that decodes to `None`.',
+            '`{"m": false}` supplies a Boolean flag. An exact integer check rejects it.',
+            '`{"m": 0}` records a valid zero. Keep it in the report.',
+          ],
+        },
+      ],
     },
     {
       heading: "Check pairs before keys disappear",
       body: [
-        "Default decoding keeps the last value for a repeated object name. An object_pairs_hook receives ordered pairs before that information is lost. A parse_constant function can reject the decoder’s extensions NaN and Infinity. Use allow_nan=False on export to reject nonfinite floats too.",
-        "These hooks still leave data limits and domain validation to the program. Bound untrusted input before decoding. A very large exponent can turn into an infinite float independently of parse_constant, so validate numeric types and finiteness where floats are allowed.",
+        "Default decoding keeps the last value for a repeated object name. To catch loss of information, decide what to check before, during and after decoding.",
       ],
       code: {
         language: "python",
@@ -103,6 +122,17 @@ const lesson: Lesson = {
           'import json\n\ndef unique(pairs):\n    row = {}\n    for key, value in pairs:\n        if key in row:\n            raise ValueError("duplicate key")\n        row[key] = value\n    return row\n\ndef reject(token):\n    raise ValueError("nonstandard number")\n\nfor text in [\'{"m": 1, "m": 2}\', \'{"m": NaN}\', \'{"m": 0}\']:\n    try:\n        print(json.loads(text, object_pairs_hook=unique, parse_constant=reject))\n    except ValueError as error:\n        print(error)',
         output: "duplicate key\nnonstandard number\n{'m': 0}",
       },
+      notes: [
+        {
+          type: "steps",
+          items: [
+            "Bound the size of untrusted input before decoding.",
+            "Pass `object_pairs_hook=unique` to inspect the ordered pairs before they become a dictionary. Reject the second occurrence of a name.",
+            "Use `parse_constant` to reject extensions such as `NaN` and `Infinity`.",
+            "Validate types and domain rules on the result. A large exponent can still produce an infinite float, so check finiteness separately. Use `allow_nan=False` when exporting.",
+          ],
+        },
+      ],
     },
   ],
   recap: [
@@ -135,10 +165,7 @@ const lesson: Lesson = {
       "The alternate fixture raises ValueError for row 1. A later error would also prevent the final print. An empty sessions array reaches it with the initial zero.",
   },
   sources: [
-    {
-      label: "Python: JSON encoding and decoding",
-      url: "https://docs.python.org/3/library/json.html",
-    },
+    { label: "Python: JSON encoding and decoding", url: "https://docs.python.org/3/library/json.html" },
   ],
 };
 
