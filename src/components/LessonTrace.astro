@@ -1,0 +1,129 @@
+---
+import type { LessonTrace } from '../data/lesson-trace';
+interface Props { trace: LessonTrace }
+const { trace } = Astro.props;
+---
+<figure class="trace" data-trace data-layout={trace.layout} aria-labelledby="trace-title">
+  <figcaption>
+    <span class="trace-kicker"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/><path d="m8 6 6 4-6 4Z" fill="currentColor" stroke="none"/></svg> Visual walkthrough</span>
+    <strong id="trace-title">{trace.title}</strong>
+  </figcaption>
+  <div class="trace-frames" aria-live="polite" aria-atomic="true">
+    {trace.steps.map(([a,b,c,explanation], i) => (
+      <div class="trace-frame" data-frame>
+        <div class="trace-diagram">
+          {[a,b,c].map((value, j) => (
+            <div class="trace-node" data-change={i > 0 && JSON.stringify(trace.steps[i-1][j]) !== JSON.stringify(value) ? '' : undefined}>
+              <span class="trace-label">{trace.labels[j]}</span>
+              {Array.isArray(value) ? (
+                <div class="trace-cells">{value.length ? value.map((cell, k) =>
+                  <code>{trace.layout === 'sequence' && <small>{k}</small>}{cell}</code>
+                ) : <em>empty</em>}</div>
+              ) : <code>{value}</code>}
+            </div>
+          ))}
+        </div>
+        <div class="trace-caption"><span>Step {i+1} of {trace.steps.length}</span>{explanation}</div>
+      </div>
+    ))}
+  </div>
+  <div class="trace-controls" hidden>
+    <button type="button" data-play>Play</button>
+    <input type="range" aria-label="Walkthrough step" min="1" max={trace.steps.length} value="1" />
+    <button type="button" data-back disabled aria-label="Previous step">←</button>
+    <button type="button" data-next aria-label="Next step">→</button>
+  </div>
+</figure>
+<script>
+  import { onPageLoad } from '../utils/page-lifecycle';
+  onPageLoad(signal => {
+    for (const root of document.querySelectorAll<HTMLElement>('[data-trace]')) {
+      const frames = root.querySelectorAll<HTMLElement>('[data-frame]');
+      const controls = root.querySelector<HTMLElement>('.trace-controls')!;
+      const play = root.querySelector<HTMLButtonElement>('[data-play]')!;
+      const back = root.querySelector<HTMLButtonElement>('[data-back]')!;
+      const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+      const slider = root.querySelector<HTMLInputElement>('input')!;
+      let index = 0;
+      let timer: number | undefined;
+      function pause() {
+        window.clearInterval(timer);
+        timer = undefined;
+        play.textContent = index === frames.length - 1 ? 'Replay' : 'Play';
+      }
+      function show(step: number) {
+        index = step;
+        frames.forEach((frame, i) => frame.toggleAttribute('data-current', i === index));
+        back.disabled = index === 0;
+        next.disabled = index === frames.length - 1;
+        slider.value = String(index + 1);
+        slider.setAttribute('aria-valuetext', `Step ${index + 1} of ${frames.length}`);
+        if (next.disabled || timer === undefined) pause();
+      }
+      play.addEventListener('click', () => {
+        if (timer !== undefined) return pause();
+        if (next.disabled) show(0);
+        play.textContent = 'Pause';
+        timer = window.setInterval(() => show(index + 1), 4300);
+      }, { signal });
+      back.addEventListener('click', () => { pause(); show(index - 1); }, { signal });
+      next.addEventListener('click', () => { pause(); show(index + 1); }, { signal });
+      slider.addEventListener('input', () => { pause(); show(slider.valueAsNumber - 1); }, { signal });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); }, { signal });
+      signal.addEventListener('abort', pause, { once: true });
+      show(0);
+      root.dataset.ready = '';
+      controls.hidden = false;
+    }
+  });
+</script>
+<style>
+  .trace { container-type: inline-size; margin: 24px 0 8px; padding: clamp(14px, 2vw, 22px); border-radius: 12px; border: 1px solid #cfdee4; background: #f6fafb; color: #243e50; }
+  .trace-kicker, .trace-caption span { display: flex; align-items: center; gap: 6px; color: #07665e; font-size: .76rem; font-weight: 700; letter-spacing: .04em; }
+  .trace figcaption strong { display: block; margin-top: 4px; font-size: 1.06rem; line-height: 1.45; }
+  .trace-frames { display: grid; gap: 14px; margin-top: 16px; }
+  @media (scripting: enabled) {
+    .trace:not([data-ready]) .trace-frame { grid-area: 1/1; }
+    .trace:not([data-ready]) .trace-frame:not(:first-child) { visibility: hidden; }
+  }
+  .trace[data-ready] .trace-frame { grid-area: 1/1; visibility: hidden; }
+  .trace[data-ready] .trace-frame[data-current] { visibility: visible; }
+  .trace-frame { min-width: 0; display: grid; grid-template-rows: 1fr auto; align-content: start; }
+  .trace-diagram { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-layout="flow"] .trace-diagram { gap: 26px; }
+  .trace-node { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 6px; background: #fff; border: 1px solid #d4dfe7; border-radius: 8px; text-align: center; min-width: 0; overflow-wrap: anywhere; }
+  [data-layout="flow"] .trace-node + .trace-node::before { position: absolute; left: -26px; top: 50%; transform: translateY(-50%); width: 24px; content: '→'; color: #387575; font-weight: 650; }
+  .trace-label { color: #506375; font-size: .78rem; font-weight: 600; line-height: 1.35; }
+  .trace code { font: 600 .89rem/1.45 ui-monospace, monospace; color: #213e58; white-space: pre-wrap; max-width: 100%; }
+  .trace-node[data-change] { background: #e1f5ef; border-color: #70b9a6; }
+  .trace-node[data-change] code { color: #085e53; }
+  .trace-cells { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; max-width: 100%; }
+  .trace-cells code { background: #fff; box-shadow: 0 1px 2px #0a4b4921; border: 1px solid #c1d3d9; padding: 4px 9px; border-radius: 5px; }
+  .trace-cells small { display: block; font-size: .69rem; color: #5e7180; }
+  .trace-cells em { color: #546579; font-size: .875rem; }
+  [data-layout="sequence"] .trace-diagram { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-layout="sequence"] .trace-node:first-child { grid-column: 1/-1; }
+  [data-layout="stack"] .trace-diagram { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-layout="stack"] .trace-node:first-child { grid-row: 1/3; justify-content: flex-end; }
+  [data-layout="stack"] .trace-cells { flex-direction: column-reverse; width: 90%; }
+  [data-layout="stack"] .trace-cells code:last-child { color: white; background: #146b67; border-color: transparent; }
+  .trace-caption { margin-top: 14px; line-height: 1.55; font-size: .94rem; }
+  .trace-caption span { margin-bottom: 3px; }
+  .trace-controls:not([hidden]) { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+  .trace-controls input { flex: 1; min-width: 0; height: 36px; accent-color: #116963; cursor: pointer; margin: 0 4px; }
+  .trace-controls button { font: inherit; font-size: 1rem; font-weight: 600; border-radius: 7px; border: 1px solid #becfd9; background: white; min-width: 40px; min-height: 40px; color: #294961; cursor: pointer; }
+  .trace-controls button[data-play] { min-width: 76px; background: #175d61; color: white; border: 0; font-size: .9rem; }
+  .trace-controls button:disabled { opacity: .42; cursor: default; }
+  .trace-controls button:enabled:hover { box-shadow: inset 0 0 0 2px #73aea7; }
+  .trace-controls :focus-visible { outline: 2px solid #145d82; outline-offset: 2px; }
+  @container (max-width: 420px) {
+    .trace:is([data-layout="flow"],[data-layout="state"]) .trace-diagram { grid-template-columns: 1fr; gap: 8px; }
+    .trace:is([data-layout="flow"],[data-layout="state"]) .trace-node { display: grid; grid-template-columns: 40% minmax(0,1fr); text-align: left; padding: 10px; }
+    [data-layout="flow"] .trace-node + .trace-node::before { content: '↓'; left: 10px; top: -6px; width: auto; line-height: 1; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-current] [data-change] > :last-child { animation: arrive .36s ease-out; }
+    @keyframes arrive { from { opacity: .2; transform: translateY(-7px); } }
+  }
+  @media print { .trace .trace-controls { display: none; } .trace[data-ready] .trace-frame { grid-area: auto; visibility: visible; break-inside: avoid; } }
+</style>

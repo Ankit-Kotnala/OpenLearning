@@ -8,10 +8,16 @@ import CodeExample from "./CodeExample.astro";
 import StudyText from "./StudyText.astro";
 import NoteBlocks from "./NoteBlocks.astro";
 import StudyCode from "./StudyCode.astro";
+import LessonTrace from "./LessonTrace.astro";
+import { pythonTraces } from "../content/visuals/python";
 import { annotatePythonSections } from "../utils/python-glossary";
 
 interface Props { lesson: Lesson; path: LearningPath }
 const { lesson, path } = Astro.props;
+const trace = pythonTraces[lesson.slug];
+if (trace && !lesson.sections.some(section => section.heading === trace.heading)) {
+  throw new Error(`Walkthrough needs a matching section in ${lesson.slug}: ${trace.heading}`);
+}
 const index = path.lessonSlugs.indexOf(lesson.slug);
 const previous = index > 0 ? path.lessonSlugs[index - 1] : null;
 const next = index >= 0 && index < path.lessonSlugs.length - 1 ? path.lessonSlugs[index + 1] : null;
@@ -84,6 +90,7 @@ const usePythonEditor = pythonSolution && lesson.exercise?.format !== 'local';
             ))}
             <NoteBlocks blocks={section.notes} lists={glossary[i]?.lists} prefix={`lesson-${i}`} />
             {section.code && (section.code.output !== undefined ? <StudyCode {...section.code} /> : <CodeExample example={section.code} />)}
+            {trace?.heading === section.heading && <LessonTrace trace={trace} />}
           </section>
         ))}
         {lesson.code && <CodeExample example={lesson.code} />}
