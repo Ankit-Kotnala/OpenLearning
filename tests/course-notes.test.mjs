@@ -1,6 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadLibrary, validateNoteBlocks } from '../scripts/library-data.mjs';
+import { listItemParts, listItemText } from '../src/data/note-blocks.ts';
+
+test('list items distinguish inline code and expose the visible text to search', () => {
+  assert.deepEqual(listItemParts('Try `x < 3` first.'), [
+    { code: false, text: 'Try ' }, { code: true, text: 'x < 3' }, { code: false, text: ' first.' },
+  ]);
+  assert.deepEqual(listItemText([
+    { type: 'steps', items: ['Call `len(a)` before `a[0]`.'] },
+    { type: 'tip', title: 'Tip', text: 'Hidden until opened' },
+    { type: 'bullets', items: ['An unmatched ` stays literal.'] },
+  ]), ['Call len(a) before a[0].', 'An unmatched ` stays literal.']);
+});
 
 test('note blocks accept meaningful lists and callouts and reject malformed content', () => {
   assert.doesNotThrow(() => validateNoteBlocks([{ type: 'steps', items: ['First', 'Second'] }, { type: 'interview', title: 'Question', text: 'Explain your reasoning.' }]));
