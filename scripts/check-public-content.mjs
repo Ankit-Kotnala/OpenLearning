@@ -75,6 +75,29 @@ const approvedPythonCourseCompletion = {
   ],
 };
 
+// The Java course expansion in PR #73 adds seven guided lessons. The release
+// is limited to this base and these exact course sources.
+const approvedJavaCourseCompletion = {
+  base: 'e0f13979bab2acb2bb644a6081d67dc276e48fb6',
+  files: {
+    'content-library/lesson-drafts.json': 'a9d29e0ef0a10d3f53b167f2166b6accdee25e01f4a7b0177a7d292cb80f4ada',
+    'src/data/learning.ts': '4e7d9fc814ba1176f563e19eecc8ed4f64bb2f64064572fbeec38503290057e4',
+    'src/content/visuals/java.ts': '4db17a4064002c68ededec4eff37d29430f0a9ec014f3600276b6e4c9d3e4d89',
+    'src/content/lessons/java-array-algorithms.ts': '0afa10af34e7e80df1ed6b0032cd869158c056ea4914af110f6a2f3f3b8477a9',
+    'src/content/lessons/java-conditions-and-operators.ts': '7d309c88e172559c7fcfc645d723c48f02c4199fce3d04e6aa9192ea85ffb515',
+    'src/content/lessons/java-console-input.ts': '01257278b5e50527d19d1081cbd198cc4945bc96cf7e4a8ca8e0c39f8f9135fd',
+    'src/content/lessons/java-file-backed-loans.ts': '78699bd4a28c4bf242d5b1865527fbb9a372c4222981e2766d9c386e054d362d',
+    'src/content/lessons/java-functional-interfaces.ts': 'da1e1f4a84e6782d417da97c14bc9b820c48248e1eed73d018bfc78396b212fa',
+    'src/content/lessons/java-methods-and-recursion.ts': '333acd03335f7e07a4b37f5fd4691e69af882502653038b6bc0c1b13a6f2d4c7',
+    'src/content/lessons/java-stacks-and-queues.ts': 'ac1fef4be80282ac32c2ed6a8ded368ccc7a4e1690bc87f9278d9a7c69ae5e08',
+  },
+  allowed: [
+    'java-array-algorithms', 'java-conditions-and-operators', 'java-console-input',
+    'java-file-backed-loans', 'java-functional-interfaces', 'java-methods-and-recursion',
+    'java-stacks-and-queues',
+  ].map(id => `new public content file: src/content/lessons/${id}.ts`),
+};
+
 // One-time approval for the AI foundations course and its two practice sets.
 // The base and exact reviewed files are pinned; unrelated additions remain guarded.
 const approvedAiRelease = {
@@ -679,7 +702,7 @@ const approvedOopRelease = {
 // against isolated fixture files, without changing the production approval.
 export function filterApprovedPublicAdditions(problems, base, cwd, approval) {
   const releases = approval ? (Array.isArray(approval) ? approval : [approval]) :
-    [approvedJavaRelease, approvedPythonRelease, approvedPythonCourseCompletion, approvedAiRelease, approvedCoursesExpansion, approvedCppRelease, approvedAwsRelease, approvedSystemDesignRelease, approvedOopRelease];
+    [approvedJavaRelease, approvedPythonRelease, approvedPythonCourseCompletion, approvedJavaCourseCompletion, approvedAiRelease, approvedCoursesExpansion, approvedCppRelease, approvedAwsRelease, approvedSystemDesignRelease, approvedOopRelease];
   for (const release of releases) {
     let matchesBase = base === release.base;
     const approvedTrees = [release.baseTree, ...(release.baseTrees ?? [])].filter(Boolean);
