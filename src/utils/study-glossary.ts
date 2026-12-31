@@ -1,17 +1,20 @@
 import { pythonGlossary } from '../data/python-glossary';
+import { javaGlossary } from '../data/java-glossary';
 import { listItemParts, type NoteBlock } from '../data/note-blocks';
 
 export type GlossaryPart = { text: string; code?: boolean; term?: string; definition?: string };
 
 /** Read in display order, marking each term once and up to two per paragraph or list item. */
-export function annotatePythonSections(sections: { paragraphs: string[]; notes?: NoteBlock[] }[]) {
+export function annotateSections(sections: { paragraphs: string[]; notes?: NoteBlock[] }[], language: string) {
+  if (language !== 'python' && language !== 'java') return [];
+  const glossary = language === 'python' ? pythonGlossary : javaGlossary;
   const seen = new Set<string>();
   function annotate(line: GlossaryPart[]) {
     let marked = 0;
     return line.flatMap((part) => {
       if (part.code || marked >= 2) return [part];
       const { text } = part;
-      const candidates = pythonGlossary
+      const candidates = glossary
         .flatMap((entry) => {
           entry.pattern.lastIndex = 0;
           return [...text.matchAll(entry.pattern)].map((match) => ({

@@ -1,6 +1,6 @@
 ---
 import { listItemParts, type NoteBlock } from '../data/note-blocks';
-import type { GlossaryPart } from '../utils/python-glossary';
+import type { GlossaryPart } from '../utils/study-glossary';
 import StudyText from './StudyText.astro';
 interface Props { blocks?: NoteBlock[]; prefix: string; lists?: GlossaryPart[][][] }
 const { blocks = [], prefix, lists } = Astro.props;

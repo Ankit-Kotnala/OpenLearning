@@ -13,7 +13,7 @@ import JavaLoansLab from "./JavaLoansLab.astro";
 import { pythonTraces } from "../content/visuals/python";
 import { javaTraces } from "../content/visuals/java";
 import { starterChapters } from "../data/library";
-import { annotatePythonSections } from "../utils/python-glossary";
+import { annotateSections } from "../utils/study-glossary";
 
 interface Props { lesson: Lesson; path: LearningPath }
 const { lesson, path } = Astro.props;
@@ -31,9 +31,10 @@ const next = index >= 0 && index < path.lessonSlugs.length - 1 ? path.lessonSlug
 const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.slug === slug)).filter((item): item is Lesson => Boolean(item));
 const nextLesson = next ? pathLessons.find(item => item.slug === next) : undefined;
 const sectionParagraphs = lesson.sections.map(section => Array.isArray(section.body) ? section.body : [section.body]);
-const glossary = path.slug === 'python-and-data-foundations'
-  ? annotatePythonSections(lesson.sections.map((section, i) => ({ paragraphs: sectionParagraphs[i], notes: section.notes })))
-  : [];
+const glossary = annotateSections(
+  lesson.sections.map((section, i) => ({ paragraphs: sectionParagraphs[i], notes: section.notes })),
+  isJava ? 'java' : path.slug === 'python-and-data-foundations' ? 'python' : '',
+);
 const pythonSolution = path.slug === 'python-and-data-foundations' && lesson.exercise?.format !== 'written';
 const usePythonEditor = pythonSolution && lesson.exercise?.format !== 'local';
 ---

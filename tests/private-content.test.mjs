@@ -259,6 +259,13 @@ test('public courses and a reviewed private release build without publishing rev
     assert.ok(aiProject.includes('/examples/ai/evaluate-answers.py'));
     assert.ok((await readPage('topics/machine-learning/index.html')).includes('/paths/ai-foundations-and-applications/'));
     assert.ok((await readPage('topics/generative-ai/index.html')).includes('/paths/ai-foundations-and-applications/'));
+    function checkWalkthrough(html, id) {
+      assert.equal(html.match(/<figure [^>]*data-trace\b/g)?.length, 1, `${id} has one visual walkthrough`);
+      assert.ok(html.match(/data-frame\b/g)?.length >= 3, `${id} includes all steps in the HTML`);
+      for (const control of ['data-play', 'data-next', 'data-back', 'aria-label="Walkthrough step"']) {
+        assert.ok(html.includes(control), `${id} needs ${control}`);
+      }
+    }
     const pythonCard = cards.find(([, title]) => title === 'Python programming foundations');
     assert.equal(pythonCard?.[2], 'complete', 'Python is available in the course catalogue');
     const pythonCourse = await readPage('paths/python-and-data-foundations/index.html');
@@ -290,6 +297,7 @@ test('public courses and a reviewed private release build without publishing rev
     for (const id of pythonSlugs) {
       assert.ok(pythonCourse.includes(`/learn/${id}/`), `Python course must link ${id}`);
       const pythonLesson = await readPage(`learn/${id}/index.html`);
+      checkWalkthrough(pythonLesson, id);
       assert.ok(pythonLesson.includes(`data-lesson-slug="${id}"`), id);
       assert.ok(pythonLesson.includes('/practice/?subject=python'), `Python practice link for ${id}`);
       assert.ok(pythonLesson.includes('data-answer-choice='), `${id} includes a knowledge check`);
@@ -315,15 +323,52 @@ test('public courses and a reviewed private release build without publishing rev
     assert.ok((await readPage('topics/python/python-names-values-and-types/index.html')).includes('Variables and Data Types'));
     assert.ok((await readPage('topics/java/java-classes-and-constructors/index.html')).includes('Java Classes and Constructors'));
     const javaCourse = await readPage('paths/java-programming-foundations/index.html');
-    const javaLessons = curriculum.find(course => course.id === 'java').modules.flatMap(module => module.lessons);
-    for (const { id } of javaLessons) {
+    const javaList = javaCourse.match(/data-path-slug="java-programming-foundations"[^>]*data-lesson-slugs="([^"]+)"/);
+    assert.ok(javaList, 'Java course exposes its ordered lessons for progress tracking');
+    const javaSlugs = javaList[1].split(',');
+    assert.equal(new Set(javaSlugs).size, javaSlugs.length, 'Java lesson URLs are unique');
+    const javaTopics = curriculum.find(course => course.id === 'java').modules.flatMap(module => module.lessons);
+    for (const { id } of javaTopics) assert.ok(javaSlugs.includes(id), id);
+    for (const [first, second] of [
+      ['java-conditions-and-operators', 'java-control-flow-and-methods'],
+      ['java-console-input', 'java-arrays-and-strings'],
+      ['java-methods-and-recursion', 'java-array-algorithms'],
+      ['java-generics-and-type-safety', 'java-stacks-and-queues'],
+      ['java-functional-interfaces', 'java-streams-and-lambdas'],
+      ['java-file-backed-loans', 'java-mini-project-library-tracker'],
+    ]) {
+      assert.ok(javaSlugs.includes(first) && javaSlugs.indexOf(first) < javaSlugs.indexOf(second), first);
+    }
+    for (const id of javaSlugs) {
       assert.ok(javaCourse.includes(`/learn/${id}/`), `course must link ${id}`);
       const javaLesson = await readPage(`learn/${id}/index.html`);
+      checkWalkthrough(javaLesson, id);
       assert.ok(javaLesson.includes('java-programming-foundations'), id);
-      assert.ok(javaLesson.includes(`/topics/java/${id}/`), `standalone topic link for ${id}`);
+      if (javaTopics.some(topic => topic.id === id)) {
+        assert.ok(javaLesson.includes(`/topics/java/${id}/`), `standalone topic link for ${id}`);
+        const chapter = publicTopics.find(topic => topic.id === id);
+        const extra = chapter.course.sections.find(section => typeof section !== 'string');
+        assert.ok(javaLesson.includes(extra.heading), `${id} renders guided reading`);
+        const topic = await readPage(`topics/java/${id}/index.html`);
+        assert.ok(!topic.includes(extra.heading), `${id} keeps the topic independent`);
+      } else {
+        assert.ok(javaLesson.includes('/topics/java/'), id);
+        assert.ok(javaLesson.includes(`/src/content/lessons/${id}.ts`), id);
+      }
+      assert.ok(javaLesson.includes('One possible answer · Practice.java') && javaLesson.includes('Expected output'), id);
+      assert.ok(!javaLesson.includes('data-python-editor'), id);
       assert.ok(javaLesson.includes('data-answer-choice='), `${id} needs a knowledge check`);
       assert.ok(javaLesson.includes('data-show-hint='), `${id} needs exercise hints`);
       assert.ok(javaLesson.includes('/practice/?subject=java'), `Java practice link for ${id}`);
+    }
+    const javaIntro = await readPage('learn/java-jdk-compilation-and-execution/index.html');
+    assert.match(javaIntro, /data-glossary-trigger[^>]*>JDK<\/button>/);
+    for (const id of ['java-build-tools-and-dependencies', 'java-database-access-with-jdbc']) {
+      const lab = await readPage(`learn/${id}/index.html`);
+      for (const file of ['pom.xml', 'src/main/java/library/Loans.java', 'src/test/java/library/LoansTest.java']) {
+        assert.ok(lab.includes(`/examples/java/loans/${file}`), file);
+        assert.ok((await readPage(`examples/java/loans/${file}`)).length > 0, file);
+      }
     }
     assert.match(javaCourse, /\/projects\/java-library-tracker\//);
     const javaProject = await readPage('projects/java-library-tracker/index.html');

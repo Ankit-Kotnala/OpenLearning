@@ -5,7 +5,7 @@ import StudyText from '../../../components/StudyText.astro';
 import NoteBlocks from '../../../components/NoteBlocks.astro';
 import StudyCode from '../../../components/StudyCode.astro';
 import { listItemText } from '../../../data/note-blocks';
-import { annotatePythonSections } from '../../../utils/python-glossary';
+import { annotateSections } from '../../../utils/study-glossary';
 import { domainProducts, topicProducts } from '../../../data/catalog';
 import { questionsForDomain } from '../../../data/library';
 import { siteUrl } from '../../../utils/paths';
@@ -27,7 +27,7 @@ const objectives = topic.objectives;
 const relatedTopics = domain.publishedTopics.filter(item => item.id !== topic.id).sort((a, b) => a.title.localeCompare(b.title)).slice(0, 4);
 const questions = questionsForDomain(domain.id);
 const minutes = Math.max(3, Math.ceil(sections.flatMap(section => [...section.paragraphs, ...listItemText(section.notes)]).join(' ').split(/\s+/).length / 180));
-const glossary = domain.id === 'python' ? annotatePythonSections(sections) : [];
+const glossary = annotateSections(sections, domain.id);
 ---
 
 <SiteLayout title={`${title} · ${domain.label} topic | OpenLearning`} description={summary} breadcrumbs={[{ label: 'Topics', href: '/topics/' }, { label: domain.label, href: `/topics/${domain.id}/` }, { label: title }]}>

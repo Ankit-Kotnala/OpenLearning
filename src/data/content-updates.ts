@@ -26,10 +26,18 @@ export type ContentUpdate = {
 
 export const contentUpdates: ContentUpdate[] = [
   {
+    id: "java-guided-labs-and-library-tracker",
+    courseId: "java",
+    title: "Follow a Java program from compilation to checkout",
+    summary: "Step through 38 visual lessons, run the examples locally and test a library tracker with missing IDs and repeat loans.",
+    href: "/paths/java-programming-foundations/",
+    publishedAt: "2026-12-31",
+  },
+  {
     id: "python-guided-labs-and-reading-ledger",
     courseId: "python",
     title: "Expanded Python course and reading ledger lab",
-    summary: "Trace working examples, practise in the browser and build a tested command-line report across 43 lessons.",
+    summary: "Step through visual examples in all 43 lessons, practise in the browser and build a tested command-line report.",
     href: "/paths/python-and-data-foundations/",
     publishedAt: "2026-12-31",
   },
