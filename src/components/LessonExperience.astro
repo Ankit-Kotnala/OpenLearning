@@ -9,6 +9,7 @@ import StudyText from "./StudyText.astro";
 import NoteBlocks from "./NoteBlocks.astro";
 import StudyCode from "./StudyCode.astro";
 import LessonTrace from "./LessonTrace.astro";
+import JavaLoansLab from "./JavaLoansLab.astro";
 import { pythonTraces } from "../content/visuals/python";
 import { javaTraces } from "../content/visuals/java";
 import { starterChapters } from "../data/library";
@@ -18,6 +19,7 @@ interface Props { lesson: Lesson; path: LearningPath }
 const { lesson, path } = Astro.props;
 const trace = pythonTraces[lesson.slug] ?? javaTraces[lesson.slug];
 const isJava = path.slug === "java-programming-foundations";
+const hasLoansLab = ['java-build-tools-and-dependencies', 'java-database-access-with-jdbc'].includes(lesson.slug);
 const javaTopic = isJava && starterChapters.some(item => item.id === lesson.slug && item.courseId === 'java');
 const javaSolution = isJava && lesson.exercise?.format === 'local';
 if (trace && !lesson.sections.some(section => section.heading === trace.heading)) {
@@ -98,6 +100,7 @@ const usePythonEditor = pythonSolution && lesson.exercise?.format !== 'local';
             {trace?.heading === section.heading && <LessonTrace trace={trace} />}
           </section>
         ))}
+        {hasLoansLab && <JavaLoansLab />}
         {lesson.code && <CodeExample example={lesson.code} />}
         {lesson.check && <section id="lesson-check" class="check-card" aria-labelledby="quick-check-heading">
           <div class="check-title">Knowledge check</div>
@@ -157,7 +160,7 @@ const usePythonEditor = pythonSolution && lesson.exercise?.format !== 'local';
       <nav aria-label="Jump to a section">
         <h2>On this page</h2>
         <ol class="lesson-guide-sections">{lesson.sections.map((section, sectionIndex) => <li><a href={`#lesson-section-${sectionIndex + 1}`}><span class="lesson-section-number" aria-hidden="true">{String(sectionIndex + 1).padStart(2, "0")}</span><span>{section.heading}</span></a></li>)}</ol>
-        {(lesson.check || lesson.exercise || lesson.recap) && <ul class="lesson-guide-practice">{lesson.check && <li><a href="#lesson-check">Knowledge check</a></li>}{lesson.exercise && <li><a href="#lesson-practice">Practice</a></li>}{lesson.recap && <li><a href="#lesson-recap">Remember</a></li>}</ul>}
+        {(lesson.check || lesson.exercise || lesson.recap) && <ul class="lesson-guide-practice">{hasLoansLab && <li><a href="#loans-lab-title">Loan transaction lab</a></li>}{lesson.check && <li><a href="#lesson-check">Knowledge check</a></li>}{lesson.exercise && <li><a href="#lesson-practice">Practice</a></li>}{lesson.recap && <li><a href="#lesson-recap">Remember</a></li>}</ul>}
       </nav>
       {nextLesson && <div class="lesson-guide-next"><span>UP NEXT</span><a href={siteUrl(`/learn/${nextLesson.slug}/`)}>{nextLesson.title} <span aria-hidden="true">→</span></a><small>{nextLesson.duration}</small></div>}
     </aside>

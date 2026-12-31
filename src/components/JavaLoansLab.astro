@@ -1,0 +1,26 @@
+---
+import { loanFiles } from '../data/java-loans.mjs';
+import { siteUrl } from '../utils/paths';
+import StudyCode from './StudyCode.astro';
+
+---
+<section class="lesson-section" aria-labelledby="loans-lab-title">
+  <h2 id="loans-lab-title">Try the loan transaction lab</h2>
+  <p>Save these three files under a folder named loans, following the paths shown. Run <code>mvn clean verify</code> beside pom.xml. Each test uses a fresh in-memory database. Expect three passing tests.</p>
+  {loanFiles.map(({ path, name, source }) => (
+    <details>
+      <summary>{path}</summary>
+      <a href={siteUrl(`/examples/java/loans/${path}`)} download>Download {name}</a>
+      <StudyCode
+        label={name}
+        language={path.endsWith('.java') ? 'java' : 'xml'}
+        source={source}
+      />
+    </details>
+  ))}
+</section>
+<style>
+  details { margin-top: 10px; padding: 12px 16px; border: 1px solid #d6e0e6; border-radius: 8px; }
+  summary { font: 600 .875rem/1.55 ui-monospace, monospace; cursor: pointer; overflow-wrap: anywhere; }
+  details a { display: inline-block; margin-top: 12px; text-decoration: underline; }
+</style>

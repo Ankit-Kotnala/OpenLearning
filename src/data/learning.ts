@@ -1,6 +1,5 @@
 import privateRelease from 'virtual:openlearning-private-content';
 import { starterChapters } from './library';
-import { javaLessonChecks } from './java-lesson-checks';
 
 export type ContentStatus = "complete" | "preview" | "curated" | "coming-soon";
 export type Level = "Beginner" | "Intermediate" | "Advanced";
@@ -83,7 +82,9 @@ const javaLessonSlugs = [
   "java-records-and-immutable-data",
   "java-equality-and-hashing",
   "java-generics-and-type-safety",
+  "java-stacks-and-queues",
   "java-exceptions-and-resource-handling",
+  "java-functional-interfaces",
   "java-streams-and-lambdas",
   "java-optional-and-null",
   "java-regular-expressions",
@@ -99,6 +100,7 @@ const javaLessonSlugs = [
   "java-concurrency-foundations",
   "java-executors-and-futures",
   "java-jvm-observation",
+  "java-file-backed-loans",
   "java-mini-project-library-tracker",
 ];
 const cppLessonSlugs = [
@@ -190,15 +192,15 @@ export const paths: LearningPath[] = [
     slug: "java-programming-foundations",
     title: "Java programming foundations",
     eyebrow: "Build with Java",
-    description: "Explore Java fundamentals, object-oriented design, collections, and application boundaries in this community draft. Use a local JDK for complete programs and build a library tracker; some examples are illustrative fragments.",
+    description: "Learn Java from your first compiled program to a working library tracker. Trace objects and collections, test a database transaction, and see how concurrent updates can go wrong.",
     level: "Beginner",
-    duration: `${javaLessonSlugs.length} lessons · self-paced`,
+    duration: `${javaLessonSlugs.length} lessons · about 26 hours`,
     category: "Programming languages",
     status: "complete",
     accent: "blue",
-    skills: ["Java", "Object-oriented programming", "Collections", "Testing"],
-    outcomes: ["Compile and run Java programs", "Model data with classes and interfaces", "Use collections and handle errors", "Build and test a small library tracker"],
-    prerequisite: "Basic computer use; no Java experience needed.",
+    skills: ["Java", "Object-oriented programming", "Collections", "Streams", "JUnit", "JDBC", "Concurrency"],
+    outcomes: ["Compile, package and debug Java programs", "Model data with classes, interfaces and records", "Process collections and validate file input", "Test database transactions and reason about shared state", "Build and test a command-line library tracker"],
+    prerequisite: "No Java experience needed. Use JDK 17 or newer for the local exercises and Maven 3.9 for the JUnit and JDBC lab.",
     projectSlug: "java-library-tracker",
     lessonSlugs: javaLessonSlugs,
     nextStep: "Build a library tracker and practice the concepts with Java questions.",
@@ -353,17 +355,6 @@ function guidedLessons(path: LearningPath, domain: string): Lesson[] {
     if (directLesson) return directLesson;
     const chapter = starterChapters.find(item => item.courseId === domain && item.id === slug);
     const course = chapter?.course;
-    if (chapter && domain === "java" && !course) {
-      const practice = javaLessonChecks[slug];
-      return {
-        slug, pathSlug: path.slug, title: chapter.title, duration: "Self-paced",
-        summary: chapter.summary, objectives: chapter.objectives,
-        sections: chapter.sections.map(section => ({ heading: section.heading, body: section.paragraphs, notes: section.notes, code: section.code && { ...section.code, label: section.code.label ?? "Example" } })),
-        recap: chapter.recap,
-        check: practice.check, exercise: { ...chapter.exercise, hints: practice.hints }, sources: chapter.references,
-        contributors: chapter.contributors,
-      };
-    }
     if (!chapter || !course) throw new Error(`Missing guided lesson for ${slug}.`);
     return {
       slug,
