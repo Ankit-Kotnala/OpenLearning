@@ -30,16 +30,21 @@ const lesson: Lesson = {
     {
       notes: [
         {
+          type: "bullets",
+          items: [
+            '`append("Git")` adds one item at the end and returns `None`.',
+            '`remove("SQL")` removes the first equal value. If it’s missing, Python raises `ValueError`.',
+            "`pop(index)` removes the item at a position and returns it. Leave out the index for the last item.",
+          ],
+        },
+        {
           type: "interview",
           title: "Interview insight",
           text: "What happens when two names refer to one list? Mutating that list through either name is visible through the other; assigning a new list is different.",
         },
       ],
       heading: "Change a list",
-      body: [
-        "append() adds one item to the end. remove() removes the first equal value and raises ValueError if it is absent. pop() removes and returns an item at an index.",
-        "These methods modify the existing list; append() does not return the updated list.",
-      ],
+      body: ["These methods change the existing list. Choose one based on what you know about the item."],
       code: {
         language: "python",
         label: "Update items",
@@ -50,10 +55,7 @@ const lesson: Lesson = {
     },
     {
       heading: "Add one item or many",
-      body: [
-        "append places its whole argument in one slot. extend visits the supplied collection and appends each element. Accidentally extending with a string adds its individual characters. insert(0, item) creates a new first slot and shifts existing elements to the right.",
-        "pop() takes the final item by default. Pass an index to choose a different item. Calling pop on an empty queue raises IndexError. Use an if guard if an empty queue is normal. Notice that the return value of append is None. Assigning that result back to queue would lose your reference to the list.",
-      ],
+      body: ["Start with a queue containing only SQL. Predict the length after each change."],
       code: {
         language: "python",
         label: "Change a queue",
@@ -61,6 +63,17 @@ const lesson: Lesson = {
           'queue = ["SQL"]\nresult = queue.append("Python")\nqueue.extend(["Git", "Web"])\nqueue.insert(0, "Setup")\nprint(result, queue)\nprint(queue.pop(0), queue)',
         output: "None ['Setup', 'SQL', 'Python', 'Git', 'Web']\nSetup ['SQL', 'Python', 'Git', 'Web']",
       },
+      notes: [
+        {
+          type: "steps",
+          items: [
+            '`append("Python")` puts the whole string in one slot. Save its return value separately. Assigning `None` back to `queue` would lose your reference to the list.',
+            '`extend(["Git", "Web"])` adds two items. Passing a single string to `extend` would add its characters one at a time.',
+            '`insert(0, "Setup")` shifts the four existing items right and puts Setup first.',
+            "`pop(0)` takes Setup back out. If an empty queue is possible, check `if queue:` first to avoid `IndexError`.",
+          ],
+        },
+      ],
     },
     {
       heading: "Take a slice",
@@ -80,7 +93,6 @@ const lesson: Lesson = {
       heading: "Replace a span and keep the outer object",
       body: [
         "A slice on the left of an assignment replaces the selected part. A replacement of a different length shifts the rest. An empty replacement deletes the span. With a step other than one, the number of replacements must match the number of selected slots.",
-        "Compare the two changes below. An alias sees a slice assignment because the same list survives. Reassigning the name days to a slice points that name at a different outer list. Try changing the second line to original = days[:] to preserve the first version.",
       ],
       code: {
         language: "python",
@@ -89,12 +101,22 @@ const lesson: Lesson = {
           "days = [10, 0, 0, 15]\noriginal = days\ndays[1:3] = [7]\nprint(original)\ndays = days[:2]\nprint(days, original)",
         output: "[10, 7, 15]\n[10, 7] [10, 7, 15]",
       },
+      notes: [
+        {
+          type: "steps",
+          items: [
+            "`original = days` gives the list a second name.",
+            "`days[1:3] = [7]` replaces two slots with one. The same list survives, so `original` also shows `[10, 7, 15]`.",
+            "`days = days[:2]` gives only `days` a new outer list. Which name still shows the final 15?",
+            "Try `original = days[:]` on the second line to preserve the first version.",
+          ],
+        },
+      ],
     },
     {
       heading: "Look one level deeper",
       body: [
-        "Multiplying a list repeats references. Both cells below point to the very same inner list. Copying the outside alone leaves both cells shared. For independent rows construct a new list at each position. After loops we will build as many rows as the input needs.",
-        "Work out the number of distinct lists on paper. One outer list with two references to one inner list contains two list objects in total. One outer list and two independent rows make three.",
+        "Multiplying a list repeats references. Count how many distinct lists are on the page after each construction.",
       ],
       code: {
         language: "python",
@@ -103,6 +125,16 @@ const lesson: Lesson = {
           "shared = [[]] * 2\nshared[0].append(5)\nprint(shared)\nseparate = [[], []]\nseparate[0].append(5)\nprint(separate)",
         output: "[[5], [5]]\n[[5], []]",
       },
+      notes: [
+        {
+          type: "bullets",
+          items: [
+            "`[[]] * 2` creates two list objects in the result. Both slots in the outer list point to the same inner list. Appending to one row changes both views.",
+            "`[[], []]` creates three list objects. Each row has its own list, so the second stays empty. Later you’ll use a loop to create as many independent rows as you need.",
+            "A copy of the outer list alone would keep its references to the original rows.",
+          ],
+        },
+      ],
     },
   ],
   recap: [
@@ -130,10 +162,7 @@ const lesson: Lesson = {
       "The slice covers just index 1. The two replacement strings grow the queue by one. Removing the final item restores the old length while the snapshot keeps its original contents.",
   },
   sources: [
-    {
-      label: "Python: lists",
-      url: "https://docs.python.org/3/tutorial/datastructures.html#more-on-lists",
-    },
+    { label: "Python: lists", url: "https://docs.python.org/3/tutorial/datastructures.html#more-on-lists" },
   ],
 };
 

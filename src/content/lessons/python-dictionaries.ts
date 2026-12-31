@@ -30,7 +30,6 @@ const lesson: Lesson = {
       heading: "Unpack a record by shape",
       body: [
         "Commas create tuples. Parentheses make the grouping easy to read. Unpacking assigns one position to each target. Without a star, too many or too few items raise ValueError. A single starred target collects the remaining items into a list, including an empty list when nothing remains.",
-        "The tuple below fixes the positions of the name and the list. It still holds a reference to a mutable list. Updating that list works. Assigning a replacement directly to record[1] would raise TypeError.",
       ],
       code: {
         language: "python",
@@ -39,6 +38,16 @@ const lesson: Lesson = {
           'record = ("River", [10, 15])\ntitle, sessions = record\nsessions.append(5)\nfirst, *rest = sessions\nprint(title, first, rest)\nprint(record)',
         output: "River 10 [15, 5]\n('River', [10, 15, 5])",
       },
+      notes: [
+        {
+          type: "steps",
+          items: [
+            "`title, sessions = record` gives the two positions names. The second name refers to the list inside the tuple.",
+            "`sessions.append(5)` changes that list. You see the change through `record` too. Replacing the tuple slot with `record[1] = []` would raise `TypeError`.",
+            "`first, *rest = sessions` gives `10` to the first target and collects `[15, 5]` in a new list.",
+          ],
+        },
+      ],
     },
     {
       heading: "Store a record",
@@ -56,6 +65,14 @@ const lesson: Lesson = {
     {
       notes: [
         {
+          type: "bullets",
+          items: [
+            '`park.get("visitors")` returns `None` when the key is absent.',
+            '`park.get("visitors", 0)` treats a missing count like a recorded zero.',
+            '`"visitors" in park` checks presence even when the value is zero, an empty string or `None`.',
+          ],
+        },
+        {
           type: "tip",
           title: "Practical tip",
           text: "Use get() when a missing key has a meaningful fallback; use direct indexing when a missing key should be treated as an error.",
@@ -63,8 +80,7 @@ const lesson: Lesson = {
       ],
       heading: "Handle a missing key",
       body: [
-        "get() returns a default when a key is absent; without a supplied default, that value is None. Check whether a key is present when a missing value needs a different action.",
-        "Do not assume that a returned value is present merely because it is truthy: zero and empty strings can be valid values.",
+        "A missing key and a recorded zero can mean different things. Choose a lookup that preserves the difference you need.",
       ],
       code: {
         language: "python",
@@ -75,8 +91,7 @@ const lesson: Lesson = {
     {
       heading: "Choose a key with stable meaning",
       body: [
-        "Dictionary lookup uses a hash value to locate candidate keys and equality to distinguish them. A hashable key has a stable hash over its lifetime, and equal keys must have equal hashes. Strings and integers work. A tuple works when each member is hashable. A list cannot serve as a key.",
-        "A second assignment to an equal key replaces the prior value. Even True and 1 can identify the same entry. Use a consistent type and decide whether a title alone uniquely identifies an event. A pair of title and day can represent a more specific key.",
+        "Dictionary lookup uses a hash value to locate candidate keys and equality to distinguish them. A hashable key has a stable hash over its lifetime. Equal keys must have equal hashes.",
       ],
       code: {
         language: "python",
@@ -85,6 +100,16 @@ const lesson: Lesson = {
           'minutes = {("River", "Mon"): 15}\nminutes[("River", "Tue")] = 0\nprint(("River", "Tue") in minutes)\nprint(minutes.get(("River", "Wed")))\nprint(len({True: "first", 1: "second"}))',
         output: "True\nNone\n1",
       },
+      notes: [
+        {
+          type: "bullets",
+          items: [
+            "Strings and integers work as keys. Lists cannot serve as keys.",
+            'A tuple works when every member is hashable. Use `("River", "Mon")` when a title alone would mix events from different days.',
+            "Assigning to an equal key replaces the previous value. Even `True` and `1` identify the same entry. Use a consistent key type.",
+          ],
+        },
+      ],
     },
     {
       heading: "Visit keys and values",
@@ -101,8 +126,7 @@ const lesson: Lesson = {
     {
       heading: "Accumulate without losing duplicates",
       body: [
-        "Unpack each pair at the top of the loop. On a first visit get supplies zero without inserting it. The assignment stores the new sum. On a later visit the previous sum becomes the starting point. A zero-minute entry still creates a key.",
-        "Keys keep insertion order. Overwriting a value leaves its position unchanged. The objects returned by keys(), values() and items() are live views, so they can reflect later changes. Take list(totals) first if you need a fixed list of keys while deleting entries. pop(key, default) removes a key and gives back its previous value or the default.",
+        "Keys keep insertion order. Overwriting a value leaves its position unchanged. A dictionary’s keys(), values() and items() are live views, so the view created before this loop reflects every update.",
       ],
       code: {
         language: "python",
@@ -111,6 +135,17 @@ const lesson: Lesson = {
           'totals = {}\nkeys = totals.keys()\nfor title, minutes in [("B", 7), ("A", 0), ("B", 3)]:\n    totals[title] = totals.get(title, 0) + minutes\nprint(list(keys))\nprint(totals.pop("B"), totals)',
         output: "['B', 'A']\n10 {'A': 0}",
       },
+      notes: [
+        {
+          type: "steps",
+          items: [
+            'Unpack `("B", 7)`. The first `get` supplies zero without inserting anything. The assignment stores `7`.',
+            'Store `("A", 0)`. Even zero minutes creates a key.',
+            'Add `3` to the previous total for B. Its value becomes `10` and the key order stays `["B", "A"]`.',
+            '`pop("B")` removes B and returns its total. Supply a default for a missing key. To delete keys during a loop, iterate over a fixed snapshot such as `list(totals)`.',
+          ],
+        },
+      ],
     },
   ],
   recap: [

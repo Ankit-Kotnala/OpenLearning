@@ -17,7 +17,8 @@
         {
           "heading": "A name refers to a value",
           "paragraphs": [
-            "Imagine a program recording visits to a park. The statement visitors = 12 gives a name to an integer value. You can later print visitors, compare it with another count, or pass it into a function. Assignment is not an equation to solve: Python evaluates the expression on the right and makes the name on the left refer to its result. Reading a program this way helps you predict what each statement will do."
+            "Imagine a program recording visits to a park. The statement visitors = 12 gives a name to an integer value. You can later print visitors, compare it with another count, or pass it into a function.",
+            "Assignment is not an equation to solve: Python evaluates the expression on the right and makes the name on the left refer to its result. Reading a program this way helps you predict what each statement will do."
           ],
           "notes": [
             {
@@ -33,7 +34,8 @@
         {
           "heading": "Reassignment changes the reference",
           "paragraphs": [
-            "If the next statement is visitors = visitors + 3, Python first reads the current value through visitors, adds three, and then assigns the resulting value to visitors. The old integer has not turned into a different integer. This distinction becomes especially useful with collections: assigning one list name to another does not copy its contents. Two names can refer to the same list, so a change made through one name can be visible through the other."
+            "If the next statement is visitors = visitors + 3, Python first reads the current value through visitors, adds three, and then assigns the resulting value to visitors. The old integer has not turned into a different integer.",
+            "This distinction becomes especially useful with collections: assigning one list name to another does not copy its contents. Two names can refer to the same list, so a change made through one name can be visible through the other."
           ],
           "code": {
             "language": "python",
@@ -52,7 +54,8 @@
         {
           "heading": "Types describe available operations",
           "paragraphs": [
-            "The value 12 is an integer, while the value \"12\" is text. Their printed appearance may be similar, but addition means different things for them. Adding two integers performs arithmetic; adding two strings joins text. Python does not automatically decide that numeric-looking text should become a number for arithmetic. Use type() while exploring unfamiliar values, and make conversions explicit at the point where text enters your program. True and False are boolean values used in decisions."
+            "The value 12 is an integer, while the value \"12\" is text. Their printed appearance may be similar, but addition means different things for them. Adding two integers performs arithmetic; adding two strings joins text.",
+            "Python does not automatically decide that numeric-looking text should become a number for arithmetic. Use type() while exploring unfamiliar values, and make conversions explicit at the point where text enters your program. True and False are boolean values used in decisions."
           ],
           "notes": [
             {
@@ -68,13 +71,15 @@
         {
           "heading": "Convert where the meaning changes",
           "paragraphs": [
-            "A response read with input() is a string. If it represents a whole-number count, int() can convert valid numeric text into an integer. Conversion can fail, so a usable program needs a plan for invalid input rather than assuming every response is correct. Keep the original text when you need it for a helpful message. Do not use floating-point values for every numeric problem: an integer is a clearer representation for a count, and exact financial calculations may need a decimal representation."
+            "A response read with input() is a string. If it represents a whole-number count, int() can convert valid numeric text into an integer. Conversion can fail, so a usable program needs a plan for invalid input rather than assuming every response is correct.",
+            "Keep the original text when you need it for a helpful message. Do not use floating-point values for every numeric problem: an integer is a clearer representation for a count, and exact financial calculations may need a decimal representation."
           ]
         },
         {
           "heading": "Make the program explain itself",
           "paragraphs": [
-            "Choose names that describe the meaning of a value, such as visitor_count or park_name. A name like data1 gives the next reader little help. Avoid replacing built-in names such as str or list with your own variables. Then check your understanding with a small trace: write the value and type associated with each name after every assignment. Include zero, empty text, and a failed conversion in your experiments. These cases reveal assumptions that an ordinary positive number can hide."
+            "Choose names that describe the meaning of a value, such as visitor_count or park_name. A name like data1 gives the next reader little help. Avoid replacing built-in names such as str or list with your own variables.",
+            "Then check your understanding with a small trace: write the value and type associated with each name after every assignment. Include zero, empty text, and a failed conversion in your experiments. These cases reveal assumptions that an ordinary positive number can hide."
           ],
           "notes": [
             {
@@ -116,41 +121,72 @@
           {
             "heading": "Choose a representation by the question",
             "paragraphs": [
-              "A reading ID such as \"007\" should retain its leading zeros. Converting it to an integer would lose information. A count needs whole-number arithmetic. A ratio like 0.75 can use a float, which stores a binary approximation for many fractions. A yes or no uses bool. None can stand for an observation we have yet to collect.",
-              "The value has a type. A name can later point to a value of another type, but changing its meaning mid-calculation makes bugs harder to spot. The function repr shows a representation that distinguishes strings from numbers. An unassigned name raises NameError. Assigning None makes a name exist with a particular value."
+              "A value has a type. A name can refer to a different type later, but changing its meaning during a calculation makes bugs harder to spot. Use repr to see the difference between text and numbers."
             ],
             "code": {
               "language": "python",
               "label": "Keep identifiers intact",
               "source": "code = \"007\"\nminutes = 0\nrate = 1.5\nfinished = False\nrating = None\nprint(repr(code), int(code))\nprint(minutes * rate, finished, rating)",
               "output": "'007' 7\n0.0 False None"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "Keep an ID like `\"007\"` as a string. Converting it to `int` drops the leading zeros.",
+                  "Use `int` for whole counts, including zero.",
+                  "Use `float` for ratios like `0.75`. Many fractions have only an approximate binary representation.",
+                  "Use `bool` for a yes or no, such as whether a book is finished.",
+                  "Use `None` for an observation you have yet to collect. Assigning it creates a name. Reading an unassigned name raises `NameError`."
+                ]
+              }
+            ]
           },
           {
             "heading": "Follow arithmetic in the right order",
             "paragraphs": [
-              "Parentheses group a subexpression. Exponentiation uses **. Multiplication, division, floor division and remainder bind more tightly than addition and subtraction. Operators in that middle group evaluate left to right. Compare a fixed five-minute break added once with a break added after each session.",
-              "For integer operands / returns a float. Floor division // rounds the quotient toward negative infinity. The remainder % completes the identity a = (a // b) * b + a % b for a nonzero divisor. For −7 divided by 3 that gives −3 groups and 2 left over. By contrast int(-2.8) truncates toward zero. A zero divisor raises ZeroDivisionError."
+              "Parentheses group a subexpression. Exponentiation uses **. Multiplication, division, floor division and remainder bind more tightly than addition and subtraction. Operators in that middle group evaluate left to right. Compare a fixed five-minute break added once with a break added after each session."
             ],
             "code": {
               "language": "python",
               "label": "Group sessions into hours",
               "source": "print(5 + 10 * 3, (5 + 10) * 3)\nprint(2 ** 3, 7 / 2)\nminutes = 137\nprint(minutes // 60, minutes % 60)\nprint(-7 // 3, -7 % 3, int(-2.8))",
               "output": "35 45\n8 3.5\n2 17\n-3 2 -2"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`7 / 2` gives the float `3.5`. A zero divisor raises `ZeroDivisionError`.",
+                  "`-7 // 3` gives `-3`. Floor division rounds toward negative infinity, while `int(-2.8)` truncates toward zero.",
+                  "`-7 % 3` gives `2`. Check the result by rebuilding the original number as `(-3 * 3) + 2`.",
+                  "For integers with a nonzero divisor, the same check always works as `a == (a // b) * b + a % b`."
+                ]
+              }
+            ]
           },
           {
             "heading": "Change an object or change a name",
             "paragraphs": [
-              "Square brackets here create a list, an ordered group of values. append changes that list in place. After the append both names still point to the one list. Assigning a fresh list to later affects only that name. Trace this with two arrows on paper, moving an arrow only when you see an assignment.",
-              "With an integer, minutes += 5 computes a new number and rebinds the name. With a list, += can extend the existing object. Predict what an observer holding the old reference will see before replacing one operation with another."
+              "Square brackets here create a list, an ordered group of values. Draw the list once. Use arrows to show which names refer to it."
             ],
             "code": {
               "language": "python",
               "label": "Two views of a reading log",
               "source": "log = [20]\nlater = log\nlater.append(15)\nprint(log, later)\nlater = [0]\nprint(log, later)",
               "output": "[20, 15] [20, 15]\n[20, 15] [0]"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "After `later = log`, draw two arrows to the same list.",
+                  "After `later.append(15)`, add an item inside that list. Both names see `[20, 15]`.",
+                  "After `later = [0]`, draw a new list and move only the arrow for `later`. The original list still belongs to `log`.",
+                  "Predict the effect of `+=`. On a list it can extend the shared object. With an integer, `minutes += 5` computes a new number and rebinds the name."
+                ]
+              }
+            ]
           },
           "Convert where the meaning changes",
           "Make the program explain itself",
@@ -219,13 +255,15 @@
         {
           "heading": "Give a repeated operation a name",
           "paragraphs": [
-            "Suppose several parts of a program calculate the area of a rectangle. Repeating width multiplied by height everywhere makes it harder to change validation or understand what the expression represents. A function named rectangle_area gives that operation a clear entry point. Its parameters describe the information it needs, and its returned value describes what it produces. A useful function usually has one understandable responsibility. Start with a direct calculation before introducing abstractions for situations you have not encountered."
+            "Suppose several parts of a program calculate the area of a rectangle. Repeating width multiplied by height everywhere makes it harder to change validation or understand what the expression represents. A function named rectangle_area gives that operation a clear entry point.",
+            "Its parameters describe the information it needs, and its returned value describes what it produces. A useful function usually has one understandable responsibility. Start with a direct calculation before introducing abstractions for situations you have not encountered."
           ]
         },
         {
           "heading": "Parameters receive arguments",
           "paragraphs": [
-            "In a function definition, width and height are parameter names. In a call such as rectangle_area(4, 3), the values four and three are arguments supplied for those parameters. The function body has its own local names. Reassigning a local parameter does not reassign a caller's variable, although mutating a shared mutable object can affect what the caller sees. For beginner numeric functions, keep the inputs explicit and avoid reaching into unrelated global state to obtain necessary values."
+            "In a function definition, width and height are parameter names. In a call such as rectangle_area(4, 3), the values four and three are arguments supplied for those parameters. The function body has its own local names.",
+            "Reassigning a local parameter does not reassign a caller's variable, although mutating a shared mutable object can affect what the caller sees. For beginner numeric functions, keep the inputs explicit and avoid reaching into unrelated global state to obtain necessary values."
           ],
           "notes": [
             {
@@ -238,19 +276,22 @@
         {
           "heading": "Return a value to the caller",
           "paragraphs": [
-            "Returning and printing serve different purposes. print() communicates through an output stream, usually the terminal. return provides a value to the code that called the function and ends that function call. A caller can store the returned area, compare it, include it in another calculation, or display it later. If execution reaches the end of a function without an explicit return, its result is None. A function that only prints a number therefore cannot be used as if it returned that number."
+            "Returning and printing serve different purposes. print() communicates through an output stream, usually the terminal. return provides a value to the code that called the function and ends that function call.",
+            "A caller can store the returned area, compare it, include it in another calculation, or display it later. If execution reaches the end of a function without an explicit return, its result is None. A function that only prints a number therefore cannot be used as if it returned that number."
           ]
         },
         {
           "heading": "Choose a clear input contract",
           "paragraphs": [
-            "Decide which values your function accepts. For a rectangle, do zero-sized dimensions make sense? Should a negative dimension be rejected? You do not need elaborate validation for every tiny exercise, but the assumptions must be understandable. A default parameter can make an optional choice convenient, such as a greeting prefix. Mutable defaults require care because the same default object is reused across calls. Prefer a simple interface whose behavior can be described in a sentence."
+            "Decide which values your function accepts. For a rectangle, do zero-sized dimensions make sense? Should a negative dimension be rejected? You do not need elaborate validation for every tiny exercise, but the assumptions must be understandable.",
+            "A default parameter can make an optional choice convenient, such as a greeting prefix. Mutable defaults require care because the same default object is reused across calls. Prefer a simple interface whose behavior can be described in a sentence."
           ]
         },
         {
           "heading": "Test behavior independently",
           "paragraphs": [
-            "Try the function with a normal rectangle, a square, a zero dimension, and an invalid negative value if your contract rejects it. Predict each answer before running the code. Keeping calculation separate from input() and print() makes these checks easier because the function can be called with values directly. If a result is wrong, reduce the example until you can explain every step. Only then connect the function to a terminal prompt, file reader, or web interface."
+            "Try the function with a normal rectangle, a square, a zero dimension, and an invalid negative value if your contract rejects it. Predict each answer before running the code.",
+            "Keeping calculation separate from input() and print() makes these checks easier because the function can be called with values directly. If a result is wrong, reduce the example until you can explain every step. Only then connect the function to a terminal prompt, file reader, or web interface."
           ]
         },
         {
@@ -294,45 +335,74 @@
           {
             "heading": "Follow control into a call and back",
             "paragraphs": [
-              "Executing def creates a function and binds its name. The indented body waits for a call. The caller evaluates each argument, binds the values to local parameters and pauses while the body runs. A return ends this call and supplies a value where the call appeared.",
-              "Follow the second call first on paper. At width zero, the guard returns before the multiplication. A string at the start of a function is its docstring, available to help(). State the allowed inputs and any exceptional result there."
+              "Executing def creates a function and binds its name. The indented body waits for a call. The string at the start is the docstring. Use it to describe allowed inputs and exceptional results for readers of help()."
             ],
             "code": {
               "language": "python",
               "label": "Three return paths",
               "source": "def rectangle_area(width, height):\n    \"\"\"Return the area for nonnegative sides, or None for a negative side.\"\"\"\n    if width < 0 or height < 0:\n        return None\n    if width == 0 or height == 0:\n        return 0\n    return width * height\n\nprint(rectangle_area(4, 3) + 1)\nprint(rectangle_area(0, 5))\nprint(rectangle_area(-1, 5))",
               "output": "13\n0\nNone"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "The caller evaluates the arguments to `rectangle_area(4, 3)`. The function binds the values to local parameters `width` and `height`.",
+                  "The caller pauses while the body runs. Both guards fail, so `return width * height` supplies `12` where the call appeared.",
+                  "The caller resumes and adds one, giving `13`.",
+                  "Trace the remaining calls. A zero width returns `0` before multiplication. A negative width returns `None` even earlier."
+                ]
+              }
+            ]
           },
           "Parameters receive arguments",
           "Return a value to the caller",
           {
             "heading": "Find the name a function reads",
             "paragraphs": [
-              "For ordinary function code look for a local binding, then an enclosing function’s binding, then a module global and finally a built-in. Each call gets its own local names. Assignment to a name anywhere in the body normally makes that name local throughout the function. Reading it first can raise UnboundLocalError even if a global name exists.",
-              "In this call rows and log initially refer to the same list. append affects both views. The later assignment creates a new local binding. No assignment in the body changes which object the outer name log refers to. For a calculation that should leave input alone, build a fresh result."
+              "For ordinary function code look for a local binding, then an enclosing function’s binding, then a module global and finally a built-in. Each call gets its own local names.",
+              "Assignment to a name anywhere in the body normally makes that name local throughout the function. Reading it first can raise UnboundLocalError even if a global name exists."
             ],
             "code": {
               "language": "python",
               "label": "Side effects and implicit return",
               "source": "unit = \"minutes\"\n\ndef record(rows, value):\n    rows.append(value)\n    rows = []\n    print(unit, rows)\n\nlog = [10]\nanswer = record(log, 5)\nprint(log, answer)",
               "output": "minutes []\n[10, 5] None"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "On entry, `rows` and `log` refer to the same list. Calling `rows.append(value)` affects both views.",
+                  "The assignment `rows = []` changes only the local binding. The outer name `log` still refers to `[10, 5]`. For a calculation that leaves the input alone, build a fresh result from the start.",
+                  "`unit` comes from the module. The function prints it and reaches the end without an explicit return, so `answer` is `None`."
+                ]
+              }
+            ]
           },
           "Choose a clear input contract",
           "Test behavior independently",
           {
             "heading": "Compose two small operations",
             "paragraphs": [
-              "Let a function return a tuple when two answers belong together. A caller can unpack them or pass the pair onward. The default separator here is used only when the caller omits it. Keyword arguments let a reader see which choice is being changed.",
-              "Check the parentheses in the final call. split_time finishes before label receives its pair. Nothing in split_time needs to know whether its caller plans to print the result or store it."
+              "Let a function return a tuple when two answers belong together. A caller can unpack them or pass the pair onward. The default separator here is used only when the caller omits it. Keyword arguments let a reader see which choice is being changed."
             ],
             "code": {
               "language": "python",
               "label": "Wrap a calculation in a formatter",
               "source": "def split_time(minutes):\n    return minutes // 60, minutes % 60\n\ndef label(pair, separator=\":\"):\n    hours, minutes = pair\n    return f\"{hours}{separator}{minutes:02d}\"\n\nprint(label(split_time(65)))\nprint(label(split_time(0), separator=\"h \"))",
               "output": "1:05\n0h 00"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "`split_time(65)` runs first and returns the pair `(1, 5)`. It can supply that same pair to a caller that stores the result.",
+                  "`label` unpacks the pair. The default separator and two-digit minute field produce `\"1:05\"`.",
+                  "`print` displays the finished string. In the next call, watch what changes when the caller supplies `separator=\"h \"`."
+                ]
+              }
+            ]
           },
           "A reusable calculation"
         ],
@@ -3059,7 +3129,8 @@
         {
           "heading": "Use the interactive prompt carefully",
           "paragraphs": [
-            "The interactive interpreter is useful for trying a small expression without creating a file. Start it with python3 or py; the >>> prompt shows that Python is waiting for Python code. Type 2 + 2 and inspect the result. Calling exit() returns you to the operating-system terminal. Shell commands such as python3 hello.py belong at the shell prompt, not after >>>. Mixing these two prompts is a common source of confusing syntax errors."
+            "The interactive interpreter is useful for trying a small expression without creating a file. Start it with python3 or py; the >>> prompt shows that Python is waiting for Python code. Type 2 + 2 and inspect the result.",
+            "Calling exit() returns you to the operating-system terminal. Shell commands such as python3 hello.py belong at the shell prompt, not after >>>. Mixing these two prompts is a common source of confusing syntax errors."
           ]
         }
       ],
@@ -3091,49 +3162,88 @@
           {
             "heading": "Make Python do one thing",
             "paragraphs": [
-              "Scroll to Practice, type the line below and choose Run code. Compare the output character by character. You can also save the line in a plain text file called hello.py. The next lesson walks through running that file on your own computer.",
-              "Read the line from the inside out. The quotes mark the boundaries of a piece of text, called a string. The parentheses ask Python to call a function named print with that string as its argument. The function writes the characters and then starts a new line. The quotes belong to the program and disappear from the output."
+              "Scroll to Practice, type the line below and choose Run code. Compare the output character by character. You can also save the line in a plain text file called hello.py for the next lesson.",
+              "To see how the line works, read it from the inside out."
             ],
             "code": {
               "language": "python",
               "label": "Your first line",
               "source": "print(\"Hello, learner!\")",
               "output": "Hello, learner!"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "The quotes mark the boundaries of a piece of text called a string.",
+                  "The parentheses call a function named `print`. The string inside them is its argument.",
+                  "`print` writes the characters and starts a new line. The quotes belong to the program, so they disappear from the output."
+                ]
+              }
+            ]
           },
           {
             "heading": "Separate a calculation from its display",
             "paragraphs": [
-              "An expression is a piece of code that produces a value. In the first call Python adds two numbers before print sees the result. In the second call the plus sign sits inside the quotes, so it is just another character. A standalone expression in a script can run without showing you anything.",
-              "Python normally works down a file one statement at a time. A statement is an instruction such as a call on its own line. A # outside quotes begins a comment that ends at the newline. Delete the third line, run again and explain why the visible result stays the same."
+              "An expression is a piece of code that produces a value. Python normally works down a file one statement at a time. A statement is an instruction, such as a function call on its own line."
             ],
             "code": {
               "language": "python",
               "label": "Values and literal text",
               "source": "print(20 + 15)\nprint(\"20 + 15\")\n20 + 15  # The script has no instruction to display this result.\nprint(\"Minutes read:\", 20 + 15)",
               "output": "35\n20 + 15\nMinutes read: 35"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`print(20 + 15)` adds the numbers first. The function receives `35`.",
+                  "`print(\"20 + 15\")` displays the text exactly as written. Inside quotes, the plus sign is an ordinary character.",
+                  "`20 + 15` alone calculates a value silently in a script. Everything after the unquoted `#` on that line is a comment. Delete the line and check that the output stays the same.",
+                  "The final call displays a label and the result of the calculation together."
+                ]
+              }
+            ]
           },
           "Three pieces working together",
           "Use the interactive prompt carefully",
           {
             "heading": "Control spaces and newlines",
             "paragraphs": [
-              "A comma separates arguments. By default print inserts one space between them and ends with a newline. sep and end are named options. Try changing the separator to an empty string. Then remove end from the second line and count the extra lines.",
-              "This small report is a preview of the final tool. It will eventually read sessions from a file, reject bad records and calculate separate totals for each title. For now the inputs are numbers you can check by hand."
+              "This report previews the final tool. Eventually it will read sessions from a file, reject bad records and calculate separate totals for each title. For now you can check the numbers by hand.",
+              "A comma separates arguments. Two named options control how the result looks."
             ],
             "code": {
               "language": "python",
               "label": "A tiny report",
               "source": "print(\"Day\", \"Minutes\", sep=\" | \")\nprint(\"Monday\", end=\" | \")\nprint(20 + 15)",
               "output": "Day | Minutes\nMonday | 35"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`sep` goes between arguments. The default is one space. Try `sep=\"\"` to put the words next to each other.",
+                  "`end` follows the last argument. The default is a newline. Remove `end=\" | \"` from the second call and count the extra lines."
+                ]
+              }
+            ]
           },
           {
             "heading": "Find the first point of failure",
             "paragraphs": [
-              "Make a spare copy of the three lines. Remove the closing quote on Monday and run the whole file. Python must parse the file before executing it, so a SyntaxError prevents even the header from printing. Put the quote back. This time change the second print to Print. The header can appear before a NameError interrupts execution. Names are case sensitive.",
-              "Read the last error line for the category. Look just above it for your file, line number and the expression Python was trying to execute. The indicated spot can be where Python noticed the problem, so check the previous line for a missing quote or parenthesis too. Restore the program and verify that both rows return."
+              "A file can fail before the first line runs or partway through a calculation. Make a spare copy of the three lines above and try both cases."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Remove the closing quote after `Monday`. Python parses the file before running it, so a `SyntaxError` prevents even the header from printing.",
+                  "Restore the quote. Change the second `print` to `Print`. Names are case sensitive, so the header can appear before a `NameError` interrupts the program.",
+                  "Read the last error line for the category. Look just above it for your file, line number and the expression Python was trying to execute.",
+                  "Check the previous line for a missing quote or parenthesis. Python can point to where it noticed the problem. Restore the program and verify that both rows return."
+                ]
+              }
             ]
           }
         ],
@@ -3227,8 +3337,10 @@
         {
           "heading": "Clean and validate text",
           "paragraphs": [
-            "Whitespace at the beginning or end can make otherwise identical responses behave differently. Call strip() to create a value without that surrounding whitespace; use lower() or casefold() for deliberate case-insensitive comparisons. Do not change capitalization when it matters, such as in a person’s name or a case-sensitive token. Blank input becomes an empty string after stripping, so check for it explicitly before using it.",
-            "Text that looks numeric still needs a format and range decision. int(\"08\") is a valid decimal integer; int(\"3.5\") is not, and commas or units such as \"12 pages\" need parsing rules you define. If decimal values are expected, choose float or Decimal deliberately and decide how rounding should work. Conversion only proves that text can map to a type; it does not prove the value is allowed. Keep conversion close to validation so each failure has a clear response."
+            "Whitespace at the beginning or end can make otherwise identical responses behave differently. Call strip() to create a value without that surrounding whitespace; use lower() or casefold() for deliberate case-insensitive comparisons.",
+            "Do not change capitalization when it matters, such as in a person’s name or a case-sensitive token. Blank input becomes an empty string after stripping, so check for it explicitly before using it.",
+            "Text that looks numeric still needs a format and range decision. int(\"08\") is a valid decimal integer; int(\"3.5\") is not, and commas or units such as \"12 pages\" need parsing rules you define.",
+            "If decimal values are expected, choose float or Decimal deliberately and decide how rounding should work. Conversion only proves that text can map to a type; it does not prove the value is allowed. Keep conversion close to validation so each failure has a clear response."
           ]
         }
       ],
@@ -3260,56 +3372,94 @@
           {
             "heading": "Locate a character or a span",
             "paragraphs": [
-              "A position starts at zero. An index of −1 counts back from the end. A slice includes its start and stops before its end, so text[:3] and text[3:] fit together without overlap. Omit either boundary to go to that end. A third value is the step, with −1 visiting positions backwards.",
-              "Requesting a missing character raises IndexError. A slice clips to the available text, even on an empty string. That makes a slice useful for previews, but a short preview cannot prove the input had the full required length."
+              "A position starts at zero. A slice includes its start and stops before its end, so text[:3] and text[3:] fit together without overlap."
             ],
             "code": {
               "language": "python",
               "label": "Read a label",
               "source": "text = \"Read-42\"\nprint(len(text), text[0], text[-1])\nprint(text[:4], text[5:], text[::-1])\nprint(repr(text[20:]))",
               "output": "7 R 2\nRead 42 24-daeR\n''"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`text[0]` selects the first character. `text[-1]` selects the last. A missing index raises `IndexError`.",
+                  "`text[:4]` starts at the beginning. `text[5:]` goes to the end. In this example they leave out the hyphen at position 4.",
+                  "`text[::-1]` uses a step of −1 to visit positions backwards.",
+                  "`text[20:]` gives an empty string here. A slice clips to the available text, so a preview alone cannot prove the input was long enough."
+                ]
+              }
+            ]
           },
           {
             "heading": "Clean a copy and split fields",
             "paragraphs": [
-              "Use single or double quotes, choosing the one that leaves an embedded quote easy to read. A backslash can introduce an escape such as \\n for a newline or \\t for a tab. repr makes those otherwise invisible characters visible.",
-              "split() without an argument folds runs of whitespace and drops empty ends. split with an explicit separator keeps empty fields. join places its separator between strings. partition always gives three pieces. An empty separator piece signals that the delimiter was absent. Keep the original when spacing has meaning."
+              "Use single or double quotes to keep embedded quotes readable. A backslash can introduce an escape such as \\n for a newline or \\t for a tab. Use repr to see invisible characters. Keep the original text when spacing matters."
             ],
             "code": {
               "language": "python",
               "label": "Make whitespace visible",
               "source": "raw = \"  Data\\t  Tools\\n\"\nprint(repr(raw))\nprint(\" \".join(raw.split()))\nprint(\"A,,B\".split(\",\"))\nprint(\"Title=Python\".partition(\"=\"))",
               "output": "'  Data\\t  Tools\\n'\nData Tools\n['A', '', 'B']\n('Title', '=', 'Python')"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`raw.split()` folds runs of whitespace and drops empty ends.",
+                  "`\" \".join(parts)` places one space between adjacent strings.",
+                  "`\"A,,B\".split(\",\")` keeps the empty middle field because the separator is explicit.",
+                  "`text.partition(\"=\")` always returns three pieces. An empty middle piece means there was no delimiter."
+                ]
+              }
+            ]
           },
           {
             "heading": "Read a line and convert it",
             "paragraphs": [
-              "Supply 5 on the first line of Program input or type 5 when prompted in a terminal. input displays its prompt and returns the line without the final newline. The output shown here excludes the keystrokes your terminal may echo. An empty line supplies empty text. With no line available input can raise EOFError.",
-              "In this first error handler the indented line after try attempts conversion. A ValueError transfers control to except. The else block runs after successful conversion. Test hello and -1 separately. The latter gets through because int accepts a sign. Decisions in the next lesson will let us enforce a range."
+              "Supply 5 on the first line of Program input or type 5 when prompted in a terminal. input displays its prompt and returns the line without the final newline. The output shown here excludes the keystrokes your terminal may echo. An empty line supplies empty text. With no line available input can raise EOFError."
             ],
             "code": {
               "language": "python",
               "label": "Run with input 5",
               "source": "raw = input(\"Pages read: \").strip()\ntry:\n    pages = int(raw)\nexcept ValueError:\n    print(\"Enter a whole number.\")\nelse:\n    print(f\"You read {pages} pages.\")",
               "output": "Pages read: You read 5 pages."
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "The indented line under `try` attempts to convert the text. Enter `5` and the `else` block displays the successful result.",
+                  "Try `hello`. The conversion raises `ValueError`, so control passes to `except` and the program asks for a whole number.",
+                  "Try `-1`. The conversion succeeds because `int` accepts a sign. In the next lesson you’ll use a decision to enforce a range."
+                ]
+              }
+            ]
           },
           "Separate valid syntax from valid meaning",
           "Format without losing information",
           {
             "heading": "Format for a reader",
             "paragraphs": [
-              "Inside an f-string a colon introduces a format specification. The number before the decimal point can set a minimum width. The .2f specification displays two digits after the decimal point and .0% scales a ratio by 100 for display. The original number remains available for further calculations.",
-              "Try the same line with a title longer than eight characters. Width supplies padding and leaves a long value intact. To constrain the preview, take a slice before formatting."
+              "Inside an f-string, a colon introduces a format specification. Formatting changes how a number appears while keeping the original value available for calculations."
             ],
             "code": {
               "language": "python",
               "label": "Align a progress report",
               "source": "name = \"River\"\nfraction = 2 / 3\nprint(f\"{name:<8}| {fraction:.2f} | {fraction:.0%}\")\nprint(fraction > 0.66)",
               "output": "River   | 0.67 | 67%\nTrue"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`<8` left-aligns the title in a field at least eight characters wide. Try a longer title. Width adds padding and leaves long titles intact. Slice first to limit the length.",
+                  "`.2f` displays two digits after the decimal point. Two thirds appears as `0.67`.",
+                  "`.0%` scales the ratio by 100 and shows a whole percentage, here `67%`."
+                ]
+              }
+            ]
           },
           "Clean and validate text"
         ],
@@ -3400,13 +3550,15 @@
         {
           "heading": "Make boundary behavior visible",
           "paragraphs": [
-            "An if/elif chain is ordered, so a broad condition placed first can hide a narrower case. If score >= 50 comes before score >= 80, a high score enters the pass branch and never reaches distinction. Order cases from most specific to more general, or use mutually exclusive ranges with clear thresholds. Write down expected behavior at the boundaries (49, 50, 79, 80) before coding; these small test values reveal off-by-one errors."
+            "An if/elif chain is ordered, so a broad condition placed first can hide a narrower case. If score >= 50 comes before score >= 80, a high score enters the pass branch and never reaches distinction.",
+            "Order cases from most specific to more general, or use mutually exclusive ranges with clear thresholds. Write down expected behavior at the boundaries (49, 50, 79, 80) before coding; these small test values reveal off-by-one errors."
           ]
         },
         {
           "heading": "Guard operations and inputs",
           "paragraphs": [
-            "Use and short-circuiting when later checks depend on earlier values. For example, if text and text.isdecimal(): checks that a string is not empty before examining its characters. A guard such as if divisor != 0: belongs before division. These checks are part of the program’s behavior, not temporary patches. Avoid deeply nested conditions; early returns or a named boolean variable can make a rule easier to review."
+            "Use and short-circuiting when later checks depend on earlier values. For example, if text and text.isdecimal(): checks that a string is not empty before examining its characters. A guard such as if divisor != 0: belongs before division.",
+            "These checks are part of the program’s behavior, not temporary patches. Avoid deeply nested conditions; early returns or a named boolean variable can make a rule easier to review."
           ]
         }
       ],
@@ -3437,15 +3589,25 @@
           {
             "heading": "Read a condition and its block",
             "paragraphs": [
-              "A comparison produces a Boolean for these numbers. One equals sign assigns a value, while two compare values. < excludes equality and <= includes it. Use > and >= for the opposite direction. A colon starts an indented suite of statements. Use four spaces consistently. Returning to the earlier indentation ends the block.",
-              "Both independent conditions below run for 80. The last line runs even for a failing score. Replace the second if with elif and predict which message disappears. The earlier pass condition already includes 80."
+              "A comparison produces a Boolean for these numbers. One equals sign assigns a value, while two compare values. < excludes equality and <= includes it. Use > and >= for the opposite direction. A colon starts an indented suite of statements. Use four spaces consistently. Returning to the earlier indentation ends the block."
             ],
             "code": {
               "language": "python",
               "label": "Independent decisions",
               "source": "score = 80\nif score >= 50:\n    print(\"pass\")\nif score >= 80:\n    print(\"distinction\")\nprint(\"recorded\")",
               "output": "pass\ndistinction\nrecorded"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "At `80`, the first condition succeeds and prints `pass`.",
+                  "The second `if` runs independently. Its condition also succeeds, so you see `distinction`.",
+                  "The final line prints `recorded` even for a failing score. Look at its indentation.",
+                  "Change the second `if` to `elif`. Predict which message disappears now that the first match ends the decision."
+                ]
+              }
+            ]
           },
           "Choose one branch",
           "Trace the boundaries",
@@ -3454,28 +3616,48 @@
           {
             "heading": "Understand the value that comes back",
             "paragraphs": [
-              "An empty string, zero, None and empty collections count as false in a condition. The nonempty string \"False\" counts as true. The not operator always produces a Boolean. The operators and and or return an operand. The first stops at a false value and the second stops at a true value. If neither stops early the last operand wins.",
-              "A user may have recorded zero pages. Using or to supply a default silently labels that session missing. A conditional expression chooses exactly one expression to evaluate. Use an explicit None check when zero is meaningful."
+              "An empty string, zero, None and empty collections count as false in a condition. Even the string \"False\" counts as true because it contains characters."
             ],
             "code": {
               "language": "python",
               "label": "Zero is an observation",
               "source": "pages = 0\nprint(pages or \"missing\")\nprint(\"missing\" if pages is None else pages)\nprint(bool(\"False\"), not \"\")\nprint(0 <= pages <= 100)",
               "output": "missing\n0\nTrue True\nTrue"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`not` always produces a Boolean. For example, `not \"\"` gives `True`.",
+                  "`and` returns the first false operand or the last operand if every test succeeds.",
+                  "`or` returns the first true operand or the last operand if every test fails. That makes `0 or \"missing\"` lose a valid page count.",
+                  "`\"missing\" if pages is None else pages` evaluates only the selected branch. It keeps a recorded zero."
+                ]
+              }
+            ]
           },
           {
             "heading": "Make a safe comparison",
             "paragraphs": [
-              "Membership with in tests for a substring in text or an equal item in a list. The condition mode == \"read\" or \"edit\" succeeds even for \"delete\" because the second operand is nonempty text. Compare each time or use membership. Python groups comparisons before not, then and, then or. Parentheses can clarify the intended grouping.",
-              "A guard belongs before the operation it protects. With zero sessions the first comparison below fails, so Python never evaluates the division. Reverse the operands and the same values cause ZeroDivisionError."
+              "Use in for a substring in text or an equal item in a list. The expression mode == \"read\" or \"edit\" succeeds even for \"delete\" because \"edit\" is nonempty. Compare each value explicitly or use membership.",
+              "Python groups comparisons before not, then and, then or. Use parentheses to clarify the grouping. Trace the guard in the example below."
             ],
             "code": {
               "language": "python",
               "label": "Check before dividing",
               "source": "mode = \"delete\"\nprint(mode in [\"read\", \"edit\"])\nsessions = 0\nminutes = 20\nif sessions > 0 and minutes / sessions >= 10:\n    print(\"goal met\")\nelse:\n    print(\"goal not established\")",
               "output": "False\ngoal not established"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Test `sessions > 0` first. With zero sessions it fails.",
+                  "Because `and` can stop here, Python skips the division and takes the `else` branch.",
+                  "Reverse the two checks. Now the division runs first and raises `ZeroDivisionError`. Restore the guard before changing the inputs."
+                ]
+              }
+            ]
           },
           "Make boundary behavior visible",
           "Guard operations and inputs"
@@ -3525,7 +3707,8 @@
         {
           "heading": "Iterate over values",
           "paragraphs": [
-            "A for loop asks an iterable for one item at a time and assigns that item to the loop target. The indented suite runs once for each item. With an empty iterable the suite never runs, so initialize any result that must exist after the loop before entering it. The iterable can be a list, string, range, file, or another object that follows the iteration protocol. A loop variable remains bound after a nonempty loop, but depending on that detail makes empty inputs awkward."
+            "A for loop asks an iterable for one item at a time and assigns that item to the loop target. The indented suite runs once for each item. With an empty iterable the suite never runs, so initialize any result that must exist after the loop before entering it.",
+            "The iterable can be a list, string, range, file, or another object that follows the iteration protocol. A loop variable remains bound after a nonempty loop, but depending on that detail makes empty inputs awkward."
           ]
         },
         {
@@ -3548,13 +3731,15 @@
         {
           "heading": "Choose a stopping condition",
           "paragraphs": [
-            "A while loop repeats while its condition remains true. Unlike for over a finite sequence, the body must make progress toward termination. For example, repeatedly asking for a valid number should either accept a value or allow the user to exit. An accidental unchanged condition can run forever. break exits the nearest loop immediately; continue skips to its next iteration. Use them when they clarify control flow, and remember that code after continue is skipped for that iteration."
+            "A while loop repeats while its condition remains true. Unlike for over a finite sequence, the body must make progress toward termination. For example, repeatedly asking for a valid number should either accept a value or allow the user to exit.",
+            "An accidental unchanged condition can run forever. break exits the nearest loop immediately; continue skips to its next iteration. Use them when they clarify control flow, and remember that code after continue is skipped for that iteration."
           ]
         },
         {
           "heading": "Boundaries and alternatives",
           "paragraphs": [
-            "range(3) produces 0, 1, and 2: its stop is excluded. range(1, 4) produces 1, 2, and 3. When both an index and value are useful, enumerate provides them together. For a simple sum, the built-in sum communicates the intention directly, but writing the loop first is useful for understanding accumulation. Check the empty input, a single item, and values that cross zero; these cases reveal assumptions that a typical example may hide."
+            "range(3) produces 0, 1, and 2: its stop is excluded. range(1, 4) produces 1, 2, and 3. When both an index and value are useful, enumerate provides them together.",
+            "For a simple sum, the built-in sum communicates the intention directly, but writing the loop first is useful for understanding accumulation. Check the empty input, a single item, and values that cross zero; these cases reveal assumptions that a typical example may hide."
           ]
         }
       ],
@@ -3586,43 +3771,70 @@
           {
             "heading": "Track what must be true after each pass",
             "paragraphs": [
-              "At the start of each pass total should describe exactly the items already processed. That sentence is a loop invariant. It holds before the first pass because zero items contribute zero minutes. Adding just the current item preserves the claim. Once the loop finishes, every item has contributed once.",
-              "The optional start in enumerate changes the counter shown to a human. It leaves the underlying list indexes unchanged. Try [] and [0]. Only the second input prints a numbered row, though both final totals are zero."
+              "At the start of each pass, total should describe exactly the items already processed. This rule is a loop invariant. Follow the running sum to see why it stays true."
             ],
             "code": {
               "language": "python",
               "label": "Row, contribution and total",
               "source": "total = 0\nfor row, minutes in enumerate([3, 4, 5], start=1):\n    total += minutes\n    print(row, minutes, total)\nprint(\"total\", total)",
               "output": "1 3 3\n2 4 7\n3 5 12\ntotal 12"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Before the first pass, zero items contribute zero minutes.",
+                  "Add just the current item each time. The totals go from `0` to `3`, then `7`, then `12`. Each item has now contributed once.",
+                  "Check the row numbers. `enumerate(..., start=1)` changes the displayed counter and leaves the list indexes alone.",
+                  "Try `[]` and `[0]`. Both totals are zero, but only the second input produces a numbered row."
+                ]
+              }
+            ]
           },
           "Boundaries and alternatives",
           "Choose a stopping condition",
           {
             "heading": "Walk backwards or stop at a match",
             "paragraphs": [
-              "range(start, stop, step) can count down with a negative step. Its stop is still excluded. With the wrong step direction the range is empty. A zero step raises ValueError.",
-              "Here continue leaves an invalid entry out of the search. break ends the nearest loop at the first qualifying session. The else aligned with for runs on normal exhaustion, including an empty input. Change 30 to 19 to reach that branch. A later value could still qualify after an earlier failure."
+              "range(start, stop, step) can count down with a negative step. Its stop is still excluded. With the wrong step direction the range is empty. A zero step raises ValueError."
             ],
             "code": {
               "language": "python",
               "label": "Search without a separate flag",
               "source": "for remaining in range(3, 0, -1):\n    print(remaining)\nfor minutes in [-1, 10, 30, 15]:\n    if minutes < 0:\n        continue\n    if minutes >= 20:\n        print(\"first\", minutes)\n        break\nelse:\n    print(\"no match\")",
               "output": "3\n2\n1\nfirst 30"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`continue` skips the invalid entry `-1`. A later session can still qualify.",
+                  "`break` ends the nearest loop at the first match, here `30`. The search never reaches `15`.",
+                  "`else` lines up with `for` and runs when the loop finishes without a break. Change `30` to `19` or try an empty list to reach that branch."
+                ]
+              }
+            ]
           },
           {
             "heading": "Make a while loop finish",
             "paragraphs": [
-              "Use while when the stopping rule depends on changing state. The remaining work begins at 23 and drops by at most ten each time. min chooses the smaller argument, so the last pass takes only three minutes. With zero work there are no passes.",
-              "Replacing 10 with a configurable limit introduces a new failure mode. If the limit is zero or negative, remaining never decreases toward zero. Check that condition before entering. An early continue above the subtraction would have the same danger."
+              "Use while when the stopping rule depends on changing state. The remaining work begins at 23 and drops by at most ten each time. min chooses the smaller argument, so the last pass takes only three minutes. With zero work there are no passes."
             ],
             "code": {
               "language": "python",
               "label": "Split work into bounded blocks",
               "source": "remaining = 23\nwhile remaining > 0:\n    block = min(10, remaining)\n    remaining -= block\n    print(block, remaining)",
               "output": "10 13\n10 3\n3 0"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "A configurable limit must be positive. A zero or negative limit keeps `remaining` from moving toward zero. Check it before entering the loop.",
+                  "An early `continue` above the subtraction would skip the update. Check that every path through the body makes progress or exits."
+                ]
+              }
+            ]
           },
           {
             "heading": "Test a repeated input rule",
@@ -3640,15 +3852,25 @@
           {
             "heading": "Nest loops for a week of sessions",
             "paragraphs": [
-              "For each day the inner loop starts again with that day’s list. Reset the daily total inside the outer loop and the weekly total before it. Moving either initialization one indentation level changes which observations it remembers.",
-              "Appending to a fresh result avoids changing the size of the list being visited. Removing an item from the input would shift later items left and the next iteration could skip one."
+              "Use indentation to decide how long a total should live. Moving an initialization by one level changes which observations it remembers."
             ],
             "code": {
               "language": "python",
               "label": "One accumulator per scope of work",
               "source": "weekly = 0\ntotals = []\nfor day in [[10, 5], [], [20]]:\n    daily = 0\n    for minutes in day:\n        daily += minutes\n    totals.append(daily)\n    weekly += daily\nprint(totals, weekly)",
               "output": "[15, 0, 20] 35"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Set `weekly` to zero once, before the outer loop.",
+                  "Reset `daily` at the start of each day. Run the inner loop for that day’s sessions only.",
+                  "Append the daily sum to a fresh list and add it to `weekly`. Even the empty day contributes a row, giving `[15, 0, 20]` and `35` overall.",
+                  "Keep the input intact. Removing an item while visiting the list shifts later items left and can cause the loop to skip one."
+                ]
+              }
+            ]
           }
         ],
         "exercise": {
@@ -3686,7 +3908,8 @@
         {
           "heading": "Choose a structure",
           "paragraphs": [
-            "A list stores an ordered sequence and can be changed in place. Use it for a reading log whose entries can be appended or removed. A tuple also stores an ordered sequence, but its elements cannot be reassigned through that tuple. A dictionary associates unique keys with values, making a meaningful identifier useful for lookup. A tuple can still contain a mutable object, so an immutable outer container does not guarantee that everything inside it is immutable."
+            "A list stores an ordered sequence and can be changed in place. Use it for a reading log whose entries can be appended or removed. A tuple also stores an ordered sequence, but its elements cannot be reassigned through that tuple.",
+            "A dictionary associates unique keys with values, making a meaningful identifier useful for lookup. A tuple can still contain a mutable object, so an immutable outer container does not guarantee that everything inside it is immutable."
           ],
           "notes": [
             {
@@ -3699,7 +3922,8 @@
         {
           "heading": "Read and change values",
           "paragraphs": [
-            "Indexes start at zero and negative indexes count from the end. A slice produces a new list containing selected references; it is a shallow copy, so nested mutable elements are still shared. Assignment of one list to another name does not copy the list at all. In the example both names refer to the same object, so the first print shows [2, 4, 6]. Copying the outer list before appending produces [2, 4, 6, 8] without adding 8 to the original."
+            "Indexes start at zero and negative indexes count from the end. A slice produces a new list containing selected references; it is a shallow copy, so nested mutable elements are still shared.",
+            "Assignment of one list to another name does not copy the list at all. In the example both names refer to the same object, so the first print shows [2, 4, 6]. Copying the outer list before appending produces [2, 4, 6, 8] without adding 8 to the original."
           ],
           "code": {
             "language": "python",
@@ -3711,13 +3935,15 @@
         {
           "heading": "Use meaningful keys",
           "paragraphs": [
-            "A dictionary lookup with square brackets raises KeyError if the key is absent. Use get when an absent key has a meaningful default, or test membership with in when you must distinguish a missing key from a stored None. Updating an existing key replaces its value; inserting a new key adds an entry. Iterating directly over a dictionary yields keys. Use items() when both key and value are needed, and avoid changing the dictionary size during that iteration."
+            "A dictionary lookup with square brackets raises KeyError if the key is absent. Use get when an absent key has a meaningful default, or test membership with in when you must distinguish a missing key from a stored None.",
+            "Updating an existing key replaces its value; inserting a new key adds an entry. Iterating directly over a dictionary yields keys. Use items() when both key and value are needed, and avoid changing the dictionary size during that iteration."
           ]
         },
         {
           "heading": "Model a small record",
           "paragraphs": [
-            "For a small application, a list of dictionaries can represent records such as {'title': 'Python', 'pages': 12}. Validate the fields before relying on them: a missing title and a page count of zero are different situations. If a program needs fast lookup by unique title, a dictionary keyed by title may be clearer. Think about duplicate keys: the later assignment replaces the earlier value, which may be wrong if the data must preserve every session."
+            "For a small application, a list of dictionaries can represent records such as {'title': 'Python', 'pages': 12}. Validate the fields before relying on them: a missing title and a page count of zero are different situations.",
+            "If a program needs fast lookup by unique title, a dictionary keyed by title may be clearer. Think about duplicate keys: the later assignment replaces the earlier value, which may be wrong if the data must preserve every session."
           ]
         }
       ],
@@ -3751,44 +3977,72 @@
           {
             "heading": "Preserve the events before choosing a summary",
             "paragraphs": [
-              "Start with two visits to the same book. A dictionary keyed by title can store one current value per title. If you assign each new duration directly, the later one replaces the earlier. Keep the visits as separate rows when you may need the order or the number of sessions later.",
-              "A tuple makes a compact row when both positions have a clear meaning. A dictionary makes field names visible and is convenient for records that will come from JSON. Both can sit in a list. Choose one shape at the boundary so the core can rely on it."
+              "Two visits to River appear in the example. Decide what you’ll need to answer later before changing the shape of the data."
             ],
             "code": {
               "language": "python",
               "label": "Three events but two keys",
               "source": "events = [(\"River\", 10), (\"Hill\", 0), (\"River\", 15)]\nlatest = dict(events)\nprint(latest)\nrows = []\nfor name, duration in events:\n    rows.append({\"title\": name, \"minutes\": duration})\nprint(len(rows), rows[-1])",
               "output": "{'River': 15, 'Hill': 0}\n3 {'title': 'River', 'minutes': 15}"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "A dictionary keyed by title keeps one current value. `dict(events)` replaces River’s first duration with `15`, losing the earlier visit.",
+                  "A list of tuples keeps the order and count of sessions. Use it when the two positions have a clear meaning.",
+                  "A list of dictionaries preserves those visits and names each field. This is convenient for JSON records. Choose one shape at the boundary so the rest of the code can rely on it."
+                ]
+              }
+            ]
           },
           "Read and change values",
           {
             "heading": "Draw the boundary of a snapshot",
             "paragraphs": [
-              "After list.copy() both lists still point to the same record. A dictionary copy for each record protects the scalar minutes field. If each record contained a list of tags, that list would still be shared. Copy just the parts whose future changes need isolation, or use copy.deepcopy for an appropriate nested value structure.",
-              "Try mutating the record through shallow[0]. Predict both prints before running. For large inputs a new summary can be cheaper and clearer than maintaining a full historical copy."
+              "A useful snapshot isolates the parts that might change. For a large input, storing a summary may cost less than keeping the entire history."
             ],
             "code": {
               "language": "python",
               "label": "Copy at the level that changes",
               "source": "rows = [{\"minutes\": 10}]\nshallow = rows.copy()\nsnapshot = []\nfor row in rows:\n    snapshot.append(row.copy())\nrows[0][\"minutes\"] = 25\nprint(shallow)\nprint(snapshot)",
               "output": "[{'minutes': 25}]\n[{'minutes': 10}]"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "`rows.copy()` creates a new list. Its first item still points to the original dictionary.",
+                  "`row.copy()` creates a separate dictionary for the snapshot. Changing the original minutes to `25` leaves the snapshot at `10`.",
+                  "Try editing `shallow[0]`. Predict both prints. If the dictionary held a list of tags, even its copy would share that list. Copy the nested values you need to isolate, or consider `copy.deepcopy` for a suitable structure."
+                ]
+              }
+            ]
           },
           "Use meaningful keys",
           "Model a small record",
           {
             "heading": "Construct an index of sessions",
             "paragraphs": [
-              "An index groups events under a lookup key. Create an empty bucket on the first appearance of a title. Later visits append to the existing bucket. Trace the lengths after every iteration. The sum of all bucket lengths equals the number of accepted visits.",
-              "A common bug creates one empty list before the loop and assigns it to every new key. Test two titles together and change a single bucket to detect that alias. A dictionary lookup is typically constant time, so this grouping usually visits n events in linear time and retains n durations."
+              "An index groups events under a lookup key. Each dictionary lookup typically takes constant time. Grouping n events usually takes linear time and retains n durations."
             ],
             "code": {
               "language": "python",
               "label": "Group first, then reduce",
               "source": "groups = {}\nfor title, minutes in [(\"River\", 10), (\"Hill\", 0), (\"River\", 15)]:\n    if title not in groups:\n        groups[title] = []\n    groups[title].append(minutes)\n\nfor title, values in groups.items():\n    print(title, len(values), sum(values))",
               "output": "River 2 25\nHill 1 0"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Create a fresh list when `\"River\"` first appears and append `10`.",
+                  "Give `\"Hill\"` its own list and append `0`. Creating one list before the loop and sharing it across keys would mix the titles.",
+                  "Append `15` to River’s existing list. Its length is now two. Hill should still have one item.",
+                  "Add the lengths. They must account for all three accepted visits. Change one bucket and check that the other stays unchanged."
+                ]
+              }
+            ]
           }
         ],
         "recap": [
@@ -3831,7 +4085,8 @@
         {
           "heading": "Represent uniqueness",
           "paragraphs": [
-            "A set stores distinct hashable values. It is useful for asking whether a tag has already appeared or which skills two collections share. A set is not a sequence: do not rely on an index or on a stable iteration order. An empty set is written set(), because {} creates an empty dictionary. Mutable lists cannot be set members; a tuple can be used when all its members are hashable and the tuple is an appropriate representation."
+            "A set stores distinct hashable values. It is useful for asking whether a tag has already appeared or which skills two collections share. A set is not a sequence: do not rely on an index or on a stable iteration order.",
+            "An empty set is written set(), because {} creates an empty dictionary. Mutable lists cannot be set members; a tuple can be used when all its members are hashable and the tuple is an appropriate representation."
           ],
           "notes": [
             {
@@ -3844,7 +4099,8 @@
         {
           "heading": "Normalize deliberately",
           "paragraphs": [
-            "Different spellings are different strings. The example strips surrounding whitespace and uses casefold for a deliberate case-insensitive comparison before creating a set. It prints ['python', 'sql'] because sorted produces a predictable list. Keep the original labels separately if their original spelling matters. Normalization is a domain decision: converting all text to lowercase is inappropriate for case-sensitive identifiers or data that must be displayed exactly as entered."
+            "Different spellings are different strings. The example strips surrounding whitespace and uses casefold for a deliberate case-insensitive comparison before creating a set. It prints ['python', 'sql'] because sorted produces a predictable list.",
+            "Keep the original labels separately if their original spelling matters. Normalization is a domain decision: converting all text to lowercase is inappropriate for case-sensitive identifiers or data that must be displayed exactly as entered."
           ],
           "code": {
             "language": "python",
@@ -3856,13 +4112,15 @@
         {
           "heading": "Read a comprehension",
           "paragraphs": [
-            "A list comprehension builds a list from an iterable. In [x * 2 for x in values if x > 0], each input is considered in order, the condition filters it, and the expression builds a result. Set and dictionary comprehensions use similar syntax. Comprehensions are useful for small transformations; an ordinary loop is often easier to debug when several branches, error handling, or side effects are involved. Write for the next reader rather than minimizing lines."
+            "A list comprehension builds a list from an iterable. In [x * 2 for x in values if x > 0], each input is considered in order, the condition filters it, and the expression builds a result. Set and dictionary comprehensions use similar syntax.",
+            "Comprehensions are useful for small transformations; an ordinary loop is often easier to debug when several branches, error handling, or side effects are involved. Write for the next reader rather than minimizing lines."
           ]
         },
         {
           "heading": "Reason about combinations",
           "paragraphs": [
-            "Set union with | contains values in either set; intersection with & contains values in both; difference with - contains values only in the left set. Duplicate inputs do not change a set’s size. For example, {'python', 'sql'} & {'sql', 'git'} gives {'sql'}. If duplicates carry meaning, such as repeated study sessions, a set loses information; retain the original sequence or count occurrences with a dictionary instead. Try empty sets, duplicate strings, and different capitalization to check assumptions. Document your choice."
+            "Set union with | contains values in either set; intersection with & contains values in both; difference with - contains values only in the left set. Duplicate inputs do not change a set’s size. For example, {'python', 'sql'} & {'sql', 'git'} gives {'sql'}.",
+            "If duplicates carry meaning, such as repeated study sessions, a set loses information; retain the original sequence or count occurrences with a dictionary instead. Try empty sets, duplicate strings, and different capitalization to check assumptions. Document your choice."
           ]
         }
       ],
@@ -3896,42 +4154,71 @@
           {
             "heading": "Compare required and supplied fields",
             "paragraphs": [
-              "Set difference is directional. Start with required keys and remove present ones to discover omissions. Reverse the subtraction to detect extras. Symmetric difference with ^ combines both differences, losing which side each name came from. The subset test <= asks whether every required name is present.",
-              "add inserts one member. discard removes it if present. remove raises KeyError when it is absent. Use frozenset for a fixed, hashable set when the entire combination is itself a dictionary key."
+              "Set difference is directional. Here the required fields are title and minutes, while the supplied fields are title and pages."
             ],
             "code": {
               "language": "python",
               "label": "Presence versus exact shape",
               "source": "required = {\"title\", \"minutes\"}\nsupplied = {\"title\", \"pages\"}\nprint(sorted(required - supplied))\nprint(sorted(supplied - required))\nprint(required <= supplied)\nsupplied.add(\"minutes\")\nprint(required <= supplied, required == supplied)",
               "output": "['minutes']\n['pages']\nFalse\nTrue False"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`required - supplied` finds missing names, here `minutes`. Reverse the subtraction to find extras like `pages`.",
+                  "`required ^ supplied` combines both differences and loses which side each name came from.",
+                  "`required <= supplied` checks that all required names are present. After `add(\"minutes\")` the test passes, even though the sets remain unequal.",
+                  "`discard` quietly ignores an absent member. `remove` raises `KeyError` for one.",
+                  "Use `frozenset` for a fixed, hashable combination that can itself be a dictionary key."
+                ]
+              }
+            ]
           },
           "Read a comprehension",
           {
             "heading": "Expand a comprehension by hand",
             "paragraphs": [
-              "Read the for clauses from left to right, nesting a loop for each clause. The filter runs before the expression contributes an item. A conditional expression before for chooses what to emit and can keep every position. The first result below drops invalid readings. The second preserves their positions with None.",
-              "The outer loop selects one day at a time. If a day is empty the inner loop emits nothing. Try writing both transformations with append. A separate loop makes it easier to add row-specific diagnostics."
+              "Turn each for clause into a loop, reading from left to right. Writing the expanded version with append makes it easier to add row-specific diagnostics."
             ],
             "code": {
               "language": "python",
               "label": "Filter or replace",
               "source": "days = [[2, -1], [], [0, 3]]\nprint([m * 2 for day in days for m in day if m >= 0])\nprint([m if m >= 0 else None for day in days for m in day])",
               "output": "[4, 0, 6]\n[2, None, 0, 3]"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Choose a day in the outer loop. Visit its readings in the inner loop. An empty day produces no items.",
+                  "In the first version, test `m >= 0` before appending `m * 2`. The filter drops `-1`, so the result has three entries.",
+                  "In the second version, evaluate `m if m >= 0 else None` for every reading. The conditional expression preserves all four positions."
+                ]
+              }
+            ]
           },
           {
             "heading": "Decide what a duplicate means",
             "paragraphs": [
-              "A dictionary comprehension assigns each computed key as it arrives. After case folding, two spellings can target the same key. The last value wins and the first insertion position stays. For a first-seen spelling use a loop and test membership before assigning.",
-              "If you only want distinct labels in first-seen order, dict.fromkeys builds ordered keys with a common default value. Use an immutable default here. One mutable default would be shared by all the keys."
+              "After case folding, SQL and sql produce the same key. Which spelling should survive?"
             ],
             "code": {
               "language": "python",
               "label": "A collision after normalization",
               "source": "names = [\"SQL\", \"Python\", \"sql\"]\nprint({name.casefold(): name for name in names})\nprint(list(dict.fromkeys([name.casefold() for name in names])))",
               "output": "{'sql': 'sql', 'python': 'Python'}\n['sql', 'python']"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "For the last spelling, use a dictionary comprehension. Each assignment replaces the value while preserving the first insertion position.",
+                  "For the first spelling, use a loop and assign only when the key is absent.",
+                  "For distinct normalized labels in first-seen order, use `dict.fromkeys`. Stick to an immutable default because all keys share the same default object."
+                ]
+              }
+            ]
           }
         ],
         "exercise": {
@@ -3969,13 +4256,15 @@
         {
           "heading": "Follow the traceback",
           "paragraphs": [
-            "A traceback shows where an exception traveled through calls, ending with the exception type and message. Read the final line to understand the failure, then find the most relevant location in your own code. A SyntaxError occurs while Python parses code; an exception such as ValueError occurs while a program runs. Reproduce the error with a small input and keep the full traceback available during debugging rather than guessing from a single line of output."
+            "A traceback shows where an exception traveled through calls, ending with the exception type and message. Read the final line to understand the failure, then find the most relevant location in your own code.",
+            "A SyntaxError occurs while Python parses code; an exception such as ValueError occurs while a program runs. Reproduce the error with a small input and keep the full traceback available during debugging rather than guessing from a single line of output."
           ]
         },
         {
           "heading": "Handle an expected error",
           "paragraphs": [
-            "Converting user text with int can raise ValueError. Place the operation that may fail inside try and handle that particular exception. In the example, an invalid value prints a clear message; a valid value prints the doubled result. Catching Exception around a large block can conceal an unrelated programming mistake, making debugging harder. Catch only what the program can handle, and keep the protected block small enough to understand which operation failed."
+            "Converting user text with int can raise ValueError. Place the operation that may fail inside try and handle that particular exception. In the example, an invalid value prints a clear message; a valid value prints the doubled result.",
+            "Catching Exception around a large block can conceal an unrelated programming mistake, making debugging harder. Catch only what the program can handle, and keep the protected block small enough to understand which operation failed."
           ],
           "code": {
             "language": "python",
@@ -3994,13 +4283,15 @@
         {
           "heading": "Clean up reliably",
           "paragraphs": [
-            "The else suite runs only when the try suite completes without an exception. A finally suite runs during normal exit or exception propagation and is useful for cleanup that must occur in either case. For resources such as files, a with statement is normally clearer because the context manager handles cleanup. Do not return from finally to silence an exception: that would hide the original failure from the caller. If a problem cannot be handled here, allow it to propagate or add context and re-raise it."
+            "The else suite runs only when the try suite completes without an exception. A finally suite runs during normal exit or exception propagation and is useful for cleanup that must occur in either case.",
+            "For resources such as files, a with statement is normally clearer because the context manager handles cleanup. Do not return from finally to silence an exception: that would hide the original failure from the caller. If a problem cannot be handled here, allow it to propagate or add context and re-raise it."
           ]
         },
         {
           "heading": "Decide what the caller needs",
           "paragraphs": [
-            "A function can raise a specific exception when an input violates its contract, allowing the caller to decide how to report it. For example, converting a page count may succeed for -2, but the application can still reject that value with ValueError. Include a useful message without exposing secrets. Test valid input, malformed input, and validly formatted but unacceptable input separately. KeyboardInterrupt and SystemExit are not ordinary input errors; programs should normally let them work as intended."
+            "A function can raise a specific exception when an input violates its contract, allowing the caller to decide how to report it. For example, converting a page count may succeed for -2, but the application can still reject that value with ValueError.",
+            "Include a useful message without exposing secrets. Test valid input, malformed input, and validly formatted but unacceptable input separately. KeyboardInterrupt and SystemExit are not ordinary input errors; programs should normally let them work as intended."
           ]
         }
       ],
@@ -4032,14 +4323,24 @@
           {
             "heading": "Reconstruct a failing call",
             "paragraphs": [
-              "The short script below deliberately fails. Run it locally as broken.py. Start with the final line of the traceback below it. The conversion rejected text. Move up to the innermost frame, the active call to parse, and then to the caller that supplied the input. Line markers and file paths vary by interpreter.",
-              "Reduce the failure to int(\"five\") before changing any other code. Changing the spelling to \"5\" fixes this input. If the program accepts user entries you also need a policy for the next malformed one."
+              "Save the short script as broken.py and run it locally. It fails on purpose. File paths and line markers vary by interpreter."
             ],
             "code": {
               "language": "python",
               "label": "broken.py · deliberate ValueError",
               "source": "def parse(text):\n    return int(text)\n\nprint(parse(\"five\"))"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Read the last line of the traceback. Which text did the conversion reject?",
+                  "Move up to the innermost frame, the active call to `parse`. Locate the conversion and then the caller that supplied the input.",
+                  "Reproduce the failure with `int(\"five\")` alone. Try `int(\"5\")` to isolate the difference.",
+                  "Decide how to handle the next malformed entry. Correcting a single input leaves that decision open."
+                ]
+              }
+            ]
           },
           {
             "heading": "Map the frames to source lines",
@@ -4057,29 +4358,48 @@
           {
             "heading": "See the order on both paths",
             "paragraphs": [
-              "Python tries handlers from top to bottom. A handler for a parent exception also catches its subclasses, so put the specific ones first. A bare raise inside a handler passes the current exception on. Keep operations that should fail independently in else so a handler cannot accidentally swallow their errors.",
-              "In the loop a failure transfers directly to except. A success goes to else. Both routes continue through finally. Even a return from inside try normally runs finally on the way out."
+              "Python tries handlers from top to bottom. A handler for a parent exception also catches its subclasses, so put the specific ones first. A bare raise inside a handler passes the current exception on. Keep operations that should fail independently in else so a handler cannot accidentally swallow their errors."
             ],
             "code": {
               "language": "python",
               "label": "Trace each attempt",
               "source": "for raw in [\"0\", \"bad\"]:\n    try:\n        pages = int(raw)\n    except ValueError:\n        print(\"malformed\")\n    else:\n        print(\"accepted\", pages)\n    finally:\n        print(\"attempt finished\")",
               "output": "accepted 0\nattempt finished\nmalformed\nattempt finished"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "With `\"0\"`, conversion succeeds. The `else` block prints the accepted count.",
+                  "With `\"bad\"`, control jumps to `except ValueError`. The success message never runs.",
+                  "Both paths run `finally`. Even a `return` from inside `try` normally runs that block on the way out."
+                ]
+              }
+            ]
           },
           "Decide what the caller needs",
           {
             "heading": "Separate type, value and lookup errors",
             "paragraphs": [
-              "Use TypeError for an unsupported kind of argument and ValueError for an allowed type with unacceptable contents. KeyError signals a missing mapping key. IndexError signals an unavailable position. Only catch a lookup failure if an absent value is part of the input contract.",
-              "In the example, the caller chooses to flag a missing field and continue. A spelling error in the processing of a valid field would still surface. An unconditional fallback to zero would make a missing entry indistinguishable from a measured zero."
+              "Only catch a lookup failure when absence is part of the input contract. Here the caller flags a missing field and continues. A spelling error while processing a valid field still surfaces. A blanket default of zero would hide the difference between missing and measured."
             ],
             "code": {
               "language": "python",
               "label": "Recover at the input boundary",
               "source": "for row in [{\"pages\": 0}, {}]:\n    try:\n        pages = row[\"pages\"]\n    except KeyError:\n        print(\"missing pages\")\n    else:\n        print(\"pages\", pages)",
               "output": "pages 0\nmissing pages"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`TypeError` means the operation received an unsupported kind of argument.",
+                  "`ValueError` means the type fits but the contents are unacceptable.",
+                  "`KeyError` signals a missing key in a mapping, such as `\"pages\"` in the empty record.",
+                  "`IndexError` signals an unavailable position in a sequence."
+                ]
+              }
+            ]
           }
         ],
         "exercise": {
@@ -4272,8 +4592,10 @@
         {
           "heading": "Modules keep responsibilities visible",
           "paragraphs": [
-            "A module is a Python source unit with its own namespace. Importing it makes its definitions available to another module and normally executes its top-level code on the first import in a process. That is why a utility module should not unexpectedly ask for input, delete a file or launch a long-running report as an import side effect. Put reusable calculations in functions and deliberate application startup behind a main guard.",
-            "An import name can accidentally resolve to your own file instead of the intended standard library. Naming a script json.py, for example, can confuse imports of json from that project. When a library behaves strangely, inspect the module location and interpreter rather than assuming the official module is broken. Organize a small project into a few meaningful responsibilities before adding a deep hierarchy of packages."
+            "A module is a Python source unit with its own namespace. Importing it makes its definitions available to another module and normally executes its top-level code on the first import in a process.",
+            "That is why a utility module should not unexpectedly ask for input, delete a file or launch a long-running report as an import side effect. Put reusable calculations in functions and deliberate application startup behind a main guard.",
+            "An import name can accidentally resolve to your own file instead of the intended standard library. Naming a script json.py, for example, can confuse imports of json from that project.",
+            "When a library behaves strangely, inspect the module location and interpreter rather than assuming the official module is broken. Organize a small project into a few meaningful responsibilities before adding a deep hierarchy of packages."
           ],
           "notes": [
             {
@@ -4286,8 +4608,10 @@
         {
           "heading": "Environments and dependencies",
           "paragraphs": [
-            "A virtual environment gives a project its own installed package set built on a chosen Python installation. It is useful for avoiding accidental dependency mixing between projects, not for hiding application source or acting as a security boundary. Keep the environment directory out of version control and record enough configuration to recreate it. Use the environment's interpreter to run pip so installation and execution refer to the same Python.",
-            "This guide's programs need only the standard library. For future third-party dependencies, add a package because the project needs it, read its documentation and license, and record compatible versions. A copied requirements file does not guarantee that every platform receives the same low-level binaries or behavior. Test installation and execution in the environment you intend to support rather than treating a successful installation message as proof of application correctness."
+            "A virtual environment gives a project its own installed package set built on a chosen Python installation. It is useful for avoiding accidental dependency mixing between projects, not for hiding application source or acting as a security boundary.",
+            "Keep the environment directory out of version control and record enough configuration to recreate it. Use the environment's interpreter to run pip so installation and execution refer to the same Python.",
+            "This guide's programs need only the standard library. For future third-party dependencies, add a package because the project needs it, read its documentation and license, and record compatible versions.",
+            "A copied requirements file does not guarantee that every platform receives the same low-level binaries or behavior. Test installation and execution in the environment you intend to support rather than treating a successful installation message as proof of application correctness."
           ]
         },
         {
@@ -4336,15 +4660,23 @@
           {
             "heading": "Give calculations a module of their own",
             "paragraphs": [
-              "Save this file as reading_math.py in a fresh folder. The module name leaves off .py. Its namespace holds definitions such as total. During a direct run Python assigns the special name __main__ to this module. During an import it usually assigns the import name reading_math. The guard uses that difference to run a demonstration only on direct execution.",
-              "Run python3 reading_math.py or py reading_math.py. The demonstration checks a small input. Keep interactive prompts and expensive startup behind the same boundary."
+              "Save the file as reading_math.py in a fresh folder. Its module name drops the .py extension. Its namespace holds definitions such as total."
             ],
             "code": {
               "language": "python",
               "label": "reading_math.py",
               "source": "def total(values):\n    return sum(values)\n\nif __name__ == \"__main__\":\n    print(\"demo\", total([1, 2]))",
               "output": "demo 3"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "Run `python3 reading_math.py` or `py reading_math.py` directly. Python sets `__name__` to `\"__main__\"`, so the guard lets the demonstration run.",
+                  "Import `reading_math` in another file. Its name is now `\"reading_math\"`, so the demonstration stays quiet. Put interactive prompts and expensive startup work behind that guard too."
+                ]
+              }
+            ]
           },
           {
             "heading": "Import the module twice",
@@ -4362,22 +4694,41 @@
           {
             "heading": "Resolve a surprising import",
             "paragraphs": [
-              "A module search can find a file in your project before an installed module. Inspect the loaded file with print(reading_math.__file__). For this example it should point at the file you just saved. If you renamed an accidentally shadowing file, restart the interpreter to remove cached state.",
-              "A regular package groups modules in a directory with an __init__.py file. Move both files into a directory called reader, add an empty __init__.py and use from . import reading_math on the first line and from . import reading_math as again on the second. Run python3 -m reader.report from the parent. The -m form locates the module in package context, allowing relative imports. Running the nested file by path can lose that context."
+              "A project file can hide an installed module with the same name. Inspect print(reading_math.__file__) and check that it points to the file you just saved. If you rename a file to fix a conflict, restart the interpreter to clear its cached state.",
+              "Now group the modules into a regular package."
+            ],
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Move both files into a folder named `reader`. Add an empty `__init__.py` there.",
+                  "Change the first two lines of `report.py` to `from . import reading_math` and `from . import reading_math as again`.",
+                  "From the parent folder run `python3 -m reader.report`. The `-m` option locates the module inside its package so relative imports work. Running the nested file by path can lose that context."
+                ]
+              }
             ]
           },
           "Environments and dependencies",
           {
             "heading": "Check an isolated installation",
             "paragraphs": [
-              "Run one pair of commands in a terminal from your project folder. venv creates an interpreter entry point and a site-packages directory. Activation simply makes that interpreter easier to select in a shell. Calling it by path also works. The pip version message should include the environment directory.",
-              "If venv or pip is missing, install the matching environment support from your Python distributor. No library download is needed for this calculation. An optional package would be installed with that same interpreter and -m pip install followed by the reviewed distribution name. Record it in project metadata so a teammate can recreate the setup."
+              "A virtual environment provides an interpreter entry point and a site-packages directory. Activation makes the interpreter easier to select in your shell. Calling it by path works too."
             ],
             "code": {
               "language": "shell",
               "label": "Terminal · choose your platform",
               "source": "# macOS or Linux\npython3 -m venv .venv\n.venv/bin/python -m pip --version\n\n# Windows PowerShell\npy -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip --version"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "From your project folder, run only the pair of commands below for your operating system.",
+                  "Check that the `pip` version message includes `.venv`. If `venv` or `pip` is missing, install the matching environment support from your Python distributor.",
+                  "This calculation needs no downloads. For an optional dependency, use the same interpreter with `-m pip install` followed by the reviewed distribution name. Record it in project metadata so a teammate can recreate the setup."
+                ]
+              }
+            ]
           }
         ],
         "sources": [
@@ -5900,13 +6251,15 @@
         {
           "heading": "Match a shape",
           "paragraphs": [
-            "match evaluates a subject once and compares it against case patterns in order. The first matching case whose guard succeeds runs; subsequent cases are skipped. Patterns can recognize values, sequences, mappings, and class structures. The wildcard _ matches anything without binding a name. Structural pattern matching is available from Python 3.10. For a simple comparison, an if statement may be easier to read and equally appropriate."
+            "match evaluates a subject once and compares it against case patterns in order. The first matching case whose guard succeeds runs; subsequent cases are skipped. Patterns can recognize values, sequences, mappings, and class structures.",
+            "The wildcard _ matches anything without binding a name. Structural pattern matching is available from Python 3.10. For a simple comparison, an if statement may be easier to read and equally appropriate."
           ]
         },
         {
           "heading": "Capture and guard",
           "paragraphs": [
-            "A bare name in a pattern captures the matching value rather than comparing it with an existing variable. Literal values, qualified constants, and class patterns have different matching rules. A guard follows if and runs only after the pattern matches; it can apply a domain condition such as a nonnegative count. In the example, a mapping with kind page and a count of two prints 2; missing fields or a negative count reach the fallback.",
+            "A bare name in a pattern captures the matching value rather than comparing it with an existing variable. Literal values, qualified constants, and class patterns have different matching rules.",
+            "A guard follows if and runs only after the pattern matches; it can apply a domain condition such as a nonnegative count. In the example, a mapping with kind page and a count of two prints 2; missing fields or a negative count reach the fallback.",
             "Replace the count with True and trace the guard one comparison at a time. The class pattern accepts the value, but the first comparison in the guard prevents it from reaching the success branch."
           ],
           "code": {
@@ -5926,13 +6279,15 @@
         {
           "heading": "Order and fallbacks",
           "paragraphs": [
-            "A mapping pattern can match keys while allowing extra keys; require an explicit validation step if extra fields are forbidden. Case ordering matters because a broad earlier pattern may absorb a more specific one. A pattern failure is not an exception, but a guard expression can raise an exception if it performs an unsafe operation. Include a fallback case or define how unmatched data should be handled, and do not assume a successful shape match establishes every business rule."
+            "A mapping pattern can match keys while allowing extra keys; require an explicit validation step if extra fields are forbidden. Case ordering matters because a broad earlier pattern may absorb a more specific one.",
+            "A pattern failure is not an exception, but a guard expression can raise an exception if it performs an unsafe operation. Include a fallback case or define how unmatched data should be handled, and do not assume a successful shape match establishes every business rule."
           ]
         },
         {
           "heading": "Practice boundary cases",
           "paragraphs": [
-            "Test a matching record, a missing key, an unsupported kind, and a negative or wrongly typed value. bool is a subclass of int, so an integer class pattern can match a Boolean; use an explicit exact-type guard if your application must reject it. Patterns are useful when they reveal the shape of input, but deeply nested matches can be harder to maintain than small validation functions. Keep the subject and result visible to someone reading the code."
+            "Test a matching record, a missing key, an unsupported kind, and a negative or wrongly typed value. bool is a subclass of int, so an integer class pattern can match a Boolean; use an explicit exact-type guard if your application must reject it.",
+            "Patterns are useful when they reveal the shape of input, but deeply nested matches can be harder to maintain than small validation functions. Keep the subject and result visible to someone reading the code."
           ]
         }
       ],
@@ -5964,31 +6319,49 @@
           {
             "heading": "Recognize commands by position",
             "paragraphs": [
-              "Split a command into a list of words. A quoted pattern such as \"add\" requires a particular spelling. A bare identifier binds the corresponding item for use inside the branch. The star collects remaining words in a list. A pattern with no star requires exactly the indicated length.",
-              "A sequence pattern deliberately excludes plain strings and bytes. Matching the original text against a list pattern would therefore miss. The guard checks that at least one title word follows add. If it fails, Python continues looking for a later case."
+              "Split the command into a list of words. Sequence patterns exclude plain strings and bytes. Quoted text matches a spelling, a bare name captures a value, and a star collects leftover items in a list."
             ],
             "code": {
               "language": "python",
               "label": "Alternative patterns and a starred capture",
               "source": "def command(text):\n    match text.split():\n        case [\"show\"] | [\"list\"]:\n            return \"report\"\n        case [\"add\", *words] if words:\n            return \" \".join(words)\n        case _:\n            return \"invalid\"\n\nfor text in [\"list\", \"add Long Walk\", \"add\", \"show more\"]:\n    print(command(text))",
               "output": "report\nLong Walk\ninvalid\ninvalid"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "`list` matches the first case. Without a star this pattern needs exactly one word, so `show more` misses it.",
+                  "`add Long Walk` matches the second case. The capture `*words` collects two words and the guard passes.",
+                  "`add` alone captures an empty list. The guard fails, so matching continues to the fallback `case _`."
+                ]
+              }
+            ]
           },
           "Capture and guard",
           "Order and fallbacks",
           {
             "heading": "Close the shape explicitly",
             "paragraphs": [
-              "The **extra capture gives a dictionary of unmatched entries. Requiring it to be empty turns a partial mapping match into an exact schema check. str(name) here is a class pattern that checks the value and binds it. A pattern never calls str to convert the input.",
-              "Put the stricter case first so a general mapping case can provide a useful diagnostic. Alternative patterns joined with ",
-              " must bind the same names. Avoid relying on names from failed matches. The code using a capture belongs inside the successful branch."
+              "Put the strictest case first, then use a more general mapping pattern to explain a failure. Only use a capture inside its successful branch. Names from failed matches are unreliable."
             ],
             "code": {
               "language": "python",
               "label": "Reject unexpected keys",
               "source": "def describe(item):\n    match item:\n        case {\"title\": str(name), **extra} if name.strip() and not extra:\n            return name.strip()\n        case {\"title\": _}:\n            return \"check fields\"\n        case _:\n            return \"missing title\"\n\nfor item in [{\"title\": \" A \"}, {\"title\": \"A\", \"x\": 1}, {}]:\n    print(describe(item))",
               "output": "A\ncheck fields\nmissing title"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`str(name)` checks that the value is a string and binds it. It never converts the input.",
+                  "`**extra` collects unmatched entries. The guard `name.strip() and not extra` requires a nonblank title and no extra fields.",
+                  "`{\"title\": _}` catches a present title that failed the stricter rule. The final wildcard covers a missing title in the sample records.",
+                  "When joining alternative patterns with `|`, bind the same names on both sides."
+                ]
+              }
+            ]
           },
           "Practice boundary cases"
         ],

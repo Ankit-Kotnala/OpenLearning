@@ -18,32 +18,51 @@ const lesson: Lesson = {
     {
       heading: "Choose an interpreter",
       body: [
-        "Use a supported Python 3 release, preferably 3.13 or newer. The core syntax in this course works from 3.10 and later examples label features that require 3.11. Older versions can fall out of support even while they still run these examples.",
-        "On Windows use the official Python installer or install manager and try py. On macOS install a current Python 3 from python.org or a trusted package manager. On Linux use your distribution’s Python 3 package. Leave the operating system’s own Python in place. Reopen the terminal after installing and run the command for your system. A result beginning with Python 3 identifies a candidate.",
+        "Use a supported Python 3 release, preferably 3.13 or newer. The core syntax here works from 3.10. Later examples flag features that require 3.11. Older versions can lose support even while the examples still run.",
+        "Leave the operating system’s own Python in place. After installing, reopen the terminal and check for a result beginning with Python 3.",
       ],
       code: {
         language: "shell",
         label: "Run in a terminal",
         source: "python3 --version\n# On Windows, try: py --version",
       },
+      notes: [
+        {
+          type: "bullets",
+          items: [
+            "On Windows, use the official Python installer or install manager. Run `py --version`.",
+            "On macOS, install Python 3 from python.org or a trusted package manager. Run `python3 --version`.",
+            "On Linux, use your distribution’s Python 3 package. Run `python3 --version`.",
+          ],
+        },
+      ],
     },
     {
       heading: "Make the working directory visible",
       body: [
-        "Choose a writable folder such as Documents. Open a terminal there. The working directory is the folder where relative paths start. Run these commands one at a time in a macOS or Linux shell or Windows PowerShell. If the folder already exists, inspect its contents first and choose another name for this lab if needed.",
-        "Create a plain text file called report.py inside the new folder with your editor. Check the full extension. A file named report.py.txt has a different name. Save before running. Use pwd to see your location and ls to confirm the file is there.",
+        "The working directory is the folder where relative paths start. Open a terminal in a writable folder such as Documents. Use a macOS or Linux shell or Windows PowerShell.",
       ],
       code: {
         language: "shell",
         label: "Terminal commands",
         source: "mkdir reading-lab\ncd reading-lab\npwd\nls",
       },
+      notes: [
+        {
+          type: "steps",
+          items: [
+            "Create a folder with `mkdir reading-lab`. If it already exists, inspect it first and choose another name if needed.",
+            "Enter it with `cd reading-lab`. Use `pwd` to see your location.",
+            "In your editor, save a plain text file named `report.py` inside that folder.",
+            "Run `ls` to check the full name. If you see `report.py.txt`, correct the extension before continuing.",
+          ],
+        },
+      ],
     },
     {
       heading: "Ask the running program where it is",
       body: [
-        "Save this program in report.py. An import makes an existing tool available by name. sys.executable identifies the running Python executable. Path.cwd() reports the process directory. Yours will show paths specific to your computer. The final line should always be Minutes 35.",
-        "Run python3 report.py or py report.py. Then use your editor’s Run button and compare the paths. If the two interpreters differ, select the terminal interpreter in the editor before trying to repair a missing package.",
+        "Save the example below in report.py. An import makes an existing tool available by name. The paths will depend on your computer. The last line should always be Minutes 35.",
       ],
       code: {
         language: "python",
@@ -51,6 +70,16 @@ const lesson: Lesson = {
         source:
           'import sys\nfrom pathlib import Path\n\nprint(sys.executable)\nprint(Path.cwd())\nprint("Minutes", 20 + 15)',
       },
+      notes: [
+        {
+          type: "steps",
+          items: [
+            "Run `python3 report.py` or `py report.py` in your terminal.",
+            "Read the first two lines. `sys.executable` identifies the running interpreter. `Path.cwd()` reports the process directory.",
+            "Use your editor’s Run button. Compare both paths with the terminal results. If the interpreters differ, select the terminal interpreter in your editor before troubleshooting missing packages.",
+          ],
+        },
+      ],
     },
     {
       heading: "Run the same file from outside its folder",
@@ -66,9 +95,17 @@ const lesson: Lesson = {
     },
     {
       heading: "Diagnose one layer at a time",
-      body: [
-        "A command the shell cannot find means Python has yet to start. Check the installation and the command name. A “can’t open file” message means Python started but could not open the path. A traceback pointing into report.py means Python reached your source.",
-        "If the old total persists after an edit, add a distinctive line, save and run again. Compare the displayed folder and filename with the editor tab. This experiment distinguishes an unsaved change or second copy from a calculation bug.",
+      body: ["Use the earliest message to identify how far the program got."],
+      notes: [
+        {
+          type: "bullets",
+          items: [
+            "Command not found means Python hasn’t started. Check the installation and the command name.",
+            "“Can’t open file” means Python started. Check the path to `report.py` and your working directory.",
+            "A traceback inside `report.py` means Python reached your source. Inspect the line it identifies.",
+            "An old total after an edit may mean an unsaved change or a second copy. Add a distinctive line, save, run again and compare the folder and filename with the editor tab.",
+          ],
+        },
       ],
     },
   ],
@@ -97,14 +134,8 @@ const lesson: Lesson = {
       "The first run prints True. After cd .. the second run prints False because the working directory changed. The path to check.py only selects which script to execute.",
   },
   sources: [
-    {
-      label: "Python setup and usage",
-      url: "https://docs.python.org/3/using/index.html",
-    },
-    {
-      label: "Using the Python interpreter",
-      url: "https://docs.python.org/3/tutorial/interpreter.html",
-    },
+    { label: "Python setup and usage", url: "https://docs.python.org/3/using/index.html" },
+    { label: "Using the Python interpreter", url: "https://docs.python.org/3/tutorial/interpreter.html" },
   ],
 };
 
