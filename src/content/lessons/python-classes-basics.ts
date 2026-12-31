@@ -45,8 +45,7 @@ const lesson: Lesson = {
     {
       heading: "Follow a bound method",
       body: [
-        "A class statement creates a type. Calling that type normally creates an instance and calls __init__ to initialize it. The initializer sets attributes and must return None. A method stored on the class becomes a bound method when read through an instance. It remembers the instance that will become self.",
-        "Here the saved operation still targets first when called later. Compare it with the explicit call through the class. Changing second cannot affect first because each initializer made a separate list.",
+        "A class statement creates a type. Calling that type normally creates an instance and calls __init__ to set its attributes. The initializer must return None.",
       ],
       code: {
         language: "python",
@@ -55,6 +54,17 @@ const lesson: Lesson = {
           "class Log:\n    def __init__(self):\n        self.entries = []\n\n    def add(self, minutes):\n        self.entries.append(minutes)\n\nfirst = Log()\nsecond = Log()\nrecord = first.add\nrecord(10)\nLog.add(second, 3)\nprint(first.entries, second.entries)",
         output: "[10] [3]",
       },
+      notes: [
+        {
+          type: "steps",
+          items: [
+            "Create two `Log` instances. Each initializer makes a separate list.",
+            "Read `first.add` and save it in `record`. This bound method remembers which instance to use as `self`.",
+            "Call `record(10)` later. It still targets the first log.",
+            "Compare `Log.add(second, 3)`. Calling through the class requires an explicit instance. Check that the two lists contain different values.",
+          ],
+        },
+      ],
     },
     {
       heading: "Keep state separate",
@@ -66,8 +76,7 @@ const lesson: Lesson = {
     {
       heading: "Find a shared attribute",
       body: [
-        "For a plain attribute Python can find a class value when the instance lacks its own value. Setting an instance attribute of the same name can hide that default. Mutating a list obtained from the class leaves the shared list visible through every instance that still uses it.",
-        "Use a class attribute for a common constant or default. Place per-reader history on self. To check a suspected sharing bug, compare the two list objects with is before editing either one.",
+        "For a plain attribute, Python can find a class value when an instance lacks its own. Compare an assignment with a mutation.",
       ],
       code: {
         language: "python",
@@ -76,11 +85,21 @@ const lesson: Lesson = {
           'class Reader:\n    unit = "pages"\n    history = []\n\na = Reader()\nb = Reader()\na.unit = "minutes"\na.history.append(5)\nprint(a.unit, b.unit)\nprint(a.history is b.history, b.history)',
         output: "minutes pages\nTrue [5]",
       },
+      notes: [
+        {
+          type: "bullets",
+          items: [
+            '`a.unit = "minutes"` creates an instance attribute that hides the class default. The second reader still sees `"pages"`.',
+            "`a.history.append(5)` changes the shared class list. Check `a.history is b.history` before editing either reader.",
+            "Keep common constants or defaults on the class. Create each reader’s history on `self` in the initializer.",
+          ],
+        },
+      ],
     },
     {
       heading: "Keep an update all or nothing",
       body: [
-        "An invariant is a rule that holds between operations. If a daily total must never exceed 60, calculate a candidate before committing it. Raising after assignment would leave the instance in an invalid state even if the caller caught the error. A leading underscore signals an attribute meant for internal use.",
+        "An invariant is a rule that holds between operations. Here the daily total must stay between 0 and 60. The leading underscore in _total marks an attribute for internal use.",
       ],
       code: {
         language: "python",
@@ -89,6 +108,16 @@ const lesson: Lesson = {
           'class Day:\n    def __init__(self):\n        self._total = 0\n\n    def add(self, minutes):\n        if type(minutes) is not int or not 0 <= minutes <= 60 - self._total:\n            raise ValueError("invalid duration")\n        self._total += minutes\n        return self._total\n\nday = Day()\nday.add(50)\ntry:\n    day.add(11)\nexcept ValueError:\n    print(day.add(10))',
         output: "60",
       },
+      notes: [
+        {
+          type: "steps",
+          items: [
+            "Add 50 minutes. Ten minutes remain available.",
+            "Try to add 11. Check the type and remaining allowance before changing the total. Raising after the assignment would leave invalid state even if the caller caught the error.",
+            "Add 10 after catching the error. A result of 60 confirms that the failed update left the earlier 50 intact.",
+          ],
+        },
+      ],
     },
     {
       heading: "Use the simplest model that fits",
@@ -116,12 +145,7 @@ const lesson: Lesson = {
     explanation:
       "Putting notes on the class would make the final condition false. Try adding a whitespace-only note and confirm the exception occurs before any append.",
   },
-  sources: [
-    {
-      label: "Python: classes",
-      url: "https://docs.python.org/3/tutorial/classes.html",
-    },
-  ],
+  sources: [{ label: "Python: classes", url: "https://docs.python.org/3/tutorial/classes.html" }],
 };
 
 export default lesson;

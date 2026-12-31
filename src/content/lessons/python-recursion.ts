@@ -30,15 +30,24 @@ const lesson: Lesson = {
     {
       heading: "Trace the calls before running the code",
       body: [
-        "For sum_to(3), the calls are sum_to(3), sum_to(2), sum_to(1), and sum_to(0). Each call has its own local value of n. sum_to(0) returns 0; then earlier calls finish in reverse order: 1 + 0, 2 + 1, and 3 + 3.",
-        "A call stack stores the work that must resume after a nested call returns. A short call trace is often the fastest way to find a missing base case, a step that fails to make progress, or a value combined in the wrong order.",
+        "A call stack stores the work that must resume after a nested call returns. Each call has its own local value of n. Try tracing sum_to(3) in two directions.",
+      ],
+      notes: [
+        {
+          type: "steps",
+          items: [
+            "Follow the calls down from `sum_to(3)` to `sum_to(2)`, `sum_to(1)` and `sum_to(0)`. Each pending call still has an addition to do.",
+            "At the base case, return `0` without calling the function again.",
+            "Work back up in reverse order. First `1 + 0` gives 1, then `2 + 1` gives 3, and finally `3 + 3` gives 6.",
+            "If the trace goes wrong, inspect the stopping case, the size of each new input and the order in which results are combined.",
+          ],
+        },
       ],
     },
     {
       heading: "Make the progress rule explicit",
       body: [
-        "Before writing a recursive function, state what makes the input smaller and what result the base case should return. For a list, a recursive step might process the first item and call the function with the remaining list. For a tree, it might visit a node and recurse into its children.",
-        "State the input contract too: this example expects a non-negative integer. It rejects booleans and other types before checking the range, because bool is a subclass of int in Python. Whether invalid input should raise an exception or be handled by the caller is a design decision; make that behavior clear and test it.",
+        "Before writing a recursive function, state the input contract, the base case and what gets smaller. Decide how callers should handle invalid input and test that decision.",
       ],
       code: {
         language: "python",
@@ -47,12 +56,31 @@ const lesson: Lesson = {
           "def total(values):\n    if not values:          # an empty list is the base case\n        return 0\n    return values[0] + total(values[1:])\n\nprint(total([4, 2, 7]))  # 13",
         output: "13",
       },
+      notes: [
+        {
+          type: "bullets",
+          items: [
+            "In the earlier `sum_to` example, require a nonnegative integer. Check the type before the range. Explicitly reject booleans because `bool` is a subclass of `int`.",
+            "In `total` below, an empty list contributes zero. Otherwise, add the first number to the total of the remaining list. Each call drops one item.",
+            "For a finite tree, move from a node to its smaller subtrees. A leaf has no children to visit.",
+          ],
+        },
+      ],
     },
     {
       heading: "Compare recursion with a loop",
       body: [
         "Some problems are naturally recursive, especially when the data already has nested structure. Many simple counting, summing, and searching tasks are easier to read with a loop. An iterative loop does not create a new Python function call for every item.",
-        "The list example uses values[1:] to make the remaining list clear, but each slice creates another list. That teaching version copies many elements across its calls; passing an index avoids those copies, though it still creates one call frame per item. Python does not optimize a tail-recursive call into a loop. Deep recursion can hit the interpreter's recursion limit, so prefer an explicit loop or stack when input can be large.",
+      ],
+      notes: [
+        {
+          type: "bullets",
+          items: [
+            "`values[1:]` makes the shrinking problem easy to see. Each slice allocates another list and copies references to its elements.",
+            "Passing an index avoids those copies. It still creates one call frame per item.",
+            "Python doesn’t turn a tail-recursive call into a loop. For large inputs, use a loop or an explicit stack to avoid hitting the recursion limit.",
+          ],
+        },
       ],
     },
     {
@@ -72,8 +100,7 @@ const lesson: Lesson = {
     {
       heading: "Process a tree without recursive calls",
       body: [
-        "Imagine each folder contains numbers or more folders. Keep pending nodes in a list. pop removes the most recently added one. When you encounter a list, put its children on the stack. When you encounter a number, add it to the result. For this total the visiting order does not affect the integer sum.",
-        "Trace the pending work after expanding [2, [3, 4]]. The sublist is taken first, then 4, 3 and 2. An empty folder contributes no children. Both approaches assume finite nesting with no cycles. A list that contains itself needs a separate cycle policy.",
+        "Imagine each folder contains numbers or more folders. Keep pending nodes in a list. The order of visits leaves the integer sum unchanged. Like the recursive version, this assumes finite nesting without cycles. A list containing itself needs a separate cycle policy.",
       ],
       code: {
         language: "python",
@@ -82,6 +109,16 @@ const lesson: Lesson = {
           "pending = [[2, [3, 4], []]]\nresult = 0\nwhile pending:\n    node = pending.pop()\n    if isinstance(node, list):\n        pending.extend(node)\n    else:\n        result += node\nprint(result)",
         output: "9",
       },
+      notes: [
+        {
+          type: "steps",
+          items: [
+            "Use `pop()` to take the most recently added node. If it’s a list, add its children to the stack.",
+            "After expanding the outer list, pop the empty folder first. It contributes no children.",
+            "Expand `[3, 4]`. Add the numbers as they come off the stack, first 4, then 3, then 2. The stack is now empty and the total is 9.",
+          ],
+        },
+      ],
     },
     {
       heading: "Test the base and boundary cases",
@@ -127,10 +164,7 @@ const lesson: Lesson = {
       label: "Python Tutorial: control flow and function calls",
       url: "https://docs.python.org/3/tutorial/controlflow.html",
     },
-    {
-      label: "Python FAQ: programming",
-      url: "https://docs.python.org/3/faq/programming.html",
-    },
+    { label: "Python FAQ: programming", url: "https://docs.python.org/3/faq/programming.html" },
   ],
 };
 

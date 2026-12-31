@@ -2795,7 +2795,8 @@
         {
           "heading": "Trace the suspension points",
           "paragraphs": [
-            "Consider a generator that loops over [2, 5, 8], yields value times two, and continues on the next request. Creating the generator performs no loop iterations. The first next call produces 4 and suspends at the yield. The second produces 10, and the third produces 16. A further next call raises StopIteration because the function has finished. A for loop handles normal iterator exhaustion for you. The generator retains the local state needed to resume, rather than restarting from the function’s first line after each yield."
+            "Consider a generator that loops over [2, 5, 8], yields value times two, and continues on the next request. Creating the generator performs no loop iterations. The first next call produces 4 and suspends at the yield. The second produces 10, and the third produces 16.",
+            "A further next call raises StopIteration because the function has finished. A for loop handles normal iterator exhaustion for you. The generator retains the local state needed to resume, rather than restarting from the function’s first line after each yield."
           ],
           "code": {
             "language": "python",
@@ -2807,7 +2808,8 @@
         {
           "heading": "Consumption changes what remains",
           "paragraphs": [
-            "If you pass that generator to list, the list constructor consumes its remaining values. Passing the same exhausted generator to list again returns an empty list. This is expected stateful behavior, not a disappearing-data bug. To obtain a fresh traversal, call the generator function again or deliberately store the results when reuse is required. Assigning a second variable to the same generator object does not create an independent traversal; both names advance the same underlying iterator."
+            "If you pass that generator to list, the list constructor consumes its remaining values. Passing the same exhausted generator to list again returns an empty list. This is expected stateful behavior, not a disappearing-data bug.",
+            "To obtain a fresh traversal, call the generator function again or deliberately store the results when reuse is required. Assigning a second variable to the same generator object does not create an independent traversal; both names advance the same underlying iterator."
           ],
           "notes": [
             {
@@ -2820,13 +2822,15 @@
         {
           "heading": "Laziness changes resource and error timing",
           "paragraphs": [
-            "A generator can reduce the need to build a large intermediate list, but it is not automatically free of memory costs. It can retain references in its local state, and a caller can still accumulate all yielded values. Errors inside its body may occur during iteration rather than when it is created. If iteration reads a file, design the file’s lifetime explicitly, for example by consuming the iterator inside the with block that owns the file. Do not assume delayed work has already completed successfully."
+            "A generator can reduce the need to build a large intermediate list, but it is not automatically free of memory costs. It can retain references in its local state, and a caller can still accumulate all yielded values.",
+            "Errors inside its body may occur during iteration rather than when it is created. If iteration reads a file, design the file’s lifetime explicitly, for example by consuming the iterator inside the with block that owns the file. Do not assume delayed work has already completed successfully."
           ]
         },
         {
           "heading": "Choose a clear return contract",
           "paragraphs": [
-            "A helper returning a list promises materialized results. A helper returning an iterator promises a way to obtain values, often once, with work possibly still pending. Document the distinction when a caller might count results and then loop over them. Start experiments with a tiny generator and print messages before and after yield to see execution order, then remove the diagnostic prints. Once suspension is understandable, filtering large logs becomes a composition of small operations rather than an unexplained performance trick."
+            "A helper returning a list promises materialized results. A helper returning an iterator promises a way to obtain values, often once, with work possibly still pending. Document the distinction when a caller might count results and then loop over them.",
+            "Start experiments with a tiny generator and print messages before and after yield to see execution order, then remove the diagnostic prints. Once suspension is understandable, filtering large logs becomes a composition of small operations rather than an unexplained performance trick."
           ]
         }
       ],
@@ -2865,42 +2869,71 @@
           {
             "heading": "Locate the real validation boundary",
             "paragraphs": [
-              "A generator function starts its body on the first request. A check inside its loop cannot establish that later rows are valid until you reach them. The first request here succeeds. The second reaches a conversion error. Advancing again after the uncaught error shows that the generator has terminated.",
-              "Use return to finish early in a generator. Explicitly raising StopIteration inside its body can be converted to RuntimeError. When an entire report must be valid, accumulate privately and publish only after consumption succeeds."
+              "A generator starts its body on the first request. A check inside the loop can only validate rows that it has reached. Keep a report private until consumption succeeds if the whole report must be valid."
             ],
             "code": {
               "language": "python",
               "label": "Catch where the work happens",
               "source": "def parse(rows):\n    for number, text in enumerate(rows, 1):\n        print(\"reading\", number)\n        yield int(text)\n\nstream = parse([\"4\", \"bad\", \"6\"])\nprint(\"created\")\nprint(next(stream))\ntry:\n    next(stream)\nexcept ValueError:\n    print(\"invalid\")\nprint(next(stream, \"closed\"))",
               "output": "created\nreading 1\n4\nreading 2\ninvalid\nclosed"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Create `stream`. The program prints `created` before it reads a row.",
+                  "The first `next` converts `\"4\"` and yields 4.",
+                  "The next request reaches `\"bad\"`. The unhandled conversion error terminates the generator, even though the caller catches it.",
+                  "`next(stream, \"closed\")` now gives the fallback. For intentional early completion, use `return`. Explicitly raising `StopIteration` inside the generator can turn into `RuntimeError`."
+                ]
+              }
+            ]
           },
           {
             "heading": "Connect small lazy stages",
             "paragraphs": [
-              "yield from delegates to another iterable until it finishes. Here each day can be a new source. A generator expression in parentheses then converts each requested minute value to seconds. islice asks for just a prefix. Unlike a list slice, it advances the stream it reads.",
-              "count produces numbers indefinitely. Limit the request before converting to a list. Building the entire infinite list first would never reach the slice. Also consider whether a filter can ever produce enough accepted values."
+              "Each stage here requests values from the preceding one. Predict how many values the final print can safely request."
             ],
             "code": {
               "language": "python",
               "label": "Bound work at the consumer",
               "source": "from itertools import count, islice\n\ndef flatten(days):\n    for day in days:\n        yield from day\n\nseconds = (m * 60 for m in flatten([[2], [], [3, 4]]))\nprint(list(islice(seconds, 2)))\nprint(list(seconds))\nprint(list(islice(count(10, 5), 3)))",
               "output": "[120, 180]\n[240]\n[10, 15, 20]"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`yield from day` delegates to each day until it finishes. An empty day contributes nothing.",
+                  "The generator expression multiplies each requested minute value by 60.",
+                  "`islice(seconds, 2)` advances the underlying stream. It takes 120 and 180, leaving 240 for the next call.",
+                  "`count` runs indefinitely. Limit it before building a list or the list construction will never finish. If you also filter, check that enough values can pass."
+                ]
+              }
+            ]
           },
           "Laziness changes resource and error timing",
           {
             "heading": "Release a suspended producer",
             "paragraphs": [
-              "A break stops the loop. A retained generator may still be suspended at its last yield. Calling close asks it to unwind, giving finally a chance to release resources. The outer finally here owns that responsibility even if the consumer fails.",
-              "When a caller owns a file, a simpler arrangement is often to pass its lines into a transformation and consume the result while the caller still has the file open. The file lesson will use that pattern."
+              "A caller that owns a file can pass its lines to a transformation and consume the results while the file remains open. For a generator that owns a resource, trace who closes it when the consumer stops early."
             ],
             "code": {
               "language": "python",
               "label": "Stop after one item",
               "source": "def numbers():\n    try:\n        yield 1\n        yield 2\n    finally:\n        print(\"released\")\n\nstream = numbers()\ntry:\n    for number in stream:\n        print(number)\n        break\n    print(\"loop ended\")\nfinally:\n    stream.close()",
               "output": "1\nloop ended\nreleased"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "The first `yield` suspends the producer. The consumer prints 1 and exits its loop with `break`.",
+                  "The caller still holds `stream`. It prints `loop ended` while the producer remains suspended.",
+                  "The outer `finally` calls `stream.close()` even if the consumer fails. That unwinds the generator and runs its own `finally`, which prints `released`."
+                ]
+              }
+            ]
           },
           "Choose a clear return contract"
         ],
@@ -4948,8 +4981,10 @@
         {
           "heading": "Composition and a careful next step",
           "paragraphs": [
-            "Composition builds larger behavior by giving an object collaborators with narrower responsibilities. A report service can receive a record source rather than inheriting every possible file reader. This keeps I/O replaceable in tests. Inheritance is useful when one type genuinely satisfies another type's behavioral contract, but a family resemblance in names is not enough. If a subclass rejects inputs the parent promises to accept, callers can be surprised.",
-            "Keep this first model modest. Know how to construct an instance, inspect its state, call a method and explain which rules the method preserves. Then explore protocols, properties, inheritance and resource managers with specific problems. A class diagram is not a substitute for executable examples. Test that invalid construction fails clearly and that a successful operation cannot leave the object in a partially valid state."
+            "Composition builds larger behavior by giving an object collaborators with narrower responsibilities. A report service can receive a record source rather than inheriting every possible file reader. This keeps I/O replaceable in tests.",
+            "Inheritance is useful when one type genuinely satisfies another type's behavioral contract, but a family resemblance in names is not enough. If a subclass rejects inputs the parent promises to accept, callers can be surprised.",
+            "Keep this first model modest. Know how to construct an instance, inspect its state, call a method and explain which rules the method preserves. Then explore protocols, properties, inheritance and resource managers with specific problems.",
+            "A class diagram is not a substitute for executable examples. Test that invalid construction fails clearly and that a successful operation cannot leave the object in a partially valid state."
           ]
         }
       ],
@@ -4986,60 +5021,97 @@
           {
             "heading": "Decide what makes two records equal",
             "paragraphs": [
-              "Are two sessions with the same title and duration interchangeable? For calculating totals their values may be all you need. For an edit history you may need a separate ID to distinguish two real visits. A plain user-defined class normally compares by identity unless you define a comparison. A dataclass can generate field-wise equality for instances of the same class.",
-              "The annotations after each field name describe the expected type. The decorator uses the fields to generate an initializer, a readable representation and equality by default. It does not convert incoming strings into integers. Notice how two equal instances still occupy separate identities."
+              "Are two sessions with the same title and duration interchangeable? For a total you might care only about their values. For an edit history, give each visit a separate ID."
             ],
             "code": {
               "language": "python",
               "label": "Inspect the generated behavior",
               "source": "from dataclasses import dataclass\n\n@dataclass\nclass Visit:\n    title: str\n    minutes: int = 0\n\na = Visit(\"River\")\nb = Visit(\"River\", 0)\nprint(a)\nprint(a == b, a is b)",
               "output": "Visit(title='River', minutes=0)\nTrue False"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "A plain user-defined class normally compares by identity. Here `a is b` is false because you created two objects.",
+                  "By default, `@dataclass` generates an initializer, a readable representation and field-wise equality for instances of the same class. Here `a == b` because the omitted minutes default to zero.",
+                  "Field annotations describe the expected types. They don’t convert incoming strings into integers."
+                ]
+              }
+            ]
           },
           {
             "heading": "Validate at construction time",
             "paragraphs": [
-              "The generated initializer calls __post_init__ after assigning the fields. This is a useful place to enforce rules that involve more than one field. Check the type before calling a string method. A nonblank title and an exact integer duration keep the representation useful for grouping.",
-              "frozen=True blocks ordinary field assignments. Use replace to construct a changed instance, which runs validation again. The original remains a valid snapshot. A frozen object can still hold a mutable field, so prefer tuples of immutable values for fixed nested data."
+              "With frozen=True, ordinary field assignment is blocked. Nested data can still change, so prefer tuples of immutable values for fixed data. Follow the validation path for each construction."
             ],
             "code": {
               "language": "python",
               "label": "Revalidate a changed copy",
               "source": "from dataclasses import dataclass, replace\n\n@dataclass(frozen=True)\nclass Session:\n    title: str\n    minutes: int\n\n    def __post_init__(self):\n        if not isinstance(self.title, str) or not self.title.strip():\n            raise ValueError(\"blank or non-text title\")\n        if type(self.minutes) is not int or self.minutes < 0:\n            raise ValueError(\"invalid duration\")\n\nfirst = Session(\"Python\", 25)\nlater = replace(first, minutes=35)\nprint(first.minutes, later.minutes)\ntry:\n    replace(first, minutes=True)\nexcept ValueError as error:\n    print(error)",
               "output": "25 35\ninvalid duration"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "The generated initializer sets the fields and calls `__post_init__`. This is where rules involving several fields can run. Check the type before calling `strip`, then require a nonblank title and an exact, nonnegative integer duration.",
+                  "`replace(first, minutes=35)` builds and validates a new session. The original still holds 25.",
+                  "`replace(first, minutes=True)` runs the same checks. The exact integer check rejects the boolean."
+                ]
+              }
+            ]
           },
           {
             "heading": "Create a fresh collection per instance",
             "paragraphs": [
-              "When a field needs a fresh list, supply a callable with default_factory. The generated initializer calls it when the argument is omitted. Using a list directly as a dataclass default can raise ValueError. Supplying the same explicit list to two constructors can still introduce sharing.",
-              "A class method receives the class as cls. It can construct an instance after translating an external representation. A static method receives no automatic first argument. For a helper independent of class behavior, a module-level function can be easier to discover."
+              "When an instance needs a fresh list, pass a callable as default_factory. A list used directly as a dataclass default can raise ValueError. Passing the same explicit list to two constructors can still introduce sharing."
             ],
             "code": {
               "language": "python",
               "label": "A factory for each shelf",
               "source": "from dataclasses import dataclass, field\n\n@dataclass\nclass Shelf:\n    name: str\n    books: list[str] = field(default_factory=list)\n\n    @classmethod\n    def from_label(cls, text):\n        return cls(text.strip())\n\na = Shelf.from_label(\" Ideas \")\nb = Shelf(\"Home\")\na.books.append(\"River\")\nprint(a.name, a.books, b.books)",
               "output": "Ideas ['River'] []"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`field(default_factory=list)` calls the factory whenever the argument is omitted. Adding River to one shelf leaves the other empty.",
+                  "`@classmethod` receives the class as `cls`. Here `from_label` cleans an external label before constructing the shelf.",
+                  "`@staticmethod` receives no automatic first argument. A module-level function can be easier to find when the helper is independent of the class."
+                ]
+              }
+            ]
           },
           "Composition and a careful next step",
           {
             "heading": "Give a report a collaborator",
             "paragraphs": [
-              "A class that groups records can accept a source through its initializer. Here the source is a zero-argument callable returning pairs. This keeps the report independent of file paths and makes an empty result easy to simulate. A different source can later read CSV without changing the calculation.",
-              "Store the callable so each report can request current data. If you store an iterator instead, a second report may be empty because the first report consumed it. Write down whether repeated requests should take a fresh snapshot or show the same result."
+              "A class that groups records can accept a source through its initializer. Here the source is a zero-argument callable returning pairs. This keeps the report independent of file paths and makes an empty result easy to simulate. A different source can later read CSV without changing the calculation."
             ],
             "code": {
               "language": "python",
               "label": "Give a report a collaborator",
               "source": "class Report:\n    def __init__(self, read):\n        self.read = read\n\n    def total(self):\n        return sum(minutes for title, minutes in self.read())\n\ndef sample():\n    return [(\"River\", 5), (\"River\", 7)]\n\nreport = Report(sample)\nprint(report.total(), report.total())\nprint(Report(lambda: []).total())",
               "output": "12 12\n0"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Pass `sample` itself to the report. Saving the callable lets each request fetch current data.",
+                  "Call `report.total()` twice. Each run obtains a fresh collection and returns 12. Saving a single iterator could leave the second run empty.",
+                  "Try `Report(lambda: [])`. The total falls to zero without any file setup. Decide whether repeated requests should fetch new data or reuse a snapshot."
+                ]
+              }
+            ]
           },
           {
             "heading": "Separate validation from normalization",
             "paragraphs": [
-              "A field check can reject whitespace around a title, or a loader can normalize it first. Choose one shared policy. Two values such as \"River\" and \" River \" are unequal by default, even if strip confirms both are nonblank. A report that groups by trimmed title must perform that transformation before using the key.",
+              "A field check can reject whitespace around a title, or a loader can normalize it first. Choose one shared policy.",
+              "Two values such as \"River\" and \" River \" are unequal by default, even if strip confirms both are nonblank. A report that groups by trimmed title must perform that transformation before using the key.",
               "For a new field, list the changes needed in input conversion, validation, equality, display and tests. If a field is used only for diagnostics, field(compare=False, repr=False) can exclude it from generated comparison and display. It will still exist in memory and may appear in other exports."
             ]
           }
@@ -5726,8 +5798,10 @@
         {
           "heading": "An iterable is a source of successive values",
           "paragraphs": [
-            "An iterable can provide an iterator; an iterator supplies successive values until it is exhausted. A list is an iterable that keeps its elements available for repeated traversal. A generator iterator usually computes the next value only when requested and remembers enough state to resume. This distinction matters when input is large or arrives gradually. You can process one record at a time without first building a list containing every transformed record.",
-            "Laziness changes when work happens, not the meaning you should promise. An exception inside a generator may occur during iteration rather than when the generator object is created. Once exhausted, a generator does not automatically restart. If two later operations both need all the results, you must choose between regenerating the values and storing them. Do not advertise memory savings while immediately converting every generator to a large list."
+            "An iterable can provide an iterator; an iterator supplies successive values until it is exhausted. A list is an iterable that keeps its elements available for repeated traversal.",
+            "A generator iterator usually computes the next value only when requested and remembers enough state to resume. This distinction matters when input is large or arrives gradually. You can process one record at a time without first building a list containing every transformed record.",
+            "Laziness changes when work happens, not the meaning you should promise. An exception inside a generator may occur during iteration rather than when the generator object is created. Once exhausted, a generator does not automatically restart.",
+            "If two later operations both need all the results, you must choose between regenerating the values and storing them. Do not advertise memory savings while immediately converting every generator to a large list."
           ],
           "notes": [
             {
@@ -5790,41 +5864,71 @@
           {
             "heading": "Open two independent cursors",
             "paragraphs": [
-              "iter asks an iterable for an iterator. next requests one value from that iterator. A list can provide independent cursors. Calling iter on an iterator returns the same cursor. With no items left, next raises StopIteration unless you supply a fallback as its second argument.",
-              "Predict the second print by crossing out only the value read through left. A fallback of None would be ambiguous if None were a real item. A fresh object() can serve as a unique marker in that case."
+              "An iterable such as a list can supply independent iterators. Treat each iterator as a cursor and cross out an item only for the cursor that reads it."
             ],
             "code": {
               "language": "python",
               "label": "One list and two positions",
               "source": "data = [10, 20]\nleft = iter(data)\nright = iter(data)\nprint(next(left), next(right))\nprint(list(left), next(left, \"done\"))\nprint(iter(right) is right, list(right))",
               "output": "10 10\n[20] done\nTrue [20]"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Call `iter(data)` twice. Each cursor starts at the beginning, so both calls to `next` return 10.",
+                  "`list(left)` consumes the remaining 20. Calling `next(left, \"done\")` now gives the fallback. Without one, it would raise `StopIteration`.",
+                  "`iter(right)` returns the same cursor. It still has 20 available.",
+                  "If `None` can occur in the data, use a fresh `object()` as a unique end marker."
+                ]
+              }
+            ]
           },
           {
             "heading": "Translate the loop",
             "paragraphs": [
-              "A for loop obtains an iterator once, then repeatedly requests a value. Normal exhaustion ends the loop. An unrelated failure in the body still propagates. Keep the try block around next alone in this expanded version to see that distinction.",
-              "In a custom iterator __iter__ returns self. Each successful __next__ call must advance state. Once exhausted, subsequent requests must continue to signal exhaustion. Returning None would instead emit an ordinary item."
+              "A for loop obtains an iterator once, then repeatedly requests a value. Normal exhaustion ends the loop. An unrelated failure in the body still propagates. Keep the try block around next alone in this expanded version to see that distinction."
             ],
             "code": {
               "language": "python",
               "label": "Implement the iterator protocol",
               "source": "class Countdown:\n    def __init__(self, start):\n        self.remaining = start\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.remaining <= 0:\n            raise StopIteration\n        self.remaining -= 1\n        return self.remaining + 1\n\ncursor = iter(Countdown(3))\nwhile True:\n    try:\n        value = next(cursor)\n    except StopIteration:\n        break\n    print(value)\nprint(list(cursor))",
               "output": "3\n2\n1\n[]"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "`__iter__` returns `self`. The countdown serves as its own cursor.",
+                  "Each successful `__next__` advances the state. Here it reduces the remaining count and returns the previous value.",
+                  "At zero, raise `StopIteration` on this and every subsequent request. Returning `None` would emit an ordinary item. The final `list(cursor)` should be empty."
+                ]
+              }
+            ]
           },
           {
             "heading": "Predict how much a consumer takes",
             "paragraphs": [
-              "sum and list consume a finite iterator completely. any stops at the first truthy item, and all stops at the first false one. For an empty stream any is False and all is True. A membership test can also consume values up to the first match.",
-              "zip pairs items from multiple inputs. By default it ends at the shortest input, which can hide mismatched lengths. For data that must align, zip(..., strict=True) on Python 3.10+ raises ValueError when it encounters a mismatch. Check the error before publishing partial results."
+              "Before running a consumer, predict which values a second consumer will still be able to read."
             ],
             "code": {
               "language": "python",
               "label": "Partial consumption",
               "source": "stream = iter([0, 3, 4, 5])\nprint(any(stream), list(stream))\nprint(any([]), all([]))\nprint(list(zip([\"A\", \"B\"], [10])))",
               "output": "True [4, 5]\nFalse True\n[('A', 10)]"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`sum` and `list` consume a finite iterator completely.",
+                  "`any` stops at the first truthy value. It reads 0 and 3 here, leaving 4 and 5. On an empty input it returns `False`.",
+                  "`all` stops at the first false value. On an empty input it returns `True`.",
+                  "A membership test can consume values through the first match.",
+                  "`zip` pairs items until the shortest input ends by default. For columns that must align, use `strict=True` on Python 3.10+ and handle a mismatch before publishing."
+                ]
+              }
+            ]
           },
           {
             "heading": "Protect a pairing from silent truncation",
@@ -6086,7 +6190,8 @@
         {
           "heading": "Calling conventions",
           "paragraphs": [
-            "A function receives positional and keyword arguments. A parameter before / is positional-only; a parameter after a bare * is keyword-only. Default values are evaluated once when the function is defined, not every time it is called. Avoid a mutable default when each call needs independent state: use None and create a new list inside the function. Arguments are references to objects, so mutating a passed list is visible to the caller; rebinding a local name is not the same operation."
+            "A function receives positional and keyword arguments. A parameter before / is positional-only; a parameter after a bare * is keyword-only. Default values are evaluated once when the function is defined, not every time it is called.",
+            "Avoid a mutable default when each call needs independent state: use None and create a new list inside the function. Arguments are references to objects, so mutating a passed list is visible to the caller; rebinding a local name is not the same operation."
           ],
           "notes": [
             {
@@ -6099,13 +6204,15 @@
         {
           "heading": "Collect and forward",
           "paragraphs": [
-            "*args gathers extra positional arguments into a tuple and **kwargs gathers extra keyword arguments into a dictionary. In a call, * and ** unpack values into arguments. Prefer explicit parameters when they make the contract clearer. A TypeError can mean missing arguments, duplicated values, or an unexpected keyword. Decide which inputs the function accepts, document defaults, and test both positional and keyword calls as appropriate."
+            "*args gathers extra positional arguments into a tuple and **kwargs gathers extra keyword arguments into a dictionary. In a call, * and ** unpack values into arguments. Prefer explicit parameters when they make the contract clearer.",
+            "A TypeError can mean missing arguments, duplicated values, or an unexpected keyword. Decide which inputs the function accepts, document defaults, and test both positional and keyword calls as appropriate."
           ]
         },
         {
           "heading": "Wrap a function",
           "paragraphs": [
-            "A decorator expression transforms a function at definition time. The example wraps a function and returns a new callable; it prints Calling greet and then Hello, Ada. functools.wraps preserves useful metadata on the wrapper. A wrapper that forwards arbitrary arguments should return the original result and allow exceptions to propagate unless its contract states otherwise. Decorators may add logging, validation, or caching, but can also hide behavior if overused."
+            "A decorator expression transforms a function at definition time. The example wraps a function and returns a new callable; it prints Calling greet and then Hello, Ada. functools.wraps preserves useful metadata on the wrapper.",
+            "A wrapper that forwards arbitrary arguments should return the original result and allow exceptions to propagate unless its contract states otherwise. Decorators may add logging, validation, or caching, but can also hide behavior if overused."
           ],
           "code": {
             "language": "python",
@@ -6117,7 +6224,8 @@
         {
           "heading": "Test behavior",
           "paragraphs": [
-            "Test a default call, an explicit override, invalid inputs, and any effect of a wrapper. Avoid using print as the only evidence that a decorator returns the correct value. A decorator with parameters adds another layer: the outer function creates the actual decorator. Class decorators, static methods, and properties use the same broad idea of transforming a definition, but each has a specific purpose; consult the reference before assuming a wrapper’s signature or state is unchanged. Treat argument handling as part of the public API and document surprising defaults."
+            "Test a default call, an explicit override, invalid inputs, and any effect of a wrapper. Avoid using print as the only evidence that a decorator returns the correct value. A decorator with parameters adds another layer: the outer function creates the actual decorator.",
+            "Class decorators, static methods, and properties use the same broad idea of transforming a definition, but each has a specific purpose; consult the reference before assuming a wrapper’s signature or state is unchanged. Treat argument handling as part of the public API and document surprising defaults."
           ]
         }
       ],
@@ -6150,55 +6258,93 @@
           {
             "heading": "Work out a legal call",
             "paragraphs": [
-              "In this signature / ends the positional-only region. The bare * begins the keyword-only region. A call using title=\"A\" would fail because title must come first by position. A third positional argument would also fail because unit needs a keyword. Both errors occur before the function body runs.",
-              "The default separator is a string and can be shared. When an optional argument represents a fresh container, choose None and test it with is None. Using values or [] would discard an empty list deliberately supplied by the caller."
+              "Python checks the arguments against the signature before it starts the function body. Read this signature in three regions."
             ],
             "code": {
               "language": "python",
               "label": "Pack data and unpack a call",
               "source": "def line(title, /, minutes=0, *, unit=\"min\"):\n    return f\"{title} {minutes} {unit}\"\n\npair = (\"A\", 20)\noptions = {\"unit\": \"minutes\"}\nprint(line(\"B\"))\nprint(line(*pair, **options))",
               "output": "B 0 min\nA 20 minutes"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "Before `/`, supply `title` by position. A call such as `line(title=\"A\")` fails.",
+                  "In the middle, supply `minutes` by position or by name. Omitting it gives zero.",
+                  "After the bare `*`, supply `unit` by name. A third positional argument fails. The default string `\"min\"` is safe to share."
+                ]
+              }
+            ]
           },
           {
             "heading": "Reproduce a mutable default bug",
             "paragraphs": [
-              "The first add call omits its second argument, so Python uses the list created by the def statement. The next call omits it too. Watch how an earlier result changes when a later caller appends to that same list. Printing both results only after both calls makes the sharing visible.",
-              "Change the default to None. The new function makes a list for an omitted argument while respecting a caller who passed a real, empty list. This distinction is useful when callers can supply their own output buffer."
+              "A default is evaluated when the function is defined. Trace which list each call receives by waiting until both calls have finished before printing."
             ],
             "code": {
               "language": "python",
               "label": "Reproduce a mutable default bug",
               "source": "def add(value, items=[]):\n    items.append(value)\n    return items\n\nfirst = add(1)\nsecond = add(2)\nprint(first, first is second)\n\ndef collect(value, items=None):\n    if items is None:\n        items = []\n    items.append(value)\n    return items\n\nprint(collect(1), collect(2))\nprovided = []\nprint(collect(3, provided) is provided)",
               "output": "[1, 2] True\n[1] [2]\nTrue"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "`add(1)` omits the second argument. The function appends to the list created by `def`.",
+                  "`add(2)` reuses that list, so even `first` now contains `[1, 2]`. Check `first is second`.",
+                  "In `collect`, use `None` as the default and create a new list only when `items is None`.",
+                  "Pass an empty list as an output buffer. The function must keep that exact list. Using `items or []` would discard it."
+                ]
+              }
+            ]
           },
           {
             "heading": "Give each counter its own state",
             "paragraphs": [
-              "A closure is a function that keeps access to enclosing bindings after the enclosing call finishes. Each call to make_counter creates a new count. nonlocal asks Python to rebind that enclosing name. Without it += would try to read an uninitialized local count. global would target a shared module variable instead.",
-              "A decorator uses exactly this ability to return a function that remembers something. Here that something is an integer. In the next example it is the original function."
+              "A closure keeps access to enclosing bindings after the outer call finishes. Each call to make_counter creates a separate count. A decorator uses this same ability to remember the function it wraps."
             ],
             "code": {
               "language": "python",
               "label": "Two independent counters",
               "source": "def make_counter():\n    count = 0\n\n    def next_count():\n        nonlocal count\n        count += 1\n        return count\n\n    return next_count\n\na = make_counter()\nb = make_counter()\nprint(a(), a(), b())",
               "output": "1 2 1"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`nonlocal count` updates the enclosing binding. Two calls to `a` give 1 and 2. The first call to `b` still gives 1.",
+                  "Without a declaration, `count += 1` would read an uninitialized local variable.",
+                  "`global count` would target one module variable shared by all the counters."
+                ]
+              }
+            ]
           },
           "Wrap a function",
           {
             "heading": "Separate definition time from call time",
             "paragraphs": [
-              "Read @announce above def greet as a later assignment greet = announce(greet). The original function is passed once to announce. Each call then goes through wrapper, where the positional tuple and keyword dictionary are unpacked into the original call. Leaving off return would lose its result.",
-              "For @repeat(2) the expression repeat(2) first produces a decorator. Stacking @outer above @inner produces outer(inner(function)). The outer wrapper receives the call first. Repeating a function is only sensible when repeated effects are intended. Prefer a pure calculation for this experiment."
+              "In the previous example, the decorator above greet has the effect of assigning greet = announce(greet). The original function reaches announce once. The next example adds a setting that controls how many times the function runs."
             ],
             "code": {
               "language": "python",
               "label": "A decorator factory",
               "source": "from functools import wraps\n\ndef repeat(times):\n    def decorate(fn):\n        @wraps(fn)\n        def wrapped(*args, **kwargs):\n            return [fn(*args, **kwargs) for _ in range(times)]\n        return wrapped\n    return decorate\n\n@repeat(2)\ndef square(n):\n    return n * n\n\nprint(square(n=3), square.__name__)",
               "output": "[9, 9] square"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "At definition time, `repeat(2)` produces a decorator. The decorator receives `square` and returns a wrapper.",
+                  "At call time, the wrapper unpacks `*args` and `**kwargs` into each original call. The keyword `n=3` reaches both calls.",
+                  "The wrapper returns `[9, 9]`. Omitting the return would lose that result. Repeat only operations whose effects you want twice, such as this pure calculation.",
+                  "For stacked decorators, `@outer` above `@inner` produces `outer(inner(function))`. The outer wrapper receives the call first."
+                ]
+              }
+            ]
           },
           "Test behavior"
         ],
@@ -6400,13 +6546,15 @@
         {
           "heading": "Choose relationships",
           "paragraphs": [
-            "A class combines behavior with state. Composition stores or uses another object; inheritance establishes a subtype relationship and should preserve the expectations of the base class. A derived class can override methods, and super() can call the next implementation in the method resolution order. Prefer composition when behavior can be reused without promising that one object is a subtype of another. A dataclass can reduce boilerplate but does not automatically validate every field."
+            "A class combines behavior with state. Composition stores or uses another object; inheritance establishes a subtype relationship and should preserve the expectations of the base class. A derived class can override methods, and super() can call the next implementation in the method resolution order.",
+            "Prefer composition when behavior can be reused without promising that one object is a subtype of another. A dataclass can reduce boilerplate but does not automatically validate every field."
           ]
         },
         {
           "heading": "Use common protocols",
           "paragraphs": [
-            "Python operations delegate to special methods. len(obj) uses __len__; iteration requests an iterator with __iter__; a readable representation can use __repr__. Implementing a protocol means honoring its contract: __len__ must return a nonnegative integer, and an iterator eventually raises StopIteration. The example makes a collection of sessions report its length and prints 2. Do not call double-underscore methods directly when the corresponding built-in operation expresses intent."
+            "Python operations delegate to special methods. len(obj) uses __len__; iteration requests an iterator with __iter__; a readable representation can use __repr__. Implementing a protocol means honoring its contract: __len__ must return a nonnegative integer, and an iterator eventually raises StopIteration.",
+            "The example makes a collection of sessions report its length and prints 2. Do not call double-underscore methods directly when the corresponding built-in operation expresses intent."
           ],
           "code": {
             "language": "python",
@@ -6425,13 +6573,15 @@
         {
           "heading": "Properties and state",
           "paragraphs": [
-            "A property exposes a method through attribute syntax and can validate a later assignment. Initialization, mutation, and deserialization must all preserve an invariant. Frozen dataclasses prevent ordinary attribute assignment but do not make nested mutable objects immutable. Equality compares values according to the object’s implementation; identity with is asks whether two references designate the same object. Keep APIs unsurprising and avoid inheritance solely to share a few lines of code."
+            "A property exposes a method through attribute syntax and can validate a later assignment. Initialization, mutation, and deserialization must all preserve an invariant. Frozen dataclasses prevent ordinary attribute assignment but do not make nested mutable objects immutable.",
+            "Equality compares values according to the object’s implementation; identity with is asks whether two references designate the same object. Keep APIs unsurprising and avoid inheritance solely to share a few lines of code."
           ]
         },
         {
           "heading": "Check the contract",
           "paragraphs": [
-            "Test construction with valid and invalid data, normal operations, empty state, and mutation attempts. When overriding behavior, verify that callers using the base contract still get the promised result. Multiple inheritance uses a defined method resolution order; cooperative super calls must have compatible signatures. Metaclasses and descriptors are useful in specialized frameworks, but understanding protocols and composition first is more valuable for most programs. Consult the data model reference for exact protocol rules. A helpful representation should support debugging without exposing passwords, tokens, or other private data. Test empty and nonempty collections."
+            "Test construction with valid and invalid data, normal operations, empty state, and mutation attempts. When overriding behavior, verify that callers using the base contract still get the promised result. Multiple inheritance uses a defined method resolution order; cooperative super calls must have compatible signatures.",
+            "Metaclasses and descriptors are useful in specialized frameworks, but understanding protocols and composition first is more valuable for most programs. Consult the data model reference for exact protocol rules. A helpful representation should support debugging without exposing passwords, tokens, or other private data. Test empty and nonempty collections."
           ]
         }
       ],
@@ -6463,15 +6613,25 @@
           {
             "heading": "Follow an overridden method",
             "paragraphs": [
-              "An ordinary method call selects the implementation from the actual object. Inside Heading.render the call to self.title can therefore reach a subclass override. This is polymorphism. super() starts lookup after the current class in the method resolution order. The __mro__ tuple shows that search order.",
-              "Here the subclass keeps the same input and result contract. Changing title to require a second argument would break render. Run a contract test through the original public operation on both classes."
+              "An ordinary method call selects an implementation from the actual object. This is polymorphism. Trace a call through the public render method on both classes."
             ],
             "code": {
               "language": "python",
               "label": "Trace dynamic dispatch",
               "source": "class Heading:\n    def title(self, name):\n        return name.strip()\n\n    def render(self, name):\n        return \"[\" + self.title(name) + \"]\"\n\nclass Loud(Heading):\n    def title(self, name):\n        return super().title(name).upper()\n\nfor style in [Heading(), Loud()]:\n    print(style.render(\" River \"))\nprint([kind.__name__ for kind in Loud.__mro__])",
               "output": "[River]\n[RIVER]\n['Loud', 'Heading', 'object']"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "`Heading.render` asks `self.title` for text. On a plain heading, the method strips surrounding spaces.",
+                  "On a `Loud` instance, the same line reaches the override. Its `super().title(name)` starts searching after `Loud` in the method resolution order shown by `Loud.__mro__`.",
+                  "The override uppercases the stripped name. The inherited renderer adds brackets, producing `[RIVER]`.",
+                  "Both implementations must accept the same call and return usable text. Requiring a second argument in the override would break this test."
+                ]
+              }
+            ]
           },
           {
             "heading": "Supply a policy as a collaborator",
@@ -6490,23 +6650,41 @@
           {
             "heading": "Route assignment through one check",
             "paragraphs": [
-              "A property connects attribute access to methods. The setter name must agree with the property it extends. Assign through the public property even in __init__ so both construction and later edits follow one path. Store the accepted value under a different name to avoid recursively calling the setter.",
-              "The negative assignment raises before changing _minutes. Checking the old value after the failure tells us more than checking only that an error occurred."
+              "A property connects attribute access to methods. Give the setter the same name as the property and send construction and later edits through it."
             ],
             "code": {
               "language": "python",
               "label": "One validation path",
               "source": "class Timer:\n    def __init__(self, value):\n        self.minutes = value\n\n    @property\n    def minutes(self):\n        return self._minutes\n\n    @minutes.setter\n    def minutes(self, value):\n        if type(value) is not int or value < 0:\n            raise ValueError(\"bad minutes\")\n        self._minutes = value\n\ntimer = Timer(5)\ntry:\n    timer.minutes = -1\nexcept ValueError:\n    print(timer.minutes)",
               "output": "5"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "`Timer(5)` assigns through `self.minutes`. The setter validates the value and stores it in `self._minutes`. Using the public name again inside the setter would call it recursively.",
+                  "`timer.minutes = -1` raises before changing the stored value.",
+                  "Read `timer.minutes` after the error. Getting 5 confirms that the failed edit left the previous state intact."
+                ]
+              }
+            ]
           },
           "Properties and state",
           "Check the contract",
           {
             "heading": "Keep equality and hashing consistent",
             "paragraphs": [
-              "Two equal objects must have equal hashes if they can be used as keys. If equality depends on changing fields, a key might become impossible to find after mutation. Defining __eq__ without supplying a compatible hash normally makes a class unhashable. This protects the dictionary lookup contract.",
-              "For an unfamiliar comparison type, returning NotImplemented from __eq__ lets Python try the other operand’s comparison. A frozen dataclass with immutable, hashable fields is often a simpler choice for a value key. For a mutable reading log, explicit identity can be appropriate."
+              "Two equal objects must have equal hashes if they can be used as keys. If equality depends on changing fields, a key might become impossible to find after mutation. Defining __eq__ without supplying a compatible hash normally makes a class unhashable. This protects the dictionary lookup contract."
+            ],
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "For an unfamiliar comparison type, return `NotImplemented` from `__eq__`. Python can then try the other operand’s comparison.",
+                  "For a value key, consider a frozen dataclass with immutable, hashable fields.",
+                  "For a mutable reading log, identity can be the right choice when each log represents a distinct object."
+                ]
+              }
             ]
           }
         ],
@@ -7647,7 +7825,8 @@
         {
           "heading": "Choose a sort operation",
           "paragraphs": [
-            "sorted(iterable) creates a new list, while list.sort() changes a list in place and returns None. Both accept a key function and reverse=True. Python sorting is stable: records with equal keys retain their original order. This makes it possible to sort by a secondary key and then by a primary key, although a tuple key is often clearer. Check whether the values are comparable; sorting a mixture of unrelated types can raise TypeError."
+            "sorted(iterable) creates a new list, while list.sort() changes a list in place and returns None. Both accept a key function and reverse=True. Python sorting is stable: records with equal keys retain their original order.",
+            "This makes it possible to sort by a secondary key and then by a primary key, although a tuple key is often clearer. Check whether the values are comparable; sorting a mixture of unrelated types can raise TypeError."
           ],
           "notes": [
             {
@@ -7660,7 +7839,8 @@
         {
           "heading": "Count and rank values",
           "paragraphs": [
-            "collections.Counter counts hashable values and returns zero for a missing count. The example prints [('Ada', 2), ('Bo', 1)] after ordering names alphabetically, which makes the output deterministic. The second print shows records ordered by score while retaining the input order for equal scores. Counter supports operations beyond simple tallies, including negative counts in some contexts; define whether negative counts make sense for your application.",
+            "collections.Counter counts hashable values and returns zero for a missing count. The example prints [('Ada', 2), ('Bo', 1)] after ordering names alphabetically, which makes the output deterministic.",
+            "The second print shows records ordered by score while retaining the input order for equal scores. Counter supports operations beyond simple tallies, including negative counts in some contexts; define whether negative counts make sense for your application.",
             "Change the key to the first field and predict which record moves. The original list still begins with A because sorted returns a new list. Repeating the same experiment with records.sort would change the source order."
           ],
           "code": {
@@ -7673,13 +7853,15 @@
         {
           "heading": "Select a useful container",
           "paragraphs": [
-            "deque supports efficient appends and pops at either end and is useful for queues. defaultdict calls a factory for a missing key when accessed through subscription; get() does not invoke that factory. A standard dictionary may be clearer when a missing key represents an error. Treat the factory as part of the data structure’s behavior and avoid accidental writes during reads. Choose a list for straightforward indexing and iteration rather than replacing every list with a deque."
+            "deque supports efficient appends and pops at either end and is useful for queues. defaultdict calls a factory for a missing key when accessed through subscription; get() does not invoke that factory. A standard dictionary may be clearer when a missing key represents an error.",
+            "Treat the factory as part of the data structure’s behavior and avoid accidental writes during reads. Choose a list for straightforward indexing and iteration rather than replacing every list with a deque."
           ]
         },
         {
           "heading": "Validate the result",
           "paragraphs": [
-            "Test empty input, equal sort keys, repeated items, case differences, and missing values. If case-insensitive sorting is required, key=str.casefold may help, but it is not a complete locale-aware collation policy. Do not rely on ordering where an API does not promise it, and do not assume that sorting preserves the original order when a custom comparison is inconsistent. Keep the original data when a transformation must be reversible or auditable. Document the ordering rule alongside the code so that ties and missing values have predictable treatment."
+            "Test empty input, equal sort keys, repeated items, case differences, and missing values. If case-insensitive sorting is required, key=str.casefold may help, but it is not a complete locale-aware collation policy.",
+            "Do not rely on ordering where an API does not promise it, and do not assume that sorting preserves the original order when a custom comparison is inconsistent. Keep the original data when a transformation must be reversible or auditable. Document the ordering rule alongside the code so that ties and missing values have predictable treatment."
           ]
         }
       ],
@@ -7712,55 +7894,93 @@
           {
             "heading": "Order by several rules",
             "paragraphs": [
-              "A leaderboard needs the highest score first, alphabetical titles within ties and missing scores last. A global reverse=True would also reverse the alphabetical comparison. Instead compute a tuple of keys. False sorts before True, so known scores form the first group. Negate just the numeric part to sort it descending.",
-              "For a missing score, the placeholder zero only competes within the missing group. A real zero stays ahead of every missing entry. Write out the key for each record. If two keys tie completely, stability keeps their input order."
+              "A leaderboard needs the highest score first, titles in alphabetical order within ties and missing scores last. A global reverse=True would also reverse the titles. Write out the three parts of each sort key instead."
             ],
             "code": {
               "language": "python",
               "label": "Mixed sort directions",
               "source": "rows = [(\"D\", None), (\"B\", 4), (\"C\", 0), (\"A\", 4)]\n\ndef rank(row):\n    title, score = row\n    missing = score is None\n    return missing, 0 if missing else -score, title.casefold()\n\nprint(sorted(rows, key=rank))",
               "output": "[('A', 4), ('B', 4), ('C', 0), ('D', None)]"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Compare `score is None`. Because `False` comes first, a real zero stays ahead of every missing score.",
+                  "Compare `-score` for known scores. Negating only this part puts higher scores first. The placeholder zero for a missing score competes only with other missing entries.",
+                  "Compare `title.casefold()` to put A before B at four points. If the keys tie completely, stability preserves input order."
+                ]
+              }
+            ]
           },
           "Select a useful container",
           {
             "heading": "Distinguish looking from inserting",
             "paragraphs": [
-              "A defaultdict(list) calls list() separately for each missing key accessed with square brackets. The resulting list stays in the mapping. get leaves an absent key absent. A deque supports fast removal from the front, useful for handling requests in arrival order. list.pop(0) has to move all the remaining references.",
-              "The example drains two jobs for River. Try deque(maxlen=2) with three pending jobs. A bounded deque evicts the oldest on append when full, which can suit a history but lose a job that still needs processing."
+              "This queue drains two jobs for River. Before each lookup, predict whether the number of groups will change."
             ],
             "code": {
               "language": "python",
               "label": "Process a queue and group the results",
               "source": "from collections import defaultdict, deque\n\ngroups = defaultdict(list)\njobs = deque([(\"River\", 4), (\"River\", 5)])\nwhile jobs:\n    title, pages = jobs.popleft()\n    groups[title].append(pages)\nprint(groups.get(\"Hill\"), len(groups))\nprint(groups[\"Hill\"], len(groups))\nprint(groups[\"River\"])",
               "output": "None 1\n[] 2\n[4, 5]"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "`jobs.popleft()` removes the oldest job efficiently. A list’s `pop(0)` would shift all remaining references.",
+                  "`groups.get(\"Hill\")` returns `None` and leaves the number of groups at one.",
+                  "`groups[\"Hill\"]` creates and stores a fresh empty list. The factory in `defaultdict(list)` runs separately for each missing key accessed this way.",
+                  "Try three jobs with `deque(maxlen=2)`. Appending to a full queue evicts the oldest item. That can suit a history but lose an unprocessed job."
+                ]
+              }
+            ]
           },
           {
             "heading": "Choose how much work to do",
             "paragraphs": [
-              "Counting every title by scanning the entire list once per distinct title costs n times the number of distinct titles in comparisons. Building a Counter normally takes one pass and stores one count per key. Looking up a missing key returns zero without inserting it. most_common keeps encounter order for tied counts.",
-              "If you only want a single highest result, max with a key can select it in one pass. Specify a default for an empty input. Sorting makes sense when the caller needs the entire ranking. In a comparison sort, a typical worst-case bound is proportional to n log n."
+              "Scanning all n entries once per distinct title costs n times the number of distinct titles in comparisons. Choose an operation that fits the answer you need."
             ],
             "code": {
               "language": "python",
               "label": "When first seen breaks a tie",
               "source": "from collections import Counter\n\ncounts = Counter([\"B\", \"A\", \"A\", \"B\"])\nprint(counts.most_common(1))\nprint(max(counts, key=counts.get, default=None))\nprint(counts[\"missing\"], len(counts))",
               "output": "[('B', 2)]\nB\n0 2"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "For frequencies, build a `Counter` in one pass. It stores one count per key. A missing key returns zero without being inserted.",
+                  "For frequent items, `most_common` keeps encounter order for tied counts. B appeared first in the example.",
+                  "For a single winner, `max` with a key can select the result in one pass. Specify a default for empty input.",
+                  "For the entire ranking, sort the entries. A typical comparison sort has a worst-case bound proportional to n log n."
+                ]
+              }
+            ]
           },
           {
             "heading": "Find a boundary in sorted data",
             "paragraphs": [
-              "For repeated range queries over an already sorted list, binary search can discard half the remaining positions after each comparison. bisect_left finds the first insertion point before equal values. bisect_right finds the position after them. The span between those boundaries contains all the matches.",
-              "For 20 below, the first possible position is 1 and the next larger value begins at 3. A missing value has equal boundaries. Searching takes logarithmic comparisons, while inserting into the middle of a list still shifts later elements. Never use this technique on unsorted input."
+              "Binary search discards about half the remaining positions per comparison. Use it only on sorted data. Searching takes logarithmic comparisons, although inserting into the middle of a list still shifts later elements."
             ],
             "code": {
               "language": "python",
               "label": "Find a boundary in sorted data",
               "source": "from bisect import bisect_left, bisect_right\n\nminutes = [5, 20, 20, 40]\nfor target in [20, 30]:\n    left = bisect_left(minutes, target)\n    right = bisect_right(minutes, target)\n    print(left, right, right - left)\nprint(minutes[bisect_left(minutes, 20):])",
               "output": "1 3 2\n3 3 0\n[20, 20, 40]"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "`bisect_left` finds the first insertion point before equal values. For 20 the index is 1.",
+                  "`bisect_right` finds the position after them, here 3.",
+                  "Subtract the boundaries to count matches. There are `3 - 1` copies of 20. For 30 the boundaries coincide, giving zero matches."
+                ]
+              }
+            ]
           },
           "Validate the result"
         ],
@@ -7813,7 +8033,8 @@
         {
           "heading": "Preserve the cause",
           "paragraphs": [
-            "A low-level exception can be meaningful to a developer but unclear to an application user. Raise a more specific error at a boundary and use raise NewError(...) from error to preserve the original cause. The traceback then records both failures. Do not include passwords, private files, or full request bodies in error messages. If there is no added value in wrapping an exception, let it propagate unchanged instead."
+            "A low-level exception can be meaningful to a developer but unclear to an application user. Raise a more specific error at a boundary and use raise NewError(...) from error to preserve the original cause.",
+            "The traceback then records both failures. Do not include passwords, private files, or full request bodies in error messages. If there is no added value in wrapping an exception, let it propagate unchanged instead."
           ],
           "notes": [
             {
@@ -7826,7 +8047,8 @@
         {
           "heading": "Make context actionable",
           "paragraphs": [
-            "The example attempts to parse a page count and raises a ValueError with a domain-specific message while preserving the conversion error as __cause__. It prints invalid page count followed by ValueError. Catch only the expected exception around the narrow operation that can produce it. Raising an unrelated exception or returning a default after a failure can make a defective input look like a successful empty result."
+            "The example attempts to parse a page count and raises a ValueError with a domain-specific message while preserving the conversion error as __cause__. It prints invalid page count followed by ValueError.",
+            "Catch only the expected exception around the narrow operation that can produce it. Raising an unrelated exception or returning a default after a failure can make a defective input look like a successful empty result."
           ],
           "code": {
             "language": "python",
@@ -7838,13 +8060,15 @@
         {
           "heading": "Handle multiple failures",
           "paragraphs": [
-            "ExceptionGroup and except* were introduced in Python 3.11. They can represent multiple independent exceptions, for example from concurrent tasks, and except* handles matching subgroups while unmatched exceptions continue to propagate. Code using except* cannot be parsed by Python 3.10, so it must live in code that explicitly requires Python 3.11 or newer. Do not assume that catching one subgroup handled every failure."
+            "ExceptionGroup and except* were introduced in Python 3.11. They can represent multiple independent exceptions, for example from concurrent tasks, and except* handles matching subgroups while unmatched exceptions continue to propagate.",
+            "Code using except* cannot be parsed by Python 3.10, so it must live in code that explicitly requires Python 3.11 or newer. Do not assume that catching one subgroup handled every failure."
           ]
         },
         {
           "heading": "Review failure behavior",
           "paragraphs": [
-            "Exercise valid input, malformed values, conversion failures, and the propagation of unexpected bugs. Inspect both the human-readable message and the original cause where it matters. Add tests that ensure cleanup runs after a failure and that no partially written report is treated as complete. For services, report useful error categories without disclosing sensitive details to end users. Explicitly document which exceptions a public function raises and which ones it handles internally. For example, a batch import might report one invalid row and one unreadable file as separate failures. Decide whether partial success is acceptable, then report each failure without discarding the others. Keep the original exception available to diagnostics."
+            "Exercise valid input, malformed values, conversion failures, and the propagation of unexpected bugs. Inspect both the human-readable message and the original cause where it matters. Add tests that ensure cleanup runs after a failure and that no partially written report is treated as complete. For services, report useful error categories without disclosing sensitive details to end users.",
+            "Explicitly document which exceptions a public function raises and which ones it handles internally. For example, a batch import might report one invalid row and one unreadable file as separate failures. Decide whether partial success is acceptable, then report each failure without discarding the others. Keep the original exception available to diagnostics."
           ]
         }
       ],
@@ -7877,42 +8101,71 @@
           {
             "heading": "Translate once at the boundary",
             "paragraphs": [
-              "Create a custom exception when callers need a reliable way to distinguish a particular failure without matching message text. A bare raise preserves the active failure. Raising another exception while handling the first normally stores the earlier one as context. An explicit from records a deliberate cause. Using from None suppresses context in the normal display, which can remove useful clues.",
-              "Here a missing field and a bad conversion both become a row error. The type of the underlying cause remains available to diagnostics. A typo elsewhere in the program still needs its own traceback."
+              "A custom exception lets callers identify a failure without matching message text. Here missing fields and conversion failures become row errors. Other bugs still need their own tracebacks."
             ],
             "code": {
               "language": "python",
               "label": "One public error and two causes",
               "source": "class RowError(ValueError):\n    pass\n\ndef minutes(row, number):\n    try:\n        return int(row[\"minutes\"])\n    except (KeyError, ValueError) as cause:\n        raise RowError(f\"check row {number}\") from cause\n\nfor i, row in enumerate([{}, {\"minutes\": \"?\"}], 1):\n    try:\n        minutes(row, i)\n    except RowError as error:\n        print(error, type(error.__cause__).__name__)",
               "output": "check row 1 KeyError\ncheck row 2 ValueError"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "A bare `raise` passes on the active failure.",
+                  "Raising another exception while handling the first normally keeps the earlier one as context.",
+                  "`raise RowError(...) from cause` records a deliberate cause. Inspect `__cause__` to distinguish `KeyError` from `ValueError`.",
+                  "`from None` hides the earlier context in the normal display. That can remove a useful diagnostic clue."
+                ]
+              }
+            ]
           },
           "Handle multiple failures",
           {
             "heading": "Collect independent problems",
             "paragraphs": [
-              "A chain answers why one operation failed. A group answers which independent operations failed. Suppose a file importer should report every bad row in one pass. Save each error with its row number, finish inspecting the input, then raise one group if any failed. Python 3.11 adds add_note to attach diagnostic context without changing the exception class.",
-              "An except* handler receives a subgroup, even when a single leaf matches. This example constructs a flat group. A nested group can contain groups in its exceptions tuple, so its length counts direct children."
+              "A chain explains why one operation failed. A group reports independent failures. Imagine an importer that needs to identify every bad row in one pass."
             ],
             "code": {
               "language": "python",
               "label": "Collect failures · Python 3.11+",
               "source": "errors = []\nfor i, value in enumerate([\"3\", \"bad\", \"?\"], 1):\n    try:\n        int(value)\n    except ValueError as error:\n        error.add_note(f\"row {i}\")\n        errors.append(error)\n\ntry:\n    if errors:\n        raise ExceptionGroup(\"invalid rows\", errors)\nexcept* ValueError as group:\n    for failure in group.exceptions:\n        print(failure.__notes__[0])",
               "output": "row 2\nrow 3"
-            }
+            },
+            "notes": [
+              {
+                "type": "steps",
+                "items": [
+                  "Try each conversion. On Python 3.11+, attach the row number with `add_note` so the exception keeps its original class.",
+                  "Save the failures and finish inspecting the input. Raise one `ExceptionGroup` only if the list contains errors.",
+                  "Handle the matching subgroup with `except* ValueError`. Even one matching leaf arrives in a group.",
+                  "Read the notes for rows 2 and 3. This group is flat. In a nested group, `len(group.exceptions)` counts direct children, which may themselves be groups."
+                ]
+              }
+            ]
           },
           {
             "heading": "See what escapes the handler",
             "paragraphs": [
-              "Several except* handlers can handle different subgroups in one try. Here the inner handler claims the ValueError. The remaining OSError propagates to the outer block. A plain except ExceptionGroup would catch the group as one object. Python forbids mixing except and except* on the same try.",
-              "Make a deliberate choice about partial success. A validation pass can collect all failures without committing any accepted rows. A streaming importer may need an explicit transaction to make that same guarantee."
+              "A validation pass can collect failures before committing accepted rows. A streaming importer may need a transaction to guarantee the same outcome. Decide what partial success means before writing the handlers."
             ],
             "code": {
               "language": "python",
               "label": "Propagate the remainder · Python 3.11+",
               "source": "try:\n    try:\n        raise ExceptionGroup(\"batch\", [ValueError(\"row\"), OSError(\"file\")])\n    except* ValueError:\n        print(\"bad data\")\nexcept* OSError:\n    print(\"file problem\")",
               "output": "bad data\nfile problem"
-            }
+            },
+            "notes": [
+              {
+                "type": "bullets",
+                "items": [
+                  "The inner `except* ValueError` handles the data problem. The remaining `OSError` reaches the outer handler.",
+                  "Several `except*` handlers can process different subgroups on the same `try`.",
+                  "A plain `except ExceptionGroup` catches the group as one object. Python forbids mixing `except` and `except*` on a single `try`."
+                ]
+              }
+            ]
           },
           "Review failure behavior"
         ],
