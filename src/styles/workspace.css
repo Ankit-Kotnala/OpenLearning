@@ -842,8 +842,8 @@ a.nav-flyout-link:focus-visible { background: #f5f7f9; border-color: #e2e7eb; }
 .lesson-shell .rail-step-copy strong, .lesson-shell .lesson-rail-course strong { color: #2b3846; line-height: 1.45; }
 .lesson-shell .rail-step-copy small, .lesson-shell .lesson-rail-course small, .lesson-shell .lesson-rail-project small { color: #5b6774; }
 .lesson-section-links { display: grid; gap: 1px; margin: 0; padding: 0 10px 10px 47px; list-style: none; }
-.lesson-section-links a { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); align-items: start; gap: 8px; padding: 6px 5px; color: #4e5b69; font-size: .8125rem; line-height: 1.4; }
-.lesson-section-number { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border: 1px solid #d4e0e8; border-radius: 6px; background: #eff4f7; color: #385d78; font-size: .6875rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.lesson-section-links a { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); align-items: start; gap: 8px; padding: 6px 5px; color: #4e5b69; font-size: .8125rem; line-height: 1.4; }
+.lesson-section-number { font-variant-numeric: tabular-nums; }
 .lesson-section-links a:hover { color: #20374e; text-decoration: underline; text-underline-offset: 3px; }
 .lesson-section-links a:focus-visible { outline: 2px solid #7890a6; outline-offset: 1px; }
 .lesson-shell .lesson-section { scroll-margin-top: 24px; }
@@ -884,7 +884,7 @@ a.nav-flyout-link:focus-visible { background: #f5f7f9; border-color: #e2e7eb; }
   .lesson-guide h2 { margin: 0 0 11px; color: #34485a; font-size: .875rem; }
   .lesson-guide ol, .lesson-guide ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
   .lesson-guide .lesson-guide-sections { gap: 4px; }
-  .lesson-guide-sections a { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); align-items: start; gap: 10px; padding: 5px 4px; border-radius: 6px; text-decoration: none; }
+  .lesson-guide-sections a { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); align-items: start; gap: 8px; padding: 5px 4px; border-radius: 6px; text-decoration: none; }
   .lesson-guide-sections a:hover { background: #f2f6f8; }
   .lesson-guide a { color: #526678; font-size: .8125rem; line-height: 1.45; overflow-wrap: anywhere; }
   .lesson-guide a:hover { color: #234e70; text-decoration: underline; text-underline-offset: 3px; }

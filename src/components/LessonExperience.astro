@@ -55,7 +55,7 @@ const usePythonEditor = pythonSolution && lesson.exercise?.format !== 'local';
           <span class="rail-step-number" data-lesson-status={item.slug} data-step={String(itemIndex + 1).padStart(2, "0")}>{String(itemIndex + 1).padStart(2, "0")}</span>
             <span class="rail-step-copy"><strong>{item.title}</strong><small>{item.duration}</small></span>
           </a>
-          {item.slug === lesson.slug && <ol class="lesson-section-links" aria-label="Sections in this lesson">{lesson.sections.map((section, sectionIndex) => <li><a href={`#lesson-section-${sectionIndex + 1}`}><span class="lesson-section-number" aria-hidden="true">{String(sectionIndex + 1).padStart(2, "0")}</span><span>{section.heading}</span></a></li>)}</ol>}
+          {item.slug === lesson.slug && <ol class="lesson-section-links" aria-label="Sections in this lesson">{lesson.sections.map((section, sectionIndex) => <li><a href={`#lesson-section-${sectionIndex + 1}`}><span class="lesson-section-number" aria-hidden="true">{sectionIndex + 1}.</span><span>{section.heading}</span></a></li>)}</ol>}
         </li>)}
       </ol>
       <a class="lesson-rail-project" href={siteUrl(`/projects/${path.projectSlug}/`)}><small>{path.status === "preview" ? "PROJECT PREVIEW" : "AFTER THE COURSE"}</small><strong>{path.status === "preview" ? "Explore the idea" : "Build the project"}</strong></a>
@@ -71,7 +71,7 @@ const usePythonEditor = pythonSolution && lesson.exercise?.format !== 'local';
             <span class="rail-step-number" data-lesson-status={item.slug} data-step={String(itemIndex + 1).padStart(2, "0")}>{String(itemIndex + 1).padStart(2, "0")}</span>
             <span class="rail-step-copy"><strong>{item.title}</strong><small>{item.duration}</small></span>
           </a>
-          {item.slug === lesson.slug && <ol class="lesson-section-links" aria-label="Sections in this lesson">{lesson.sections.map((section, sectionIndex) => <li><a href={`#lesson-section-${sectionIndex + 1}`}><span class="lesson-section-number" aria-hidden="true">{String(sectionIndex + 1).padStart(2, "0")}</span><span>{section.heading}</span></a></li>)}</ol>}
+          {item.slug === lesson.slug && <ol class="lesson-section-links" aria-label="Sections in this lesson">{lesson.sections.map((section, sectionIndex) => <li><a href={`#lesson-section-${sectionIndex + 1}`}><span class="lesson-section-number" aria-hidden="true">{sectionIndex + 1}.</span><span>{section.heading}</span></a></li>)}</ol>}
         </li>)}
       </ol>
     </details>
@@ -167,7 +167,7 @@ const usePythonEditor = pythonSolution && lesson.exercise?.format !== 'local';
       <p class="lesson-guide-meta">Lesson {index + 1} of {pathLessons.length} <span aria-hidden="true">·</span> {lesson.duration}</p>
       <nav aria-label="Jump to a section">
         <h2>On this page</h2>
-        <ol class="lesson-guide-sections">{lesson.sections.map((section, sectionIndex) => <li><a href={`#lesson-section-${sectionIndex + 1}`}><span class="lesson-section-number" aria-hidden="true">{String(sectionIndex + 1).padStart(2, "0")}</span><span>{section.heading}</span></a></li>)}</ol>
+        <ol class="lesson-guide-sections">{lesson.sections.map((section, sectionIndex) => <li><a href={`#lesson-section-${sectionIndex + 1}`}><span class="lesson-section-number" aria-hidden="true">{sectionIndex + 1}.</span><span>{section.heading}</span></a></li>)}</ol>
         {(lesson.check || lesson.exercise || lesson.recap) && <ul class="lesson-guide-practice">{hasLoansLab && <li><a href="#loans-lab-title">Loan transaction lab</a></li>}{lesson.check && <li><a href="#lesson-check">Knowledge check</a></li>}{lesson.exercise && <li><a href="#lesson-practice">Practice</a></li>}{lesson.recap && <li><a href="#lesson-recap">Remember</a></li>}</ul>}
       </nav>
       {nextLesson && <div class="lesson-guide-next"><span>UP NEXT</span><a href={siteUrl(`/learn/${nextLesson.slug}/`)}>{nextLesson.title} <span aria-hidden="true">→</span></a><small>{nextLesson.duration}</small></div>}
