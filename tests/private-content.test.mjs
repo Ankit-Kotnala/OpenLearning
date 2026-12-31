@@ -261,6 +261,7 @@ test('public courses and a reviewed private release build without publishing rev
     assert.ok((await readPage('topics/generative-ai/index.html')).includes('/paths/ai-foundations-and-applications/'));
     function checkWalkthrough(html, id) {
       assert.equal(html.match(/<figure [^>]*data-trace\b/g)?.length, 1, `${id} has one visual walkthrough`);
+      assert.ok(html.includes('href="#lesson-walkthrough"') && html.includes('id="lesson-walkthrough"'), id);
       assert.ok(html.match(/data-frame\b/g)?.length >= 3, `${id} includes all steps in the HTML`);
       for (const control of ['data-play', 'data-next', 'data-back', 'aria-label="Walkthrough step"']) {
         assert.ok(html.includes(control), `${id} needs ${control}`);

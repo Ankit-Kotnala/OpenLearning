@@ -85,7 +85,14 @@ const usePythonEditor = pythonSolution && lesson.exercise?.format !== 'local';
       <p class="lesson-summary">{lesson.summary}</p>
       {lesson.publication && <p class="lesson-rights">{lesson.publication.rightsNotice}</p>}
       {lesson.publication && lesson.contributors && lesson.contributors.length > 0 && <p class="lesson-rights">Contributors: {lesson.contributors.map((person, index) => <>{index > 0 && ', '}<a href={githubProfileUrl(person.github)} target="_blank" rel="noreferrer">{person.name}</a></>)}</p>}
-      <div class="lesson-meta"><span>{lesson.duration}</span><span>Progress saves on this device</span></div>
+      <div class="lesson-meta">
+        <span>{lesson.duration}</span>
+        <span>Progress saves on this device</span>
+        {trace && <a class="walkthrough-link" href="#lesson-walkthrough">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/><path d="m8 6 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>
+          Visual walkthrough
+        </a>}
+      </div>
       {lesson.objectives && lesson.objectives.length > 0 && <div class="objectives-card"><strong>In this lesson</strong><ul>{lesson.objectives.map((objective) => <li><span class="check-mark" aria-hidden="true">✓</span>{objective}</li>)}</ul></div>}
       {lesson.prerequisite && <p class="detail-note lesson-prerequisite"><strong>Helpful background:</strong> {lesson.prerequisite}</p>}
 

@@ -61,12 +61,13 @@ export const javaTraces: Record<string, LessonTrace> = {
   "java-arrays-and-strings": {
     heading: "Trace an array update",
     title: "Which array changes?",
-    layout: "sequence",
-    labels: ["days", "alias points to", "copy"],
+    layout: "references",
+    labels: ["days", "alias", "Array"],
     steps: [
-      [["10", "0", "15"], "days", "—", "Assignment copies the reference."],
-      [["10", "0", "15"], "days", "[10, 0, 15]", "Cloning copies the three primitive slots."],
-      [["10", "7", "15"], "days", "[10, 0, 15]", "Writing through alias reaches days. The copied middle slot stays zero."],
+      ["A", null, ["[10, 0, 15]"], "The array created for days has three slots. We will call it A."],
+      ["A", "A", ["[10, 0, 15]"], "Assigning days to alias copies the reference. Both names reach array A."],
+      ["A", "A", ["[10, 0, 15]", "[10, 0, 15]"], "Cloning copies the three primitive slots into a new array B. The variable copy holds B."],
+      ["A", "A", ["[10, 7, 15]", "[10, 0, 15]"], "Writing through alias changes days. The middle slot of the clone B stays zero."],
     ],
   },
   "java-methods-and-recursion": {
@@ -89,10 +90,10 @@ export const javaTraces: Record<string, LessonTrace> = {
     layout: "sequence",
     labels: ["Sorted values", "Range still open", "Decision"],
     steps: [
-      [["2", "4", "4", "9"], "[0, 4)", "mid = 2", "The four at position two qualifies. An earlier four could also qualify."],
-      [["2", "4", "4", "9"], "[0, 2)", "mid = 1", "Keep the earlier boundary by moving hi to one."],
-      [["2", "4", "4", "9"], "[0, 1)", "mid = 0", "Two is too small. Move lo past it."],
-      [["2", "4", "4", "9"], "[1, 1)", "return 1", "Both bounds agree. Position one is the first qualifying slot."],
+      [["2", "4", "4", "9"], "[0, 4)", "mid = 2", "The four at position two qualifies. An earlier four could also qualify.", { selected: [0, 1, 2, 3], probe: 2 }],
+      [["2", "4", "4", "9"], "[0, 2)", "mid = 1", "Keep the earlier boundary by moving hi to one.", { selected: [0, 1], probe: 1 }],
+      [["2", "4", "4", "9"], "[0, 1)", "mid = 0", "Two is too small. Move lo past it.", { selected: [0], probe: 0 }],
+      [["2", "4", "4", "9"], "[1, 1)", "return 1", "Both bounds agree. Position one is the first qualifying slot.", { probe: 1 }],
     ],
   },
   "java-classes-and-constructors": {
@@ -406,13 +407,14 @@ export const javaTraces: Record<string, LessonTrace> = {
   "java-jvm-observation": {
     heading: "Read a heap chart across collections",
     title: "Follow the low points in used heap",
-    layout: "state",
+    layout: "bars",
+    unit: "MB",
     labels: ["Minute", "Before GC", "After GC"],
     steps: [
-      ["1", "90 MB", "30 MB", "Record a baseline after warmup. About 60 MB was reclaimed."],
-      ["2", "140 MB", "31 MB", "The higher peak fell back close to baseline. Temporary allocations explain much of the rise."],
-      ["3", "145 MB", "56 MB", "More data remained this time. Check active requests and the kind of collection."],
-      ["4", "170 MB", "81 MB", "Two increases warrant investigating retained data. Compare cache entries and repeat under the same load."],
+      ["1", 90, 30, "Record a baseline after warmup. About 60 MB was reclaimed."],
+      ["2", 140, 31, "The higher peak fell back close to baseline. Temporary allocations explain much of the rise."],
+      ["3", 145, 56, "More data remained this time. Check active requests and the kind of collection."],
+      ["4", 170, 81, "Two increases warrant investigating retained data. Compare cache entries and repeat under the same load."],
     ],
   },
   "java-file-backed-loans": {

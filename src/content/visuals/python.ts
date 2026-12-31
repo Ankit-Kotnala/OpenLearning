@@ -26,13 +26,13 @@ export const pythonTraces: Record<string, LessonTrace> = {
   "python-names-values-and-types": {
     heading: "Change an object or change a name",
     title: "Two names can reach one list",
-    layout: "state",
-    labels: ["log points to", "later points to", "List A"],
+    layout: "references",
+    labels: ["log", "later", "List"],
     steps: [
-      ["A", "unassigned", "[20]", "The first assignment creates a list. A is our label for that object."],
-      ["A", "A", "[20]", "Assigning later = log copies the reference. There is still only one list."],
-      ["A", "A", "[20, 15]", "Appending through later changes the object that log also sees."],
-      ["A", "B = [0]", "[20, 15]", "Reassigning later moves one reference. Predict what printing log will show."],
+      ["A", null, ["[20]"], "The first assignment creates a list. A is our label for that object. The name later is unassigned."],
+      ["A", "A", ["[20]"], "Assigning later = log copies the reference. Both names lead to the same list."],
+      ["A", "A", ["[20, 15]"], "Appending through later changes the object that log also sees."],
+      ["A", "B", ["[20, 15]", "[0]"], "Reassigning later moves one reference to a new list. Predict what printing log will show."],
     ],
   },
   "python-strings-and-user-input": {
@@ -41,10 +41,10 @@ export const pythonTraces: Record<string, LessonTrace> = {
     layout: "sequence",
     labels: ["Text and indexes", "Expression", "Result"],
     steps: [
-      [["R", "e", "a", "d", "-", "4", "2"], "text[0]", "R", "The first character lives at index zero."],
-      [["R", "e", "a", "d", "-", "4", "2"], "text[:4]", "Read", "The stop index is excluded. The hyphen sits exactly at the boundary."],
-      [["R", "e", "a", "d", "-", "4", "2"], "text[5:]", "42", "Starting at five skips the hyphen. The digits are still characters."],
-      [["2", "4", "-", "d", "a", "e", "R"], "text[::-1]", "24-daeR", "A negative step walks backwards. The cells now show the indexes of the new string."],
+      [["R", "e", "a", "d", "-", "4", "2"], "text[0]", "R", "The first character lives at index zero.", { selected: [0] }],
+      [["R", "e", "a", "d", "-", "4", "2"], "text[:4]", "Read", "The stop index is excluded. The hyphen sits exactly at the boundary.", { selected: [0, 1, 2, 3] }],
+      [["R", "e", "a", "d", "-", "4", "2"], "text[5:]", "42", "Starting at five skips the hyphen. The digits are still characters.", { selected: [5, 6] }],
+      [["2", "4", "-", "d", "a", "e", "R"], "text[::-1]", "24-daeR", "A negative step walks backwards. The cells now show the indexes of the new string.", { selected: [0, 1, 2, 3, 4, 5, 6] }],
     ],
   },
   "python-decisions-and-comparisons": {
@@ -65,9 +65,9 @@ export const pythonTraces: Record<string, LessonTrace> = {
     labels: ["Current items", "Operation", "Return value"],
     steps: [
       [["SQL"], "create", "[\"SQL\"]", "The first item occupies position zero. Predict the next free index."],
-      [["SQL", "Python"], "append", "None", "Append adds one item to the existing list. The return value cannot replace the queue."],
-      [["SQL", "Python", "Git", "Web"], "extend", "None", "Extend visits two items and adds each separately."],
-      [["Setup", "SQL", "Python", "Git", "Web"], "insert at 0", "None", "Inserting at the front shifts every old position one place to the right."],
+      [["SQL", "Python"], "append", "None", "Append adds one item to the existing list. The return value cannot replace the queue.", { selected: [1] }],
+      [["SQL", "Python", "Git", "Web"], "extend", "None", "Extend visits two items and adds each separately.", { selected: [2, 3] }],
+      [["Setup", "SQL", "Python", "Git", "Web"], "insert at 0", "None", "Inserting at the front shifts every old position one place to the right.", { selected: [0] }],
       [["SQL", "Python", "Git", "Web"], "pop at 0", "\"Setup\"", "Removing the first item shifts the rest back and gives the caller the removed value."],
     ],
   },
@@ -212,10 +212,10 @@ export const pythonTraces: Record<string, LessonTrace> = {
     layout: "sequence",
     labels: ["Sorted minutes", "Boundary", "Position"],
     steps: [
-      [["5", "20", "20", "40"], "left of 20", "1", "The first possible insertion point lies before both equal values."],
-      [["5", "20", "20", "40"], "right of 20", "3", "The next insertion point lies after both matches."],
-      [["5", "20", "20", "40"], "matches", "3 − 1 = 2", "Subtract the boundaries. The stop position is excluded just as in a slice."],
-      [["5", "20", "20", "40"], "search for 30", "3 − 3 = 0", "Both insertion points now fall before 40. The target is absent."],
+      [["5", "20", "20", "40"], "left of 20", "1", "The first possible insertion point lies before both equal values.", { insertBefore: 1 }],
+      [["5", "20", "20", "40"], "right of 20", "3", "The next insertion point lies after both matches.", { insertBefore: 3 }],
+      [["5", "20", "20", "40"], "matches", "3 − 1 = 2", "Subtract the boundaries. The stop position is excluded just as in a slice.", { selected: [1, 2] }],
+      [["5", "20", "20", "40"], "search for 30", "3 − 3 = 0", "Both insertion points now fall before 40. The target is absent.", { insertBefore: 3 }],
     ],
   },
   "python-classes-basics": {
@@ -321,9 +321,9 @@ export const pythonTraces: Record<string, LessonTrace> = {
     layout: "sequence",
     labels: ["Bytes in hexadecimal", "Operation", "Result"],
     steps: [
-      [["63", "61", "66", "C3", "A9"], "encode café", "5 bytes", "Four code points occupy five bytes. The last two belong together."],
-      [["63", "61", "66", "C3"], "drop final byte", "incomplete", "C3 begins a multibyte sequence. Decoding this prefix as complete input fails."],
-      [["63", "61", "66", "C3", "A9"], "restore A9", "café", "An incremental decoder can hold the unfinished sequence until the next chunk arrives."],
+      [["63", "61", "66", "C3", "A9"], "encode café", "5 bytes", "Four code points occupy five bytes. The last two belong together.", { selected: [3, 4] }],
+      [["63", "61", "66", "C3"], "drop final byte", "incomplete", "C3 begins a multibyte sequence. Decoding this prefix as complete input fails.", { selected: [3] }],
+      [["63", "61", "66", "C3", "A9"], "restore A9", "café", "An incremental decoder can hold the unfinished sequence until the next chunk arrives.", { selected: [3, 4] }],
     ],
   },
   "python-reading-csv": {

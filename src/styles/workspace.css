@@ -854,6 +854,7 @@ a.nav-flyout-link:focus-visible { background: #f5f7f9; border-color: #e2e7eb; }
 .lesson-shell .lesson-summary { max-width: 66ch; color: #4c5661; font-size: 1.0625rem; line-height: 1.7; }
 .lesson-shell .lesson-rights { margin: 8px 0; color: #5c6873; font-size: .8125rem; line-height: 1.5; }
 .lesson-shell .lesson-meta { color: #616c78; }
+.lesson-shell .walkthrough-link { display: inline-flex; gap: 5px; align-items: center; color: #07665e; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .lesson-shell .lesson-body { max-width: none; }
 .lesson-shell .lesson-section p, .lesson-shell .lesson-section .study-note-list { max-width: 75ch; }
 .lesson-shell .lesson-section h2 { color: #2a3745; font-size: 1.3rem; font-weight: 650; line-height: 1.3; }
