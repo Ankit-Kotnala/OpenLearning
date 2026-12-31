@@ -5,10 +5,10 @@ import { lessons } from "../data/learning";
 import { githubProfileUrl, lessonEditUrl, readingIssueUrl } from "../data/community";
 import Breadcrumbs from "./Breadcrumbs.astro";
 import CodeExample from "./CodeExample.astro";
-import GlossaryParagraph from "./GlossaryParagraph.astro";
+import StudyText from "./StudyText.astro";
 import NoteBlocks from "./NoteBlocks.astro";
 import StudyCode from "./StudyCode.astro";
-import { annotatePythonParagraphs } from "../utils/python-glossary";
+import { annotatePythonSections } from "../utils/python-glossary";
 
 interface Props { lesson: Lesson; path: LearningPath }
 const { lesson, path } = Astro.props;
@@ -18,8 +18,9 @@ const next = index >= 0 && index < path.lessonSlugs.length - 1 ? path.lessonSlug
 const pathLessons = path.lessonSlugs.map((slug) => lessons.find((item) => item.slug === slug)).filter((item): item is Lesson => Boolean(item));
 const nextLesson = next ? pathLessons.find(item => item.slug === next) : undefined;
 const sectionParagraphs = lesson.sections.map(section => Array.isArray(section.body) ? section.body : [section.body]);
-const paragraphStarts = sectionParagraphs.map((_, index) => sectionParagraphs.slice(0, index).reduce((sum, paragraphs) => sum + paragraphs.length, 0));
-const glossaryParagraphs = path.slug === 'python-and-data-foundations' ? annotatePythonParagraphs(sectionParagraphs.flat()) : [];
+const glossary = path.slug === 'python-and-data-foundations'
+  ? annotatePythonSections(lesson.sections.map((section, i) => ({ paragraphs: sectionParagraphs[i], notes: section.notes })))
+  : [];
 const pythonSolution = path.slug === 'python-and-data-foundations' && lesson.exercise?.format !== 'written';
 const usePythonEditor = pythonSolution && lesson.exercise?.format !== 'local';
 ---
@@ -75,7 +76,16 @@ const usePythonEditor = pythonSolution && lesson.exercise?.format !== 'local';
       {lesson.prerequisite && <p class="detail-note lesson-prerequisite"><strong>Helpful background:</strong> {lesson.prerequisite}</p>}
 
       <div class="lesson-body">
-        {lesson.sections.map((section, sectionIndex) => <section id={`lesson-section-${sectionIndex + 1}`} class="lesson-section"><h2>{section.heading}</h2>{sectionParagraphs[sectionIndex].map((paragraph, paragraphIndex) => path.slug === 'python-and-data-foundations' ? <GlossaryParagraph parts={glossaryParagraphs[paragraphStarts[sectionIndex] + paragraphIndex]} prefix={`glossary-${sectionIndex}-${paragraphIndex}`} /> : <p>{paragraph}</p>)}<NoteBlocks blocks={section.notes} prefix={`lesson-${sectionIndex}`} />{section.code && (section.code.output !== undefined ? <StudyCode {...section.code} /> : <CodeExample example={section.code} />)}</section>)}
+        {lesson.sections.map((section, i) => (
+          <section id={`lesson-section-${i + 1}`} class="lesson-section">
+            <h2>{section.heading}</h2>
+            {sectionParagraphs[i].map((paragraph, j) => (
+              <p>{glossary[i] ? <StudyText parts={glossary[i].paragraphs[j]} prefix={`glossary-${i}-${j}`} /> : paragraph}</p>
+            ))}
+            <NoteBlocks blocks={section.notes} lists={glossary[i]?.lists} prefix={`lesson-${i}`} />
+            {section.code && (section.code.output !== undefined ? <StudyCode {...section.code} /> : <CodeExample example={section.code} />)}
+          </section>
+        ))}
         {lesson.code && <CodeExample example={lesson.code} />}
         {lesson.check && <section id="lesson-check" class="check-card" aria-labelledby="quick-check-heading">
           <div class="check-title">Knowledge check</div>

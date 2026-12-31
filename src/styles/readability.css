@@ -203,12 +203,16 @@ body {
   line-height: 1.8;
 }
 .study-note-list li::marker { color: #315b7b; font-weight: 650; }
+.lesson-shell.reading-workspace .lesson-section .study-note-list { font-size: var(--reading-font-size, 1rem); }
 .study-note-list code {
+  display: inline-block;
+  max-width: 100%;
   padding: .08em .28em;
   border-radius: 4px;
   color: #193e5b;
   background: #edf3f7;
   font-size: .91em;
+  line-height: 1.45;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }

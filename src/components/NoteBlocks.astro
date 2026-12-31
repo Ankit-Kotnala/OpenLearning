@@ -1,15 +1,17 @@
 ---
 import { listItemParts, type NoteBlock } from '../data/note-blocks';
-interface Props { blocks?: NoteBlock[]; prefix: string }
-const { blocks = [], prefix } = Astro.props;
+import type { GlossaryPart } from '../utils/python-glossary';
+import StudyText from './StudyText.astro';
+interface Props { blocks?: NoteBlock[]; prefix: string; lists?: GlossaryPart[][][] }
+const { blocks = [], prefix, lists } = Astro.props;
 ---
 {blocks.map((block, index) => {
   if ('items' in block) {
     const List = block.type === 'steps' ? 'ol' : 'ul';
     return (
       <List class="study-note-list">
-        {block.items.map(item => (
-          <li>{listItemParts(item).map(part => part.code ? <code>{part.text}</code> : part.text)}</li>
+        {block.items.map((item, itemIndex) => (
+          <li><StudyText parts={lists?.[index][itemIndex] ?? listItemParts(item)} prefix={`${prefix}-item-${index}-${itemIndex}`} /></li>
         ))}
       </List>
     );

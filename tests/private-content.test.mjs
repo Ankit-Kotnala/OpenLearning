@@ -280,6 +280,13 @@ test('public courses and a reviewed private release build without publishing rev
     for (const topic of publicTopics.filter(topic => topic.courseId === 'python' && topic.course)) {
       assert.ok(pythonSlugs.includes(topic.id), topic.id);
     }
+    const firstProgram = await readPage('learn/python-run-your-first-program/index.html');
+    const walkthrough = firstProgram.match(/<ol class="study-note-list">([\s\S]*?)<\/ol>/)?.[1];
+    assert.ok(walkthrough?.includes('data-glossary-trigger'), 'glossary help is available inside numbered steps');
+    assert.ok(walkthrough.includes('<code>print</code>'), 'code in a step stays literal');
+    const typeHints = await readPage('learn/python-type-hints-and-readable-contracts/index.html');
+    assert.match(typeHints, /<ul class="study-note-list">[\s\S]*?<code>int \| None<\/code>/);
+    assert.ok((await readPage('search/index.html')).includes('score: int | none'), 'search keeps code from list items');
     for (const id of pythonSlugs) {
       assert.ok(pythonCourse.includes(`/learn/${id}/`), `Python course must link ${id}`);
       const pythonLesson = await readPage(`learn/${id}/index.html`);
