@@ -559,7 +559,7 @@
             "code": {
               "language": "java",
               "label": "Hello.java",
-              "source": "public class Hello {\n    public static void main(String[] args) throws Exception {\n        System.out.println(\"Hello, OpenLearning!\");\n    }\n}",
+              "source": "public class Hello {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, OpenLearning!\");\n    }\n}",
               "output": "Hello, OpenLearning!"
             }
           },
@@ -611,7 +611,7 @@
             "Keep both print calls inside the braces of main.",
             "Save Practice.java, compile it and launch Practice again after editing."
           ],
-          "solution": "public class Practice {\n    public static void main(String[] args) throws Exception {\n        System.out.println(\"Reading log\");\n        System.out.println(\"Ready\");\n    }\n}",
+          "solution": "public class Practice {\n    public static void main(String[] args) {\n        System.out.println(\"Reading log\");\n        System.out.println(\"Ready\");\n    }\n}",
           "output": "Reading log\nReady",
           "explanation": "Each println ends one line. In the two-command workflow javac updates Practice.class. Launching an older class can display an older message."
         },
@@ -717,7 +717,7 @@
             "code": {
               "language": "java",
               "label": "Seats.java",
-              "source": "public class Seats {\n    static class Counter {\n        private int left;\n\n        Counter() { this(1); }\n        Counter(int left) {\n            if (left < 0) throw new IllegalArgumentException(\"capacity\");\n            this.left = left;\n        }\n\n        boolean reserve() {\n            if (left == 0) return false;\n            left--;\n            return true;\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        Counter a = new Counter(2);\n        Counter b = new Counter();\n        System.out.println(a.reserve());\n        System.out.println(a.reserve());\n        System.out.println(a.reserve());\n        System.out.println(a.left + \" \" + b.left);\n    }\n}",
+              "source": "public class Seats {\n    static class Counter {\n        private int left;\n\n        Counter() { this(1); }\n        Counter(int left) {\n            if (left < 0) throw new IllegalArgumentException(\"capacity\");\n            this.left = left;\n        }\n\n        boolean reserve() {\n            if (left == 0) return false;\n            left--;\n            return true;\n        }\n    }\n\n    public static void main(String[] args) {\n        Counter a = new Counter(2);\n        Counter b = new Counter();\n        System.out.println(a.reserve());\n        System.out.println(a.reserve());\n        System.out.println(a.reserve());\n        System.out.println(a.left + \" \" + b.left);\n    }\n}",
               "output": "true\ntrue\nfalse\n0 1"
             }
           },
@@ -758,7 +758,7 @@
             "Keep capacity fixed and count successful additions separately.",
             "Return false at the limit before incrementing size."
           ],
-          "solution": "public class Practice {\n    static class Shelf {\n        private final int capacity;\n        private int size;\n        Shelf(int capacity) {\n            if (capacity < 0) throw new IllegalArgumentException();\n            this.capacity = capacity;\n        }\n        boolean add() {\n            if (size == capacity) return false;\n            size++;\n            return true;\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        Shelf shelf = new Shelf(3);\n        for (int i = 0; i < 3; i++) shelf.add();\n        System.out.println(shelf.add());\n        System.out.println(shelf.size);\n    }\n}",
+          "solution": "public class Practice {\n    static class Shelf {\n        private final int capacity;\n        private int size;\n        Shelf(int capacity) {\n            if (capacity < 0) throw new IllegalArgumentException();\n            this.capacity = capacity;\n        }\n        boolean add() {\n            if (size == capacity) return false;\n            size++;\n            return true;\n        }\n    }\n\n    public static void main(String[] args) {\n        Shelf shelf = new Shelf(3);\n        for (int i = 0; i < 3; i++) shelf.add();\n        System.out.println(shelf.add());\n        System.out.println(shelf.size);\n    }\n}",
           "output": "false\n3",
           "explanation": "The constructor makes the initial state legal. The guard then keeps size between zero and capacity across any sequence of calls."
         },
@@ -3277,7 +3277,7 @@
             "code": {
               "language": "java",
               "label": "Visits.java",
-              "source": "import java.util.*;\n\npublic class Visits {\n    public static void main(String[] args) throws Exception {\n        List<String> history = new ArrayList<>();\n        Set<String> unique = new LinkedHashSet<>();\n        Map<String, Integer> last = new LinkedHashMap<>();\n        for (String id : new String[]{\"A\", \"B\", \"A\"}) {\n            history.add(id);\n            unique.add(id);\n            last.put(id, history.size());\n        }\n        System.out.println(history);\n        System.out.println(unique);\n        System.out.println(last);\n    }\n}",
+              "source": "import java.util.*;\n\npublic class Visits {\n    public static void main(String[] args) {\n        List<String> history = new ArrayList<>();\n        Set<String> unique = new LinkedHashSet<>();\n        Map<String, Integer> last = new LinkedHashMap<>();\n        for (String id : new String[]{\"A\", \"B\", \"A\"}) {\n            history.add(id);\n            unique.add(id);\n            last.put(id, history.size());\n        }\n        System.out.println(history);\n        System.out.println(unique);\n        System.out.println(last);\n    }\n}",
               "output": "[A, B, A]\n[A, B]\n{A=3, B=2}"
             }
           },
@@ -3301,7 +3301,7 @@
             "code": {
               "language": "java",
               "label": "History.java",
-              "source": "import java.util.*;\n\npublic class History {\n    public static void main(String[] args) throws Exception {\n        var history = new ArrayList<>(List.of(\"A\"));\n        var view = Collections.unmodifiableList(history);\n        var saved = List.copyOf(history);\n        history.add(\"B\");\n        System.out.println(view);\n        System.out.println(saved);\n    }\n}",
+              "source": "import java.util.*;\n\npublic class History {\n    public static void main(String[] args) {\n        var history = new ArrayList<>(List.of(\"A\"));\n        var view = Collections.unmodifiableList(history);\n        var saved = List.copyOf(history);\n        history.add(\"B\");\n        System.out.println(view);\n        System.out.println(saved);\n    }\n}",
               "output": "[A, B]\n[A]"
             }
           },
@@ -3324,7 +3324,7 @@
             "Use a set to count IDs and a map for the title.",
             "Keep stable IDs as keys so changing a title changes only a value."
           ],
-          "solution": "import java.util.*;\n\npublic class Practice {\n    public static void main(String[] args) throws Exception {\n        Set<String> ids = new HashSet<>(List.of(\"A\", \"B\", \"A\"));\n        Map<String, String> names = new HashMap<>();\n        names.put(\"A\", \"Intro\");\n        names.put(\"A\", \"Start\");\n        System.out.println(ids.size());\n        System.out.println(names.get(\"A\"));\n    }\n}",
+          "solution": "import java.util.*;\n\npublic class Practice {\n    public static void main(String[] args) {\n        Set<String> ids = new HashSet<>(List.of(\"A\", \"B\", \"A\"));\n        Map<String, String> names = new HashMap<>();\n        names.put(\"A\", \"Intro\");\n        names.put(\"A\", \"Start\");\n        System.out.println(ids.size());\n        System.out.println(names.get(\"A\"));\n    }\n}",
           "output": "2\nStart",
           "explanation": "Set membership collapses a repeated ID. Replacing a value preserves the key. A list alone would have needed a search for each lookup."
         },
@@ -9586,7 +9586,7 @@
             "code": {
               "language": "java",
               "label": "Shares.java",
-              "source": "public class Shares {\n    public static void main(String[] args) throws Exception {\n        int pages = 7;\n        double first = pages / 2;\n        System.out.println(first);\n        System.out.println((double) (pages / 2));\n        System.out.println((double) pages / 2);\n        System.out.println(pages % 2);\n    }\n}",
+              "source": "public class Shares {\n    public static void main(String[] args) {\n        int pages = 7;\n        double first = pages / 2;\n        System.out.println(first);\n        System.out.println((double) (pages / 2));\n        System.out.println((double) pages / 2);\n        System.out.println(pages % 2);\n    }\n}",
               "output": "3.0\n3.0\n3.5\n1"
             }
           },
@@ -9609,7 +9609,7 @@
             "code": {
               "language": "java",
               "label": "Ranges.java",
-              "source": "public class Ranges {\n    public static void main(String[] args) throws Exception {\n        int n = 50_000;\n        System.out.println(n * n);\n        System.out.println((long) n * n);\n        System.out.println((byte) 130);\n    }\n}",
+              "source": "public class Ranges {\n    public static void main(String[] args) {\n        int n = 50_000;\n        System.out.println(n * n);\n        System.out.println((long) n * n);\n        System.out.println((byte) 130);\n    }\n}",
               "output": "-1794967296\n2500000000\n-126"
             }
           },
@@ -9632,7 +9632,7 @@
             "Use / and % with integer operands for the first two answers.",
             "Cast one operand before computing the average. Decide how to reject zero days before dividing."
           ],
-          "solution": "public class Practice {\n    public static void main(String[] args) throws Exception {\n        int pages = 17;\n        int days = 5;\n        if (days <= 0) throw new IllegalArgumentException(\"days\");\n        System.out.println(pages / days);\n        System.out.println(pages % days);\n        System.out.println((double) pages / days);\n    }\n}",
+          "solution": "public class Practice {\n    public static void main(String[] args) {\n        int pages = 17;\n        int days = 5;\n        if (days <= 0) throw new IllegalArgumentException(\"days\");\n        System.out.println(pages / days);\n        System.out.println(pages % days);\n        System.out.println((double) pages / days);\n    }\n}",
           "output": "3\n2\n3.4",
           "explanation": "Five groups of three use fifteen pages and leave two. The average measures the entire workload, including those two pages."
         },
@@ -9769,7 +9769,7 @@
             "code": {
               "language": "java",
               "label": "Blocks.java",
-              "source": "public class Blocks {\n    public static void main(String[] args) throws Exception {\n        int remaining = 23;\n        while (remaining > 0) {\n            int block = Math.min(10, remaining);\n            remaining -= block;\n            System.out.println(block);\n        }\n    }\n}",
+              "source": "public class Blocks {\n    public static void main(String[] args) {\n        int remaining = 23;\n        while (remaining > 0) {\n            int block = Math.min(10, remaining);\n            remaining -= block;\n            System.out.println(block);\n        }\n    }\n}",
               "output": "10\n10\n3"
             }
           },
@@ -9782,7 +9782,7 @@
             "code": {
               "language": "java",
               "label": "EvenSum.java",
-              "source": "public class EvenSum {\n    static long evenSum(int limit) {\n        long sum = 0;\n        for (long n = 2; n <= limit; n += 2) {\n            sum += n;\n        }\n        return sum;\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(evenSum(0));\n        System.out.println(evenSum(5));\n    }\n}",
+              "source": "public class EvenSum {\n    static long evenSum(int limit) {\n        long sum = 0;\n        for (long n = 2; n <= limit; n += 2) {\n            sum += n;\n        }\n        return sum;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(evenSum(0));\n        System.out.println(evenSum(5));\n    }\n}",
               "output": "0\n6"
             }
           },
@@ -9805,7 +9805,7 @@
             "Initialize the total before the loop. Use a long accumulator and counter.",
             "The final accepted value equals the limit. Check the first excluded value on paper."
           ],
-          "solution": "public class Practice {\n    static long sumTo(int limit) {\n        if (limit < 0) throw new IllegalArgumentException(\"negative limit\");\n        long total = 0;\n        for (long n = 1; n <= limit; n++) total += n;\n        return total;\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(sumTo(0));\n        System.out.println(sumTo(3));\n    }\n}",
+          "solution": "public class Practice {\n    static long sumTo(int limit) {\n        if (limit < 0) throw new IllegalArgumentException(\"negative limit\");\n        long total = 0;\n        for (long n = 1; n <= limit; n++) total += n;\n        return total;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(sumTo(0));\n        System.out.println(sumTo(3));\n    }\n}",
           "output": "0\n6",
           "explanation": "The initial sum already answers the empty case. A long counter can step beyond the largest int without wrapping back to a negative number."
         },
@@ -10068,7 +10068,7 @@
             "code": {
               "language": "java",
               "label": "Slots.java",
-              "source": "import java.util.Arrays;\n\npublic class Slots {\n    public static void main(String[] args) throws Exception {\n        int[] days = {10, 0, 15};\n        int[] alias = days;\n        int[] copy = days.clone();\n        alias[1] = 7;\n        System.out.println(Arrays.toString(days));\n        System.out.println(Arrays.toString(copy));\n    }\n}",
+              "source": "import java.util.Arrays;\n\npublic class Slots {\n    public static void main(String[] args) {\n        int[] days = {10, 0, 15};\n        int[] alias = days;\n        int[] copy = days.clone();\n        alias[1] = 7;\n        System.out.println(Arrays.toString(days));\n        System.out.println(Arrays.toString(copy));\n    }\n}",
               "output": "[10, 7, 15]\n[10, 0, 15]"
             }
           },
@@ -10092,7 +10092,7 @@
             "code": {
               "language": "java",
               "label": "Label.java",
-              "source": "public class Label {\n    public static void main(String[] args) throws Exception {\n        String text = \"A📘B\";\n        System.out.println(text.length());\n        System.out.println(text.codePointCount(0, text.length()));\n        int end = text.offsetByCodePoints(0, 2);\n        StringBuilder label = new StringBuilder(text.substring(0, end));\n        System.out.println(label.append('!').toString());\n    }\n}",
+              "source": "public class Label {\n    public static void main(String[] args) {\n        String text = \"A📘B\";\n        System.out.println(text.length());\n        System.out.println(text.codePointCount(0, text.length()));\n        int end = text.offsetByCodePoints(0, 2);\n        StringBuilder label = new StringBuilder(text.substring(0, end));\n        System.out.println(label.append('!').toString());\n    }\n}",
               "output": "4\n3\nA📘!"
             }
           },
@@ -10115,7 +10115,7 @@
             "Normalize using Locale.ROOT.",
             "Check indexOf against zero with >= so the first vowel counts."
           ],
-          "solution": "import java.util.Locale;\n\npublic class Practice {\n    static int count(String text) {\n        int result = 0;\n        String lower = text.toLowerCase(Locale.ROOT);\n        for (int i = 0; i < lower.length(); i++) {\n            if (\"aeiou\".indexOf(lower.charAt(i)) >= 0) result++;\n        }\n        return result;\n    }\n\n    public static void main(String[] args) throws Exception {\n        for (String text : new String[]{\"Ae!\", \"\", \"BOOK\"}) System.out.println(count(text));\n    }\n}",
+          "solution": "import java.util.Locale;\n\npublic class Practice {\n    static int count(String text) {\n        int result = 0;\n        String lower = text.toLowerCase(Locale.ROOT);\n        for (int i = 0; i < lower.length(); i++) {\n            if (\"aeiou\".indexOf(lower.charAt(i)) >= 0) result++;\n        }\n        return result;\n    }\n\n    public static void main(String[] args) {\n        for (String text : new String[]{\"Ae!\", \"\", \"BOOK\"}) System.out.println(count(text));\n    }\n}",
           "output": "2\n0\n2",
           "explanation": "The contract deliberately counts only a, e, i, o and u. Use a different normalization policy for accented spellings."
         },
@@ -10223,7 +10223,7 @@
             "code": {
               "language": "java",
               "label": "BookingDemo.java",
-              "source": "public class BookingDemo {\n    static final class Booking {\n        private int capacity, booked;\n        Booking(int capacity, int booked) { set(capacity, booked); }\n        private void set(int size, int taken) {\n            if (taken < 0 || size < taken) throw new IllegalArgumentException();\n            capacity = size;\n            booked = taken;\n        }\n        void resize(int size) { set(size, booked); }\n        String describe() { return capacity + \"/\" + booked; }\n    }\n\n    public static void main(String[] args) throws Exception {\n        Booking b = new Booking(5, 3);\n        try {\n            b.resize(2);\n        } catch (IllegalArgumentException error) {\n            System.out.println(\"rejected\");\n        }\n        System.out.println(b.describe());\n        b.resize(3);\n        System.out.println(b.describe());\n    }\n}",
+              "source": "public class BookingDemo {\n    static final class Booking {\n        private int capacity, booked;\n        Booking(int capacity, int booked) { set(capacity, booked); }\n        private void set(int size, int taken) {\n            if (taken < 0 || size < taken) throw new IllegalArgumentException();\n            capacity = size;\n            booked = taken;\n        }\n        void resize(int size) { set(size, booked); }\n        String describe() { return capacity + \"/\" + booked; }\n    }\n\n    public static void main(String[] args) {\n        Booking b = new Booking(5, 3);\n        try {\n            b.resize(2);\n        } catch (IllegalArgumentException error) {\n            System.out.println(\"rejected\");\n        }\n        System.out.println(b.describe());\n        b.resize(3);\n        System.out.println(b.describe());\n    }\n}",
               "output": "rejected\n5/3\n3/3"
             }
           },
@@ -10263,7 +10263,7 @@
             "Use clone twice at different boundaries.",
             "A final field prevents reassignment of the array reference but allows element edits."
           ],
-          "solution": "public class Practice {\n    static final class Rows {\n        private final int[] ids;\n        Rows(int[] ids) { this.ids = ids.clone(); }\n        int[] seats() { return ids.clone(); }\n    }\n\n    public static void main(String[] args) throws Exception {\n        int[] ids = {7, 8, 9};\n        Rows rows = new Rows(ids);\n        ids[0] = 1;\n        int[] snapshot = rows.seats();\n        snapshot[0] = 2;\n        System.out.println(rows.seats()[0]);\n    }\n}",
+          "solution": "public class Practice {\n    static final class Rows {\n        private final int[] ids;\n        Rows(int[] ids) { this.ids = ids.clone(); }\n        int[] seats() { return ids.clone(); }\n    }\n\n    public static void main(String[] args) {\n        int[] ids = {7, 8, 9};\n        Rows rows = new Rows(ids);\n        ids[0] = 1;\n        int[] snapshot = rows.seats();\n        snapshot[0] = 2;\n        System.out.println(rows.seats()[0]);\n    }\n}",
           "output": "7",
           "explanation": "Each boundary copies the primitive elements. Neither outside reference reaches the internal storage."
         },
@@ -10372,7 +10372,7 @@
             "code": {
               "language": "java",
               "label": "Notice.java",
-              "source": "public class Notice {\n    interface Sender { void send(String text); }\n    static class Console implements Sender {\n        public void send(String text) { System.out.println(text); }\n    }\n    static class Recorder implements Sender {\n        String last;\n        public void send(String text) { last = text; }\n    }\n    static void notifyReader(Sender sender) {\n        sender.send(\"Due today\");\n    }\n\n    public static void main(String[] args) throws Exception {\n        notifyReader(new Console());\n        Recorder fake = new Recorder();\n        notifyReader(fake);\n        System.out.println(\"saved \" + fake.last);\n    }\n}",
+              "source": "public class Notice {\n    interface Sender { void send(String text); }\n    static class Console implements Sender {\n        public void send(String text) { System.out.println(text); }\n    }\n    static class Recorder implements Sender {\n        String last;\n        public void send(String text) { last = text; }\n    }\n    static void notifyReader(Sender sender) {\n        sender.send(\"Due today\");\n    }\n\n    public static void main(String[] args) {\n        notifyReader(new Console());\n        Recorder fake = new Recorder();\n        notifyReader(fake);\n        System.out.println(\"saved \" + fake.last);\n    }\n}",
               "output": "Due today\nsaved Due today"
             }
           },
@@ -10412,7 +10412,7 @@
             "Put the counter and last message on the test object.",
             "Pass it into a method that accepts the interface. Inspect the concrete object after the call."
           ],
-          "solution": "public class Practice {\n    interface Sender { void send(String text); }\n    static class Recorder implements Sender {\n        int calls;\n        String last;\n        public void send(String text) {\n            calls++;\n            last = text;\n        }\n    }\n    static void remind(Sender target) {\n        target.send(\"Soon\");\n        target.send(\"Due\");\n    }\n\n    public static void main(String[] args) throws Exception {\n        Recorder log = new Recorder();\n        remind(log);\n        System.out.println(log.calls + \" \" + log.last);\n    }\n}",
+          "solution": "public class Practice {\n    interface Sender { void send(String text); }\n    static class Recorder implements Sender {\n        int calls;\n        String last;\n        public void send(String text) {\n            calls++;\n            last = text;\n        }\n    }\n    static void remind(Sender target) {\n        target.send(\"Soon\");\n        target.send(\"Due\");\n    }\n\n    public static void main(String[] args) {\n        Recorder log = new Recorder();\n        remind(log);\n        System.out.println(log.calls + \" \" + log.last);\n    }\n}",
           "output": "2 Due",
           "explanation": "The service uses only the delivery contract. The recorder exposes enough evidence to catch missing, duplicate or reordered reminders."
         },
@@ -10520,7 +10520,7 @@
             "code": {
               "language": "java",
               "label": "Headings.java",
-              "source": "import java.util.Locale;\n\npublic class Headings {\n    static abstract class Heading {\n        private final String title;\n        Heading(String title) { this.title = title; }\n        abstract String format(String value);\n        final String render() { return \"[\" + format(title) + \"]\"; }\n    }\n    static final class Loud extends Heading {\n        Loud(String title) { super(title); }\n        @Override String format(String value) {\n            return value.toUpperCase(Locale.ROOT);\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        Heading h = new Loud(\"River\");\n        System.out.println(h.render());\n    }\n}",
+              "source": "import java.util.Locale;\n\npublic class Headings {\n    static abstract class Heading {\n        private final String title;\n        Heading(String title) { this.title = title; }\n        abstract String format(String value);\n        final String render() { return \"[\" + format(title) + \"]\"; }\n    }\n    static final class Loud extends Heading {\n        Loud(String title) { super(title); }\n        @Override String format(String value) {\n            return value.toUpperCase(Locale.ROOT);\n        }\n    }\n\n    public static void main(String[] args) {\n        Heading h = new Loud(\"River\");\n        System.out.println(h.render());\n    }\n}",
               "output": "[RIVER]"
             }
           },
@@ -10543,7 +10543,7 @@
             "code": {
               "language": "java",
               "label": "ReportDemo.java",
-              "source": "import java.util.Locale;\n\npublic class ReportDemo {\n    interface Format { String apply(String title); }\n    static class Plain implements Format {\n        public String apply(String title) { return title; }\n    }\n    static class Lower implements Format {\n        public String apply(String title) { return title.toLowerCase(Locale.ROOT); }\n    }\n    static class Report {\n        private final Format format;\n        Report(Format format) { this.format = java.util.Objects.requireNonNull(format); }\n        String render(String s) { return \"[\" + format.apply(s) + \"]\"; }\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(new Report(new Plain()).render(\"River\"));\n        System.out.println(new Report(new Lower()).render(\"River\"));\n    }\n}",
+              "source": "import java.util.Locale;\n\npublic class ReportDemo {\n    interface Format { String apply(String title); }\n    static class Plain implements Format {\n        public String apply(String title) { return title; }\n    }\n    static class Lower implements Format {\n        public String apply(String title) { return title.toLowerCase(Locale.ROOT); }\n    }\n    static class Report {\n        private final Format format;\n        Report(Format format) { this.format = java.util.Objects.requireNonNull(format); }\n        String render(String s) { return \"[\" + format.apply(s) + \"]\"; }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(new Report(new Plain()).render(\"River\"));\n        System.out.println(new Report(new Lower()).render(\"River\"));\n    }\n}",
               "output": "[River]\n[river]"
             }
           },
@@ -10567,7 +10567,7 @@
             "Pass a Format object into the constructor.",
             "Have the caller choose the implementation. Use Locale.ROOT for the conversion."
           ],
-          "solution": "public class Practice {\n    interface Format { String apply(String text); }\n    static class Upper implements Format {\n        public String apply(String text) {\n            return text.toUpperCase(java.util.Locale.ROOT);\n        }\n    }\n    static class Label {\n        private final Format format;\n        Label(Format format) { this.format = java.util.Objects.requireNonNull(format); }\n        String render(String text) { return \"[\" + format.apply(text) + \"]\"; }\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(new Label(new Upper()).render(\"River\"));\n    }\n}",
+          "solution": "public class Practice {\n    interface Format { String apply(String text); }\n    static class Upper implements Format {\n        public String apply(String text) {\n            return text.toUpperCase(java.util.Locale.ROOT);\n        }\n    }\n    static class Label {\n        private final Format format;\n        Label(Format format) { this.format = java.util.Objects.requireNonNull(format); }\n        String render(String text) { return \"[\" + format.apply(text) + \"]\"; }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(new Label(new Upper()).render(\"River\"));\n    }\n}",
           "output": "[RIVER]",
           "explanation": "There is one place to change the surrounding label. New formatters can change the text without duplicating that rule."
         },
@@ -10676,7 +10676,7 @@
             "code": {
               "language": "java",
               "label": "Remove.java",
-              "source": "import java.util.*;\n\npublic class Remove {\n    public static void main(String[] args) throws Exception {\n        var numbers = new ArrayList<>(List.of(1, 9, 1));\n        System.out.println(numbers.remove(1));\n        System.out.println(numbers);\n        System.out.println(numbers.remove(Integer.valueOf(1)));\n        System.out.println(numbers);\n    }\n}",
+              "source": "import java.util.*;\n\npublic class Remove {\n    public static void main(String[] args) {\n        var numbers = new ArrayList<>(List.of(1, 9, 1));\n        System.out.println(numbers.remove(1));\n        System.out.println(numbers);\n        System.out.println(numbers.remove(Integer.valueOf(1)));\n        System.out.println(numbers);\n    }\n}",
               "output": "9\n[1, 1]\ntrue\n[1]"
             }
           },
@@ -10699,7 +10699,7 @@
             "code": {
               "language": "java",
               "label": "Counts.java",
-              "source": "import java.util.*;\n\npublic class Counts {\n    public static void main(String[] args) throws Exception {\n        Map<String, Integer> counts = new LinkedHashMap<>();\n        for (String word : List.of(\"Red\", \"blue\", \"RED\")) {\n            String key = word.toLowerCase(Locale.ROOT);\n            counts.put(key, counts.getOrDefault(key, 0) + 1);\n        }\n        System.out.println(counts);\n    }\n}",
+              "source": "import java.util.*;\n\npublic class Counts {\n    public static void main(String[] args) {\n        Map<String, Integer> counts = new LinkedHashMap<>();\n        for (String word : List.of(\"Red\", \"blue\", \"RED\")) {\n            String key = word.toLowerCase(Locale.ROOT);\n            counts.put(key, counts.getOrDefault(key, 0) + 1);\n        }\n        System.out.println(counts);\n    }\n}",
               "output": "{red=2, blue=1}"
             }
           },
@@ -10723,7 +10723,7 @@
             "Normalize whitespace and case once per word.",
             "A TreeMap orders the stored keys. Increment each count with merge."
           ],
-          "solution": "import java.util.*;\n\npublic class Practice {\n    public static void main(String[] args) throws Exception {\n        Map<String, Integer> counts = new TreeMap<>();\n        for (String raw : List.of(\" b \", \"A\", \"a\", \"\")) {\n            String key = raw.strip().toLowerCase(Locale.ROOT);\n            if (!key.isEmpty()) counts.merge(key, 1, Integer::sum);\n        }\n        System.out.println(counts);\n    }\n}",
+          "solution": "import java.util.*;\n\npublic class Practice {\n    public static void main(String[] args) {\n        Map<String, Integer> counts = new TreeMap<>();\n        for (String raw : List.of(\" b \", \"A\", \"a\", \"\")) {\n            String key = raw.strip().toLowerCase(Locale.ROOT);\n            if (!key.isEmpty()) counts.merge(key, 1, Integer::sum);\n        }\n        System.out.println(counts);\n    }\n}",
           "output": "{a=2, b=1}",
           "explanation": "Trimming before the empty check also excludes whitespace-only input. Sorting happens on the normalized keys."
         },
@@ -10832,7 +10832,7 @@
             "code": {
               "language": "java",
               "label": "Boxes.java",
-              "source": "import java.util.*;\n\npublic class Boxes {\n    static class Box<T> {\n        private final T value;\n        Box(T value) { this.value = value; }\n        T get() { return value; }\n    }\n    static <T> T first(List<T> items) {\n        if (items.isEmpty()) throw new IllegalArgumentException(\"empty\");\n        return items.get(0);\n    }\n\n    public static void main(String[] args) throws Exception {\n        Box<String> title = new Box<>(\"River\");\n        System.out.println(first(List.of(title.get())).length());\n        System.out.println(first(List.of(7, 9)));\n    }\n}",
+              "source": "import java.util.*;\n\npublic class Boxes {\n    static class Box<T> {\n        private final T value;\n        Box(T value) { this.value = value; }\n        T get() { return value; }\n    }\n    static <T> T first(List<T> items) {\n        if (items.isEmpty()) throw new IllegalArgumentException(\"empty\");\n        return items.get(0);\n    }\n\n    public static void main(String[] args) {\n        Box<String> title = new Box<>(\"River\");\n        System.out.println(first(List.of(title.get())).length());\n        System.out.println(first(List.of(7, 9)));\n    }\n}",
               "output": "5\n7"
             }
           },
@@ -10855,7 +10855,7 @@
             "code": {
               "language": "java",
               "label": "Transfer.java",
-              "source": "import java.util.*;\n\npublic class Transfer {\n    static <T> void copy(List<? extends T> source, List<? super T> target) {\n        for (T value : source) target.add(value);\n    }\n\n    public static void main(String[] args) throws Exception {\n        List<Number> result = new ArrayList<>();\n        copy(List.of(2, 4), result);\n        System.out.println(result);\n    }\n}",
+              "source": "import java.util.*;\n\npublic class Transfer {\n    static <T> void copy(List<? extends T> source, List<? super T> target) {\n        for (T value : source) target.add(value);\n    }\n\n    public static void main(String[] args) {\n        List<Number> result = new ArrayList<>();\n        copy(List.of(2, 4), result);\n        System.out.println(result);\n    }\n}",
               "output": "[2, 4]"
             }
           },
@@ -10878,7 +10878,7 @@
             "Read each element into a Number variable.",
             "Start a double accumulator at zero. Do not add elements to the input."
           ],
-          "solution": "import java.util.*;\n\npublic class Practice {\n    static double total(List<? extends Number> values) {\n        double sum = 0;\n        for (Number n : values) sum += n.doubleValue();\n        return sum;\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(total(List.of(2, 3)));\n        System.out.println(total(List.of(1.5, 2.0)));\n        System.out.println(total(List.of()));\n    }\n}",
+          "solution": "import java.util.*;\n\npublic class Practice {\n    static double total(List<? extends Number> values) {\n        double sum = 0;\n        for (Number n : values) sum += n.doubleValue();\n        return sum;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(total(List.of(2, 3)));\n        System.out.println(total(List.of(1.5, 2.0)));\n        System.out.println(total(List.of()));\n    }\n}",
           "output": "5.0\n3.5\n0.0",
           "explanation": "Both numeric element types supply doubleValue. The wildcard lets the caller keep the original element type while this method reads it."
         },
@@ -10986,7 +10986,7 @@
             "code": {
               "language": "java",
               "label": "Rows.java",
-              "source": "public class Rows {\n    static int read(String text, int row) {\n        try { return Integer.parseInt(text); }\n        catch (NumberFormatException cause) {\n            throw new IllegalArgumentException(\"row \" + row, cause);\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        String[] rows = {\"5\", \"bad\"};\n        for (int i = 0; i < rows.length; i++) {\n            try { System.out.println(read(rows[i], i + 1)); }\n            catch (IllegalArgumentException e) {\n                System.out.println(e.getMessage());\n                System.out.println(e.getCause().getClass().getSimpleName());\n            }\n        }\n    }\n}",
+              "source": "public class Rows {\n    static int read(String text, int row) {\n        try { return Integer.parseInt(text); }\n        catch (NumberFormatException cause) {\n            throw new IllegalArgumentException(\"row \" + row, cause);\n        }\n    }\n\n    public static void main(String[] args) {\n        String[] rows = {\"5\", \"bad\"};\n        for (int i = 0; i < rows.length; i++) {\n            try { System.out.println(read(rows[i], i + 1)); }\n            catch (IllegalArgumentException e) {\n                System.out.println(e.getMessage());\n                System.out.println(e.getCause().getClass().getSimpleName());\n            }\n        }\n    }\n}",
               "output": "5\nrow 2\nNumberFormatException"
             }
           },
@@ -11009,7 +11009,7 @@
             "code": {
               "language": "java",
               "label": "Cleanup.java",
-              "source": "public class Cleanup {\n    record Resource(String id) implements AutoCloseable {\n        public void close() throws Exception { throw new Exception(\"close \" + id); }\n    }\n\n    public static void main(String[] args) throws Exception {\n        try (var a = new Resource(\"A\"); var b = new Resource(\"B\")) {\n            throw new Exception(\"body\");\n        } catch (Exception e) {\n            System.out.println(e.getMessage());\n            for (Throwable other : e.getSuppressed()) System.out.println(other.getMessage());\n        }\n    }\n}",
+              "source": "public class Cleanup {\n    record Resource(String id) implements AutoCloseable {\n        public void close() throws Exception { throw new Exception(\"close \" + id); }\n    }\n\n    public static void main(String[] args) {\n        try (var a = new Resource(\"A\"); var b = new Resource(\"B\")) {\n            throw new Exception(\"body\");\n        } catch (Exception e) {\n            System.out.println(e.getMessage());\n            for (Throwable other : e.getSuppressed()) System.out.println(other.getMessage());\n        }\n    }\n}",
               "output": "body\nclose B\nclose A"
             }
           },
@@ -11033,7 +11033,7 @@
             "Construct the probe before the try block so the handler can still inspect it.",
             "Set the flag in close and use the existing variable in try(probe)."
           ],
-          "solution": "import java.io.IOException;\n\npublic class Practice {\n    static class Probe implements AutoCloseable {\n        boolean closed;\n        public void close() { closed = true; }\n    }\n\n    public static void main(String[] args) throws Exception {\n        Probe probe = new Probe();\n        try (probe) { throw new IOException(\"read failed\"); }\n        catch (IOException e) {\n            System.out.println(e.getMessage());\n            System.out.println(probe.closed);\n        }\n    }\n}",
+          "solution": "import java.io.IOException;\n\npublic class Practice {\n    static class Probe implements AutoCloseable {\n        boolean closed;\n        public void close() { closed = true; }\n    }\n\n    public static void main(String[] args) {\n        Probe probe = new Probe();\n        try (probe) { throw new IOException(\"read failed\"); }\n        catch (IOException e) {\n            System.out.println(e.getMessage());\n            System.out.println(probe.closed);\n        }\n    }\n}",
           "output": "read failed\ntrue",
           "explanation": "The automatic close runs as the exception leaves the protected body. The handler observes both the failure and the completed cleanup."
         },
@@ -11144,7 +11144,7 @@
             "code": {
               "language": "java",
               "label": "First.java",
-              "source": "import java.util.List;\n\npublic class First {\n    public static void main(String[] args) throws Exception {\n        var pipeline = List.of(\"Bo\", \"Ada\", \"Amy\").stream()\n            .filter(name -> {\n                System.out.println(name);\n                return name.startsWith(\"A\");\n            });\n        System.out.println(\"ready\");\n        System.out.println(pipeline.findFirst().orElse(\"none\"));\n    }\n}",
+              "source": "import java.util.List;\n\npublic class First {\n    public static void main(String[] args) {\n        var pipeline = List.of(\"Bo\", \"Ada\", \"Amy\").stream()\n            .filter(name -> {\n                System.out.println(name);\n                return name.startsWith(\"A\");\n            });\n        System.out.println(\"ready\");\n        System.out.println(pipeline.findFirst().orElse(\"none\"));\n    }\n}",
               "output": "ready\nBo\nAda\nAda"
             }
           },
@@ -11167,7 +11167,7 @@
             "code": {
               "language": "java",
               "label": "ByTitle.java",
-              "source": "import java.util.*;\nimport java.util.stream.Collectors;\n\npublic class ByTitle {\n    public static void main(String[] args) throws Exception {\n        List<List<String>> days = List.of(List.of(\"River\", \"Hill\"), List.of(), List.of(\"River\"));\n        var counts = days.stream()\n            .flatMap(List::stream)\n            .collect(Collectors.groupingBy(s -> s, TreeMap::new, Collectors.counting()));\n        System.out.println(counts);\n    }\n}",
+              "source": "import java.util.*;\nimport java.util.stream.Collectors;\n\npublic class ByTitle {\n    public static void main(String[] args) {\n        List<List<String>> days = List.of(List.of(\"River\", \"Hill\"), List.of(), List.of(\"River\"));\n        var counts = days.stream()\n            .flatMap(List::stream)\n            .collect(Collectors.groupingBy(s -> s, TreeMap::new, Collectors.counting()));\n        System.out.println(counts);\n    }\n}",
               "output": "{Hill=1, River=2}"
             }
           },
@@ -11190,7 +11190,7 @@
             "Create a fresh stream for each call.",
             "Filter before multiplying. Use mapToLong to avoid an int multiplication overflowing for large inputs."
           ],
-          "solution": "import java.util.List;\n\npublic class Practice {\n    static long total(List<Integer> minutes) {\n        return minutes.stream().filter(n -> n >= 0).mapToLong(n -> 2L * n).sum();\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(total(List.of(3, -1, 0, 4)));\n        System.out.println(total(List.of()));\n    }\n}",
+          "solution": "import java.util.List;\n\npublic class Practice {\n    static long total(List<Integer> minutes) {\n        return minutes.stream().filter(n -> n >= 0).mapToLong(n -> 2L * n).sum();\n    }\n\n    public static void main(String[] args) {\n        System.out.println(total(List.of(3, -1, 0, 4)));\n        System.out.println(total(List.of()));\n    }\n}",
           "output": "14\n0",
           "explanation": "The negative value contributes nothing and zero remains valid. The identity for the empty sum is zero."
         },
@@ -11350,7 +11350,7 @@
             "Put the constructor inside the record and print only in main.",
             "For the second version make the record and its constructor public and import it from the caller."
           ],
-          "solution": "public class Practice {\n    record Book(String title) {\n        Book {\n            if (title == null || title.isBlank()) throw new IllegalArgumentException();\n            title = title.strip();\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        Book book = new Book(\" River \");\n        System.out.println(book.title() + \" (\" + book.title().length() + \")\");\n    }\n}",
+          "solution": "public class Practice {\n    record Book(String title) {\n        Book {\n            if (title == null || title.isBlank()) throw new IllegalArgumentException();\n            title = title.strip();\n        }\n    }\n\n    public static void main(String[] args) {\n        Book book = new Book(\" River \");\n        System.out.println(book.title() + \" (\" + book.title().length() + \")\");\n    }\n}",
           "output": "River (5)",
           "explanation": "The same domain rule can live in a nested record or its own file. Moving it to a separate package makes visibility part of the design."
         },
@@ -11456,7 +11456,7 @@
             "code": {
               "language": "java",
               "label": "Bug.java",
-              "source": "public class Bug {\n    static int price(int amount, int percent) {\n        int rate = percent / 100;\n        return amount - amount * rate;\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(price(100, 20));\n    }\n}",
+              "source": "public class Bug {\n    static int price(int amount, int percent) {\n        int rate = percent / 100;\n        return amount - amount * rate;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(price(100, 20));\n    }\n}",
               "output": "100"
             }
           },
@@ -11489,7 +11489,7 @@
             "code": {
               "language": "java",
               "label": "DiscountTest.java",
-              "source": "public class DiscountTest {\n    static int price(int amount, int percent) {\n        if (amount < 0 || percent < 0 || percent > 100)\n            throw new IllegalArgumentException();\n        return (int) (amount - (long) amount * percent / 100);\n    }\n    static void check(boolean pass) {\n        if (!pass) throw new AssertionError(\"wrong price\");\n    }\n\n    public static void main(String[] args) throws Exception {\n        check(price(100, 20) == 80);\n        check(price(99, 50) == 50);\n        check(price(Integer.MAX_VALUE, 100) == 0);\n        check(price(17, 0) == 17);\n        try {\n            price(5, 101);\n            throw new AssertionError(\"accepted 101\");\n        } catch (IllegalArgumentException expected) {\n            System.out.println(\"checks passed\");\n        }\n    }\n}",
+              "source": "public class DiscountTest {\n    static int price(int amount, int percent) {\n        if (amount < 0 || percent < 0 || percent > 100)\n            throw new IllegalArgumentException();\n        return (int) (amount - (long) amount * percent / 100);\n    }\n    static void check(boolean pass) {\n        if (!pass) throw new AssertionError(\"wrong price\");\n    }\n\n    public static void main(String[] args) {\n        check(price(100, 20) == 80);\n        check(price(99, 50) == 50);\n        check(price(Integer.MAX_VALUE, 100) == 0);\n        check(price(17, 0) == 17);\n        try {\n            price(5, 101);\n            throw new AssertionError(\"accepted 101\");\n        } catch (IllegalArgumentException expected) {\n            System.out.println(\"checks passed\");\n        }\n    }\n}",
               "output": "checks passed"
             }
           },
@@ -11513,7 +11513,7 @@
             "Test the last allowed value and first refused value together.",
             "Fail explicitly if the expected exception never arrives."
           ],
-          "solution": "public class Practice {\n    static boolean canBorrow(int count) {\n        if (count < 0) throw new IllegalArgumentException();\n        return count < 3;\n    }\n\n    public static void main(String[] args) throws Exception {\n        if (!canBorrow(2) || canBorrow(3)) throw new AssertionError();\n        try {\n            canBorrow(-1);\n            throw new AssertionError(\"negative accepted\");\n        } catch (IllegalArgumentException expected) {\n            System.out.println(\"3 checks passed\");\n        }\n    }\n}",
+          "solution": "public class Practice {\n    static boolean canBorrow(int count) {\n        if (count < 0) throw new IllegalArgumentException();\n        return count < 3;\n    }\n\n    public static void main(String[] args) {\n        if (!canBorrow(2) || canBorrow(3)) throw new AssertionError();\n        try {\n            canBorrow(-1);\n            throw new AssertionError(\"negative accepted\");\n        } catch (IllegalArgumentException expected) {\n            System.out.println(\"3 checks passed\");\n        }\n    }\n}",
           "output": "3 checks passed",
           "explanation": "The negative test must distinguish a rejected input from an ordinary false result. Catch only the promised exception type."
         },
@@ -11619,7 +11619,7 @@
             "code": {
               "language": "java",
               "label": "Schedule.java",
-              "source": "public class Schedule {\n    public static void main(String[] args) throws Exception {\n        int shared = 0;\n        int readByA = shared;\n        int readByB = shared;\n        shared = readByA + 1;\n        shared = readByB + 1;\n        System.out.println(shared);\n    }\n}",
+              "source": "public class Schedule {\n    public static void main(String[] args) {\n        int shared = 0;\n        int readByA = shared;\n        int readByB = shared;\n        shared = readByA + 1;\n        shared = readByB + 1;\n        System.out.println(shared);\n    }\n}",
               "output": "1"
             }
           },
@@ -11643,7 +11643,7 @@
             "code": {
               "language": "java",
               "label": "LastCopy.java",
-              "source": "public class LastCopy {\n    static class Desk {\n        int left = 1;\n        int accepted;\n        synchronized void borrow() {\n            if (left == 0) return;\n            left--;\n            accepted++;\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        var desk = new Desk();\n        Thread a = new Thread(desk::borrow);\n        Thread b = new Thread(desk::borrow);\n        a.start();\n        b.start();\n        a.join();\n        b.join();\n        System.out.println(desk.accepted);\n    }\n}",
+              "source": "public class LastCopy {\n    static class Desk {\n        int left = 1;\n        int accepted;\n        synchronized void borrow() {\n            if (left == 0) return;\n            left--;\n            accepted++;\n        }\n    }\n\n    public static void main(String[] args) throws InterruptedException {\n        var desk = new Desk();\n        Thread a = new Thread(desk::borrow);\n        Thread b = new Thread(desk::borrow);\n        a.start();\n        b.start();\n        a.join();\n        b.join();\n        System.out.println(desk.accepted);\n    }\n}",
               "output": "1"
             }
           },
@@ -11666,7 +11666,7 @@
             "Share one counter and one Runnable between the two threads.",
             "Start both before joining either. Use incrementAndGet inside the loop."
           ],
-          "solution": "import java.util.concurrent.atomic.AtomicInteger;\n\npublic class Practice {\n    public static void main(String[] args) throws Exception {\n        var total = new AtomicInteger();\n        Runnable add = () -> {\n            for (int i = 0; i < 1000; i++) total.incrementAndGet();\n        };\n        Thread a = new Thread(add);\n        Thread b = new Thread(add);\n        a.start();\n        b.start();\n        a.join();\n        b.join();\n        System.out.println(total.get());\n    }\n}",
+          "solution": "import java.util.concurrent.atomic.AtomicInteger;\n\npublic class Practice {\n    public static void main(String[] args) throws InterruptedException {\n        var total = new AtomicInteger();\n        Runnable add = () -> {\n            for (int i = 0; i < 1000; i++) total.incrementAndGet();\n        };\n        Thread a = new Thread(add);\n        Thread b = new Thread(add);\n        a.start();\n        b.start();\n        a.join();\n        b.join();\n        System.out.println(total.get());\n    }\n}",
           "output": "2000",
           "explanation": "Atomic increments preserve both contributions. Joining establishes completion, whereas a sleep guesses at the duration of other work."
         },
@@ -11785,7 +11785,7 @@
             "code": {
               "language": "java",
               "label": "LoanDesk.java",
-              "source": "import java.util.Map;\n\npublic class LoanDesk {\n    static final class Copy {\n        private boolean borrowed;\n\n        String change(boolean borrow) {\n            if (borrowed == borrow) {\n                return borrow ? \"already borrowed\" : \"already available\";\n            }\n            borrowed = borrow;\n            return borrowed ? \"borrowed\" : \"returned\";\n        }\n    }\n\n    static String change(Map<String, Copy> items, String id, boolean borrow) {\n        Copy copy = items.get(id);\n        return copy == null ? \"unknown ID\" : copy.change(borrow);\n    }\n\n    public static void main(String[] args) throws Exception {\n        var items = Map.of(\"B1\", new Copy(), \"B2\", new Copy());\n        System.out.println(change(items, \"B1\", true));\n        System.out.println(change(items, \"B1\", true));\n        System.out.println(change(items, \"B9\", true));\n        System.out.println(change(items, \"B1\", false));\n        System.out.println(change(items, \"B1\", false));\n    }\n}",
+              "source": "import java.util.Map;\n\npublic class LoanDesk {\n    static final class Copy {\n        private boolean borrowed;\n\n        String change(boolean borrow) {\n            if (borrowed == borrow) {\n                return borrow ? \"already borrowed\" : \"already available\";\n            }\n            borrowed = borrow;\n            return borrowed ? \"borrowed\" : \"returned\";\n        }\n    }\n\n    static String change(Map<String, Copy> items, String id, boolean borrow) {\n        Copy copy = items.get(id);\n        return copy == null ? \"unknown ID\" : copy.change(borrow);\n    }\n\n    public static void main(String[] args) {\n        var items = Map.of(\"B1\", new Copy(), \"B2\", new Copy());\n        System.out.println(change(items, \"B1\", true));\n        System.out.println(change(items, \"B1\", true));\n        System.out.println(change(items, \"B9\", true));\n        System.out.println(change(items, \"B1\", false));\n        System.out.println(change(items, \"B1\", false));\n    }\n}",
               "output": "borrowed\nalready borrowed\nunknown ID\nreturned\nalready available"
             }
           },
@@ -11856,7 +11856,7 @@
             "A record can hold ID, title and borrowed state. Use a list that allows replacing an entry.",
             "Count only matching titles whose borrowed flag is false. Compare the observed count with the expected value and throw AssertionError on a mismatch."
           ],
-          "solution": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Practice {\n    record Copy(String id, String title, boolean borrowed) {}\n\n    static long available(List<Copy> copies, String title) {\n        return copies.stream()\n            .filter(copy -> copy.title().equals(title) && !copy.borrowed())\n            .count();\n    }\n\n    static void verify(List<Copy> copies, String title, long expected) {\n        long actual = available(copies, title);\n        if (actual != expected) throw new AssertionError(title + \" got \" + actual);\n        System.out.println(title + \" \" + actual);\n    }\n\n    public static void main(String[] args) throws Exception {\n        var copies = new ArrayList<>(List.of(\n            new Copy(\"B1\", \"River\", true),\n            new Copy(\"B2\", \"River\", false),\n            new Copy(\"B3\", \"Road\", false)\n        ));\n        verify(copies, \"River\", 1);\n        copies.set(0, new Copy(\"B1\", \"River\", false));\n        verify(copies, \"River\", 2);\n        verify(copies, \"Lake\", 0);\n    }\n}",
+          "solution": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Practice {\n    record Copy(String id, String title, boolean borrowed) {}\n\n    static long available(List<Copy> copies, String title) {\n        return copies.stream()\n            .filter(copy -> copy.title().equals(title) && !copy.borrowed())\n            .count();\n    }\n\n    static void verify(List<Copy> copies, String title, long expected) {\n        long actual = available(copies, title);\n        if (actual != expected) throw new AssertionError(title + \" got \" + actual);\n        System.out.println(title + \" \" + actual);\n    }\n\n    public static void main(String[] args) {\n        var copies = new ArrayList<>(List.of(\n            new Copy(\"B1\", \"River\", true),\n            new Copy(\"B2\", \"River\", false),\n            new Copy(\"B3\", \"Road\", false)\n        ));\n        verify(copies, \"River\", 1);\n        copies.set(0, new Copy(\"B1\", \"River\", false));\n        verify(copies, \"River\", 2);\n        verify(copies, \"Lake\", 0);\n    }\n}",
           "output": "River 1\nRiver 2\nLake 0",
           "explanation": "Counting from the copy records gives one source of truth. Returning B1 affects River but cannot create a match for a missing title."
         },
@@ -11961,7 +11961,7 @@
             "code": {
               "language": "java",
               "label": "Events.java",
-              "source": "import java.util.*;\n\npublic class Events {\n    record Event(String title, List<String> tags) {\n        Event {\n            if (title == null || title.isBlank()) throw new IllegalArgumentException();\n            title = title.strip();\n            tags = List.copyOf(tags);\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        var tags = new ArrayList<>(List.of(\"new\"));\n        Event a = new Event(\" Books \", tags);\n        tags.add(\"late\");\n        Event b = new Event(\"Books\", List.of(\"new\"));\n        System.out.println(a.title());\n        System.out.println(a.tags());\n        System.out.println(a.equals(b));\n        System.out.println(a == b);\n    }\n}",
+              "source": "import java.util.*;\n\npublic class Events {\n    record Event(String title, List<String> tags) {\n        Event {\n            if (title == null || title.isBlank()) throw new IllegalArgumentException();\n            title = title.strip();\n            tags = List.copyOf(tags);\n        }\n    }\n\n    public static void main(String[] args) {\n        var tags = new ArrayList<>(List.of(\"new\"));\n        Event a = new Event(\" Books \", tags);\n        tags.add(\"late\");\n        Event b = new Event(\"Books\", List.of(\"new\"));\n        System.out.println(a.title());\n        System.out.println(a.tags());\n        System.out.println(a.equals(b));\n        System.out.println(a == b);\n    }\n}",
               "output": "Books\n[new]\ntrue\nfalse"
             }
           },
@@ -11984,7 +11984,7 @@
             "code": {
               "language": "java",
               "label": "Nested.java",
-              "source": "import java.util.*;\n\npublic class Nested {\n    public static void main(String[] args) throws Exception {\n        var text = new StringBuilder(\"A\");\n        var snapshot = List.copyOf(List.of(text));\n        text.append(\"B\");\n        System.out.println(snapshot);\n    }\n}",
+              "source": "import java.util.*;\n\npublic class Nested {\n    public static void main(String[] args) {\n        var text = new StringBuilder(\"A\");\n        var snapshot = List.copyOf(List.of(text));\n        text.append(\"B\");\n        System.out.println(snapshot);\n    }\n}",
               "output": "[AB]"
             }
           },
@@ -12007,7 +12007,7 @@
             "Use the compact constructor to replace the title parameter.",
             "Validate before the generated field assignments run."
           ],
-          "solution": "public class Practice {\n    record Reading(String title, int minutes) {\n        Reading {\n            if (title == null || title.isBlank() || minutes < 0)\n                throw new IllegalArgumentException();\n            title = title.strip();\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(new Reading(\" Hill \", 0).title());\n        try { new Reading(\"Hill\", -1); }\n        catch (IllegalArgumentException e) { System.out.println(\"invalid\"); }\n    }\n}",
+          "solution": "public class Practice {\n    record Reading(String title, int minutes) {\n        Reading {\n            if (title == null || title.isBlank() || minutes < 0)\n                throw new IllegalArgumentException();\n            title = title.strip();\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(new Reading(\" Hill \", 0).title());\n        try { new Reading(\"Hill\", -1); }\n        catch (IllegalArgumentException e) { System.out.println(\"invalid\"); }\n    }\n}",
           "output": "Hill\ninvalid",
           "explanation": "The valid zero survives. A negative count interrupts construction before a caller can observe an invalid reading."
         },
@@ -12150,7 +12150,7 @@
             "code": {
               "language": "java",
               "label": "Cursor.java",
-              "source": "import javax.sql.rowset.*;\nimport java.sql.Types;\n\npublic class Cursor {\n    public static void main(String[] args) throws Exception {\n        var meta = new RowSetMetaDataImpl();\n        meta.setColumnCount(1);\n        meta.setColumnName(1, \"id\");\n        meta.setColumnType(1, Types.INTEGER);\n        try (var rows = RowSetProvider.newFactory().createCachedRowSet()) {\n            rows.setMetaData(meta);\n            rows.moveToInsertRow();\n            rows.updateInt(1, 42);\n            rows.insertRow();\n            rows.moveToCurrentRow();\n            rows.beforeFirst();\n            if (rows.next()) System.out.println(rows.getInt(1));\n            System.out.println(rows.next());\n        }\n    }\n}",
+              "source": "import javax.sql.rowset.*;\nimport java.sql.Types;\n\npublic class Cursor {\n    public static void main(String[] args) throws java.sql.SQLException {\n        var meta = new RowSetMetaDataImpl();\n        meta.setColumnCount(1);\n        meta.setColumnName(1, \"id\");\n        meta.setColumnType(1, Types.INTEGER);\n        try (var rows = RowSetProvider.newFactory().createCachedRowSet()) {\n            rows.setMetaData(meta);\n            rows.moveToInsertRow();\n            rows.updateInt(1, 42);\n            rows.insertRow();\n            rows.moveToCurrentRow();\n            rows.beforeFirst();\n            if (rows.next()) System.out.println(rows.getInt(1));\n            System.out.println(rows.next());\n        }\n    }\n}",
               "output": "42\nfalse"
             }
           },
@@ -12173,7 +12173,7 @@
             "Use a SQLException for unexpected counts. Inspect the check directly after executeUpdate in Loans.",
             "In the integration test, use assertThrows with Loans.borrow(db, 99, 10), then assertTrue on available(1) and available(2)."
           ],
-          "solution": "import java.sql.SQLException;\n\npublic class Practice {\n    static void requireOne(int rows) throws SQLException {\n        if (rows != 1) throw new SQLException(\"expected one row, got \" + rows);\n    }\n\n    public static void main(String[] args) throws Exception {\n        for (int rows : new int[]{0, 1, 2}) {\n            try {\n                requireOne(rows);\n                System.out.println(\"accepted\");\n            } catch (SQLException e) { System.out.println(\"rejected\"); }\n        }\n    }\n}",
+          "solution": "import java.sql.SQLException;\n\npublic class Practice {\n    static void requireOne(int rows) throws SQLException {\n        if (rows != 1) throw new SQLException(\"expected one row, got \" + rows);\n    }\n\n    public static void main(String[] args) {\n        for (int rows : new int[]{0, 1, 2}) {\n            try {\n                requireOne(rows);\n                System.out.println(\"accepted\");\n            } catch (SQLException e) { System.out.println(\"rejected\"); }\n        }\n    }\n}",
           "output": "rejected\naccepted\nrejected",
           "explanation": "Checking an update count is part of the contract even when the SQL executes without an exception. In the real lab this failure reaches the transaction handler before any receipt is inserted."
         },
@@ -12300,7 +12300,7 @@
             "code": {
               "language": "java",
               "label": "WaitTimes.java",
-              "source": "import java.util.Arrays;\n\npublic class WaitTimes {\n    static int percentile(int[] sorted, double fraction) {\n        if (sorted.length == 0 || !(fraction > 0 && fraction <= 1)) {\n            throw new IllegalArgumentException();\n        }\n        return sorted[(int) Math.ceil(fraction * sorted.length) - 1];\n    }\n\n    public static void main(String[] args) throws Exception {\n        int[] millis = {10, 7, 220, 5, 8};\n        Arrays.sort(millis);\n        System.out.println(\"median \" + percentile(millis, 0.5) + \" ms\");\n        System.out.println(\"p95 \" + percentile(millis, 0.95) + \" ms\");\n    }\n}",
+              "source": "import java.util.Arrays;\n\npublic class WaitTimes {\n    static int percentile(int[] sorted, double fraction) {\n        if (sorted.length == 0 || !(fraction > 0 && fraction <= 1)) {\n            throw new IllegalArgumentException();\n        }\n        return sorted[(int) Math.ceil(fraction * sorted.length) - 1];\n    }\n\n    public static void main(String[] args) {\n        int[] millis = {10, 7, 220, 5, 8};\n        Arrays.sort(millis);\n        System.out.println(\"median \" + percentile(millis, 0.5) + \" ms\");\n        System.out.println(\"p95 \" + percentile(millis, 0.95) + \" ms\");\n    }\n}",
               "output": "median 8 ms\np95 220 ms"
             }
           },
@@ -12339,7 +12339,7 @@
             "code": {
               "language": "java",
               "label": "Pause.java",
-              "source": "public class Pause {\n    public static void main(String[] args) throws Exception {\n        System.out.println(ProcessHandle.current().pid());\n        System.in.read();\n    }\n}"
+              "source": "public class Pause {\n    public static void main(String[] args) throws java.io.IOException {\n        System.out.println(ProcessHandle.current().pid());\n        System.in.read();\n    }\n}"
             }
           },
           {
@@ -12372,7 +12372,7 @@
             "Start at the second reading so there is always a previous value.",
             "Reset the run length when a change falls below the threshold."
           ],
-          "solution": "public class Practice {\n    public static void main(String[] args) throws Exception {\n        int[] used = {30, 31, 56, 81};\n        int run = 0;\n        for (int i = 1; i < used.length; i++) {\n            int change = used[i] - used[i - 1];\n            System.out.println(change + \" MB\");\n            run = change >= 20 ? run + 1 : 0;\n            if (run == 2) System.out.println(\"investigate\");\n        }\n    }\n}",
+          "solution": "public class Practice {\n    public static void main(String[] args) {\n        int[] used = {30, 31, 56, 81};\n        int run = 0;\n        for (int i = 1; i < used.length; i++) {\n            int change = used[i] - used[i - 1];\n            System.out.println(change + \" MB\");\n            run = change >= 20 ? run + 1 : 0;\n            if (run == 2) System.out.println(\"investigate\");\n        }\n    }\n}",
           "output": "1 MB\n25 MB\n25 MB\ninvestigate",
           "explanation": "The last two increases cross the threshold. The calculation cannot tell which objects remain reachable or whether they are useful."
         },
@@ -12488,7 +12488,7 @@
             "code": {
               "language": "java",
               "label": "ReadLog.java",
-              "source": "import java.nio.file.*;\nimport static java.nio.charset.StandardCharsets.UTF_8;\n\npublic class ReadLog {\n    public static void main(String[] args) throws Exception {\n        Path file = Files.createTempFile(\"minutes-\", \".txt\");\n        try {\n            Files.writeString(file, \"4\\n\\n6\", UTF_8);\n            try (var reader = Files.newBufferedReader(file, UTF_8)) {\n                int line = 0, total = 0;\n                String text;\n                while ((text = reader.readLine()) != null) {\n                    line++;\n                    if (text.isBlank()) continue;\n                    int n = Integer.parseInt(text.strip());\n                    total = Math.addExact(total, n);\n                    System.out.println(line + \"=\" + n);\n                }\n                System.out.println(\"total=\" + total);\n            }\n        } finally {\n            Files.deleteIfExists(file);\n        }\n    }\n}",
+              "source": "import java.nio.file.*;\nimport static java.nio.charset.StandardCharsets.UTF_8;\n\npublic class ReadLog {\n    public static void main(String[] args) throws java.io.IOException {\n        Path file = Files.createTempFile(\"minutes-\", \".txt\");\n        try {\n            Files.writeString(file, \"4\\n\\n6\", UTF_8);\n            try (var reader = Files.newBufferedReader(file, UTF_8)) {\n                int line = 0, total = 0;\n                String text;\n                while ((text = reader.readLine()) != null) {\n                    line++;\n                    if (text.isBlank()) continue;\n                    int n = Integer.parseInt(text.strip());\n                    total = Math.addExact(total, n);\n                    System.out.println(line + \"=\" + n);\n                }\n                System.out.println(\"total=\" + total);\n            }\n        } finally {\n            Files.deleteIfExists(file);\n        }\n    }\n}",
               "output": "1=4\n3=6\ntotal=10"
             }
           },
@@ -12528,7 +12528,7 @@
             "Wrap the StringReader in a BufferedReader.",
             "Increment the line counter before skipping blanks. Return on the conversion error."
           ],
-          "solution": "import java.io.*;\n\npublic class Practice {\n    public static void main(String[] args) throws Exception {\n        try (var in = new BufferedReader(new StringReader(\"2\\n\\nbad\"))) {\n            int total = 0, line = 0;\n            String raw;\n            while ((raw = in.readLine()) != null) {\n                line++;\n                if (raw.isBlank()) continue;\n                try { total += Integer.parseInt(raw); }\n                catch (NumberFormatException e) {\n                    System.out.println(\"invalid line \" + line);\n                    return;\n                }\n            }\n            System.out.println(total);\n        }\n    }\n}",
+          "solution": "import java.io.*;\n\npublic class Practice {\n    public static void main(String[] args) throws java.io.IOException {\n        try (var in = new BufferedReader(new StringReader(\"2\\n\\nbad\"))) {\n            int total = 0, line = 0;\n            String raw;\n            while ((raw = in.readLine()) != null) {\n                line++;\n                if (raw.isBlank()) continue;\n                try { total += Integer.parseInt(raw); }\n                catch (NumberFormatException e) {\n                    System.out.println(\"invalid line \" + line);\n                    return;\n                }\n            }\n            System.out.println(total);\n        }\n    }\n}",
           "output": "invalid line 3",
           "explanation": "The sum remains local until the loop completes. Line three still has the correct position because numbering preceded filtering."
         },
@@ -12633,7 +12633,7 @@
             "code": {
               "language": "java",
               "label": "DayLength.java",
-              "source": "import java.time.*;\n\npublic class DayLength {\n    public static void main(String[] args) throws Exception {\n        var zone = ZoneId.of(\"America/New_York\");\n        var start = ZonedDateTime.of(2024, 3, 9, 12, 0, 0, 0, zone);\n        var next = start.plusDays(1);\n        System.out.println(next.toLocalTime());\n        System.out.println(Duration.between(start.toInstant(), next.toInstant()).toHours());\n        System.out.println(start.plusHours(24).toLocalTime());\n    }\n}",
+              "source": "import java.time.*;\n\npublic class DayLength {\n    public static void main(String[] args) {\n        var zone = ZoneId.of(\"America/New_York\");\n        var start = ZonedDateTime.of(2024, 3, 9, 12, 0, 0, 0, zone);\n        var next = start.plusDays(1);\n        System.out.println(next.toLocalTime());\n        System.out.println(Duration.between(start.toInstant(), next.toInstant()).toHours());\n        System.out.println(start.plusHours(24).toLocalTime());\n    }\n}",
               "output": "12:00\n23\n13:00"
             }
           },
@@ -12657,7 +12657,7 @@
             "code": {
               "language": "java",
               "label": "Today.java",
-              "source": "import java.time.*;\n\npublic class Today {\n    public static void main(String[] args) throws Exception {\n        Instant when = Instant.parse(\"2024-03-01T00:15:00Z\");\n        Clock clock = Clock.fixed(when, ZoneOffset.UTC);\n        System.out.println(LocalDate.now(clock));\n        System.out.println(LocalDate.now(clock.withZone(ZoneId.of(\"America/New_York\"))));\n    }\n}",
+              "source": "import java.time.*;\n\npublic class Today {\n    public static void main(String[] args) {\n        Instant when = Instant.parse(\"2024-03-01T00:15:00Z\");\n        Clock clock = Clock.fixed(when, ZoneOffset.UTC);\n        System.out.println(LocalDate.now(clock));\n        System.out.println(LocalDate.now(clock.withZone(ZoneId.of(\"America/New_York\"))));\n    }\n}",
               "output": "2024-03-01\n2024-02-29"
             }
           }
@@ -12679,7 +12679,7 @@
             "Obtain today with LocalDate.now(clock).",
             "Check strict ordering so a due date of today still passes."
           ],
-          "solution": "import java.time.*;\n\npublic class Practice {\n    static boolean overdue(LocalDate due, Clock clock) {\n        return LocalDate.now(clock).isAfter(due);\n    }\n\n    public static void main(String[] args) throws Exception {\n        Clock clock = Clock.fixed(Instant.parse(\"2024-03-01T00:00:00Z\"), ZoneOffset.UTC);\n        System.out.println(overdue(LocalDate.parse(\"2024-03-01\"), clock));\n        System.out.println(overdue(LocalDate.parse(\"2024-02-29\"), clock));\n    }\n}",
+          "solution": "import java.time.*;\n\npublic class Practice {\n    static boolean overdue(LocalDate due, Clock clock) {\n        return LocalDate.now(clock).isAfter(due);\n    }\n\n    public static void main(String[] args) {\n        Clock clock = Clock.fixed(Instant.parse(\"2024-03-01T00:00:00Z\"), ZoneOffset.UTC);\n        System.out.println(overdue(LocalDate.parse(\"2024-03-01\"), clock));\n        System.out.println(overdue(LocalDate.parse(\"2024-02-29\"), clock));\n    }\n}",
           "output": "false\ntrue",
           "explanation": "A fixed clock keeps the decision independent of the machine and the day the test runs."
         },
@@ -12781,7 +12781,7 @@
             "code": {
               "language": "java",
               "label": "Transitions.java",
-              "source": "public class Transitions {\n    enum Status { AVAILABLE, ON_LOAN, LOST }\n    static Status borrow(Status current) {\n        return switch (current) {\n            case AVAILABLE -> Status.ON_LOAN;\n            case ON_LOAN -> throw new IllegalStateException(\"already out\");\n            case LOST -> throw new IllegalStateException(\"missing\");\n        };\n    }\n\n    public static void main(String[] args) throws Exception {\n        Status copy = borrow(Status.AVAILABLE);\n        System.out.println(copy);\n        try {\n            copy = borrow(copy);\n        } catch (IllegalStateException error) {\n            System.out.println(error.getMessage());\n        }\n        System.out.println(copy);\n    }\n}",
+              "source": "public class Transitions {\n    enum Status { AVAILABLE, ON_LOAN, LOST }\n    static Status borrow(Status current) {\n        return switch (current) {\n            case AVAILABLE -> Status.ON_LOAN;\n            case ON_LOAN -> throw new IllegalStateException(\"already out\");\n            case LOST -> throw new IllegalStateException(\"missing\");\n        };\n    }\n\n    public static void main(String[] args) {\n        Status copy = borrow(Status.AVAILABLE);\n        System.out.println(copy);\n        try {\n            copy = borrow(copy);\n        } catch (IllegalStateException error) {\n            System.out.println(error.getMessage());\n        }\n        System.out.println(copy);\n    }\n}",
               "output": "ON_LOAN\nalready out\nON_LOAN"
             }
           },
@@ -12821,7 +12821,7 @@
             "Use an exhaustive switch expression.",
             "Combine the two rejecting cases with a comma when they share a rule."
           ],
-          "solution": "public class Practice {\n    enum Status { AVAILABLE, ON_LOAN, LOST }\n    static Status giveBack(Status state) {\n        return switch (state) {\n            case ON_LOAN -> Status.AVAILABLE;\n            case AVAILABLE, LOST -> throw new IllegalStateException();\n        };\n    }\n\n    public static void main(String[] args) throws Exception {\n        for (Status s : Status.values()) {\n            try { System.out.println(giveBack(s)); }\n            catch (IllegalStateException e) { System.out.println(\"rejected\"); }\n        }\n    }\n}",
+          "solution": "public class Practice {\n    enum Status { AVAILABLE, ON_LOAN, LOST }\n    static Status giveBack(Status state) {\n        return switch (state) {\n            case ON_LOAN -> Status.AVAILABLE;\n            case AVAILABLE, LOST -> throw new IllegalStateException();\n        };\n    }\n\n    public static void main(String[] args) {\n        for (Status s : Status.values()) {\n            try { System.out.println(giveBack(s)); }\n            catch (IllegalStateException e) { System.out.println(\"rejected\"); }\n        }\n    }\n}",
           "output": "rejected\nAVAILABLE\nrejected",
           "explanation": "The caller handles a rejected transition separately from a valid new status. Iterating values exercises every defined state."
         },
@@ -12923,7 +12923,7 @@
             "code": {
               "language": "java",
               "label": "Keys.java",
-              "source": "import java.util.*;\n\npublic class Keys {\n    record Key(String id) {}\n\n    public static void main(String[] args) throws Exception {\n        Key a = new Key(\"B1\");\n        Key b = new Key(\"B1\");\n        System.out.println(a == b);\n        System.out.println(a.equals(b));\n        Map<Key, String> titles = Map.of(a, \"River\");\n        System.out.println(titles.get(b));\n        System.out.println(\"Aa\".hashCode() == \"BB\".hashCode());\n        System.out.println(new HashSet<>(List.of(\"Aa\", \"BB\")).size());\n    }\n}",
+              "source": "import java.util.*;\n\npublic class Keys {\n    record Key(String id) {}\n\n    public static void main(String[] args) {\n        Key a = new Key(\"B1\");\n        Key b = new Key(\"B1\");\n        System.out.println(a == b);\n        System.out.println(a.equals(b));\n        Map<Key, String> titles = Map.of(a, \"River\");\n        System.out.println(titles.get(b));\n        System.out.println(\"Aa\".hashCode() == \"BB\".hashCode());\n        System.out.println(new HashSet<>(List.of(\"Aa\", \"BB\")).size());\n    }\n}",
               "output": "false\ntrue\nRiver\ntrue\n2"
             }
           },
@@ -12947,7 +12947,7 @@
             "code": {
               "language": "java",
               "label": "Ties.java",
-              "source": "import java.util.*;\n\npublic class Ties {\n    record Visit(String id, int minutes) {}\n\n    public static void main(String[] args) throws Exception {\n        var byTime = Comparator.comparingInt(Visit::minutes);\n        var visits = List.of(new Visit(\"A\", 5), new Visit(\"B\", 5));\n        var one = new TreeSet<>(byTime);\n        one.addAll(visits);\n        var both = new TreeSet<>(byTime.thenComparing(Visit::id));\n        both.addAll(visits);\n        System.out.println(one.size());\n        System.out.println(both.size());\n    }\n}",
+              "source": "import java.util.*;\n\npublic class Ties {\n    record Visit(String id, int minutes) {}\n\n    public static void main(String[] args) {\n        var byTime = Comparator.comparingInt(Visit::minutes);\n        var visits = List.of(new Visit(\"A\", 5), new Visit(\"B\", 5));\n        var one = new TreeSet<>(byTime);\n        one.addAll(visits);\n        var both = new TreeSet<>(byTime.thenComparing(Visit::id));\n        both.addAll(visits);\n        System.out.println(one.size());\n        System.out.println(both.size());\n    }\n}",
               "output": "1\n2"
             }
           }
@@ -12969,7 +12969,7 @@
             "Make a mutable copy before sorting.",
             "Reverse only the minute comparison, then add the ID comparison."
           ],
-          "solution": "import java.util.*;\n\npublic class Practice {\n    record Visit(String id, int minutes) {}\n\n    public static void main(String[] args) throws Exception {\n        var rows = new ArrayList<>(List.of(new Visit(\"B\", 5), new Visit(\"C\", 7), new Visit(\"A\", 5)));\n        rows.sort(Comparator.comparingInt(Visit::minutes).reversed().thenComparing(Visit::id));\n        for (Visit row : rows) System.out.println(row.id());\n    }\n}",
+          "solution": "import java.util.*;\n\npublic class Practice {\n    record Visit(String id, int minutes) {}\n\n    public static void main(String[] args) {\n        var rows = new ArrayList<>(List.of(new Visit(\"B\", 5), new Visit(\"C\", 7), new Visit(\"A\", 5)));\n        rows.sort(Comparator.comparingInt(Visit::minutes).reversed().thenComparing(Visit::id));\n        for (Visit row : rows) System.out.println(row.id());\n    }\n}",
           "output": "C\nA\nB",
           "explanation": "C has the highest score. The secondary rule puts A before B even though B arrived first."
         },
@@ -13070,7 +13070,7 @@
             "code": {
               "language": "java",
               "label": "RequestDemo.java",
-              "source": "import java.net.*;\nimport java.net.http.*;\nimport java.nio.charset.StandardCharsets;\nimport java.time.Duration;\n\npublic class RequestDemo {\n    public static void main(String[] args) throws Exception {\n        String title = URLEncoder.encode(\"A & B\", StandardCharsets.UTF_8);\n        var uri = URI.create(\"https://example.com/books?title=\" + title);\n        var request = HttpRequest.newBuilder(uri)\n            .timeout(Duration.ofSeconds(3))\n            .header(\"Accept\", \"text/plain\")\n            .GET().build();\n        System.out.println(request.method());\n        System.out.println(request.uri().getRawQuery());\n    }\n}",
+              "source": "import java.net.*;\nimport java.net.http.*;\nimport java.nio.charset.StandardCharsets;\nimport java.time.Duration;\n\npublic class RequestDemo {\n    public static void main(String[] args) {\n        String title = URLEncoder.encode(\"A & B\", StandardCharsets.UTF_8);\n        var uri = URI.create(\"https://example.com/books?title=\" + title);\n        var request = HttpRequest.newBuilder(uri)\n            .timeout(Duration.ofSeconds(3))\n            .header(\"Accept\", \"text/plain\")\n            .GET().build();\n        System.out.println(request.method());\n        System.out.println(request.uri().getRawQuery());\n    }\n}",
               "output": "GET\ntitle=A+%26+B"
             }
           },
@@ -13093,7 +13093,7 @@
             "code": {
               "language": "java",
               "label": "Replies.java",
-              "source": "import java.io.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class Replies {\n    static String decode(int status, InputStream body) throws IOException {\n        if (status != 200) return \"HTTP \" + status;\n        byte[] bytes = body.readNBytes(4);\n        if (bytes.length > 3) return \"too large\";\n        String text = new String(bytes, StandardCharsets.US_ASCII);\n        return text.matches(\"[0-9]{1,3}\") ? text : \"invalid\";\n    }\n\n    public static void main(String[] args) throws Exception {\n        for (String raw : new String[]{\"7\", \"missing\", \"-1\", \"1234\"}) {\n            int status = raw.equals(\"missing\") ? 404 : 200;\n            try (var body = new ByteArrayInputStream(raw.getBytes(StandardCharsets.US_ASCII))) {\n                System.out.println(decode(status, body));\n            }\n        }\n    }\n}",
+              "source": "import java.io.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class Replies {\n    static String decode(int status, InputStream body) throws IOException {\n        if (status != 200) return \"HTTP \" + status;\n        byte[] bytes = body.readNBytes(4);\n        if (bytes.length > 3) return \"too large\";\n        String text = new String(bytes, StandardCharsets.US_ASCII);\n        return text.matches(\"[0-9]{1,3}\") ? text : \"invalid\";\n    }\n\n    public static void main(String[] args) throws java.io.IOException {\n        for (String raw : new String[]{\"7\", \"missing\", \"-1\", \"1234\"}) {\n            int status = raw.equals(\"missing\") ? 404 : 200;\n            try (var body = new ByteArrayInputStream(raw.getBytes(StandardCharsets.US_ASCII))) {\n                System.out.println(decode(status, body));\n            }\n        }\n    }\n}",
               "output": "7\nHTTP 404\ninvalid\ntoo large"
             }
           },
@@ -13106,7 +13106,7 @@
             "code": {
               "language": "java",
               "label": "LocalClient.java",
-              "source": "import com.sun.net.httpserver.HttpServer;\nimport java.net.*;\nimport java.net.http.*;\nimport java.time.Duration;\n\npublic class LocalClient {\n    public static void main(String[] args) throws Exception {\n        var server = HttpServer.create(new InetSocketAddress(\"127.0.0.1\", 0), 0);\n        server.createContext(\"/count\", exchange -> {\n            try (exchange) {\n                exchange.sendResponseHeaders(200, 1);\n                exchange.getResponseBody().write('7');\n            }\n        });\n        server.start();\n        try {\n            int port = server.getAddress().getPort();\n            var client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();\n            var request = HttpRequest.newBuilder(URI.create(\"http://127.0.0.1:\" + port + \"/count\"))\n                .timeout(Duration.ofSeconds(5)).GET().build();\n            var reply = client.send(request, HttpResponse.BodyHandlers.ofString());\n            System.out.println(reply.statusCode());\n            if (reply.statusCode() == 200) System.out.println(reply.body());\n        } finally {\n            server.stop(0);\n        }\n    }\n}",
+              "source": "import com.sun.net.httpserver.HttpServer;\nimport java.net.*;\nimport java.net.http.*;\nimport java.time.Duration;\n\npublic class LocalClient {\n    public static void main(String[] args) throws InterruptedException, java.io.IOException {\n        var server = HttpServer.create(new InetSocketAddress(\"127.0.0.1\", 0), 0);\n        server.createContext(\"/count\", exchange -> {\n            try (exchange) {\n                exchange.sendResponseHeaders(200, 1);\n                exchange.getResponseBody().write('7');\n            }\n        });\n        server.start();\n        try {\n            int port = server.getAddress().getPort();\n            var client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();\n            var request = HttpRequest.newBuilder(URI.create(\"http://127.0.0.1:\" + port + \"/count\"))\n                .timeout(Duration.ofSeconds(5)).GET().build();\n            var reply = client.send(request, HttpResponse.BodyHandlers.ofString());\n            System.out.println(reply.statusCode());\n            if (reply.statusCode() == 200) System.out.println(reply.body());\n        } finally {\n            server.stop(0);\n        }\n    }\n}",
               "output": "200\n7"
             }
           },
@@ -13129,7 +13129,7 @@
             "A switch expression can return a label without any network request.",
             "Pass an error page as the body of the unsuccessful responses and verify that it is never displayed as a title."
           ],
-          "solution": "public class Practice {\n    static String describe(int status, String body) {\n        return switch (status) {\n            case 200 -> body;\n            case 404 -> \"missing\";\n            case 503 -> \"try later\";\n            default -> \"unexpected\";\n        };\n    }\n\n    public static void main(String[] args) throws Exception {\n        for (int status : new int[]{200, 404, 503, 403}) {\n            System.out.println(describe(status, status == 200 ? \"River\" : \"error page\"));\n        }\n    }\n}",
+          "solution": "public class Practice {\n    static String describe(int status, String body) {\n        return switch (status) {\n            case 200 -> body;\n            case 404 -> \"missing\";\n            case 503 -> \"try later\";\n            default -> \"unexpected\";\n        };\n    }\n\n    public static void main(String[] args) {\n        for (int status : new int[]{200, 404, 503, 403}) {\n            System.out.println(describe(status, status == 200 ? \"River\" : \"error page\"));\n        }\n    }\n}",
           "output": "River\nmissing\ntry later\nunexpected",
           "explanation": "Only a successful response uses the fixture body. A retry suggestion is a decision for the caller, so this helper has no retry loop."
         },
@@ -13231,7 +13231,7 @@
             "code": {
               "language": "java",
               "label": "Toolchain.java",
-              "source": "public class Toolchain {\n    public static void main(String[] args) throws Exception {\n        System.out.println(Runtime.version().feature() >= 17);\n        System.out.println(java.sql.Connection.class.getModule().getName());\n    }\n}",
+              "source": "public class Toolchain {\n    public static void main(String[] args) {\n        System.out.println(Runtime.version().feature() >= 17);\n        System.out.println(java.sql.Connection.class.getModule().getName());\n    }\n}",
               "output": "true\njava.sql"
             }
           },
@@ -13282,7 +13282,7 @@
             "Use a loop over boolean values. Count only false entries.",
             "In the local version throw AssertionError when actual differs from expected. In JUnit use assertEquals(2, actual)."
           ],
-          "solution": "public class Practice {\n    public static void main(String[] args) throws Exception {\n        int count = 0;\n        for (boolean available : new boolean[]{true, false, false}) {\n            if (!available) count++;\n        }\n        if (count != 2) throw new AssertionError(\"count \" + count);\n        System.out.println(count + \" unavailable\");\n    }\n}",
+          "solution": "public class Practice {\n    public static void main(String[] args) {\n        int count = 0;\n        for (boolean available : new boolean[]{true, false, false}) {\n            if (!available) count++;\n        }\n        if (count != 2) throw new AssertionError(\"count \" + count);\n        System.out.println(count + \" unavailable\");\n    }\n}",
           "output": "2 unavailable",
           "explanation": "The same behavioral rule works with or without a test framework. A framework adds discovery, isolation hooks and reporting."
         },
@@ -13402,7 +13402,7 @@
             "code": {
               "language": "java",
               "label": "Rounding.java",
-              "source": "import java.math.*;\n\npublic class Rounding {\n    public static void main(String[] args) throws Exception {\n        BigDecimal x = new BigDecimal(\"1.005\");\n        BigDecimal line = x.setScale(2, RoundingMode.HALF_EVEN);\n        System.out.println(line.add(line));\n        System.out.println(x.add(x).setScale(2, RoundingMode.HALF_EVEN));\n        System.out.println(BigDecimal.ONE.divide(new BigDecimal(\"3\"), 2, RoundingMode.HALF_UP));\n    }\n}",
+              "source": "import java.math.*;\n\npublic class Rounding {\n    public static void main(String[] args) {\n        BigDecimal x = new BigDecimal(\"1.005\");\n        BigDecimal line = x.setScale(2, RoundingMode.HALF_EVEN);\n        System.out.println(line.add(line));\n        System.out.println(x.add(x).setScale(2, RoundingMode.HALF_EVEN));\n        System.out.println(BigDecimal.ONE.divide(new BigDecimal(\"3\"), 2, RoundingMode.HALF_UP));\n    }\n}",
               "output": "2.00\n2.01\n0.33"
             }
           },
@@ -13425,7 +13425,7 @@
             "code": {
               "language": "java",
               "label": "Scale.java",
-              "source": "import java.math.BigDecimal;\nimport java.util.*;\n\npublic class Scale {\n    public static void main(String[] args) throws Exception {\n        var amounts = List.of(new BigDecimal(\"2.0\"), new BigDecimal(\"2.00\"));\n        System.out.println(new HashSet<>(amounts).size());\n        System.out.println(new TreeSet<>(amounts).size());\n    }\n}",
+              "source": "import java.math.BigDecimal;\nimport java.util.*;\n\npublic class Scale {\n    public static void main(String[] args) {\n        var amounts = List.of(new BigDecimal(\"2.0\"), new BigDecimal(\"2.00\"));\n        System.out.println(new HashSet<>(amounts).size());\n        System.out.println(new TreeSet<>(amounts).size());\n    }\n}",
               "output": "2\n1"
             }
           },
@@ -13448,7 +13448,7 @@
             "Convert to exact integer cents before dividing.",
             "Use quotient and remainder. Construct each output with scale two."
           ],
-          "solution": "import java.math.BigDecimal;\n\npublic class Practice {\n    public static void main(String[] args) throws Exception {\n        int cents = new BigDecimal(\"10.00\").movePointRight(2).intValueExact();\n        for (int i = 0; i < 3; i++) {\n            int share = cents / 3 + (i < cents % 3 ? 1 : 0);\n            System.out.println(BigDecimal.valueOf(share, 2));\n        }\n    }\n}",
+          "solution": "import java.math.BigDecimal;\n\npublic class Practice {\n    public static void main(String[] args) {\n        int cents = new BigDecimal(\"10.00\").movePointRight(2).intValueExact();\n        for (int i = 0; i < 3; i++) {\n            int share = cents / 3 + (i < cents % 3 ? 1 : 0);\n            System.out.println(BigDecimal.valueOf(share, 2));\n        }\n    }\n}",
           "output": "3.34\n3.33\n3.33",
           "explanation": "Three equal rounded amounts would lose a cent. The explicit remainder policy allocates it once and the results sum to the input."
         },
@@ -13550,7 +13550,7 @@
             "code": {
               "language": "java",
               "label": "ShelfCode.java",
-              "source": "import java.util.regex.Pattern;\n\npublic class ShelfCode {\n    public static void main(String[] args) throws Exception {\n        var rule = Pattern.compile(\"([A-Z]{2})-([0-9]{1,3})\");\n        for (String raw : new String[]{\"AB-007\", \"AB-0\", \"AB-7x\"}) {\n            var match = rule.matcher(raw);\n            if (!match.matches()) {\n                System.out.println(\"syntax\");\n                continue;\n            }\n            int slot = Integer.parseInt(match.group(2));\n            System.out.println(slot >= 1 && slot <= 100 ? match.group(1) + \" \" + slot : \"range\");\n        }\n    }\n}",
+              "source": "import java.util.regex.Pattern;\n\npublic class ShelfCode {\n    public static void main(String[] args) {\n        var rule = Pattern.compile(\"([A-Z]{2})-([0-9]{1,3})\");\n        for (String raw : new String[]{\"AB-007\", \"AB-0\", \"AB-7x\"}) {\n            var match = rule.matcher(raw);\n            if (!match.matches()) {\n                System.out.println(\"syntax\");\n                continue;\n            }\n            int slot = Integer.parseInt(match.group(2));\n            System.out.println(slot >= 1 && slot <= 100 ? match.group(1) + \" \" + slot : \"range\");\n        }\n    }\n}",
               "output": "AB 7\nrange\nsyntax"
             }
           },
@@ -13572,7 +13572,7 @@
             "code": {
               "language": "java",
               "label": "Dot.java",
-              "source": "public class Dot {\n    public static void main(String[] args) throws Exception {\n        System.out.println(\"a.b\".matches(\"a\\\\.b\"));\n        System.out.println(\"axb\".matches(\"a\\\\.b\"));\n    }\n}",
+              "source": "public class Dot {\n    public static void main(String[] args) {\n        System.out.println(\"a.b\".matches(\"a\\\\.b\"));\n        System.out.println(\"axb\".matches(\"a\\\\.b\"));\n    }\n}",
               "output": "true\nfalse"
             }
           },
@@ -13596,7 +13596,7 @@
             "Use find inside a while loop.",
             "The regex word boundary needs a double backslash in Java source. start() returns a zero-based position."
           ],
-          "solution": "import java.util.regex.Pattern;\n\npublic class Practice {\n    public static void main(String[] args) throws Exception {\n        var match = Pattern.compile(\"\\\\b[0-9]{4}\\\\b\")\n            .matcher(\"Year 2026 and 2027, not 12345\");\n        while (match.find()) System.out.println(match.group() + \" \" + match.start());\n    }\n}",
+          "solution": "import java.util.regex.Pattern;\n\npublic class Practice {\n    public static void main(String[] args) {\n        var match = Pattern.compile(\"\\\\b[0-9]{4}\\\\b\")\n            .matcher(\"Year 2026 and 2027, not 12345\");\n        while (match.find()) System.out.println(match.group() + \" \" + match.start());\n    }\n}",
           "output": "2026 5\n2027 14",
           "explanation": "A five-digit run lacks a boundary after its fourth digit. The two accepted years begin at offsets 5 and 14."
         },
@@ -13698,7 +13698,7 @@
             "code": {
               "language": "java",
               "label": "Fallback.java",
-              "source": "import java.util.Optional;\n\npublic class Fallback {\n    static String lookup() {\n        System.out.println(\"lookup\");\n        return \"unknown\";\n    }\n\n    public static void main(String[] args) throws Exception {\n        var title = Optional.of(\"River\");\n        System.out.println(title.orElse(lookup()));\n        System.out.println(title.orElseGet(Fallback::lookup));\n        System.out.println(Optional.<String>empty().orElseGet(Fallback::lookup));\n    }\n}",
+              "source": "import java.util.Optional;\n\npublic class Fallback {\n    static String lookup() {\n        System.out.println(\"lookup\");\n        return \"unknown\";\n    }\n\n    public static void main(String[] args) {\n        var title = Optional.of(\"River\");\n        System.out.println(title.orElse(lookup()));\n        System.out.println(title.orElseGet(Fallback::lookup));\n        System.out.println(Optional.<String>empty().orElseGet(Fallback::lookup));\n    }\n}",
               "output": "lookup\nRiver\nRiver\nlookup\nunknown"
             }
           },
@@ -13721,7 +13721,7 @@
             "code": {
               "language": "java",
               "label": "Lookup.java",
-              "source": "import java.util.*;\n\npublic class Lookup {\n    public static void main(String[] args) throws Exception {\n        Map<String,String> names = Map.of(\"A\", \"River\");\n        Optional<String> code = Optional.of(\" A \");\n        System.out.println(code.map(String::strip)\n              .flatMap(id -> Optional.ofNullable(names.get(id)))\n              .orElse(\"missing\"));\n    }\n}",
+              "source": "import java.util.*;\n\npublic class Lookup {\n    public static void main(String[] args) {\n        Map<String,String> names = Map.of(\"A\", \"River\");\n        Optional<String> code = Optional.of(\" A \");\n        System.out.println(code.map(String::strip)\n              .flatMap(id -> Optional.ofNullable(names.get(id)))\n              .orElse(\"missing\"));\n    }\n}",
               "output": "River"
             }
           },
@@ -13744,7 +13744,7 @@
             "Start with ofNullable and transform inside map.",
             "Filter after removing whitespace. Empty text is still a present String until filtered."
           ],
-          "solution": "import java.util.Optional;\n\npublic class Practice {\n    public static void main(String[] args) throws Exception {\n        for (String title : new String[]{null, \"  \", \" River \"}) {\n            System.out.println(Optional.ofNullable(title).map(String::strip)\n                .filter(s -> !s.isEmpty()).orElse(\"Untitled\"));\n        }\n    }\n}",
+          "solution": "import java.util.Optional;\n\npublic class Practice {\n    public static void main(String[] args) {\n        for (String title : new String[]{null, \"  \", \" River \"}) {\n            System.out.println(Optional.ofNullable(title).map(String::strip)\n                .filter(s -> !s.isEmpty()).orElse(\"Untitled\"));\n        }\n    }\n}",
           "output": "Untitled\nUntitled\nRiver",
           "explanation": "The fallback is a cheap constant. Both an absent value and a blank title deliberately lead to the same display label."
         },
@@ -13847,7 +13847,7 @@
             "code": {
               "language": "java",
               "label": "Futures.java",
-              "source": "import java.util.concurrent.*;\n\npublic class Futures {\n    public static void main(String[] args) throws Exception {\n        var pool = Executors.newFixedThreadPool(2);\n        try {\n            var first = pool.submit(() -> Integer.parseInt(\"5\"));\n            var second = pool.submit(() -> Integer.parseInt(\"bad\"));\n            System.out.println(first.get());\n            try { System.out.println(second.get()); }\n            catch (ExecutionException error) {\n                System.out.println(error.getCause().getClass().getSimpleName());\n            }\n        } finally {\n            pool.shutdown();\n        }\n    }\n}",
+              "source": "import java.util.concurrent.*;\n\npublic class Futures {\n    public static void main(String[] args) throws InterruptedException, java.util.concurrent.ExecutionException {\n        var pool = Executors.newFixedThreadPool(2);\n        try {\n            var first = pool.submit(() -> Integer.parseInt(\"5\"));\n            var second = pool.submit(() -> Integer.parseInt(\"bad\"));\n            System.out.println(first.get());\n            try { System.out.println(second.get()); }\n            catch (ExecutionException error) {\n                System.out.println(error.getCause().getClass().getSimpleName());\n            }\n        } finally {\n            pool.shutdown();\n        }\n    }\n}",
               "output": "5\nNumberFormatException"
             }
           },
@@ -13869,7 +13869,7 @@
             "code": {
               "language": "java",
               "label": "Deadline.java",
-              "source": "import java.util.concurrent.*;\n\npublic class Deadline {\n    public static void main(String[] args) throws Exception {\n        var gate = new CountDownLatch(1);\n        var pool = Executors.newSingleThreadExecutor();\n        try {\n            var job = pool.submit(() -> { gate.await(); return 7; });\n            try { System.out.println(job.get(0, TimeUnit.MILLISECONDS)); }\n            catch (TimeoutException e) {\n                System.out.println(\"timed out\");\n                System.out.println(job.cancel(true));\n            }\n        } finally {\n            gate.countDown();\n            pool.shutdownNow();\n            if (!pool.awaitTermination(5, TimeUnit.SECONDS)) throw new AssertionError(\"still running\");\n        }\n    }\n}",
+              "source": "import java.util.concurrent.*;\n\npublic class Deadline {\n    public static void main(String[] args) throws InterruptedException, java.util.concurrent.ExecutionException {\n        var gate = new CountDownLatch(1);\n        var pool = Executors.newSingleThreadExecutor();\n        try {\n            var job = pool.submit(() -> { gate.await(); return 7; });\n            try { System.out.println(job.get(0, TimeUnit.MILLISECONDS)); }\n            catch (TimeoutException e) {\n                System.out.println(\"timed out\");\n                System.out.println(job.cancel(true));\n            }\n        } finally {\n            gate.countDown();\n            pool.shutdownNow();\n            if (!pool.awaitTermination(5, TimeUnit.SECONDS)) throw new AssertionError(\"still running\");\n        }\n    }\n}",
               "output": "timed out\ntrue"
             }
           },
@@ -13893,7 +13893,7 @@
             "Store both futures before calling get.",
             "Use finally for shutdown. Propagate interruption and request cancellation of remaining work if shutdown stalls."
           ],
-          "solution": "import java.util.concurrent.*;\n\npublic class Practice {\n    public static void main(String[] args) throws Exception {\n        var pool = Executors.newFixedThreadPool(2);\n        try {\n            var a = pool.submit(() -> 7);\n            var b = pool.submit(() -> 8);\n            System.out.println(a.get() + b.get());\n        } finally {\n            pool.shutdown();\n            try {\n                if (!pool.awaitTermination(5, TimeUnit.SECONDS)) pool.shutdownNow();\n            } catch (InterruptedException e) {\n                pool.shutdownNow();\n                throw e;\n            }\n        }\n    }\n}",
+          "solution": "import java.util.concurrent.*;\n\npublic class Practice {\n    public static void main(String[] args) throws InterruptedException, java.util.concurrent.ExecutionException {\n        var pool = Executors.newFixedThreadPool(2);\n        try {\n            var a = pool.submit(() -> 7);\n            var b = pool.submit(() -> 8);\n            System.out.println(a.get() + b.get());\n        } finally {\n            pool.shutdown();\n            try {\n                if (!pool.awaitTermination(5, TimeUnit.SECONDS)) pool.shutdownNow();\n            } catch (InterruptedException e) {\n                pool.shutdownNow();\n                throw e;\n            }\n        }\n    }\n}",
           "output": "15",
           "explanation": "Only the caller combines values, so there is no shared accumulator. A bounded wait distinguishes orderly shutdown from a lingering worker."
         },
@@ -14070,7 +14070,7 @@
             "code": {
               "language": "java",
               "label": "Metadata.java",
-              "source": "import java.lang.annotation.*;\n\npublic class Metadata {\n    @Retention(RetentionPolicy.RUNTIME)\n    @Target(ElementType.TYPE)\n    @interface Area { String value(); }\n\n    @Area(\"catalog\")\n    static class Book {}\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(Book.class.getAnnotation(Area.class).value());\n    }\n}",
+              "source": "import java.lang.annotation.*;\n\npublic class Metadata {\n    @Retention(RetentionPolicy.RUNTIME)\n    @Target(ElementType.TYPE)\n    @interface Area { String value(); }\n\n    @Area(\"catalog\")\n    static class Book {}\n\n    public static void main(String[] args) {\n        System.out.println(Book.class.getAnnotation(Area.class).value());\n    }\n}",
               "output": "catalog"
             }
           },
@@ -14093,7 +14093,7 @@
             "Choose ElementType.METHOD and runtime retention.",
             "Look up the method with Practice.class.getMethod(\"list\")."
           ],
-          "solution": "import java.lang.annotation.*;\n\npublic class Practice {\n    @Retention(RetentionPolicy.RUNTIME)\n    @Target(ElementType.METHOD)\n    @interface Label { String value(); }\n\n    @Label(\"books\")\n    public void list() {}\n\n    public static void main(String[] args) throws Exception {\n        var method = Practice.class.getMethod(\"list\");\n        System.out.println(method.getAnnotation(Label.class).value());\n    }\n}",
+          "solution": "import java.lang.annotation.*;\n\npublic class Practice {\n    @Retention(RetentionPolicy.RUNTIME)\n    @Target(ElementType.METHOD)\n    @interface Label { String value(); }\n\n    @Label(\"books\")\n    public void list() {}\n\n    public static void main(String[] args) throws NoSuchMethodException {\n        var method = Practice.class.getMethod(\"list\");\n        System.out.println(method.getAnnotation(Label.class).value());\n    }\n}",
           "output": "books",
           "explanation": "Reflection locates the method by name and parameters. Reading the annotation does not execute the decorated method."
         },

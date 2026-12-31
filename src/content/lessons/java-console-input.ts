@@ -36,7 +36,7 @@ const lesson: Lesson = {
         language: "java",
         label: "Lines.java",
         source:
-          'import java.util.Scanner;\n\npublic class Lines {\n    public static void main(String[] args) throws Exception {\n        try (Scanner input = new Scanner("Long Walk\\n\\n25\\n")) {\n            while (input.hasNextLine()) {\n                System.out.println("[" + input.nextLine() + "]");\n            }\n        }\n    }\n}',
+          'import java.util.Scanner;\n\npublic class Lines {\n    public static void main(String[] args) {\n        try (Scanner input = new Scanner("Long Walk\\n\\n25\\n")) {\n            while (input.hasNextLine()) {\n                System.out.println("[" + input.nextLine() + "]");\n            }\n        }\n    }\n}',
         output: "[Long Walk]\n[]\n[25]",
       },
       body: [
@@ -49,7 +49,7 @@ const lesson: Lesson = {
         language: "java",
         label: "Minutes.java",
         source:
-          'public class Minutes {\n    public static void main(String[] args) throws Exception {\n        for (String raw : new String[]{" 0 ", "-1", "ten"}) {\n            try {\n                int minutes = Integer.parseInt(raw.strip());\n                System.out.println(minutes < 0 ? "outside range" : "record " + minutes);\n            } catch (NumberFormatException error) {\n                System.out.println("enter digits");\n            }\n        }\n    }\n}',
+          'public class Minutes {\n    public static void main(String[] args) {\n        for (String raw : new String[]{" 0 ", "-1", "ten"}) {\n            try {\n                int minutes = Integer.parseInt(raw.strip());\n                System.out.println(minutes < 0 ? "outside range" : "record " + minutes);\n            } catch (NumberFormatException error) {\n                System.out.println("enter digits");\n            }\n        }\n    }\n}',
         output: "record 0\noutside range\nenter digits",
       },
       body: [
@@ -88,7 +88,7 @@ const lesson: Lesson = {
       "Check isBlank before parseInt and put only the conversion and check inside the try block.",
     ],
     solution:
-      'import java.util.Scanner;\n\npublic class Practice {\n    public static void main(String[] args) throws Exception {\n        int total = 0;\n        try (Scanner in = new Scanner("4\\n\\n6\\n")) {\n            while (in.hasNextLine()) {\n                String line = in.nextLine().strip();\n                if (line.isEmpty()) continue;\n                try {\n                    int n = Integer.parseInt(line);\n                    if (n < 0) System.out.println("negative");\n                    else total = Math.addExact(total, n);\n                } catch (NumberFormatException error) {\n                    System.out.println("invalid number");\n                }\n            }\n        }\n        System.out.println(total);\n    }\n}',
+      'import java.util.Scanner;\n\npublic class Practice {\n    public static void main(String[] args) {\n        int total = 0;\n        try (Scanner in = new Scanner("4\\n\\n6\\n")) {\n            while (in.hasNextLine()) {\n                String line = in.nextLine().strip();\n                if (line.isEmpty()) continue;\n                try {\n                    int n = Integer.parseInt(line);\n                    if (n < 0) System.out.println("negative");\n                    else total = Math.addExact(total, n);\n                } catch (NumberFormatException error) {\n                    System.out.println("invalid number");\n                }\n            }\n        }\n        System.out.println(total);\n    }\n}',
     output: "10",
     explanation:
       "The blank line makes no contribution. Replace 6 with six to see the diagnostic followed by the subtotal for accepted lines.",

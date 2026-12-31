@@ -30,7 +30,7 @@ const lesson: Lesson = {
         language: "java",
         label: "Overload.java",
         source:
-          'public class Overload {\n    static String kind(String x) { return "text"; }\n    static String kind(Object x) { return "object"; }\n\n    public static void main(String[] args) throws Exception {\n        String title = "River";\n        Object item = title;\n        System.out.println(kind(title));\n        System.out.println(kind(item));\n    }\n}',
+          'public class Overload {\n    static String kind(String x) { return "text"; }\n    static String kind(Object x) { return "object"; }\n\n    public static void main(String[] args) {\n        String title = "River";\n        Object item = title;\n        System.out.println(kind(title));\n        System.out.println(kind(item));\n    }\n}',
         output: "text\nobject",
       },
       body: [
@@ -43,7 +43,7 @@ const lesson: Lesson = {
         language: "java",
         label: "Change.java",
         source:
-          "public class Change {\n    static void edit(int n, int[] values) {\n        n++;\n        values[0]++;\n        values = new int[]{99};\n    }\n\n    public static void main(String[] args) throws Exception {\n        int number = 5;\n        int[] row = {5};\n        edit(number, row);\n        System.out.println(number);\n        System.out.println(row[0]);\n    }\n}",
+          "public class Change {\n    static void edit(int n, int[] values) {\n        n++;\n        values[0]++;\n        values = new int[]{99};\n    }\n\n    public static void main(String[] args) {\n        int number = 5;\n        int[] row = {5};\n        edit(number, row);\n        System.out.println(number);\n        System.out.println(row[0]);\n    }\n}",
         output: "5\n6",
       },
       body: [
@@ -56,7 +56,7 @@ const lesson: Lesson = {
         language: "java",
         label: "RecursiveSum.java",
         source:
-          'public class RecursiveSum {\n    static long sum(int n) {\n        if (n < 0) throw new IllegalArgumentException("negative");\n        if (n == 0) return 0;\n        return n + sum(n - 1);\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(sum(3));\n    }\n}',
+          'public class RecursiveSum {\n    static long sum(int n) {\n        if (n < 0) throw new IllegalArgumentException("negative");\n        if (n == 0) return 0;\n        return n + sum(n - 1);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(sum(3));\n    }\n}',
         output: "6",
       },
       body: [
@@ -99,7 +99,7 @@ const lesson: Lesson = {
       "The suffix starting at length contributes zero. Advance by exactly one on every call.",
     ],
     solution:
-      "public class Practice {\n    static long total(int[] values, int i) {\n        if (i == values.length) return 0;\n        return values[i] + total(values, i + 1);\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(total(new int[]{4, 2, 7}, 0));\n        System.out.println(total(new int[0], 0));\n    }\n}",
+      "public class Practice {\n    static long total(int[] values, int i) {\n        if (i == values.length) return 0;\n        return values[i] + total(values, i + 1);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(total(new int[]{4, 2, 7}, 0));\n        System.out.println(total(new int[0], 0));\n    }\n}",
     output: "13\n0",
     explanation:
       "A shared array and a changing index avoid slice copies. The call stack still grows by one frame per item, so use a loop for long inputs.",

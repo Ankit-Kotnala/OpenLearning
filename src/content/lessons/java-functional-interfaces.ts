@@ -35,7 +35,7 @@ const lesson: Lesson = {
         language: "java",
         label: "Labels.java",
         source:
-          'import java.util.Locale;\nimport java.util.function.*;\n\npublic class Labels {\n    public static void main(String[] args) throws Exception {\n        Function<String, String> clean = String::strip;\n        Predicate<String> present = s -> !s.isBlank();\n        Function<String, String> label = clean.andThen(s -> s.toUpperCase(Locale.ROOT));\n        Consumer<String> show = System.out::println;\n        for (String value : new String[]{" River ", " "}) {\n            show.accept(present.test(value) ? label.apply(value) : "skip");\n        }\n    }\n}',
+          'import java.util.Locale;\nimport java.util.function.*;\n\npublic class Labels {\n    public static void main(String[] args) {\n        Function<String, String> clean = String::strip;\n        Predicate<String> present = s -> !s.isBlank();\n        Function<String, String> label = clean.andThen(s -> s.toUpperCase(Locale.ROOT));\n        Consumer<String> show = System.out::println;\n        for (String value : new String[]{" River ", " "}) {\n            show.accept(present.test(value) ? label.apply(value) : "skip");\n        }\n    }\n}',
         output: "RIVER\nskip",
       },
       body: [
@@ -58,7 +58,7 @@ const lesson: Lesson = {
         language: "java",
         label: "Capture.java",
         source:
-          'import java.util.ArrayList;\nimport java.util.function.IntSupplier;\n\npublic class Capture {\n    public static void main(String[] args) throws Exception {\n        var books = new ArrayList<String>();\n        IntSupplier live = () -> books.size();\n        int size = books.size();\n        IntSupplier snapshot = () -> size;\n        System.out.println(live.getAsInt());\n        books.add("A");\n        System.out.println(live.getAsInt());\n        System.out.println(snapshot.getAsInt());\n    }\n}',
+          'import java.util.ArrayList;\nimport java.util.function.IntSupplier;\n\npublic class Capture {\n    public static void main(String[] args) {\n        var books = new ArrayList<String>();\n        IntSupplier live = () -> books.size();\n        int size = books.size();\n        IntSupplier snapshot = () -> size;\n        System.out.println(live.getAsInt());\n        books.add("A");\n        System.out.println(live.getAsInt());\n        System.out.println(snapshot.getAsInt());\n    }\n}',
         output: "0\n1\n0",
       },
       body: [
@@ -93,7 +93,7 @@ const lesson: Lesson = {
       "Use Predicate.and to run the length check only after the guard passes.",
     ],
     solution:
-      'import java.util.Objects;\nimport java.util.function.Predicate;\n\npublic class Practice {\n    public static void main(String[] args) throws Exception {\n        Predicate<String> present = Objects::nonNull;\n        Predicate<String> valid = present.and(s -> s.strip().length() >= 3);\n        for (String text : new String[]{null, " A ", "River"}) System.out.println(valid.test(text));\n    }\n}',
+      'import java.util.Objects;\nimport java.util.function.Predicate;\n\npublic class Practice {\n    public static void main(String[] args) {\n        Predicate<String> present = Objects::nonNull;\n        Predicate<String> valid = present.and(s -> s.strip().length() >= 3);\n        for (String text : new String[]{null, " A ", "River"}) System.out.println(valid.test(text));\n    }\n}',
     output: "false\nfalse\ntrue",
     explanation:
       "The null case completes safely because the second predicate is skipped. Trimming before measuring prevents padding from satisfying the rule.",

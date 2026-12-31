@@ -36,7 +36,7 @@ const lesson: Lesson = {
         language: "java",
         label: "Access.java",
         source:
-          "public class Access {\n    public static void main(String[] args) throws Exception {\n        boolean member = true;\n        boolean librarian = false;\n        int available = 1;\n        System.out.println((member || librarian) && available > 0);\n        available = 0;\n        System.out.println((member || librarian) && available > 0);\n        System.out.println(member || librarian && available > 0);\n    }\n}",
+          "public class Access {\n    public static void main(String[] args) {\n        boolean member = true;\n        boolean librarian = false;\n        int available = 1;\n        System.out.println((member || librarian) && available > 0);\n        available = 0;\n        System.out.println((member || librarian) && available > 0);\n        System.out.println(member || librarian && available > 0);\n    }\n}",
         output: "true\nfalse\ntrue",
       },
       body: [
@@ -49,7 +49,7 @@ const lesson: Lesson = {
         language: "java",
         label: "Guard.java",
         source:
-          'public class Guard {\n    public static void main(String[] args) throws Exception {\n        int count = 0;\n        int total = 20;\n        boolean met = count > 0 && total / count >= 5;\n        System.out.println(met);\n        String message = count == 0 ? "no readings" : "ready";\n        System.out.println(message);\n    }\n}',
+          'public class Guard {\n    public static void main(String[] args) {\n        int count = 0;\n        int total = 20;\n        boolean met = count > 0 && total / count >= 5;\n        System.out.println(met);\n        String message = count == 0 ? "no readings" : "ready";\n        System.out.println(message);\n    }\n}',
         output: "false\nno readings",
       },
       body: [
@@ -72,7 +72,7 @@ const lesson: Lesson = {
         language: "java",
         label: "Grade.java",
         source:
-          'public class Grade {\n    public static void main(String[] args) throws Exception {\n        int score = 80;\n        if (score >= 80) {\n            System.out.println("distinction");\n        } else if (score >= 50) {\n            System.out.println("pass");\n        } else {\n            System.out.println("retry");\n        }\n    }\n}',
+          'public class Grade {\n    public static void main(String[] args) {\n        int score = 80;\n        if (score >= 80) {\n            System.out.println("distinction");\n        } else if (score >= 50) {\n            System.out.println("pass");\n        } else {\n            System.out.println("retry");\n        }\n    }\n}',
         output: "distinction",
       },
       body: [
@@ -95,7 +95,7 @@ const lesson: Lesson = {
       "Negate overdue and compare copies explicitly with zero.",
     ],
     solution:
-      "public class Practice {\n    public static void main(String[] args) throws Exception {\n        boolean active = true;\n        boolean overdue = false;\n        int copies = 1;\n        System.out.println(active && !overdue && copies > 0);\n        copies = 0;\n        System.out.println(active && !overdue && copies > 0);\n    }\n}",
+      "public class Practice {\n    public static void main(String[] args) {\n        boolean active = true;\n        boolean overdue = false;\n        int copies = 1;\n        System.out.println(active && !overdue && copies > 0);\n        copies = 0;\n        System.out.println(active && !overdue && copies > 0);\n    }\n}",
     output: "true\nfalse",
     explanation:
       "All three requirements must hold together. Testing the first unavailable count catches an accidental >= comparison.",

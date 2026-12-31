@@ -36,7 +36,7 @@ const lesson: Lesson = {
         language: "java",
         label: "Waiting.java",
         source:
-          'import java.util.*;\n\npublic class Waiting {\n    public static void main(String[] args) throws Exception {\n        Deque<String> waiting = new ArrayDeque<>();\n        Deque<String> served = new ArrayDeque<>();\n        waiting.addLast("Ada");\n        waiting.addLast("Bo");\n        while (!waiting.isEmpty()) {\n            String next = waiting.removeFirst();\n            System.out.println(next);\n            served.push(next);\n        }\n        System.out.println(served.pop());\n        System.out.println(served.peek());\n    }\n}',
+          'import java.util.*;\n\npublic class Waiting {\n    public static void main(String[] args) {\n        Deque<String> waiting = new ArrayDeque<>();\n        Deque<String> served = new ArrayDeque<>();\n        waiting.addLast("Ada");\n        waiting.addLast("Bo");\n        while (!waiting.isEmpty()) {\n            String next = waiting.removeFirst();\n            System.out.println(next);\n            served.push(next);\n        }\n        System.out.println(served.pop());\n        System.out.println(served.peek());\n    }\n}',
         output: "Ada\nBo\nBo\nAda",
       },
       body: [
@@ -65,7 +65,7 @@ const lesson: Lesson = {
         language: "java",
         label: "Tree.java",
         source:
-          'import java.util.*;\n\npublic class Tree {\n    public static void main(String[] args) throws Exception {\n        var pending = new ArrayDeque<String>();\n        pending.push("A");\n        while (!pending.isEmpty()) {\n            String node = pending.pop();\n            System.out.println(node);\n            if (node.equals("A")) {\n                pending.push("C");\n                pending.push("B");\n            }\n            if (node.equals("B")) pending.push("D");\n        }\n    }\n}',
+          'import java.util.*;\n\npublic class Tree {\n    public static void main(String[] args) {\n        var pending = new ArrayDeque<String>();\n        pending.push("A");\n        while (!pending.isEmpty()) {\n            String node = pending.pop();\n            System.out.println(node);\n            if (node.equals("A")) {\n                pending.push("C");\n                pending.push("B");\n            }\n            if (node.equals("B")) pending.push("D");\n        }\n    }\n}',
         output: "A\nB\nD\nC",
       },
       body: [
@@ -88,7 +88,7 @@ const lesson: Lesson = {
       "Remove from the front until no work remains.",
     ],
     solution:
-      'import java.util.*;\n\npublic class Practice {\n    public static void main(String[] args) throws Exception {\n        Deque<String> queue = new ArrayDeque<>();\n        queue.addLast("A");\n        while (!queue.isEmpty()) {\n            String node = queue.removeFirst();\n            System.out.println(node);\n            if (node.equals("A")) {\n                queue.addLast("B");\n                queue.addLast("C");\n            }\n            if (node.equals("B")) queue.addLast("D");\n        }\n    }\n}',
+      'import java.util.*;\n\npublic class Practice {\n    public static void main(String[] args) {\n        Deque<String> queue = new ArrayDeque<>();\n        queue.addLast("A");\n        while (!queue.isEmpty()) {\n            String node = queue.removeFirst();\n            System.out.println(node);\n            if (node.equals("A")) {\n                queue.addLast("B");\n                queue.addLast("C");\n            }\n            if (node.equals("B")) queue.addLast("D");\n        }\n    }\n}',
     output: "A\nB\nC\nD",
     explanation:
       "C was already waiting when B added D. The queue preserves that earlier arrival. A stack would take D first.",

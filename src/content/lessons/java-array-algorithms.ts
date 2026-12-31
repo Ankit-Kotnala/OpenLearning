@@ -20,7 +20,7 @@ const lesson: Lesson = {
         language: "java",
         label: "Scan.java",
         source:
-          "public class Scan {\n    static int first(int[] a, int key) {\n        for (int i = 0; i < a.length; i++) {\n            if (a[i] == key) return i;\n        }\n        return -1;\n    }\n\n    public static void main(String[] args) throws Exception {\n        int[] ids = {8, 3, 3, 7};\n        System.out.println(first(ids, 3));\n        System.out.println(first(ids, 5));\n    }\n}",
+          "public class Scan {\n    static int first(int[] a, int key) {\n        for (int i = 0; i < a.length; i++) {\n            if (a[i] == key) return i;\n        }\n        return -1;\n    }\n\n    public static void main(String[] args) {\n        int[] ids = {8, 3, 3, 7};\n        System.out.println(first(ids, 3));\n        System.out.println(first(ids, 5));\n    }\n}",
         output: "1\n-1",
       },
       body: [
@@ -43,7 +43,7 @@ const lesson: Lesson = {
         language: "java",
         label: "Search.java",
         source:
-          "import java.util.Arrays;\n\npublic class Search {\n    public static void main(String[] args) throws Exception {\n        int[] ids = {8, 3, 3, 7};\n        int[] sorted = ids.clone();\n        Arrays.sort(sorted);\n        System.out.println(Arrays.toString(sorted));\n        int result = Arrays.binarySearch(sorted, 5);\n        System.out.println(result);\n        System.out.println(-result - 1);\n    }\n}",
+          "import java.util.Arrays;\n\npublic class Search {\n    public static void main(String[] args) {\n        int[] ids = {8, 3, 3, 7};\n        int[] sorted = ids.clone();\n        Arrays.sort(sorted);\n        System.out.println(Arrays.toString(sorted));\n        int result = Arrays.binarySearch(sorted, 5);\n        System.out.println(result);\n        System.out.println(-result - 1);\n    }\n}",
         output: "[3, 3, 7, 8]\n-3\n2",
       },
       body: [
@@ -56,7 +56,7 @@ const lesson: Lesson = {
         language: "java",
         label: "Boundary.java",
         source:
-          "public class Boundary {\n    static int lower(int[] a, int key) {\n        int lo = 0, hi = a.length;\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (a[mid] < key) lo = mid + 1;\n            else hi = mid;\n        }\n        return lo;\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(lower(new int[]{2, 4, 4, 9}, 4));\n    }\n}",
+          "public class Boundary {\n    static int lower(int[] a, int key) {\n        int lo = 0, hi = a.length;\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (a[mid] < key) lo = mid + 1;\n            else hi = mid;\n        }\n        return lo;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(lower(new int[]{2, 4, 4, 9}, 4));\n    }\n}",
         output: "1",
       },
       body: [
@@ -98,7 +98,7 @@ const lesson: Lesson = {
       "Equality now belongs to the values you can discard on the left.",
     ],
     solution:
-      "public class Practice {\n    static int upper(int[] a, int key) {\n        int lo = 0, hi = a.length;\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (a[mid] <= key) lo = mid + 1;\n            else hi = mid;\n        }\n        return lo;\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(upper(new int[]{2, 4, 4, 9}, 4));\n        System.out.println(upper(new int[0], 4));\n    }\n}",
+      "public class Practice {\n    static int upper(int[] a, int key) {\n        int lo = 0, hi = a.length;\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (a[mid] <= key) lo = mid + 1;\n            else hi = mid;\n        }\n        return lo;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(upper(new int[]{2, 4, 4, 9}, 4));\n        System.out.println(upper(new int[0], 4));\n    }\n}",
     output: "3\n0",
     explanation:
       "Changing the comparison to <= skips the complete run of equal values. The difference between this upper boundary and the lower boundary counts duplicates.",
